@@ -1,0 +1,12 @@
+{
+  "id": "sol-lignes", "title": "Les lignes", "emoji": "🎼", "unit": "Solfège 1 · Clé de sol",
+  "exercises": [
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["E4"] }, "choices": ["Do", "Mi", "Sol"], "answer": 1 },
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["G4"] }, "choices": ["Sol", "Si", "Ré"], "answer": 0 },
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["B4"] }, "choices": ["La", "Si", "Fa"], "answer": 1 },
+    { "type": "tapnote", "prompt": "Touche la note Ré", "notes": ["D5", "B4", "E4"], "answer": 0 },
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["F5"] }, "choices": ["Mi", "Fa", "Sol"], "answer": 1 },
+    { "type": "tapnote", "prompt": "Touche la note Mi", "notes": ["G4", "F5", "E4"], "answer": 2 },
+    { "type": "qcm", "prompt": "La ligne du bas de la portée, c'est quelle note ?", "staff": { "notes": ["E4"] }, "choices": ["Mi", "Fa", "Ré"], "answer": 0 }
+  ]
+}

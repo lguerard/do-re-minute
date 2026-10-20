@@ -1,0 +1,73 @@
+// Tous les sons sont synthétisés avec Web Audio : aucun fichier audio.
+let ctx: AudioContext | null = null;
+
+function ac(): AudioContext | null {
+  try {
+    if (!ctx) {
+      const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      ctx = new Ctor();
+    }
+    if (ctx.state === 'suspended') void ctx.resume();
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+
+const LETTERS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+export const FR_NAMES: Record<string, string> = { C: 'Do', D: 'Ré', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
+
+export interface ParsedNote { letter: string; alter: number; octave: number }
+
+export function parseNote(n: string): ParsedNote {
+  const m = /^([A-G])(#|b)?(\d)$/.exec(n);
+  if (!m) throw new Error('Note invalide : ' + n);
+  return { letter: m[1], alter: m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0, octave: Number(m[3]) };
+}
+
+export function midi(n: string): number {
+  const p = parseNote(n);
+  return 12 * (p.octave + 1) + LETTERS[p.letter] + p.alter;
+}
+
+export function freq(n: string): number {
+  return 440 * Math.pow(2, (midi(n) - 69) / 12);
+}
+
+export function frName(n: string): string {
+  const p = parseNote(n);
+  return FR_NAMES[p.letter] + (p.alter === 1 ? '♯' : p.alter === -1 ? '♭' : '');
+}
+
+export function tone(f: number, start: number, dur: number, vol = 0.25, type: OscillatorType = 'triangle'): void {
+  const c = ac();
+  if (!c) return;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = type;
+  o.frequency.value = f;
+  const t = c.currentTime + start;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(c.destination);
+  o.start(t);
+  o.stop(t + dur + 0.05);
+}
+
+/** Joue des notes l'une après l'autre. */
+export function playNotes(notes: string[], step = 0.6): void {
+  notes.forEach((n, i) => tone(freq(n), i * step, step * 0.9));
+}
+
+export function click(accent = false): void {
+  tone(accent ? 1500 : 1000, 0, 0.05, 0.3, 'square');
+}
+
+export function sfx(kind: 'ok' | 'ko' | 'win'): void {
+  if (kind === 'ok') { tone(660, 0, 0.12); tone(880, 0.1, 0.18); }
+  else if (kind === 'ko') { tone(220, 0, 0.2, 0.25, 'sawtooth'); tone(165, 0.15, 0.3, 0.25, 'sawtooth'); }
+  else [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.12, 0.3));
+}
+
+export function unlockAudio(): void { ac(); }

@@ -1,0 +1,12 @@
+{
+  "id": "sol-interlignes", "title": "Les interlignes", "emoji": "🎹", "unit": "Solfège 1 · Clé de sol",
+  "exercises": [
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["F4"] }, "choices": ["Fa", "Mi", "La"], "answer": 0 },
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["A4"] }, "choices": ["Sol", "La", "Si"], "answer": 1 },
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["C5"] }, "choices": ["Do", "Ré", "Si"], "answer": 0 },
+    { "type": "tapnote", "prompt": "Touche la note La", "notes": ["A4", "F4", "C5"], "answer": 0 },
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["E5"] }, "choices": ["Ré", "Mi", "Fa"], "answer": 1 },
+    { "type": "tapnote", "prompt": "Touche la note Fa", "notes": ["E5", "C5", "F4"], "answer": 2 },
+    { "type": "qcm", "prompt": "Les interlignes de bas en haut épellent…", "choices": ["F-A-C-E (Fa La Do Mi)", "D-F-A-C", "E-G-B-D"], "answer": 0 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "decouverte", "title": "Bienvenue !", "emoji": "👋", "unit": "Premiers pas",
+  "exercises": [
+    { "type": "qcm", "prompt": "Quelle note est la croche pressée ?", "choices": ["♪ la croche", "𝅝 la ronde", "🥁 le tambour"], "answer": 0 },
+    { "type": "qcm", "prompt": "Combien y a-t-il de lignes sur une portée ?", "choices": ["3", "5", "8"], "answer": 1 },
+    { "type": "ear", "prompt": "Écoute : le son monte ou descend ?", "play": ["C4", "G4"], "choices": ["Il monte ⬆️", "Il descend ⬇️"], "answer": 0 },
+    { "type": "ear", "prompt": "Et celui-là ?", "play": ["A4", "D4"], "choices": ["Il monte ⬆️", "Il descend ⬇️"], "answer": 1 },
+    { "type": "tapnote", "prompt": "Touche la note Sol", "notes": ["C4", "G4", "E4"], "answer": 1 },
+    { "type": "rhythm", "prompt": "Tape 4 noires bien régulières", "bpm": 90, "pattern": [1, 1, 1, 1] }
+  ]
+}

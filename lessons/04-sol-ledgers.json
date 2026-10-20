@@ -1,0 +1,12 @@
+{
+  "id": "sol-mix", "title": "Mélange + Do central", "emoji": "🌟", "unit": "Solfège 1 · Clé de sol",
+  "exercises": [
+    { "type": "qcm", "prompt": "Le Do sous la portée (Do central), c'est lequel ?", "staff": { "notes": ["C4"] }, "choices": ["Do", "Ré", "Si"], "answer": 0 },
+    { "type": "qcm", "prompt": "Lis la mélodie : quelle est la 2e note ?", "staff": { "notes": ["C4", "D4", "E4"] }, "choices": ["Do", "Ré", "Mi"], "answer": 1 },
+    { "type": "qcm", "prompt": "Quelle est la dernière note ?", "staff": { "notes": ["G4", "A4", "B4", "C5"] }, "choices": ["Si", "Do", "Ré"], "answer": 1 },
+    { "type": "tapnote", "prompt": "Touche la note Si", "notes": ["B4", "C5", "A4"], "answer": 0 },
+    { "type": "tapnote", "prompt": "Touche la note Do", "notes": ["D4", "C4", "E4"], "answer": 1 },
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["A5"] }, "choices": ["Sol", "La", "Si"], "answer": 1 },
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["D5"] }, "choices": ["Ré", "Mi", "Do"], "answer": 0 }
+  ]
+}

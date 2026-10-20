@@ -101,7 +101,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
 
   const renderRhythm = (ex: Extract<Exercise, { type: 'rhythm' }>) => {
     const beat = 60000 / ex.bpm;
-    const blocks = ex.pattern.map((d, i) => `<span class="rb" data-i="${i}" style="flex:${d}"><b>${d >= 2 ? '𝅗𝅥' : d >= 1 ? '♩' : '♪'}</b></span>`).join('');
+    const blocks = ex.pattern.map((d, i) => `<span class="rb" data-i="${i}" style="flex:${d}"><b>${d >= 1 ? '♩' : '♪'}</b><small>${d >= 4 ? 'ronde' : d >= 2 ? 'blanche' : d >= 1 ? 'noire' : 'croche'}</small></span>`).join('');
     shell(`<h2>${ex.prompt}</h2><div class="rhythm">${blocks}</div>
       <p class="hint" id="rh">Écoute les 4 clics, puis tape sur le gros bouton !</p>
       <button class="tap" data-act="tap" disabled>TAP</button>

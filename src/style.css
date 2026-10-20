@@ -82,3 +82,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stats b { font-size: 26px; }
 .stats span { font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.rb { display: flex; flex-direction: column; justify-content: center; }
+.rb small { font-size: 11px; font-weight: 800; color: var(--muted); }

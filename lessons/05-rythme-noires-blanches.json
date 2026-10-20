@@ -1,0 +1,11 @@
+{
+  "id": "rythme-noires", "title": "Noires & blanches", "emoji": "🥁", "unit": "Rythme 1",
+  "exercises": [
+    { "type": "qcm", "prompt": "Une noire dure combien de temps ?", "choices": ["1 temps", "2 temps", "½ temps"], "answer": 0 },
+    { "type": "qcm", "prompt": "Une blanche dure combien de temps ?", "choices": ["1 temps", "2 temps", "4 temps"], "answer": 1 },
+    { "type": "rhythm", "prompt": "4 noires : tap, tap, tap, tap", "bpm": 80, "pattern": [1, 1, 1, 1] },
+    { "type": "rhythm", "prompt": "Noire, noire, blanche", "bpm": 80, "pattern": [1, 1, 2] },
+    { "type": "rhythm", "prompt": "Blanche, noire, noire", "bpm": 80, "pattern": [2, 1, 1] },
+    { "type": "rhythm", "prompt": "Deux blanches", "bpm": 80, "pattern": [2, 2] }
+  ]
+}

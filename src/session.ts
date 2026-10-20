@@ -1,0 +1,167 @@
+import type { Exercise, Lesson } from './types';
+import { staffSvg } from './staff';
+import { click, frName, playNotes, sfx, unlockAudio } from './audio';
+import { mascot } from './mascot';
+import { completeLesson, hearts, loseHeart, MAX_HEARTS } from './store';
+
+const XP_PER_OK = 10;
+
+export interface SessionEnv { root: HTMLElement; onExit: () => void }
+
+/** Lance une séance : file d'exercices, les erreurs sont rejouées en fin de séance. */
+export function startSession(lesson: Lesson, env: SessionEnv): void {
+  const queue: Exercise[] = [...lesson.exercises];
+  const total = queue.length;
+  let done = 0, mistakes = 0, okCount = 0;
+  let cleanup: () => void = () => {};
+
+  const exit = () => { cleanup(); env.onExit(); };
+
+  const next = () => {
+    cleanup();
+    if (hearts() <= 0) return finish(true);
+    const ex = queue.shift();
+    if (!ex) return finish(false);
+    renderExercise(ex);
+  };
+
+  const shell = (inner: string) => {
+    env.root.innerHTML = `
+    <section class="session">
+      <header class="topbar">
+        <button class="x" aria-label="Quitter" data-act="quit">✕</button>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${Math.round((done / total) * 100)}%"></i></div>
+        <div class="hearts" aria-label="Cœurs">❤️ ${hearts()}</div>
+      </header>
+      <main class="ex">${inner}</main>
+      <footer class="feedback" hidden></footer>
+    </section>`;
+    env.root.querySelector('[data-act=quit]')!.addEventListener('click', exit);
+  };
+
+  const feedback = (ok: boolean, msg: string) => {
+    const f = env.root.querySelector<HTMLElement>('.feedback')!;
+    f.hidden = false;
+    f.className = 'feedback ' + (ok ? 'good' : 'bad');
+    f.innerHTML = `<div class="fmsg">${mascot(ok ? 'happy' : 'sad', 56)}<strong>${msg}</strong></div><button class="btn" data-act="next">Continuer</button>`;
+    f.querySelector('[data-act=next]')!.addEventListener('click', next);
+    f.querySelector<HTMLElement>('[data-act=next]')!.focus();
+  };
+
+  const answered = (ex: Exercise, ok: boolean, goodMsg: string, badMsg: string) => {
+    if (ok) { okCount++; done++; sfx('ok'); feedback(true, goodMsg); }
+    else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
+    const h = env.root.querySelector('.hearts'); if (h) h.textContent = `❤️ ${hearts()}`;
+    const i = env.root.querySelector<HTMLElement>('.bar i'); if (i) i.style.width = `${Math.round((done / total) * 100)}%`;
+    try { if (!ok) navigator.vibrate?.(60); } catch { /* ignoré */ }
+  };
+
+  const renderExercise = (ex: Exercise) => {
+    switch (ex.type) {
+      case 'qcm':
+      case 'ear': {
+        const play = ex.play;
+        const staff = ex.type === 'qcm' && ex.staff ? staffSvg(ex.staff.notes, ex.staff.clef) : '';
+        const speaker = play ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
+        shell(`<h2>${ex.prompt}</h2>${speaker}${staff}<div class="choices">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
+        const playIt = () => play && playNotes(play, ex.type === 'ear' ? 0.7 : 0.5);
+        env.root.querySelector('[data-act=play]')?.addEventListener('click', playIt);
+        if (ex.type === 'ear') playIt();
+        env.root.querySelectorAll<HTMLButtonElement>('.choice').forEach(b => b.addEventListener('click', () => {
+          unlockAudio();
+          const idx = Number(b.dataset.idx);
+          env.root.querySelectorAll<HTMLButtonElement>('.choice').forEach(x => (x.disabled = true));
+          b.classList.add(idx === ex.answer ? 'right' : 'wrong');
+          env.root.querySelector(`.choice[data-idx="${ex.answer}"]`)!.classList.add('right');
+          answered(ex, idx === ex.answer, 'Bravo !', `Réponse : ${ex.choices[ex.answer]}`);
+        }));
+        break;
+      }
+      case 'tapnote': {
+        shell(`<h2>${ex.prompt}</h2>${staffSvg(ex.notes, ex.clef, true)}`);
+        env.root.querySelectorAll<SVGElement>('.hit').forEach(h => {
+          const go = () => {
+            const idx = Number(h.dataset.idx);
+            env.root.querySelectorAll('.hit').forEach(x => x.classList.add('off'));
+            env.root.querySelector(`.n[data-n="${idx}"]`)!.classList.add(idx === ex.answer ? 'right' : 'wrong');
+            env.root.querySelector(`.n[data-n="${ex.answer}"]`)!.classList.add('right');
+            playNotes([ex.notes[idx]], 0.6);
+            answered(ex, idx === ex.answer, 'Bien vu !', `C'était ${frName(ex.notes[ex.answer])}`);
+          };
+          h.addEventListener('click', go);
+          h.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') go(); });
+        });
+        break;
+      }
+      case 'rhythm':
+        renderRhythm(ex);
+        break;
+    }
+  };
+
+  const renderRhythm = (ex: Extract<Exercise, { type: 'rhythm' }>) => {
+    const beat = 60000 / ex.bpm;
+    const blocks = ex.pattern.map((d, i) => `<span class="rb" data-i="${i}" style="flex:${d}"><b>${d >= 1 ? '♩' : '♪'}</b><small>${d >= 4 ? 'ronde' : d >= 2 ? 'blanche' : d >= 1 ? 'noire' : 'croche'}</small></span>`).join('');
+    shell(`<h2>${ex.prompt}</h2><div class="rhythm">${blocks}</div>
+      <p class="hint" id="rh">Écoute les 4 clics, puis tape sur le gros bouton !</p>
+      <button class="tap" data-act="tap" disabled>TAP</button>
+      <button class="btn ghost" data-act="go">▶ Démarrer</button>`);
+    const tapBtn = env.root.querySelector<HTMLButtonElement>('[data-act=tap]')!;
+    const goBtn = env.root.querySelector<HTMLButtonElement>('[data-act=go]')!;
+    const hint = env.root.querySelector<HTMLElement>('#rh')!;
+    const timers: number[] = [];
+    cleanup = () => timers.forEach(clearTimeout);
+    const taps: number[] = [];
+    let t0 = 0, running = false;
+    // dates attendues (ms après le 1er temps, après 4 temps de décompte)
+    const expected: number[] = [];
+    ex.pattern.reduce((acc, d) => { expected.push(acc * beat); return acc + d; }, 0);
+    const totalBeats = ex.pattern.reduce((a, b) => a + b, 0);
+
+    goBtn.addEventListener('click', () => {
+      unlockAudio();
+      goBtn.hidden = true;
+      running = true;
+      t0 = performance.now() + 4 * beat;
+      for (let i = 0; i < 4; i++) timers.push(window.setTimeout(() => { click(i === 0); hint.textContent = `${4 - i}…`; }, i * beat));
+      timers.push(window.setTimeout(() => { tapBtn.disabled = false; hint.textContent = 'Go !'; tapBtn.focus(); }, 3 * beat + beat * 0.6));
+      // fin : on laisse une demi-mesure de marge après le dernier temps
+      timers.push(window.setTimeout(evaluate, 4 * beat + totalBeats * beat + beat * 0.8));
+    });
+    tapBtn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (!running) return;
+      taps.push(performance.now() - t0);
+      click(taps.length === 1);
+      tapBtn.classList.add('hot'); setTimeout(() => tapBtn.classList.remove('hot'), 90);
+    });
+    const evaluate = () => {
+      running = false; tapBtn.disabled = true;
+      const tol = Math.max(0.35 * beat, 130);
+      const ok = taps.length === expected.length && expected.every((e, i) => Math.abs(taps[i] - e) <= tol);
+      env.root.querySelectorAll('.rb').forEach((r, i) => r.classList.add(taps[i] !== undefined && Math.abs(taps[i] - expected[i]) <= tol ? 'right' : 'wrong'));
+      answered(ex, ok, 'Dans le tempo !', 'Presque ! On réessaie plus tard.');
+    };
+  };
+
+  const finish = (outOfHearts: boolean) => {
+    cleanup();
+    if (outOfHearts) {
+      env.root.innerHTML = `<section class="end">${mascot('sad', 140)}<h1>Plus de cœurs 💔</h1>
+        <p>Reviens dans quelques minutes : un cœur revient toutes les 10 min.</p>
+        <button class="btn" data-act="home">Retour</button></section>`;
+      env.root.querySelector('[data-act=home]')!.addEventListener('click', env.onExit);
+      return;
+    }
+    const xp = okCount * XP_PER_OK + (mistakes === 0 ? 10 : 0);
+    completeLesson(lesson.id, xp);
+    sfx('win');
+    const acc = Math.round((total / (total + mistakes)) * 100);
+    env.root.innerHTML = `<section class="end">${mascot('happy', 140)}<h1>Séance terminée !</h1>
+      <div class="stats"><div><b>+${xp}</b><span>XP ✨</span></div><div><b>${acc}%</b><span>précision 🎯</span></div><div><b>${MAX_HEARTS > 0 ? hearts() : 0}</b><span>cœurs ❤️</span></div></div>
+      <button class="btn" data-act="home">Continuer</button></section>`;
+    env.root.querySelector('[data-act=home]')!.addEventListener('click', env.onExit);
+  };
+
+  next();
+}

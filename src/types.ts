@@ -1,0 +1,52 @@
+export type Clef = 'treble' | 'bass';
+
+export interface StaffSpec {
+  clef?: Clef;
+  /** notes en notation scientifique : "E4", "F#4"… */
+  notes: string[];
+}
+
+export interface QcmExercise {
+  type: 'qcm';
+  prompt: string;
+  choices: string[];
+  answer: number;
+  staff?: StaffSpec;
+  /** notes à jouer au clic sur 🔊 */
+  play?: string[];
+}
+
+export interface EarExercise {
+  type: 'ear';
+  prompt: string;
+  play: string[];
+  choices: string[];
+  answer: number;
+}
+
+/** « Touche la note X » : plusieurs notes sur la portée, une seule est la bonne. */
+export interface TapNoteExercise {
+  type: 'tapnote';
+  prompt: string;
+  clef?: Clef;
+  notes: string[];
+  answer: number;
+}
+
+export interface RhythmExercise {
+  type: 'rhythm';
+  prompt: string;
+  bpm: number;
+  /** durées en temps (1 = noire, 2 = blanche, 0.5 = croche) */
+  pattern: number[];
+}
+
+export type Exercise = QcmExercise | EarExercise | TapNoteExercise | RhythmExercise;
+
+export interface Lesson {
+  id: string;
+  title: string;
+  emoji: string;
+  unit: string;
+  exercises: Exercise[];
+}

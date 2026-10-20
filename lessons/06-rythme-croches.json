@@ -1,0 +1,11 @@
+{
+  "id": "rythme-croches", "title": "Les croches", "emoji": "🏃", "unit": "Rythme 1",
+  "exercises": [
+    { "type": "qcm", "prompt": "Combien de croches dans une noire ?", "choices": ["1", "2", "4"], "answer": 1 },
+    { "type": "qcm", "prompt": "Une croche dure…", "choices": ["½ temps", "1 temps", "2 temps"], "answer": 0 },
+    { "type": "rhythm", "prompt": "Noire, deux croches, noire", "bpm": 70, "pattern": [1, 0.5, 0.5, 1] },
+    { "type": "rhythm", "prompt": "Quatre croches puis une noire", "bpm": 70, "pattern": [0.5, 0.5, 0.5, 0.5, 1] },
+    { "type": "rhythm", "prompt": "Croche croche, blanche", "bpm": 70, "pattern": [0.5, 0.5, 2] },
+    { "type": "rhythm", "prompt": "Noire, croches ×4, noire", "bpm": 70, "pattern": [1, 0.5, 0.5, 0.5, 0.5, 1] }
+  ]
+}

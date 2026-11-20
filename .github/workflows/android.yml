@@ -28,11 +28,11 @@ jobs:
       - run: npx cap sync android
       - name: Version
         run: |
-          TAG="${GITHUB_REF_NAME:-v0.0.0}"
-          V="${TAG#v}"
+          # Tag v1.2.3 → 1.2.3 ; sinon (lancement manuel sur une branche) version de package.json
+          if [ "$GITHUB_REF_TYPE" = tag ]; then V="${GITHUB_REF_NAME#v}"; else V=$(node -p "require('./package.json').version"); fi
           IFS=. read -r MA MI PA <<< "$V"
           echo "VERSION_NAME=$V" >> "$GITHUB_ENV"
-          echo "VERSION_CODE=$(( ${MA:-0} * 10000 + ${MI:-0} * 100 + ${PA:-0} + 1 ))" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$(( ${MA:-0} * 10000 + ${MI:-0} * 100 + ${PA%%[!0-9]*} + 1 ))" >> "$GITHUB_ENV"
       - name: Keystore (si les secrets existent)
         env:
           KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

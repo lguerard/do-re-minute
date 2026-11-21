@@ -1,0 +1,144 @@
+{
+  "id": "guitare-tab",
+  "title": "Lire une tab",
+  "emoji": "📜",
+  "unit": "Guitare 1",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Dans une tab, la ligne du haut c'est la corde…",
+      "choices": [
+        "de Mi aigu",
+        "de Mi grave",
+        "de La"
+      ],
+      "answer": 0,
+      "tab": [
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Que veut dire le 0 sur une ligne de tab ?",
+      "choices": [
+        "Corde à vide",
+        "Ne pas jouer",
+        "Case 10"
+      ],
+      "answer": 0,
+      "tab": [
+        {
+          "string": 5,
+          "fret": 0
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Sur quelle corde se joue ce 3 ?",
+      "choices": [
+        "La",
+        "Mi grave",
+        "Ré"
+      ],
+      "answer": 0,
+      "tab": [
+        {
+          "string": 5,
+          "fret": 3
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle case faut-il jouer ?",
+      "choices": [
+        "Case 1",
+        "Case 2",
+        "Case 3"
+      ],
+      "answer": 1,
+      "tab": [
+        {
+          "string": 3,
+          "fret": 2
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Combien de notes faut-il jouer ?",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "tab": [
+        {
+          "string": 6,
+          "fret": 0
+        },
+        {
+          "string": 6,
+          "fret": 3
+        },
+        {
+          "string": 5,
+          "fret": 0
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Sur quelle corde se joue ce 1 ?",
+      "choices": [
+        "Si",
+        "Sol",
+        "Mi aigu"
+      ],
+      "answer": 0,
+      "tab": [
+        {
+          "string": 2,
+          "fret": 1
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Cette tab, c'est…",
+      "choices": [
+        "Corde de Ré : cases 0, 2 puis 4",
+        "Corde de La : cases 0, 2 puis 4",
+        "Corde de Sol : cases 0, 2 puis 4"
+      ],
+      "answer": 0,
+      "tab": [
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 4
+        }
+      ]
+    },
+    {
+      "type": "fret",
+      "prompt": "Joue le 2 de cette tab : corde de Ré, case 2 !",
+      "answer": {
+        "string": 4,
+        "fret": 2
+      }
+    }
+  ]
+}

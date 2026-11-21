@@ -1,0 +1,106 @@
+{
+  "id": "guitare-cases",
+  "title": "Les cases",
+  "emoji": "🖐️",
+  "unit": "Guitare 1",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Appuyer sur la case suivante rend le son…",
+      "choices": [
+        "plus aigu",
+        "plus grave",
+        "identique"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Sur quelle case est le point ?",
+      "choices": [
+        "Case 1",
+        "Case 2",
+        "Case 3"
+      ],
+      "answer": 2,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 3
+        }
+      ]
+    },
+    {
+      "type": "fret",
+      "prompt": "Touche la case 2 de la corde de La",
+      "answer": {
+        "string": 5,
+        "fret": 2
+      }
+    },
+    {
+      "type": "qcm",
+      "prompt": "Sur quelle corde est le point ?",
+      "choices": [
+        "Ré",
+        "Sol",
+        "Si"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 3,
+          "fret": 2
+        }
+      ]
+    },
+    {
+      "type": "fret",
+      "prompt": "Touche la case 3 de la corde de Mi grave",
+      "answer": {
+        "string": 6,
+        "fret": 3
+      }
+    },
+    {
+      "type": "fret",
+      "prompt": "Touche la case 1 de la corde de Si",
+      "answer": {
+        "string": 2,
+        "fret": 1
+      }
+    },
+    {
+      "type": "qcm",
+      "prompt": "Sur quelle case est le point ?",
+      "choices": [
+        "Case 2",
+        "Case 4",
+        "Case 5"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 4,
+          "fret": 2
+        }
+      ]
+    },
+    {
+      "type": "fret",
+      "prompt": "Touche la case 3 de la corde de Si",
+      "answer": {
+        "string": 2,
+        "fret": 3
+      }
+    },
+    {
+      "type": "fret",
+      "prompt": "Touche la case 5 de la corde de Mi aigu",
+      "answer": {
+        "string": 1,
+        "fret": 5
+      }
+    }
+  ]
+}

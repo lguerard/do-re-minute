@@ -197,3 +197,24 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 @keyframes bounce-soft { 50% { transform: translateY(-3px); } }
 .rival { margin: 0; background: #ffe0e4; color: #c0233b; border-radius: 99px; padding: 6px 14px; font-weight: 800; }
 .board .defy { padding: 6px 10px; font-size: 16px; }
+
+/* Guitare : manche et tablature */
+.fretboard, .tab { width: 100%; max-width: 440px; background: var(--card); border-radius: 18px; padding: 6px; box-shadow: 0 4px 0 #0001; }
+.fretboard .gs { stroke: #8a6d3b; }
+.fretboard .fl { stroke: #9aa0b1; stroke-width: 2; }
+.fretboard .nut { fill: var(--ink); }
+.fretboard .inlay { fill: #0000000f; }
+.fretboard .fnum { font-size: 10px; fill: var(--muted); text-anchor: middle; font-weight: 800; }
+.fretboard .sname, .tab .sname { font-size: 11px; font-weight: 800; fill: var(--muted); }
+.fretboard .fdot { fill: var(--purple); stroke: #fff; stroke-width: 2; }
+.fretboard .odot { fill: none; stroke: var(--purple); stroke-width: 3; }
+.fretboard .fok { fill: var(--green); stroke: #fff; stroke-width: 2; }
+.fretboard .fko { fill: var(--red); stroke: #fff; stroke-width: 2; }
+.fretboard .fhit { fill: transparent; cursor: pointer; }
+.fretboard .fhit:hover, .fretboard .fhit:focus { fill: #3ab0ff33; outline: none; }
+.fretboard .fhit.off { pointer-events: none; }
+.tab .tnum { font-size: 14px; font-weight: 900; text-anchor: middle; fill: var(--ink); }
+.tab .tbg { fill: var(--card); }
+.tab .tlabel { font-size: 10px; font-weight: 900; fill: var(--muted); letter-spacing: .1em; }
+.tab .sl { stroke: var(--ink); stroke-width: 1.2; opacity: .6; }
+.fretboard .sname, .tab .sname { font-size: 13px; }

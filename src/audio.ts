@@ -71,3 +71,12 @@ export function sfx(kind: 'ok' | 'ko' | 'win'): void {
 }
 
 export function unlockAudio(): void { ac(); }
+
+/** Corde pincée (approximation) : notes MIDI jouées l'une après l'autre. */
+export function pluck(midis: number[], step = 0.45): void {
+  midis.forEach((m, i) => {
+    const f = 440 * Math.pow(2, (m - 69) / 12);
+    tone(f, i * step, 1.1, 0.22, 'triangle');
+    tone(f * 2, i * step, 0.5, 0.05, 'sawtooth');
+  });
+}

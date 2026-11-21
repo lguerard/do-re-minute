@@ -1,6 +1,7 @@
 import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
-import { click, frName, playNotes, sfx, unlockAudio } from './audio';
+import { click, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
+import { fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
 import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
@@ -80,10 +81,13 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       case 'qcm':
       case 'ear': {
         const play = ex.play;
-        const staff = ex.type === 'qcm' && ex.staff ? staffSvg(ex.staff.notes, ex.staff.clef) : '';
-        const speaker = play ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
-        shell(`<h2>${ex.prompt}</h2>${speaker}${staff}<div class="choices">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
-        const playIt = () => play && playNotes(play, ex.type === 'ear' ? 0.7 : 0.5);
+        const tab = ex.type === 'qcm' ? ex.tab : undefined;
+        const visual = ex.type === 'qcm'
+          ? (ex.staff ? staffSvg(ex.staff.notes, ex.staff.clef) : '') + (ex.fretboard ? fretboardSvg(ex.fretboard) : '') + (tab ? tabSvg(tab) : '')
+          : '';
+        const speaker = play || tab ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
+        shell(`<h2>${ex.prompt}</h2>${speaker}${visual}<div class="choices">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
+        const playIt = () => { if (play) playNotes(play, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); };
         env.root.querySelector('[data-act=play]')?.addEventListener('click', playIt);
         if (ex.type === 'ear') playIt();
         env.root.querySelectorAll<HTMLButtonElement>('.choice').forEach(b => b.addEventListener('click', () => {
@@ -115,6 +119,27 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       case 'rhythm':
         renderRhythm(ex);
         break;
+      case 'fret': {
+        shell(`<h2>${ex.prompt}</h2>${fretboardSvg([], ex.frets ?? 5, true)}`);
+        const svg = env.root.querySelector<SVGSVGElement>('.fretboard')!;
+        const a = ex.answer;
+        const where = `corde de ${STRING_NAMES[a.string - 1]}, ${a.fret === 0 ? 'à vide' : `case ${a.fret}`}`;
+        svg.querySelectorAll<SVGElement>('.fhit').forEach(h => {
+          const go = () => {
+            unlockAudio();
+            const p = { string: Number(h.dataset.s), fret: Number(h.dataset.f) };
+            const ok = p.string === a.string && p.fret === a.fret;
+            svg.querySelectorAll('.fhit').forEach(x => x.classList.add('off'));
+            markFret(svg, p, ok);
+            if (!ok) markFret(svg, a, true);
+            pluck([posMidi(p)]);
+            answered(ex, ok, 'Pile sur la case !', `C'était : ${where}`);
+          };
+          h.addEventListener('click', go);
+          h.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') go(); });
+        });
+        break;
+      }
     }
   };
 

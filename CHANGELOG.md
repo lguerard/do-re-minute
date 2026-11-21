@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0
+- ✨ Rythme 2 : silences (soupir, demi-soupir, demi-pause), notes pointées, valse à 3 temps
+- ✨ Duel sur le manche de guitare (notes naturelles des 3 premières cases)
+- ✨ Android : le bouton retour quitte la séance ou l'onglet avant de fermer l'appli (`@capacitor/app`)
+- 🐛 La leçon en cours rebondit sans décaler toute la page
+- ✅ Tests e2e : tous les duels, mouvement réduit pour des clics stables
+
 ## v0.3.0
 - ✨ Révision du jour : les exercices ratés reviennent les jours suivants (boîtes de Leitner : 1, 3, 7, 14 jours)
 - ✨ Oreille 1 : aigu ou grave, ça monte ou ça descend, petit pas ou grand saut

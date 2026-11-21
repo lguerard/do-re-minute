@@ -51,7 +51,7 @@ src/badges.ts      grille des badges (src/achievements.ts les évalue)
 src/friends.ts     pseudo, code ami, classement (src/friendcode.ts encode/décode)
 src/challenge.ts   défi du jour
 src/duel.ts        duel de vitesse
-src/native.ts      Capacitor : Haptics et notification locale quotidienne
+src/native.ts      Capacitor : Haptics, notification locale quotidienne, bouton retour
 src/staff.ts       génère la portée SVG (clé de sol / fa, lignes supplémentaires)
 src/guitar.ts      manche de guitare (diagrammes d'accords, cases à toucher) et tablature SVG
 src/shop.ts        boutique (♪ croches) ; src/mascot.ts dessine la tenue choisie

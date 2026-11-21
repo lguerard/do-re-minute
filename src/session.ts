@@ -146,9 +146,10 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
 
   const renderRhythm = (ex: Extract<Exercise, { type: 'rhythm' }>) => {
     const beat = 60000 / ex.bpm;
-    const blocks = ex.pattern.map((d, i) => `<span class="rb" data-i="${i}" style="flex:${d}"><b>${d >= 1 ? '♩' : '♪'}</b><small>${d >= 4 ? 'ronde' : d >= 2 ? 'blanche' : d >= 1 ? 'noire' : 'croche'}</small></span>`).join('');
-    shell(`<h2>${ex.prompt}</h2><div class="rhythm">${blocks}</div>
-      <p class="hint" id="rh">Écoute les 4 clics, puis tape sur le gros bouton !</p>
+    const count = ex.beats ?? 4;
+    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" style="flex:${Math.abs(d)}"><b>${symbol(d)}</b><small>${durName(d)}</small></span>`).join('');
+    shell(`<h2>${ex.prompt}</h2>${count !== 4 ? `<span class="meter">${count}/4</span>` : ''}<div class="rhythm">${blocks}</div>
+      <p class="hint" id="rh">Écoute les ${count} clics, puis tape sur le gros bouton ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
       <button class="tap" data-act="tap" disabled>TAP</button>
       <button class="btn ghost" data-act="go">▶ Démarrer</button>`);
     const tapBtn = env.root.querySelector<HTMLButtonElement>('[data-act=tap]')!;
@@ -158,20 +159,21 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     cleanup = () => timers.forEach(clearTimeout);
     const taps: number[] = [];
     let t0 = 0, running = false;
-    // dates attendues (ms après le 1er temps, après 4 temps de décompte)
+    // dates attendues (ms après le 1er temps) des notes jouées ; les silences ne se tapent pas
     const expected: number[] = [];
-    ex.pattern.reduce((acc, d) => { expected.push(acc * beat); return acc + d; }, 0);
-    const totalBeats = ex.pattern.reduce((a, b) => a + b, 0);
+    const noteBlocks: number[] = [];
+    ex.pattern.reduce((acc, d, i) => { if (d > 0) { expected.push(acc * beat); noteBlocks.push(i); } return acc + Math.abs(d); }, 0);
+    const totalBeats = ex.pattern.reduce((a, b) => a + Math.abs(b), 0);
 
     goBtn.addEventListener('click', () => {
       unlockAudio();
       goBtn.hidden = true;
       running = true;
-      t0 = performance.now() + 4 * beat;
-      for (let i = 0; i < 4; i++) timers.push(window.setTimeout(() => { click(i === 0); hint.textContent = `${4 - i}…`; }, i * beat));
-      timers.push(window.setTimeout(() => { tapBtn.disabled = false; hint.textContent = 'Go !'; tapBtn.focus(); }, 3 * beat + beat * 0.6));
-      // fin : on laisse une demi-mesure de marge après le dernier temps
-      timers.push(window.setTimeout(evaluate, 4 * beat + totalBeats * beat + beat * 0.8));
+      t0 = performance.now() + count * beat;
+      for (let i = 0; i < count; i++) timers.push(window.setTimeout(() => { click(i === 0); hint.textContent = `${count - i}…`; }, i * beat));
+      timers.push(window.setTimeout(() => { tapBtn.disabled = false; hint.textContent = 'Go !'; tapBtn.focus(); }, (count - 1) * beat + beat * 0.6));
+      // fin : on laisse une marge après le dernier temps
+      timers.push(window.setTimeout(evaluate, count * beat + totalBeats * beat + beat * 0.8));
     });
     tapBtn.addEventListener('pointerdown', e => {
       e.preventDefault();
@@ -185,8 +187,9 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       running = false; tapBtn.disabled = true;
       const tol = Math.max(0.35 * beat, 130);
       const ok = taps.length === expected.length && expected.every((e, i) => Math.abs(taps[i] - e) <= tol);
-      env.root.querySelectorAll('.rb').forEach((r, i) => r.classList.add(taps[i] !== undefined && Math.abs(taps[i] - expected[i]) <= tol ? 'right' : 'wrong'));
-      answered(ex, ok, 'Dans le tempo !', 'Presque ! On réessaie plus tard.');
+      const rb = env.root.querySelectorAll('.rb');
+      noteBlocks.forEach((b, k) => rb[b].classList.add(taps[k] !== undefined && Math.abs(taps[k] - expected[k]) <= tol ? 'right' : 'wrong'));
+      answered(ex, ok, 'Dans le tempo !', taps.length > expected.length ? 'Trop de taps : attention aux silences !' : 'Presque ! On réessaie plus tard.');
     };
   };
 
@@ -224,6 +227,17 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   };
 
   next();
+}
+
+const DUR_NAMES: Record<string, string> = { '4': 'ronde', '3': 'blanche pointée', '2': 'blanche', '1.5': 'noire pointée', '1': 'noire', '0.5': 'croche' };
+const REST_NAMES: Record<string, string> = { '4': 'pause', '2': 'demi-pause', '1': 'soupir', '0.5': 'demi-soupir' };
+
+function durName(d: number): string { return (d < 0 ? REST_NAMES : DUR_NAMES)[String(Math.abs(d))] ?? `${Math.abs(d)} temps`; }
+
+function symbol(d: number): string {
+  if (d < 0) return Math.abs(d) >= 2 ? '▬' : Math.abs(d) >= 1 ? '𝄽' : '𝄾';
+  const dotted = d === 1.5 || d === 3 ? '.' : '';
+  return (d >= 1 ? '♩' : '♪') + dotted;
 }
 
 function confetti(): string {

@@ -18,5 +18,6 @@
   { "id": "ami-3", "emoji": "🎻", "title": "Quatuor", "desc": "Ajoute 3 amis", "stat": "friends", "min": 3 },
   { "id": "defi-1", "emoji": "⚔️", "title": "Défi relevé", "desc": "Réussis un défi du jour", "stat": "challenges", "min": 1 },
   { "id": "defi-7", "emoji": "🛡️", "title": "Chevalier des défis", "desc": "Réussis 7 défis du jour", "stat": "challenges", "min": 7 },
+  { "id": "eclair", "emoji": "⚡", "title": "Éclair", "desc": "Lis 8 notes dans un duel de vitesse", "stat": "duelBest", "min": 8 },
   { "id": "niveau-5", "emoji": "👑", "title": "Clé de sol", "desc": "Atteins le niveau 5", "stat": "level", "min": 5 }
 ]

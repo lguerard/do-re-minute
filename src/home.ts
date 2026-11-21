@@ -3,6 +3,7 @@ import { mascot } from './mascot';
 import { currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
 import { bindTabs, tabbar, type Go } from './nav';
 import { CHALLENGE_XP, challengeProgress } from './challenge';
+import { DUELS, duelUnlocked, startDuel } from './duel';
 import { startSession } from './session';
 import { unlockAudio } from './audio';
 
@@ -52,9 +53,17 @@ export function renderHome(root: HTMLElement, go: Go): void {
       <div class="gbar"><i style="width:${(ch.value / ch.c.goal) * 100}%"></i></div></div>
       <em>${ch.value}/${ch.c.goal}</em>
     </div>
+    <div class="duels">${DUELS.map(d => {
+      const open = duelUnlocked(d);
+      return `<button class="duelbtn" data-duel="${d.id}" ${open ? '' : 'disabled'}><span>${open ? d.emoji : '🔒'}</span><b>${d.title}</b><small>${open ? `${d.count} notes en ${d.seconds} s · record ${s.records[d.id] ?? 0}` : 'Termine le solfège pour débloquer'}</small></button>`;
+    }).join('')}</div>
     <div class="path">${nodes}</div>
   </section>${tabbar('learn')}`;
   bindTabs(root, go);
+  root.querySelectorAll<HTMLButtonElement>('[data-duel]:not([disabled])').forEach(b => b.addEventListener('click', () => {
+    unlockAudio();
+    startDuel(DUELS.find(d => d.id === b.dataset.duel)!, root, () => go('learn'));
+  }));
   root.querySelectorAll<HTMLButtonElement>('.node:not([disabled])').forEach(b => b.addEventListener('click', () => {
     unlockAudio();
     const lesson = LESSONS.find(l => l.id === b.dataset.lesson)!;

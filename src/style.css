@@ -174,3 +174,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rewards li:nth-child(4) { animation-delay: .3s; } .rewards li:nth-child(n+5) { animation-delay: .4s; }
 @keyframes fadein { from { opacity: 0; transform: scale(.9); } }
 select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002; border-radius: 12px; background: #fff; color: var(--ink); }
+
+/* Duel de vitesse */
+.duels { display: grid; gap: 8px; margin-top: 10px; }
+.duelbtn { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; text-align: left; align-items: center; background: linear-gradient(135deg, #3ab0ff, #9b5de5); color: #fff; border: 0; border-radius: 18px; padding: 10px 14px; box-shadow: 0 5px 0 #6f3bb5; }
+.duelbtn span { grid-row: span 2; font-size: 30px; }
+.duelbtn small { opacity: .9; font-weight: 700; }
+.duelbtn:disabled { background: #d9dbe3; color: var(--muted); box-shadow: 0 5px 0 #a7abb8; }
+.duelbtn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #6f3bb5; }
+.choices.letters { grid-template-columns: repeat(4, 1fr); }
+.choices.letters .choice { padding: 12px 4px; font-size: 18px; transition: background .15s; }
+.timer i { transition: none; background: var(--blue); }
+.timer i.hurry { background: var(--red); }
+.end .row { justify-content: center; }

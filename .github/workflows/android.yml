@@ -20,6 +20,8 @@ on:
 
 permissions:
   contents: write
+  # git-cliff ([remote.github]) lit les pull requests pour les pseudos des contributeurs
+  pull-requests: read
 
 jobs:
   apk:

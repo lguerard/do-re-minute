@@ -33,3 +33,8 @@ export function toast(html: string, ms = 2600): void {
   document.body.appendChild(t);
   setTimeout(() => t.remove(), ms);
 }
+
+/** Action du bouton retour Android : renvoie true si elle a été traitée (sinon on quitte l'appli). */
+let backHandler: (() => boolean) | null = null;
+export function setBack(fn: (() => boolean) | null): void { backHandler = fn; }
+export function handleBack(): boolean { return backHandler ? backHandler() : false; }

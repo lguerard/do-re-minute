@@ -7,7 +7,7 @@ import { mascot } from './mascot';
 import { addXp, load, recordDuel } from './store';
 import { checkBadges } from './achievements';
 import { buzz } from './native';
-import { esc } from './nav';
+import { esc, setBack } from './nav';
 
 export const DUELS = DUELS_JSON as Duel[];
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
@@ -40,6 +40,7 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
   const show = () => { note = pick(); staffEl.dataset.note = note; staffEl.innerHTML = staffSvg([note], duel.clef); };
   const stop = () => { ended = true; cancelAnimationFrame(raf); };
   root.querySelector('[data-act=quit]')!.addEventListener('click', () => { stop(); onExit(); });
+  setBack(() => { stop(); onExit(); return true; });
   root.querySelectorAll<HTMLButtonElement>('[data-l]').forEach(b => b.addEventListener('click', () => {
     if (ended) return;
     unlockAudio();

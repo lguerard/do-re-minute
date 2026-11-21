@@ -6,6 +6,7 @@ import { mascot } from './mascot';
 import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
 import { buzz } from './native';
+import { setBack } from './nav';
 import { CHALLENGE_XP, checkChallenge } from './challenge';
 
 const XP_PER_OK = 10;
@@ -25,6 +26,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   let cleanup: () => void = () => {};
 
   const exit = () => { cleanup(); env.onExit(); };
+  setBack(() => { exit(); return true; });
 
   const next = () => {
     cleanup();

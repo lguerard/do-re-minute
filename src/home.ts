@@ -1,6 +1,6 @@
 import { LESSONS } from './lessons';
-import { mascot } from './mascot';
-import { dueReviews, currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
+import { mascot, myLook } from './mascot';
+import { pendingFreezes, dueReviews, currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
 import { bindTabs, tabbar, type Go } from './nav';
 import { CHALLENGE_XP, challengeProgress } from './challenge';
 import { DUELS, duelUnlocked, startDuel } from './duel';
@@ -42,8 +42,9 @@ export function renderHome(root: HTMLElement, go: Go): void {
       <span title="Série" class="pill">🔥 <b>${streak}</b></span>
       <span title="XP" class="pill">✨ <b>${s.xp}</b></span>
       <span title="Cœurs" class="pill">❤️ <b>${hearts()}/${MAX_HEARTS}</b></span>
+      <span title="Croches" class="pill">♪ <b>${s.coins}</b></span>
     </header>
-    <div class="hero">${mascot('happy', 110, streak >= 7)}<p class="bubble">${streak >= 7 ? 'Série de feu, j\'ai sorti les lunettes ! 😎' : HELLO[new Date().getDate() % HELLO.length]}</p></div>
+    <div class="hero">${mascot('happy', 110, { ...myLook(), shades: streak >= 7 })}<p class="bubble">${pendingFreezes() ? `🧊 Ouf ! Ton gel protège ta série de ${streak} jours. Joue aujourd'hui !` : streak >= 7 ? 'Série de feu, j\'ai sorti les lunettes ! 😎' : HELLO[new Date().getDate() % HELLO.length]}</p></div>
     <h1 class="title">Do Ré Minute</h1>
     <div class="goal${goalPct >= 100 ? ' ok' : ''}" aria-label="Objectif du jour">
       <span>${goalPct >= 100 ? '🎯 Objectif du jour atteint !' : '🎯 Objectif du jour'}</span>

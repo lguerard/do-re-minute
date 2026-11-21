@@ -219,3 +219,19 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 .tab .sl { stroke: var(--ink); stroke-width: 1.2; opacity: .6; }
 .fretboard .sname, .tab .sname { font-size: 13px; }
 .fretboard .mute { font-size: 18px; font-weight: 900; text-anchor: middle; fill: var(--red); }
+
+/* Boutique */
+.pill { padding: 6px 10px; font-size: 16px; }
+.tab small { font-size: 11px; }
+.wallet { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 18px; padding: 10px 14px; box-shadow: 0 4px 0 #0001; }
+.wallet > div { display: grid; gap: 2px; }
+.wallet b { font-size: 28px; color: var(--purple); }
+.wallet small { color: var(--muted); font-weight: 700; }
+.shoph { font-size: 16px; margin: 18px 0 8px; }
+.shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.item { background: var(--card); border-radius: 18px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 4px 0 #0001; }
+.item.on { outline: 3px solid var(--green); }
+.item .be { font-size: 44px; line-height: 64px; }
+.item small { color: var(--muted); font-size: 12px; }
+.item .btn { margin-top: auto; }
+.btn:disabled { background: #d9dbe3; box-shadow: 0 5px 0 #a7abb8; color: var(--muted); cursor: not-allowed; }

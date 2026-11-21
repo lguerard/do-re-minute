@@ -100,3 +100,14 @@ export interface Duel {
   /** id de la leçon à terminer pour débloquer le duel */
   unlockAfter?: string;
 }
+
+export interface ShopItem {
+  id: string;
+  kind: 'freeze' | 'hat' | 'color';
+  emoji: string;
+  title: string;
+  desc?: string;
+  /** couleur du corps de la mascotte (kind = color) */
+  color?: string;
+  price: number;
+}

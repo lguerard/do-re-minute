@@ -13,6 +13,8 @@
 Format `<type>(<scope>): <icône> <description>`, première ligne < 78 caractères :
 feat ✨, fix 🐛, docs 📝, style 💄, refactor ♻️, test ✅, chore 🔧, ci 👷, build 🏗️.
 
+Commits au nom de `Laurent Guerard <lguerard@users.noreply.github.com>` (régler `git config user.name/user.email` avant le premier commit), sans aucune mention de Claude : pas de `Co-Authored-By`, pas de `Claude-Session`, pas de « Generated with Claude Code » dans les PR (voir aussi `.claude/settings.json`).
+
 ## Branches et releases
 
 Développement sur `dev`, merge (sans réécriture d'historique) dans `main`, puis tag semver : `v0.N.0` pour des nouveautés, `v0.N.M` pour des correctifs.

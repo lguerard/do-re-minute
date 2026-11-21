@@ -1,0 +1,135 @@
+{
+  "id": "oreille-intervalles",
+  "title": "Pas ou saut ?",
+  "emoji": "🦘",
+  "unit": "Oreille 1",
+  "exercises": [
+    {
+      "type": "ear",
+      "prompt": "Petit pas ou grand saut ?",
+      "play": [
+        "C4",
+        "D4"
+      ],
+      "choices": [
+        "👣 Petit pas (notes voisines)",
+        "🦘 Grand saut",
+        "🎯 Même note"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Petit pas ou grand saut ?",
+      "play": [
+        "C4",
+        "G4"
+      ],
+      "choices": [
+        "👣 Petit pas (notes voisines)",
+        "🦘 Grand saut",
+        "🎯 Même note"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Petit pas ou grand saut ?",
+      "play": [
+        "E4",
+        "E4"
+      ],
+      "choices": [
+        "👣 Petit pas (notes voisines)",
+        "🦘 Grand saut",
+        "🎯 Même note"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "ear",
+      "prompt": "Petit pas ou grand saut ?",
+      "play": [
+        "G4",
+        "A4"
+      ],
+      "choices": [
+        "👣 Petit pas (notes voisines)",
+        "🦘 Grand saut",
+        "🎯 Même note"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Petit pas ou grand saut ?",
+      "play": [
+        "C4",
+        "C5"
+      ],
+      "choices": [
+        "👣 Petit pas (notes voisines)",
+        "🦘 Grand saut",
+        "🎯 Même note"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Petit pas ou grand saut ?",
+      "play": [
+        "D4",
+        "A4"
+      ],
+      "choices": [
+        "👣 Petit pas (notes voisines)",
+        "🦘 Grand saut",
+        "🎯 Même note"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Petit pas ou grand saut ?",
+      "play": [
+        "F4",
+        "E4"
+      ],
+      "choices": [
+        "👣 Petit pas (notes voisines)",
+        "🦘 Grand saut",
+        "🎯 Même note"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Petit pas ou grand saut ?",
+      "play": [
+        "B4",
+        "B4"
+      ],
+      "choices": [
+        "👣 Petit pas (notes voisines)",
+        "🦘 Grand saut",
+        "🎯 Même note"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "ear",
+      "prompt": "Combien de notes différentes entends-tu ?",
+      "play": [
+        "C4",
+        "E4",
+        "C4"
+      ],
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,15 +1,21 @@
 import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
-import { click, frName, playNotes, sfx, unlockAudio } from './audio';
+import { click, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
+import { chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
-import { completeLesson, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
+import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
 import { buzz } from './native';
 import { CHALLENGE_XP, checkChallenge } from './challenge';
 
 const XP_PER_OK = 10;
 
-export interface SessionEnv { root: HTMLElement; onExit: () => void }
+export interface SessionEnv {
+  root: HTMLElement;
+  onExit: () => void;
+  /** séance de révision : les exercices viennent de plusieurs leçons */
+  review?: { lesson: string; idx: number }[];
+}
 
 /** Lance une séance : file d'exercices, les erreurs sont rejouées en fin de séance. */
 export function startSession(lesson: Lesson, env: SessionEnv): void {
@@ -52,8 +58,14 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   };
 
   let combo = 0;
+  const failed = new Set<string>();
   const answered = (ex: Exercise, ok: boolean, goodMsg: string, badMsg: string) => {
     recordAnswer(ok, ex.type === 'rhythm');
+    const src = env.review ? env.review[lesson.exercises.indexOf(ex)] : { lesson: lesson.id, idx: lesson.exercises.indexOf(ex) };
+    // une erreur dans la séance annule la promotion de l'exercice quand il est rejoué
+    const key = src ? `${src.lesson}#${src.idx}` : '';
+    if (!ok) failed.add(key);
+    if (src && (!ok || !failed.has(key))) reviewAnswer(src.lesson, src.idx, ok, Boolean(env.review));
     combo = ok ? combo + 1 : 0;
     recordCombo(combo);
     if (ok && combo >= 3) goodMsg += ` <span class="combo">🔥 Combo x${combo}</span>`;
@@ -69,10 +81,14 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       case 'qcm':
       case 'ear': {
         const play = ex.play;
-        const staff = ex.type === 'qcm' && ex.staff ? staffSvg(ex.staff.notes, ex.staff.clef) : '';
-        const speaker = play ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
-        shell(`<h2>${ex.prompt}</h2>${speaker}${staff}<div class="choices">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
-        const playIt = () => play && playNotes(play, ex.type === 'ear' ? 0.7 : 0.5);
+        const tab = ex.type === 'qcm' ? ex.tab : undefined;
+        const visual = ex.type === 'qcm'
+          ? (ex.staff ? staffSvg(ex.staff.notes, ex.staff.clef) : '') + (ex.fretboard ? fretboardSvg(ex.fretboard) : '') + (tab ? tabSvg(tab) : '')
+          : '';
+        const strum = ex.type === 'qcm' && ex.strum && ex.fretboard ? ex.fretboard : undefined;
+        const speaker = play || tab || strum ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
+        shell(`<h2>${ex.prompt}</h2>${speaker}${visual}<div class="choices">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
+        const playIt = () => { if (play) playNotes(play, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); else if (strum) pluck(chordMidis(strum), 0.05); };
         env.root.querySelector('[data-act=play]')?.addEventListener('click', playIt);
         if (ex.type === 'ear') playIt();
         env.root.querySelectorAll<HTMLButtonElement>('.choice').forEach(b => b.addEventListener('click', () => {
@@ -104,6 +120,27 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       case 'rhythm':
         renderRhythm(ex);
         break;
+      case 'fret': {
+        shell(`<h2>${ex.prompt}</h2>${fretboardSvg([], ex.frets ?? 5, true)}`);
+        const svg = env.root.querySelector<SVGSVGElement>('.fretboard')!;
+        const a = ex.answer;
+        const where = `corde de ${STRING_NAMES[a.string - 1]}, ${a.fret === 0 ? 'à vide' : `case ${a.fret}`}`;
+        svg.querySelectorAll<SVGElement>('.fhit').forEach(h => {
+          const go = () => {
+            unlockAudio();
+            const p = { string: Number(h.dataset.s), fret: Number(h.dataset.f) };
+            const ok = p.string === a.string && p.fret === a.fret;
+            svg.querySelectorAll('.fhit').forEach(x => x.classList.add('off'));
+            markFret(svg, p, ok);
+            if (!ok) markFret(svg, a, true);
+            pluck([posMidi(p)]);
+            answered(ex, ok, 'Pile sur la case !', `C'était : ${where}`);
+          };
+          h.addEventListener('click', go);
+          h.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') go(); });
+        });
+        break;
+      }
     }
   };
 
@@ -164,7 +201,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     }
     const perfect = mistakes === 0;
     const xp = okCount * XP_PER_OK + (perfect ? 10 : 0);
-    const res = completeLesson(lesson.id, xp, perfect);
+    const res = env.review ? completeReview(xp) : completeLesson(lesson.id, xp, perfect);
     const ch = checkChallenge();
     if (ch?.goalReached) res.goalReached = true;
     const badges = checkBadges();

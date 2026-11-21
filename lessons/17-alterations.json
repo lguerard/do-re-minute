@@ -1,0 +1,146 @@
+{
+  "id": "alterations",
+  "title": "Dièses et bémols",
+  "emoji": "♯",
+  "unit": "Solfège 2 · Altérations",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Le dièse ♯ rend la note…",
+      "choices": [
+        "un demi-ton plus aiguë",
+        "un demi-ton plus grave",
+        "plus longue"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Le bémol ♭ rend la note…",
+      "choices": [
+        "un demi-ton plus aiguë",
+        "un demi-ton plus grave",
+        "plus forte"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "treble",
+        "notes": [
+          "F#4"
+        ]
+      },
+      "choices": [
+        "Fa",
+        "Fa♯",
+        "Fa♭"
+      ],
+      "answer": 1,
+      "play": [
+        "F#4"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "treble",
+        "notes": [
+          "Bb4"
+        ]
+      },
+      "choices": [
+        "Si♭",
+        "Si",
+        "Si♯"
+      ],
+      "answer": 0,
+      "play": [
+        "Bb4"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "treble",
+        "notes": [
+          "C#5"
+        ]
+      },
+      "choices": [
+        "Do",
+        "Ré♭",
+        "Do♯"
+      ],
+      "answer": 2,
+      "play": [
+        "C#5"
+      ]
+    },
+    {
+      "type": "ear",
+      "prompt": "La 2e note est-elle plus aiguë d'un demi-ton ou d'un ton ?",
+      "play": [
+        "E4",
+        "F4"
+      ],
+      "choices": [
+        "Un demi-ton (Mi → Fa)",
+        "Un ton entier"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Entre quelles notes n'y a-t-il qu'un demi-ton (sans altération) ?",
+      "choices": [
+        "Mi-Fa et Si-Do",
+        "Do-Ré et Fa-Sol",
+        "Ré-Mi et La-Si"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "Eb3"
+        ]
+      },
+      "choices": [
+        "Mi♭",
+        "Mi",
+        "Ré♯"
+      ],
+      "answer": 0,
+      "play": [
+        "Eb3"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "G#3"
+        ]
+      },
+      "choices": [
+        "Sol",
+        "La♭",
+        "Sol♯"
+      ],
+      "answer": 2,
+      "play": [
+        "G#3"
+      ]
+    }
+  ]
+}

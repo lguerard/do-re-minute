@@ -34,7 +34,7 @@ if (!(await page.textContent('.title')).includes('Do Ré Minute')) fail('titre a
 fs.mkdirSync('test-results', { recursive: true });
 await page.screenshot({ path: 'test-results/home.png' });
 
-for (const lesson of lessons) {
+async function playLesson(lesson, first = false) {
   await page.click(`[data-lesson="${lesson.id}"]`);
   const queue = [...lesson.exercises];
   let guard = 0;
@@ -43,6 +43,10 @@ for (const lesson of lessons) {
     await page.waitForSelector('.ex');
     if (ex.type === 'qcm' || ex.type === 'ear') await page.click(`.choice[data-idx="${ex.answer}"]`);
     else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
+    else if (ex.type === 'fret') {
+      if (!fs.existsSync('test-results/fret.png')) await page.screenshot({ path: 'test-results/fret.png' });
+      await page.click(`.fhit[data-s="${ex.answer.string}"][data-f="${ex.answer.fret}"]`, { force: true });
+    }
     else if (ex.type === 'rhythm') {
       if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
       const beat = 60000 / ex.bpm;
@@ -55,6 +59,9 @@ for (const lesson of lessons) {
         at += d;
       }
     }
+    if (ex.strum && !fs.existsSync('test-results/chord.png')) await page.screenshot({ path: 'test-results/chord.png' });
+    if (ex.staff?.clef === 'bass' && !fs.existsSync('test-results/bass.png')) await page.screenshot({ path: 'test-results/bass.png' });
+    if (ex.tab && !fs.existsSync('test-results/tab.png')) await page.screenshot({ path: 'test-results/tab.png' });
     if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
     await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
     const good = await page.$('.feedback.good');
@@ -63,12 +70,16 @@ for (const lesson of lessons) {
   }
   await page.waitForSelector('.end h1');
   if (!(await page.textContent('.end h1')).includes('terminée')) fail('fin de séance inattendue : ' + lesson.id);
-  if (lesson === lessons[0]) {
+  if (first) {
     if (!(await page.$('.rewards .newbadge'))) fail('aucun badge annoncé après la 1re leçon');
     await page.screenshot({ path: 'test-results/end.png' });
   }
   await page.click('[data-act=home]');
   await page.waitForSelector('.home .node');
+}
+
+for (const lesson of lessons) {
+  await playLesson(lesson, lesson === lessons[0]);
   console.log('✔ leçon', lesson.id);
 }
 await page.screenshot({ path: 'test-results/home-done.png' });
@@ -94,7 +105,73 @@ await page.screenshot({ path: 'test-results/duel-end.png' });
 await page.click('[data-act=home]');
 await page.waitForSelector('.home .node');
 if (!(await page.textContent(`[data-duel="${duel.id}"]`)).includes(`record ${duel.count}`)) fail('record absent de l\'accueil');
+for (const d of duels) if (await page.$(`[data-duel="${d.id}"][disabled]`)) fail('duel encore verrouillé : ' + d.id);
 console.log('✔ duel de vitesse');
+
+// Révision : on simule deux exercices ratés hier, à revoir aujourd'hui
+await page.evaluate(() => {
+  const k = 'doreminute.save.v1';
+  const s = JSON.parse(localStorage.getItem(k));
+  const d = new Date(); d.setDate(d.getDate() - 1);
+  const y = d.toISOString().slice(0, 10);
+  s.review = { 'decouverte#0': { lesson: 'decouverte', idx: 0, box: 0, due: y }, 'sol-lignes#1': { lesson: 'sol-lignes', idx: 1, box: 2, due: y } };
+  localStorage.setItem(k, JSON.stringify(s));
+});
+await page.reload();
+await page.waitForSelector('[data-act=review]');
+if (!(await page.textContent('[data-act=review]')).includes('2 exercices')) fail('révision : 2 exercices attendus');
+await page.click('[data-act=review]');
+for (const [lid, idx] of [['decouverte', 0], ['sol-lignes', 1]]) {
+  const ex = lessons.find(l => l.id === lid).exercises[idx];
+  await page.waitForSelector('.ex');
+  if (ex.type === 'qcm' || ex.type === 'ear') await page.click(`.choice[data-idx="${ex.answer}"]`);
+  else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
+  else fail('type inattendu en révision : ' + ex.type);
+  await page.waitForSelector('.feedback.good [data-act=next]');
+  await page.click('[data-act=next]');
+}
+await page.waitForSelector('.end h1');
+await page.click('[data-act=home]');
+await page.waitForSelector('.home .node');
+if (await page.$('[data-act=review]')) fail('révision encore proposée après réussite');
+const rev = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).review);
+if (rev['decouverte#0']?.box !== 1 || rev['sol-lignes#1']?.box !== 3) fail('boîtes de Leitner incorrectes : ' + JSON.stringify(rev));
+if (Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('doreminute.save.v1'))).done).includes('revision')) fail('la révision compte comme une leçon');
+console.log('✔ révision du jour');
+
+// Boutique : acheter et porter une casquette, acheter un gel de série
+await page.click('[data-tab=shop]');
+await page.waitForSelector('.shop');
+const coins = Number((await page.textContent('[data-coins]')).replace(/\D/g, ''));
+if (coins < 30) fail('pas assez de croches gagnées : ' + coins);
+await page.click('[data-buy="casquette"]');
+await page.waitForSelector('[data-item="casquette"].on');
+await page.click('[data-buy="gel"]');
+await page.waitForSelector('[data-item="gel"]');
+if (!(await page.textContent('[data-item="gel"]')).includes('1/2')) fail('gel non acheté');
+if (Number((await page.textContent('[data-coins]')).replace(/\D/g, '')) !== coins - 30) fail('prix mal débité');
+await page.screenshot({ path: 'test-results/shop.png' });
+await page.click('[data-tab=learn]');
+if (!(await page.innerHTML('.hero')).includes('🧢')) fail('casquette non portée');
+
+// Gel de série : un jour manqué, la série de 5 est protégée puis continue
+await page.evaluate(() => {
+  const k = 'doreminute.save.v1';
+  const s = JSON.parse(localStorage.getItem(k));
+  const d = new Date(); d.setDate(d.getDate() - 2);
+  const p = n => String(n).padStart(2, '0');
+  s.lastDay = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  s.streak = 5;
+  localStorage.setItem(k, JSON.stringify(s));
+});
+await page.reload();
+await page.waitForSelector('.home .node');
+if ((await page.textContent('.stats-bar .pill:first-child')).trim() !== '🔥 5') fail('série non protégée par le gel');
+if (!(await page.textContent('.bubble')).includes('gel')) fail('message du gel absent');
+await playLesson(lessons[0]);
+const after = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')));
+if (after.streak !== 6 || after.freezes !== 0) fail(`gel : série ${after.streak}, gels ${after.freezes}`);
+console.log('✔ boutique et gel de série');
 
 // Progrès
 await page.click('[data-tab=progress]');
@@ -106,7 +183,7 @@ await page.screenshot({ path: 'test-results/progress.png' });
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'objectif-1', 'xp-100']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'objectif-1', 'xp-100']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');
@@ -124,7 +201,7 @@ if (await page.$('[data-rm]')) fail('son propre code a été accepté');
 await page.fill('#fcode', 'n\'importe quoi');
 await page.click('[data-act=add]');
 if (await page.$('[data-rm]')) fail('code invalide accepté');
-const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, d: '2026-11-20' };
+const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, r: 6, d: '2026-11-20' };
 const code = 'DRM1-' + Buffer.from(JSON.stringify(friend)).toString('base64url');
 await page.fill('#fcode', `Ajoute-moi sur Do Ré Minute 🎵 : ${code}`);
 await page.click('[data-act=add]');
@@ -134,6 +211,21 @@ if (!(await page.textContent('.board li.me')).includes('Testeur')) fail('pseudo 
 await page.screenshot({ path: 'test-results/friends.png' });
 await page.click('[data-tab=badges]');
 if (!(await page.$('.badge.on[data-badge="ami-1"]'))) fail('badge Duo non débloqué');
+
+// Défier un ami au duel
+await page.click('[data-tab=friends]');
+await page.click('[data-defy="ami42"]');
+await page.waitForSelector('.rival');
+for (let i = 0; i < duel.count; i++) {
+  const n = await page.getAttribute('[data-staff]', 'data-note');
+  await page.click(`[data-l="${n[0]}"]`);
+  if (i < duel.count - 1) await page.waitForFunction(prev => document.querySelector('[data-staff]')?.dataset.note !== prev, n);
+}
+await page.waitForSelector('.end h1');
+if (!(await page.textContent('.end')).includes('Tu as battu Mélodie')) fail('victoire contre l\'ami non annoncée');
+await page.click('[data-act=home]');
+await page.waitForSelector('.board');
+console.log('✔ défi entre amis');
 
 // La progression survit au rechargement
 await page.reload();

@@ -7,13 +7,16 @@ import { mascot } from './mascot';
 import { addXp, load, recordDuel } from './store';
 import { checkBadges } from './achievements';
 import { buzz } from './native';
+import { esc } from './nav';
 
 export const DUELS = DUELS_JSON as Duel[];
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 
 export function duelUnlocked(d: Duel): boolean { return !d.unlockAfter || Boolean(load().done[d.unlockAfter]); }
 
-export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void): void {
+export interface Rival { name: string; score: number }
+
+export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, rival?: Rival): void {
   let score = 0, asked = 0, prev = '', ended = false;
   const t0 = performance.now();
   const ms = duel.seconds * 1000;
@@ -28,7 +31,7 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void): vo
   root.innerHTML = `<section class="session duel">
     <header class="topbar"><button class="x" aria-label="Quitter" data-act="quit">✕</button>
       <div class="bar timer"><i style="width:100%"></i></div><div class="hearts" data-score>⚡ 0/${duel.count}</div></header>
-    <main class="ex"><h2>Quelle est cette note ?</h2><div data-staff></div>
+    <main class="ex">${rival ? `<p class="rival">⚔️ À battre : <b>${esc(rival.name)}</b> · ${rival.score} notes</p>` : ''}<h2>Quelle est cette note ?</h2><div data-staff></div>
       <div class="choices letters">${LETTERS.map(l => `<button class="choice" data-l="${l}">${FR_NAMES[l]}</button>`).join('')}</div></main>
   </section>`;
   const staffEl = root.querySelector<HTMLElement>('[data-staff]')!;
@@ -68,11 +71,11 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void): vo
     root.innerHTML = `<section class="end">${mascot(score > 0 ? 'happy' : 'sad', 130)}
       <h1>${score >= duel.count ? 'Sans-faute chrono !' : 'Temps écoulé !'}</h1>
       <div class="stats"><div><b>${score}</b><span>notes ⚡</span></div><div><b>${secs.toFixed(1)} s</b><span>temps ⏱️</span></div><div><b>${acc}%</b><span>précision 🎯</span></div></div>
-      <ul class="rewards"><li>${isRecord ? `🏆 Nouveau record ! (avant : ${best})` : `Record à battre : ${best}`}</li>
+      <ul class="rewards">${rival ? `<li class="newbadge">${score > rival.score ? `🎉 Tu as battu ${esc(rival.name)} !` : score === rival.score ? `🤝 Égalité avec ${esc(rival.name)} !` : `😅 ${esc(rival.name)} garde l'avantage (${rival.score})`}</li>` : ''}<li>${isRecord ? `🏆 Nouveau record ! (avant : ${best})` : `Record à battre : ${best}`}</li>
       ${xp ? `<li>+${xp} XP ✨</li>` : ''}${badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`).join('')}</ul>
       <div class="row"><button class="btn ghost" data-act="again">Rejouer</button><button class="btn" data-act="home">Continuer</button></div></section>`;
     root.querySelector('[data-act=home]')!.addEventListener('click', onExit);
-    root.querySelector('[data-act=again]')!.addEventListener('click', () => startDuel(duel, root, onExit));
+    root.querySelector('[data-act=again]')!.addEventListener('click', () => startDuel(duel, root, onExit, rival));
   };
   show();
   raf = requestAnimationFrame(tick);

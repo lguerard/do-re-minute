@@ -1,0 +1,190 @@
+{
+  "id": "guitare-em-am",
+  "title": "Mi mineur & La mineur",
+  "emoji": "🌙",
+  "unit": "Guitare 2",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Un accord, c'est…",
+      "choices": [
+        "plusieurs notes jouées ensemble",
+        "une seule note très forte",
+        "un rythme rapide"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Voici Em (Mi mineur). Combien de doigts appuient sur une case ?",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 0
+        },
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 0
+        },
+        {
+          "string": 2,
+          "fret": 0
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "fret",
+      "prompt": "Em : place le doigt sur la corde de La, case 2",
+      "answer": {
+        "string": 5,
+        "fret": 2
+      }
+    },
+    {
+      "type": "fret",
+      "prompt": "Em : et l'autre doigt sur la corde de Ré, case 2",
+      "answer": {
+        "string": 4,
+        "fret": 2
+      }
+    },
+    {
+      "type": "qcm",
+      "prompt": "Que veut dire le × rouge ?",
+      "choices": [
+        "Ne pas jouer cette corde",
+        "Appuyer très fort",
+        "Jouer deux fois"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": 0
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel est cet accord ?",
+      "choices": [
+        "Em",
+        "Am",
+        "G"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": 0
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "fret",
+      "prompt": "Am : où va le doigt sur la corde de Si ?",
+      "answer": {
+        "string": 2,
+        "fret": 1
+      }
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel est cet accord ?",
+      "choices": [
+        "Em",
+        "Am",
+        "D"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 0
+        },
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 0
+        },
+        {
+          "string": 2,
+          "fret": 0
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    }
+  ]
+}

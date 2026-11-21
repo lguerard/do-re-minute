@@ -187,3 +187,51 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 .timer i { transition: none; background: var(--blue); }
 .timer i.hurry { background: var(--red); }
 .end .row { justify-content: center; }
+
+/* Révision du jour */
+.reviewbtn { width: 100%; margin-top: 10px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; text-align: left; align-items: center; background: linear-gradient(135deg, #ff9f1c, #ff5d73); color: #fff; border: 0; border-radius: 18px; padding: 10px 14px; box-shadow: 0 5px 0 #c0233b; }
+.reviewbtn span { animation: bounce-soft 2s ease-in-out infinite; }
+.reviewbtn span { grid-row: span 2; font-size: 30px; }
+.reviewbtn small { opacity: .95; font-weight: 700; }
+.reviewbtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c0233b; }
+@keyframes bounce-soft { 50% { transform: translateY(-3px); } }
+.rival { margin: 0; background: #ffe0e4; color: #c0233b; border-radius: 99px; padding: 6px 14px; font-weight: 800; }
+.board .defy { padding: 6px 10px; font-size: 16px; }
+
+/* Guitare : manche et tablature */
+.fretboard, .tab { width: 100%; max-width: 440px; background: var(--card); border-radius: 18px; padding: 6px; box-shadow: 0 4px 0 #0001; }
+.fretboard .gs { stroke: #8a6d3b; }
+.fretboard .fl { stroke: #9aa0b1; stroke-width: 2; }
+.fretboard .nut { fill: var(--ink); }
+.fretboard .inlay { fill: #0000000f; }
+.fretboard .fnum { font-size: 10px; fill: var(--muted); text-anchor: middle; font-weight: 800; }
+.fretboard .sname, .tab .sname { font-size: 11px; font-weight: 800; fill: var(--muted); }
+.fretboard .fdot { fill: var(--purple); stroke: #fff; stroke-width: 2; }
+.fretboard .odot { fill: none; stroke: var(--purple); stroke-width: 3; }
+.fretboard .fok { fill: var(--green); stroke: #fff; stroke-width: 2; }
+.fretboard .fko { fill: var(--red); stroke: #fff; stroke-width: 2; }
+.fretboard .fhit { fill: transparent; cursor: pointer; }
+.fretboard .fhit:hover, .fretboard .fhit:focus { fill: #3ab0ff33; outline: none; }
+.fretboard .fhit.off { pointer-events: none; }
+.tab .tnum { font-size: 14px; font-weight: 900; text-anchor: middle; fill: var(--ink); }
+.tab .tbg { fill: var(--card); }
+.tab .tlabel { font-size: 10px; font-weight: 900; fill: var(--muted); letter-spacing: .1em; }
+.tab .sl { stroke: var(--ink); stroke-width: 1.2; opacity: .6; }
+.fretboard .sname, .tab .sname { font-size: 13px; }
+.fretboard .mute { font-size: 18px; font-weight: 900; text-anchor: middle; fill: var(--red); }
+
+/* Boutique */
+.pill { padding: 6px 10px; font-size: 16px; }
+.tab small { font-size: 11px; }
+.wallet { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 18px; padding: 10px 14px; box-shadow: 0 4px 0 #0001; }
+.wallet > div { display: grid; gap: 2px; }
+.wallet b { font-size: 28px; color: var(--purple); }
+.wallet small { color: var(--muted); font-weight: 700; }
+.shoph { font-size: 16px; margin: 18px 0 8px; }
+.shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.item { background: var(--card); border-radius: 18px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 4px 0 #0001; }
+.item.on { outline: 3px solid var(--green); }
+.item .be { font-size: 44px; line-height: 64px; }
+.item small { color: var(--muted); font-size: 12px; }
+.item .btn { margin-top: auto; }
+.btn:disabled { background: #d9dbe3; box-shadow: 0 5px 0 #a7abb8; color: var(--muted); cursor: not-allowed; }

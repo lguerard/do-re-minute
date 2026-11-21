@@ -2,13 +2,13 @@
 
 # Do Ré Minute 🎵
 
-Une appli façon Duolingo pour apprendre la musique en s'amusant : des séances de ~5 minutes, sans prise de tête (solfège, guitare, rythme, oreille). Sa mascotte : une **croche pressée**.
+Une appli façon Duolingo pour apprendre la musique en s'amusant : des séances de ~5 minutes, sans prise de tête (solfège en clés de sol et de fa, guitare, rythme, oreille). Sa mascotte : une **croche pressée**.
 
 Appli Android (Capacitor) et web, **un seul code**. Interface en français, mobile-first, tous les sons sont générés (Web Audio, aucun fichier audio).
 
 ## But
 
-Faire pratiquer un peu de musique chaque jour : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, amis et classement 👥, et une petite mascotte pour garder la motivation.
+Faire pratiquer un peu de musique chaque jour : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, amis et classement 👥, boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
 
 ## Prérequis
 
@@ -27,6 +27,7 @@ npm ci
 npm run dev          # serveur de dev Vite
 npm run build        # vérification TypeScript + build dans dist/
 npx cap sync android # copie dist/ dans le projet Android
+npm run test:unit    # logique de progression (série, gels, révision, boutique), Node 22.18+
 npm run test:e2e     # Playwright : leçons, duel, progrès, badges, amis (après npm run build)
 ```
 
@@ -39,7 +40,8 @@ lessons/*.json     leçons déclaratives (triées par nom de fichier)
 data/badges.json   badges : statistique suivie + seuil
 data/challenges.json  défis du jour (un tiré chaque jour)
 data/duels.json    duels de vitesse (notes, nombre, chrono, déblocage)
-src/types.ts       types des leçons et exercices (qcm, ear, tapnote, rhythm)
+data/shop.json     boutique : gel de série, chapeaux, couleurs
+src/types.ts       types des leçons et exercices (qcm, ear, tapnote, rhythm, fret)
 src/lessons.ts     charge tous les JSON de lessons/ (import.meta.glob)
 src/session.ts     moteur de séance : file d'exercices, cœurs, XP, écran de fin
 src/router.ts      onglets Leçons / Progrès / Badges / Amis
@@ -51,14 +53,17 @@ src/challenge.ts   défi du jour
 src/duel.ts        duel de vitesse
 src/native.ts      Capacitor : Haptics et notification locale quotidienne
 src/staff.ts       génère la portée SVG (clé de sol / fa, lignes supplémentaires)
+src/guitar.ts      manche de guitare (diagrammes d'accords, cases à toucher) et tablature SVG
+src/shop.ts        boutique (♪ croches) ; src/mascot.ts dessine la tenue choisie
 src/audio.ts       synthé Web Audio, métronome, effets sonores
-src/store.ts       progression dans localStorage (try/catch partout), niveaux, XP par jour
+src/store.ts       progression dans localStorage (try/catch partout), niveaux, XP par jour,
+                   série et gels, file de révision (Leitner), croches
 src/mascot.ts      la croche pressée en SVG
 android/           projet Capacitor versionné
 .github/workflows  ci.yml (build + e2e), android.yml (APK), pages.yml (web)
 ```
 
-Une leçon est un fichier JSON `{ id, title, emoji, unit, exercises: [...] }`. Les erreurs sont rejouées en fin de séance. Ajouter une leçon = ajouter un fichier dans `lessons/`.
+Une leçon est un fichier JSON `{ id, title, emoji, unit, exercises: [...] }`. Les erreurs sont rejouées en fin de séance, puis reviennent dans la « Révision du jour » (1, 3, 7 puis 14 jours plus tard). Ajouter une leçon = ajouter un fichier dans `lessons/`.
 
 ## Amis sans serveur
 

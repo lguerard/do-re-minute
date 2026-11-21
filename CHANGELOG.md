@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.0
+- ✨ Révision du jour : les exercices ratés reviennent les jours suivants (boîtes de Leitner : 1, 3, 7, 14 jours)
+- ✨ Oreille 1 : aigu ou grave, ça monte ou ça descend, petit pas ou grand saut
+- ✨ Guitare 1 : cordes à vide, cases, lire une tab (nouvel exercice « toucher la case » sur un manche SVG)
+- ✨ Guitare 2 : accords Em, Am, C, G, D avec diagrammes et son gratté
+- ✨ Solfège 2 : clé de fa (lignes, interlignes, Do central), dièses et bémols ; duel clé de fa
+- ✨ Amis : le code ami contient le record de duel, bouton ⚔️ pour défier un ami
+- ✨ Boutique : ♪ croches gagnées en jouant, chapeaux et couleurs pour la mascotte, gel de série 🧊
+- 🐛 Les points de la clé de fa entourent maintenant la ligne du Fa
+- ✅ Tests unitaires de la progression (`npm run test:unit`, lancés aussi par la CI)
+
 ## v0.2.0
 - 🐛 APK : le workflow Android plantait (paquet « tools » obsolète dans setup-android, puis `versionCode (x).toInteger()` mal lu par Groovy) ; l'APK debug se construit désormais, aussi à la main (*Run workflow*)
 - 👷 Workflow CI : build + tests e2e à chaque push sur `dev` et `main` ; Pages ne tourne que si `PAGES_ENABLED` est défini

@@ -1,5 +1,5 @@
 // Barre d'onglets du bas et petits utilitaires d'écran.
-export type Tab = 'learn' | 'progress' | 'badges' | 'friends';
+export type Tab = 'learn' | 'progress' | 'badges' | 'friends' | 'shop';
 export type Go = (tab: Tab) => void;
 
 const TABS: [Tab, string, string][] = [
@@ -7,6 +7,7 @@ const TABS: [Tab, string, string][] = [
   ['progress', '📈', 'Progrès'],
   ['badges', '🏅', 'Badges'],
   ['friends', '👥', 'Amis'],
+  ['shop', '🛍️', 'Boutique'],
 ];
 
 export function tabbar(active: Tab): string {

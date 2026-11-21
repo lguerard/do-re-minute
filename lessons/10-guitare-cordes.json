@@ -1,0 +1,116 @@
+{
+  "id": "guitare-cordes",
+  "title": "Les cordes à vide",
+  "emoji": "🎸",
+  "unit": "Guitare 1",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Combien de cordes a une guitare classique ?",
+      "choices": [
+        "4",
+        "6",
+        "12"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "qcm",
+      "prompt": "De la plus grave à la plus aiguë : Mi, La, Ré, Sol, Si, …",
+      "choices": [
+        "Do",
+        "Mi",
+        "Fa"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle corde est entourée ?",
+      "choices": [
+        "Mi grave",
+        "La",
+        "Ré"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 0
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle corde est entourée ?",
+      "choices": [
+        "Sol",
+        "Si",
+        "Mi aigu"
+      ],
+      "answer": 2,
+      "fretboard": [
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle corde est entourée ?",
+      "choices": [
+        "Ré",
+        "La",
+        "Sol"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 5,
+          "fret": 0
+        }
+      ]
+    },
+    {
+      "type": "fret",
+      "prompt": "Touche la corde de La à vide",
+      "answer": {
+        "string": 5,
+        "fret": 0
+      }
+    },
+    {
+      "type": "fret",
+      "prompt": "Touche la corde de Sol à vide",
+      "answer": {
+        "string": 3,
+        "fret": 0
+      }
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle corde est entourée ?",
+      "choices": [
+        "Si",
+        "Sol",
+        "Ré"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 2,
+          "fret": 0
+        }
+      ]
+    },
+    {
+      "type": "fret",
+      "prompt": "Touche la corde de Mi grave à vide",
+      "answer": {
+        "string": 6,
+        "fret": 0
+      }
+    }
+  ]
+}

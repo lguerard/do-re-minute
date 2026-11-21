@@ -9,7 +9,7 @@ const b64d = (s: string) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').
 
 export function myCode(s: Save): string {
   return PREFIX + b64e(JSON.stringify({
-    i: s.id, n: s.name || 'Anonyme', x: s.xp, s: currentStreak(), b: Object.keys(s.badges).length, l: Object.keys(s.done).length, d: today(),
+    i: s.id, n: s.name || 'Anonyme', x: s.xp, s: currentStreak(), b: Object.keys(s.badges).length, l: Object.keys(s.done).length, r: Math.max(0, ...Object.values(s.records)), d: today(),
   }));
 }
 
@@ -22,7 +22,7 @@ export function parseCode(code: string): Friend | null {
     const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : null);
     const [x, s, b, l] = [num(o.x), num(o.s), num(o.b), num(o.l)];
     if (typeof o.i !== 'string' || typeof o.n !== 'string' || x === null || s === null || b === null || l === null) return null;
-    return { id: o.i.slice(0, 16), name: o.n.slice(0, 20) || 'Anonyme', xp: x, streak: s, badges: b, lessons: l, at: typeof o.d === 'string' ? o.d.slice(0, 10) : today() };
+    return { id: o.i.slice(0, 16), name: o.n.slice(0, 20) || 'Anonyme', xp: x, streak: s, badges: b, lessons: l, duel: num(o.r) ?? 0, at: typeof o.d === 'string' ? o.d.slice(0, 10) : today() };
   } catch {
     return null;
   }

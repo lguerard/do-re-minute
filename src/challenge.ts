@@ -5,6 +5,7 @@ import { addXp, daily, load, save, today } from './store';
 
 export const CHALLENGES = CHALLENGES_JSON as Challenge[];
 export const CHALLENGE_XP = 20;
+export const CHALLENGE_COINS = 5;
 
 export function challengeOf(now = new Date()): Challenge {
   const n = [...today(now)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -23,6 +24,7 @@ export function checkChallenge(now = new Date()): { c: Challenge; goalReached: b
   if (won || value < c.goal) return null;
   daily(now).won = true;
   load().challenges++;
+  load().coins += CHALLENGE_COINS;
   save();
   return { c, goalReached: addXp(CHALLENGE_XP, now) };
 }

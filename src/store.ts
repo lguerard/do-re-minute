@@ -12,6 +12,8 @@ export interface Friend {
   streak: number;
   badges: number;
   lessons: number;
+  /** meilleur score en duel de vitesse */
+  duel?: number;
   /** date (AAAA-MM-JJ) du code reçu */
   at: string;
 }
@@ -37,6 +39,9 @@ export interface Daily {
 
 export const freshDaily = (day: string): Daily => ({ day, lessons: 0, perfect: 0, maxCombo: 0, rhythm: 0, correct: 0, xp: 0, won: false });
 
+/** Exercice à réviser (boîtes de Leitner). */
+export interface ReviewItem { lesson: string; idx: number; box: number; due: string }
+
 export interface Save {
   xp: number;
   streak: number;
@@ -60,6 +65,17 @@ export interface Save {
   reminder: number;
   /** record (notes justes) par duel */
   records: Record<string, number>;
+  /** exercices ratés à revoir, clé « leçon#index » */
+  review: Record<string, ReviewItem>;
+  /** séances de révision terminées */
+  reviews: number;
+  /** monnaie de la boutique (♪ croches) */
+  coins: number;
+  owned: string[];
+  hat: string;
+  color: string;
+  /** gels de série 🧊 en réserve */
+  freezes: number;
   /** nombre de défis du jour réussis */
   challenges: number;
 }
@@ -69,7 +85,7 @@ const rid = () => Math.random().toString(36).slice(2, 10);
 const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
-  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, records: {},
+  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -125,13 +141,24 @@ export function loseHeart(): void {
   save();
 }
 
-/** Série de jours : +1 si on a joué hier, remise à 1 si un jour a été manqué. */
+/** Jours manqués entre le dernier jour joué et aujourd'hui (0 si joué hier ou aujourd'hui). */
+function missedDays(s: Save, now: Date): number {
+  if (!s.lastDay) return Infinity;
+  const [y, m, d] = s.lastDay.split('-').map(Number);
+  const last = new Date(y, m - 1, d);
+  const cur = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((cur.getTime() - last.getTime()) / 86400000) - 1);
+}
+
+/** Série de jours : +1 si on a joué hier ; les gels 🧊 couvrent les jours manqués ; sinon remise à 1. */
 export function touchStreak(now = new Date()): void {
   const s = load();
   const t = today(now);
   if (s.lastDay === t) return;
-  const y = new Date(now); y.setDate(y.getDate() - 1);
-  s.streak = s.lastDay === today(y) ? s.streak + 1 : 1;
+  const miss = missedDays(s, now);
+  if (miss === 0) s.streak++;
+  else if (s.streak > 0 && miss <= s.freezes) { s.freezes -= miss; s.streak++; }
+  else s.streak = 1;
   s.bestStreak = Math.max(s.bestStreak, s.streak);
   s.lastDay = t;
   save();
@@ -139,8 +166,33 @@ export function touchStreak(now = new Date()): void {
 
 export function currentStreak(now = new Date()): number {
   const s = load();
-  const y = new Date(now); y.setDate(y.getDate() - 1);
-  return s.lastDay === today(now) || s.lastDay === today(y) ? s.streak : 0;
+  return missedDays(s, now) <= s.freezes ? s.streak : 0;
+}
+
+/** Gels qui seront consommés à la prochaine séance. */
+export function pendingFreezes(now = new Date()): number {
+  const s = load();
+  const m = missedDays(s, now);
+  return m > 0 && m <= s.freezes ? m : 0;
+}
+
+export function addCoins(n: number): void { load().coins += n; save(); }
+
+/** Achat en boutique ; renvoie false si pas assez de croches. */
+export function buy(id: string, price: number, consumable: boolean): boolean {
+  const s = load();
+  if (s.coins < price) return false;
+  s.coins -= price;
+  if (consumable) s.freezes++;
+  else if (!s.owned.includes(id)) s.owned.push(id);
+  save();
+  return true;
+}
+
+export function equip(kind: 'hat' | 'color', id: string): void {
+  const s = load();
+  s[kind] = s[kind] === id ? '' : id;
+  save();
 }
 
 export function todayXp(now = new Date()): number { return load().history[today(now)] ?? 0; }
@@ -179,6 +231,7 @@ export function completeLesson(id: string, xp: number, perfect = false, now = ne
   const goalReached = addXp(xp, now);
   s.done[id] = (s.done[id] ?? 0) + 1;
   if (perfect) s.stats.perfect++;
+  s.coins += perfect ? 3 : 1;
   const d = daily(now);
   d.lessons++; d.xp += xp; if (perfect) d.perfect++;
   touchStreak(now);
@@ -193,6 +246,44 @@ export function levelOf(xp: number): { level: number; name: string; from: number
   let level = 1;
   while (25 * (level + 1) * level <= xp) level++;
   return { level, name: LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)], from: 25 * level * (level - 1), to: 25 * (level + 1) * level };
+}
+
+/** Intervalles en jours selon la boîte ; au-delà de la dernière, l'exercice est su. */
+const REVIEW_DAYS = [1, 3, 7, 14];
+
+function addDays(day: Date, n: number): string { const d = new Date(day); d.setDate(d.getDate() + n); return today(d); }
+
+/** Met à jour la file de révision après une réponse. inReview : réponse donnée pendant une révision. */
+export function reviewAnswer(lesson: string, idx: number, ok: boolean, inReview: boolean, now = new Date()): void {
+  if (idx < 0) return;
+  const s = load();
+  const key = `${lesson}#${idx}`;
+  const it = s.review[key];
+  if (!ok) s.review[key] = { lesson, idx, box: 0, due: addDays(now, 1) };
+  else if (it && inReview) {
+    it.box++;
+    if (it.box >= REVIEW_DAYS.length) delete s.review[key];
+    else it.due = addDays(now, REVIEW_DAYS[it.box]);
+  }
+  save();
+}
+
+/** Exercices à réviser aujourd'hui (les plus anciens d'abord). */
+export function dueReviews(now = new Date(), max = 10): ReviewItem[] {
+  const t = today(now);
+  return Object.values(load().review).filter(r => r.due <= t).sort((a, b) => a.due.localeCompare(b.due)).slice(0, max);
+}
+
+export function completeReview(xp: number, now = new Date()): LessonResult {
+  const s = load();
+  const before = levelOf(s.xp).level;
+  const goalReached = addXp(xp, now);
+  s.reviews++;
+  s.coins += 2;
+  daily(now).xp += xp;
+  touchStreak(now);
+  save();
+  return { goalReached, levelUp: levelOf(s.xp).level > before };
 }
 
 /** Enregistre un score de duel ; renvoie true si c'est un nouveau record. */

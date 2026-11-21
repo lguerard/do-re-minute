@@ -6,12 +6,21 @@ export interface StaffSpec {
   notes: string[];
 }
 
+/** Position sur le manche : corde 1 = Mi aigu … 6 = Mi grave ; case 0 = corde à vide, -1 = corde non jouée. */
+export interface FretPos { string: number; fret: number }
+
 export interface QcmExercise {
   type: 'qcm';
   prompt: string;
   choices: string[];
   answer: number;
   staff?: StaffSpec;
+  /** points affichés sur un manche de guitare */
+  fretboard?: FretPos[];
+  /** 🔊 gratte les positions du manche (accord) */
+  strum?: boolean;
+  /** tablature à lire (positions jouées l'une après l'autre) */
+  tab?: FretPos[];
   /** notes à jouer au clic sur 🔊 */
   play?: string[];
 }
@@ -41,7 +50,16 @@ export interface RhythmExercise {
   pattern: number[];
 }
 
-export type Exercise = QcmExercise | EarExercise | TapNoteExercise | RhythmExercise;
+/** « Touche la case X » sur un manche de guitare. */
+export interface FretExercise {
+  type: 'fret';
+  prompt: string;
+  /** nombre de cases affichées (5 par défaut) */
+  frets?: number;
+  answer: FretPos;
+}
+
+export type Exercise = QcmExercise | EarExercise | TapNoteExercise | RhythmExercise | FretExercise;
 
 export interface Lesson {
   id: string;
@@ -81,4 +99,15 @@ export interface Duel {
   seconds: number;
   /** id de la leçon à terminer pour débloquer le duel */
   unlockAfter?: string;
+}
+
+export interface ShopItem {
+  id: string;
+  kind: 'freeze' | 'hat' | 'color';
+  emoji: string;
+  title: string;
+  desc?: string;
+  /** couleur du corps de la mascotte (kind = color) */
+  color?: string;
+  price: number;
 }

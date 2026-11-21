@@ -14,7 +14,7 @@ const H = 98;
 const TREBLE_PATH =
   'M33 102 C33 108 24 109 23 103 C22 98 29 98 30 102 L30 96 C30 70 38 52 38 38 C38 26 33 24 30 30 C27 38 34 60 37 78 ' +
   'C40 92 40 96 33 96 C24 96 20 86 26 80 C32 75 40 80 38 87 C36 92 29 90 30 85';
-const BASS_PATH = 'M22 62 C34 62 40 68 40 76 C40 88 30 96 18 102';
+const BASS_PATH = 'M22 60 C34 58 40 64 40 72 C40 86 30 94 16 100';
 
 export function noteY(n: string, clef: Clef): number {
   return BOTTOM_Y - (step(n) - BOTTOM[clef]) * (SP / 2);
@@ -28,7 +28,7 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', clickable = fal
   const lines = [0, 1, 2, 3, 4].map(i => `<line x1="8" x2="${width - 8}" y1="${BOTTOM_Y - i * SP}" y2="${BOTTOM_Y - i * SP}" class="sl"/>`).join('');
   const clefSvg = clef === 'treble'
     ? `<path d="${TREBLE_PATH}" class="clef"/>`
-    : `<path d="${BASS_PATH}" class="clef"/><circle cx="46" cy="66" r="2.6" class="dot"/><circle cx="46" cy="78" r="2.6" class="dot"/>`;
+    : `<path d="${BASS_PATH}" class="clef"/><circle cx="46" cy="55" r="2.6" class="dot"/><circle cx="46" cy="65" r="2.6" class="dot"/>`;
   const body = notes.map((n, i) => {
     const p = parseNote(n);
     const x = notes.length > 1 ? left + i * gap : (left + width - 8) / 2;

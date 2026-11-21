@@ -1,0 +1,163 @@
+{
+  "id": "fa-interlignes",
+  "title": "Clé de fa : les interlignes",
+  "emoji": "🐘",
+  "unit": "Solfège 2 · Clé de fa",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "A2"
+        ]
+      },
+      "choices": [
+        "La",
+        "Do",
+        "Si"
+      ],
+      "answer": 0,
+      "play": [
+        "A2"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "C3"
+        ]
+      },
+      "choices": [
+        "Mi",
+        "Do",
+        "Ré"
+      ],
+      "answer": 1,
+      "play": [
+        "C3"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "E3"
+        ]
+      },
+      "choices": [
+        "Mi",
+        "Sol",
+        "Fa"
+      ],
+      "answer": 0,
+      "play": [
+        "E3"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "G3"
+        ]
+      },
+      "choices": [
+        "La",
+        "Fa",
+        "Sol"
+      ],
+      "answer": 2,
+      "play": [
+        "G3"
+      ]
+    },
+    {
+      "type": "tapnote",
+      "prompt": "Touche le Do",
+      "clef": "bass",
+      "notes": [
+        "A2",
+        "C3",
+        "E3"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tapnote",
+      "prompt": "Touche le Mi",
+      "clef": "bass",
+      "notes": [
+        "C3",
+        "E3",
+        "G3"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "qcm",
+      "prompt": "Le Do du milieu (Do central) se place en clé de fa…",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "C4"
+        ]
+      },
+      "choices": [
+        "sur une petite ligne en haut",
+        "sur la 1re ligne",
+        "sous la portée"
+      ],
+      "answer": 0,
+      "play": [
+        "C4"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "C4"
+        ]
+      },
+      "choices": [
+        "Do",
+        "Si",
+        "Ré"
+      ],
+      "answer": 0,
+      "play": [
+        "C4"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "F3"
+        ]
+      },
+      "choices": [
+        "Fa",
+        "La",
+        "Ré"
+      ],
+      "answer": 0,
+      "play": [
+        "F3"
+      ]
+    }
+  ]
+}

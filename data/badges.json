@@ -14,10 +14,17 @@
   { "id": "bonnes-50", "emoji": "🧠", "title": "Oreille d'or", "desc": "50 bonnes réponses", "stat": "correct", "min": 50 },
   { "id": "solfege-1", "emoji": "🎼", "title": "Lecteur de portée", "desc": "Termine l'unité Solfège 1", "stat": "unit:Solfège 1", "min": 1 },
   { "id": "rythme-1", "emoji": "🪘", "title": "Dans le groove", "desc": "Termine l'unité Rythme 1", "stat": "unit:Rythme 1", "min": 1 },
+  { "id": "oreille-1", "emoji": "👂", "title": "Oreille fine", "desc": "Termine l'unité Oreille 1", "stat": "unit:Oreille 1", "min": 1 },
+  { "id": "guitare-1", "emoji": "🎸", "title": "Six cordes", "desc": "Termine l'unité Guitare 1", "stat": "unit:Guitare 1", "min": 1 },
+  { "id": "guitare-2", "emoji": "🔥", "title": "Feu de camp", "desc": "Termine l'unité Guitare 2 (5 accords)", "stat": "unit:Guitare 2", "min": 1 },
+  { "id": "solfege-2", "emoji": "🐻", "title": "Grave et fier", "desc": "Termine l'unité Solfège 2 · Clé de fa", "stat": "unit:Solfège 2 · Clé de fa", "min": 1 },
+  { "id": "alterations", "emoji": "♯", "title": "Dièse & bémol", "desc": "Termine l'unité Altérations", "stat": "unit:Solfège 2 · Altérations", "min": 1 },
   { "id": "ami-1", "emoji": "🤝", "title": "Duo", "desc": "Ajoute un ami", "stat": "friends", "min": 1 },
   { "id": "ami-3", "emoji": "🎻", "title": "Quatuor", "desc": "Ajoute 3 amis", "stat": "friends", "min": 3 },
   { "id": "defi-1", "emoji": "⚔️", "title": "Défi relevé", "desc": "Réussis un défi du jour", "stat": "challenges", "min": 1 },
   { "id": "defi-7", "emoji": "🛡️", "title": "Chevalier des défis", "desc": "Réussis 7 défis du jour", "stat": "challenges", "min": 7 },
   { "id": "eclair", "emoji": "⚡", "title": "Éclair", "desc": "Lis 8 notes dans un duel de vitesse", "stat": "duelBest", "min": 8 },
+  { "id": "revision-1", "emoji": "🧠", "title": "Mémoire de poisson ? Non !", "desc": "Termine une révision", "stat": "reviews", "min": 1 },
+  { "id": "revision-10", "emoji": "🐘", "title": "Mémoire d'éléphant", "desc": "Termine 10 révisions", "stat": "reviews", "min": 10 },
   { "id": "niveau-5", "emoji": "👑", "title": "Clé de sol", "desc": "Atteins le niveau 5", "stat": "level", "min": 5 }
 ]

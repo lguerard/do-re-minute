@@ -3,10 +3,13 @@ import { load, removeFriend, setName, upsertFriend, currentStreak } from './stor
 import { bindTabs, esc, tabbar, toast, type Go } from './nav';
 import { myCode, parseCode } from './friendcode';
 import { checkBadges } from './achievements';
+import { DUELS, duelUnlocked, startDuel } from './duel';
 
 export function renderFriends(root: HTMLElement, go: Go): void {
   const s = load();
-  const me = { id: s.id, name: s.name || 'Moi', xp: s.xp, streak: currentStreak(), badges: Object.keys(s.badges).length, lessons: Object.keys(s.done).length, at: '', me: true };
+  const me = { id: s.id, name: s.name || 'Moi', xp: s.xp, streak: currentStreak(), badges: Object.keys(s.badges).length, lessons: Object.keys(s.done).length, duel: Math.max(0, ...Object.values(s.records)), at: '', me: true };
+  const duel = DUELS[0];
+  const canDuel = duel !== undefined && duelUnlocked(duel);
   const board = [me, ...s.friends.map(f => ({ ...f, me: false }))].sort((a, b) => b.xp - a.xp);
   const medal = (i: number) => ['🥇', '🥈', '🥉'][i] ?? `${i + 1}.`;
   const code = myCode(s);
@@ -29,8 +32,9 @@ export function renderFriends(root: HTMLElement, go: Go): void {
       <h2>Classement ✨</h2>
       <ol class="board">${board.map((f, i) => `<li class="${f.me ? 'me' : ''}" data-friend="${esc(f.id)}">
         <span class="rk">${medal(i)}</span>
-        <span class="who"><b>${esc(f.name)}${f.me ? ' (moi)' : ''}</b><small>🔥 ${f.streak} · 🏅 ${f.badges} · 📚 ${f.lessons}${f.at ? ` · code du ${f.at.split('-').reverse().join('/')}` : ''}</small></span>
+        <span class="who"><b>${esc(f.name)}${f.me ? ' (moi)' : ''}</b><small>🔥 ${f.streak} · 🏅 ${f.badges} · 📚 ${f.lessons} · ⚡ ${f.duel ?? 0}${f.at ? ` · code du ${f.at.split('-').reverse().join('/')}` : ''}</small></span>
         <span class="xp">${f.xp} XP</span>
+        ${!f.me && canDuel && (f.duel ?? 0) > 0 ? `<button class="btn small ghost defy" data-defy="${esc(f.id)}" aria-label="Défier ${esc(f.name)}">⚔️</button>` : ''}
         ${f.me ? '' : `<button class="rm" data-rm="${esc(f.id)}" aria-label="Retirer ${esc(f.name)}">✕</button>`}
       </li>`).join('')}</ol>
       ${s.friends.length === 0 ? '<p class="hint">Ajoute un ami pour vous comparer et vous motiver ! 🎶</p>' : ''}
@@ -59,6 +63,10 @@ export function renderFriends(root: HTMLElement, go: Go): void {
     badges.forEach((b, i) => setTimeout(() => toast(`${b.emoji} Badge débloqué : <b>${esc(b.title)}</b>`), 2700 * (i + 1)));
     renderFriends(root, go);
   });
+  root.querySelectorAll<HTMLButtonElement>('[data-defy]').forEach(b => b.addEventListener('click', () => {
+    const f = s.friends.find(x => x.id === b.dataset.defy)!;
+    startDuel(duel, root, () => renderFriends(root, go), { name: f.name, score: f.duel ?? 0 });
+  }));
   root.querySelectorAll<HTMLButtonElement>('[data-rm]').forEach(b => b.addEventListener('click', () => {
     if (!confirm('Retirer cet ami ?')) return;
     removeFriend(b.dataset.rm!);

@@ -1,0 +1,132 @@
+{
+  "id": "fa-lignes",
+  "title": "Clé de fa : les lignes",
+  "emoji": "🐻",
+  "unit": "Solfège 2 · Clé de fa",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "La clé de fa sert à lire les notes…",
+      "choices": [
+        "graves (piano main gauche, basse)",
+        "aiguës (flûte, violon)",
+        "de batterie"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Les 2 points de la clé de fa entourent la ligne du…",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "F3"
+        ]
+      },
+      "choices": [
+        "Fa",
+        "Sol",
+        "Do"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "G2"
+        ]
+      },
+      "choices": [
+        "Sol",
+        "Mi",
+        "Si"
+      ],
+      "answer": 0,
+      "play": [
+        "G2"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "B2"
+        ]
+      },
+      "choices": [
+        "Ré",
+        "Si",
+        "La"
+      ],
+      "answer": 1,
+      "play": [
+        "B2"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "D3"
+        ]
+      },
+      "choices": [
+        "Ré",
+        "Fa",
+        "Do"
+      ],
+      "answer": 0,
+      "play": [
+        "D3"
+      ]
+    },
+    {
+      "type": "tapnote",
+      "prompt": "Touche le Fa",
+      "clef": "bass",
+      "notes": [
+        "D3",
+        "F3",
+        "A3"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est cette note ?",
+      "staff": {
+        "clef": "bass",
+        "notes": [
+          "A3"
+        ]
+      },
+      "choices": [
+        "Sol",
+        "La",
+        "Fa"
+      ],
+      "answer": 1,
+      "play": [
+        "A3"
+      ]
+    },
+    {
+      "type": "tapnote",
+      "prompt": "Touche le Sol",
+      "clef": "bass",
+      "notes": [
+        "G2",
+        "B2",
+        "D3"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  { "id": "gel", "kind": "freeze", "emoji": "🧊", "title": "Gel de série", "desc": "Protège ta série si tu rates un jour (2 max)", "price": 10 },
+  { "id": "noeud", "kind": "hat", "emoji": "🎀", "title": "Nœud papillon", "price": 15 },
+  { "id": "casquette", "kind": "hat", "emoji": "🧢", "title": "Casquette", "price": 20 },
+  { "id": "haut-de-forme", "kind": "hat", "emoji": "🎩", "title": "Haut-de-forme", "price": 30 },
+  { "id": "casque", "kind": "hat", "emoji": "🎧", "title": "Casque audio", "price": 40 },
+  { "id": "toque", "kind": "hat", "emoji": "🎓", "title": "Toque de diplômé·e", "price": 50 },
+  { "id": "couronne", "kind": "hat", "emoji": "👑", "title": "Couronne", "price": 80 },
+  { "id": "bleu", "kind": "color", "emoji": "🔵", "title": "Croche bleue", "color": "#3ab0ff", "price": 25 },
+  { "id": "verte", "kind": "color", "emoji": "🟢", "title": "Croche verte", "color": "#3ddc84", "price": 25 },
+  { "id": "violette", "kind": "color", "emoji": "🟣", "title": "Croche violette", "color": "#9b5de5", "price": 25 },
+  { "id": "or", "kind": "color", "emoji": "🟡", "title": "Croche en or", "color": "#ffd23f", "price": 60 }
+]

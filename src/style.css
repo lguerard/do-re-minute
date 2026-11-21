@@ -24,7 +24,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .node.locked { background: #d9dbe3; box-shadow: 0 6px 0 #a7abb8; color: var(--muted); cursor: not-allowed; }
 .node.current { animation: bounce 1.4s ease-in-out infinite; }
 .node .check { position: absolute; top: -6px; right: -6px; background: #fff; border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; font-weight: 900; color: var(--green-d); box-shadow: 0 2px 0 #0002; }
-@keyframes bounce { 50% { margin-top: 4px; margin-bottom: 16px; } }
+@keyframes bounce { 50% { transform: translateX(var(--off)) translateY(-6px); } }
 
 .session { display: flex; flex-direction: column; min-height: 100vh; }
 .topbar { display: flex; align-items: center; gap: 12px; padding: 14px 0; }

@@ -8,6 +8,10 @@ const TAB_LETTERS = ['e', 'B', 'G', 'D', 'A', 'E'];
 
 export function posMidi(p: FretPos): number { return OPEN_MIDI[p.string - 1] + p.fret; }
 
+const PITCH_LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+/** Nom anglais de la note d'une position (« C », « F# »…). */
+export function posLetter(p: FretPos): string { return PITCH_LETTERS[posMidi(p) % 12]; }
+
 const NUT = 56, FW = 58, SY = 20, SG = 28;
 const sy = (s: number) => SY + (s - 1) * SG;
 /** abscisse du milieu d'une case (case 0 : avant le sillet) */

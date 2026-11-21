@@ -2,7 +2,9 @@
 import type { Duel } from './types';
 import DUELS_JSON from '../data/duels.json';
 import { staffSvg } from './staff';
-import { FR_NAMES, parseNote, playNotes, sfx, unlockAudio } from './audio';
+import { FR_NAMES, parseNote, playNotes, pluck, sfx, unlockAudio } from './audio';
+import { fretboardSvg, posLetter, posMidi } from './guitar';
+import type { FretPos } from './types';
 import { mascot } from './mascot';
 import { addXp, load, recordDuel } from './store';
 import { checkBadges } from './achievements';
@@ -20,13 +22,18 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
   let score = 0, asked = 0, prev = '', ended = false;
   const t0 = performance.now();
   const ms = duel.seconds * 1000;
+  // une « question » : une note sur la portée ou une position sur le manche
+  const pool: (string | FretPos)[] = duel.positions ?? duel.notes ?? [];
+  let cur: string | FretPos = '';
   let note = '';
   let raf = 0;
+  const key = (q: string | FretPos) => (typeof q === 'string' ? q : `${q.string}/${q.fret}`);
+  const rand = () => pool[Math.floor(Math.random() * pool.length)];
   const pick = () => {
-    let n = prev;
-    while (n === prev) n = duel.notes[Math.floor(Math.random() * duel.notes.length)];
-    prev = n;
-    return n;
+    let q = rand();
+    while (pool.length > 1 && key(q) === prev) q = rand();
+    prev = key(q);
+    return q;
   };
   root.innerHTML = `<section class="session duel">
     <header class="topbar"><button class="x" aria-label="Quitter" data-act="quit">✕</button>
@@ -37,7 +44,13 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
   const staffEl = root.querySelector<HTMLElement>('[data-staff]')!;
   const bar = root.querySelector<HTMLElement>('.timer i')!;
   const scoreEl = root.querySelector<HTMLElement>('[data-score]')!;
-  const show = () => { note = pick(); staffEl.dataset.note = note; staffEl.innerHTML = staffSvg([note], duel.clef); };
+  const show = () => {
+    cur = pick();
+    note = typeof cur === 'string' ? parseNote(cur).letter : posLetter(cur);
+    staffEl.dataset.note = note;
+    staffEl.innerHTML = typeof cur === 'string' ? staffSvg([cur], duel.clef) : fretboardSvg([cur]);
+  };
+  const sound = () => { if (typeof cur === 'string') playNotes([cur], 0.25); else pluck([posMidi(cur)]); };
   const stop = () => { ended = true; cancelAnimationFrame(raf); };
   root.querySelector('[data-act=quit]')!.addEventListener('click', () => { stop(); onExit(); });
   setBack(() => { stop(); onExit(); return true; });
@@ -45,8 +58,8 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
     if (ended) return;
     unlockAudio();
     asked++;
-    const ok = b.dataset.l === parseNote(note).letter;
-    if (ok) { score++; playNotes([note], 0.25); buzz('tap'); } else { sfx('ko'); buzz('ko'); }
+    const ok = b.dataset.l === note;
+    if (ok) { score++; sound(); buzz('tap'); } else { sfx('ko'); buzz('ko'); }
     b.classList.add(ok ? 'right' : 'wrong');
     setTimeout(() => b.classList.remove('right', 'wrong'), 250);
     scoreEl.textContent = `⚡ ${score}/${duel.count}`;

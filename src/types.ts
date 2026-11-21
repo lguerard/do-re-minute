@@ -95,8 +95,11 @@ export interface Duel {
   id: string;
   title: string;
   emoji: string;
-  clef: Clef;
-  notes: string[];
+  /** duel sur portée : clé et notes possibles */
+  clef?: Clef;
+  notes?: string[];
+  /** duel sur le manche : positions possibles (notes naturelles) */
+  positions?: FretPos[];
   count: number;
   seconds: number;
   /** id de la leçon à terminer pour débloquer le duel */

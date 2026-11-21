@@ -155,7 +155,7 @@ if (await page.$('[data-rm]')) fail('son propre code a été accepté');
 await page.fill('#fcode', 'n\'importe quoi');
 await page.click('[data-act=add]');
 if (await page.$('[data-rm]')) fail('code invalide accepté');
-const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, d: '2026-11-20' };
+const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, r: 6, d: '2026-11-20' };
 const code = 'DRM1-' + Buffer.from(JSON.stringify(friend)).toString('base64url');
 await page.fill('#fcode', `Ajoute-moi sur Do Ré Minute 🎵 : ${code}`);
 await page.click('[data-act=add]');
@@ -165,6 +165,21 @@ if (!(await page.textContent('.board li.me')).includes('Testeur')) fail('pseudo 
 await page.screenshot({ path: 'test-results/friends.png' });
 await page.click('[data-tab=badges]');
 if (!(await page.$('.badge.on[data-badge="ami-1"]'))) fail('badge Duo non débloqué');
+
+// Défier un ami au duel
+await page.click('[data-tab=friends]');
+await page.click('[data-defy="ami42"]');
+await page.waitForSelector('.rival');
+for (let i = 0; i < duel.count; i++) {
+  const n = await page.getAttribute('[data-staff]', 'data-note');
+  await page.click(`[data-l="${n[0]}"]`);
+  if (i < duel.count - 1) await page.waitForFunction(prev => document.querySelector('[data-staff]')?.dataset.note !== prev, n);
+}
+await page.waitForSelector('.end h1');
+if (!(await page.textContent('.end')).includes('Tu as battu Mélodie')) fail('victoire contre l\'ami non annoncée');
+await page.click('[data-act=home]');
+await page.waitForSelector('.board');
+console.log('✔ défi entre amis');
 
 // La progression survit au rechargement
 await page.reload();

@@ -9,6 +9,14 @@ on:
         description: "Release à créer (ex. v0.5.0) — uniquement lancé sur main ; vide = simple artefact"
         required: false
         default: ''
+      commit:
+        description: "Commit de main à tagger (vide = tête de main) — pour recréer un ancien tag"
+        required: false
+        default: ''
+      apk:
+        description: "Construire et joindre l'APK"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -16,9 +24,17 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      # pas d'APK si on le demande explicitement (ancienne version qui ne se construit pas)
+      BUILD_APK: ${{ github.event_name != 'workflow_dispatch' || inputs.apk }}
+      RELEASE: ${{ startsWith(github.ref, 'refs/tags/') || inputs.tag != '' }}
     steps:
       - uses: actions/checkout@v4
-      # Release demandée à la main : seulement depuis main, tag semver neuf
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          # historique complet et tags : git-cliff et la vérification d'ascendance en ont besoin
+          fetch-depth: 0
+      # Release demandée à la main : seulement depuis main, tag semver neuf, commit présent dans main
       - name: Vérifier la demande de release
         if: inputs.tag != ''
         env:
@@ -27,20 +43,47 @@ jobs:
           if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::Release manuelle autorisée seulement sur main (ici : $GITHUB_REF)"; exit 1; fi
           if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::Tag invalide : $TAG (attendu vX.Y.Z)"; exit 1; fi
           if [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then echo "::error::Le tag $TAG existe déjà"; exit 1; fi
+          git fetch -q origin main
+          if ! git merge-base --is-ancestor HEAD origin/main; then echo "::error::Le commit $(git rev-parse --short HEAD) n'est pas dans main"; exit 1; fi
+      - name: Commit tagué
+        run: echo "TARGET_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      # cliff.toml est lu depuis main : les anciens commits ne l'ont pas
+      - name: Configuration git-cliff (depuis main)
+        if: env.RELEASE == 'true'
+        run: |
+          git show origin/main:cliff.toml > .cliff-main.toml 2>/dev/null \
+            || git show HEAD:cliff.toml > .cliff-main.toml \
+            || { echo "::error::cliff.toml absent de main"; exit 1; }
+      - name: Notes de version (git-cliff)
+        if: env.RELEASE == 'true'
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: .cliff-main.toml
+          # tag poussé : notes de ce tag ; lancement manuel : commits pas encore tagués, sous le nouveau tag
+          args: ${{ inputs.tag != '' && format('--unreleased --tag {0} --strip header', inputs.tag) || '--current --strip header' }}
+        env:
+          OUTPUT: NOTES.md
       - uses: actions/setup-node@v4
+        if: env.BUILD_APK == 'true'
         with: { node-version: 22, cache: npm }
       # Capacitor 8 exige JDK 21
       - uses: actions/setup-java@v4
+        if: env.BUILD_APK == 'true'
         with: { distribution: temurin, java-version: 21 }
       # Paquets explicites : le défaut de l'action (« tools ») n'existe plus
       - uses: android-actions/setup-android@v3
+        if: env.BUILD_APK == 'true'
         with:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
           log-accepted-android-sdk-licenses: false
-      - run: npm ci
-      - run: npm run build
-      - run: npx cap sync android
+      - name: Build web + sync Capacitor
+        if: env.BUILD_APK == 'true'
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
       - name: Version
+        if: env.BUILD_APK == 'true'
         env:
           INPUT_TAG: ${{ inputs.tag }}
         run: |
@@ -52,6 +95,7 @@ jobs:
           echo "VERSION_NAME=$V" >> "$GITHUB_ENV"
           echo "VERSION_CODE=$(( ${MA:-0} * 10000 + ${MI:-0} * 100 + ${PA%%[!0-9]*} + 1 ))" >> "$GITHUB_ENV"
       - name: Keystore (si les secrets existent)
+        if: env.BUILD_APK == 'true'
         env:
           KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -69,24 +113,27 @@ jobs:
             echo "APK_KIND=debug" >> "$GITHUB_ENV"
           fi
       - name: Build APK
+        if: env.BUILD_APK == 'true'
         working-directory: android
         run: |
           chmod +x gradlew
           if [ "$APK_KIND" = release ]; then ./gradlew assembleRelease; else ./gradlew assembleDebug; fi
       - name: Renommer l'APK
+        if: env.BUILD_APK == 'true'
         run: |
           APK=$(find android/app/build/outputs/apk/$APK_KIND -name '*.apk' | head -1)
           cp "$APK" "do-re-minute-${VERSION_NAME}-${APK_KIND}.apk"
       - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
+        if: env.RELEASE == 'true'
         with:
-          # lancement manuel sur main : le tag et la release sont créés sur ce commit
+          # lancement manuel sur main : le tag et la release sont créés sur le commit choisi
           tag_name: ${{ inputs.tag || github.ref_name }}
-          target_commitish: ${{ github.sha }}
+          target_commitish: ${{ env.TARGET_SHA }}
+          body_path: NOTES.md
           files: do-re-minute-*.apk
-          generate_release_notes: true
+          fail_on_unmatched_files: ${{ env.BUILD_APK == 'true' }}
       - uses: actions/upload-artifact@v4
-        if: ${{ !startsWith(github.ref, 'refs/tags/') && inputs.tag == '' }}
+        if: env.RELEASE != 'true' && env.BUILD_APK == 'true'
         with:
           name: apk
           path: do-re-minute-*.apk

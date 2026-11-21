@@ -15,7 +15,9 @@ feat ✨, fix 🐛, docs 📝, style 💄, refactor ♻️, test ✅, chore 🔧
 
 ## Branches et releases
 
-Développement sur `dev`, merge (sans réécriture d'historique) dans `main`, puis tag semver : `v0.N.0` pour des nouveautés, `v0.N.M` pour des correctifs. Mettre à jour `CHANGELOG.md` et `ROADMAP.md` à chaque séance.
+Développement sur `dev`, merge (sans réécriture d'historique) dans `main`, puis tag semver : `v0.N.0` pour des nouveautés, `v0.N.M` pour des correctifs.
+
+Si le push de tag est refusé, le tag peut être créé par le workflow « APK Android » (*Run workflow*, champ `tag`) **uniquement quand l'utilisateur le demande explicitement, et uniquement sur `main`** (le workflow refuse toute autre branche). Une séance automatique ne le lance jamais d'elle-même : elle laisse le tag en local et le signale dans son résumé. Mettre à jour `CHANGELOG.md` et `ROADMAP.md` à chaque séance.
 
 ## Fenêtre d'exécution des séances automatiques
 

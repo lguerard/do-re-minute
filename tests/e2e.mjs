@@ -43,6 +43,10 @@ for (const lesson of lessons) {
     await page.waitForSelector('.ex');
     if (ex.type === 'qcm' || ex.type === 'ear') await page.click(`.choice[data-idx="${ex.answer}"]`);
     else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
+    else if (ex.type === 'fret') {
+      if (!fs.existsSync('test-results/fret.png')) await page.screenshot({ path: 'test-results/fret.png' });
+      await page.click(`.fhit[data-s="${ex.answer.string}"][data-f="${ex.answer.fret}"]`, { force: true });
+    }
     else if (ex.type === 'rhythm') {
       if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
       const beat = 60000 / ex.bpm;
@@ -55,6 +59,7 @@ for (const lesson of lessons) {
         at += d;
       }
     }
+    if (ex.tab && !fs.existsSync('test-results/tab.png')) await page.screenshot({ path: 'test-results/tab.png' });
     if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
     await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
     const good = await page.$('.feedback.good');
@@ -137,7 +142,7 @@ await page.screenshot({ path: 'test-results/progress.png' });
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'objectif-1', 'xp-100']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'objectif-1', 'xp-100']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');

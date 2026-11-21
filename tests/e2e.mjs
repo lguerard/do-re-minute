@@ -51,16 +51,20 @@ async function playLesson(lesson, first = false) {
       if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
       const beat = 60000 / ex.bpm;
       await page.click('[data-act=go]');
-      await page.waitForTimeout(4 * beat);
+      // horloge absolue : chaque tap est calé sur sa date prévue, sans dérive cumulée
+      const start = Date.now() + (ex.beats ?? 4) * beat;
       let at = 0;
       for (const d of ex.pattern) {
-        await page.dispatchEvent('[data-act=tap]', 'pointerdown');
-        await page.waitForTimeout(d * beat);
-        at += d;
+        if (d > 0) {
+          await page.waitForTimeout(Math.max(0, start + at * beat - Date.now()));
+          await page.dispatchEvent('[data-act=tap]', 'pointerdown');
+        }
+        at += Math.abs(d);
       }
     }
     if (ex.strum && !fs.existsSync('test-results/chord.png')) await page.screenshot({ path: 'test-results/chord.png' });
     if (ex.staff?.clef === 'bass' && !fs.existsSync('test-results/bass.png')) await page.screenshot({ path: 'test-results/bass.png' });
+    if (ex.type === 'rhythm' && ex.pattern.some(d => d < 0) && !fs.existsSync('test-results/rests.png')) await page.screenshot({ path: 'test-results/rests.png' });
     if (ex.tab && !fs.existsSync('test-results/tab.png')) await page.screenshot({ path: 'test-results/tab.png' });
     if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
     await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
@@ -183,7 +187,7 @@ await page.screenshot({ path: 'test-results/progress.png' });
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'objectif-1', 'xp-100']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');

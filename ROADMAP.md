@@ -19,7 +19,8 @@
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
 - [x] Bouton retour Android
 - [ ] Release signée : créer la clé et les 4 secrets `ANDROID_KEYSTORE_*` (voir README), puis pousser les tags v0.2.0 à v0.4.0
-- [ ] Icône et écran de démarrage Android aux couleurs de la croche (aujourd'hui ceux de Capacitor)
+- [x] Icône Android aux couleurs de la croche
+- [ ] Écran de démarrage Android aux couleurs de la croche (aujourd'hui celui de Capacitor)
 
 ## Idées fun
 

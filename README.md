@@ -8,7 +8,7 @@ Appli Android (Capacitor) et web, **un seul code**. Interface en français, mobi
 
 ## But
 
-Faire pratiquer un peu de musique chaque jour : XP ✨, série de jours 🔥, cœurs ❤️ et petite mascotte pour garder la motivation.
+Faire pratiquer un peu de musique chaque jour : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, amis et classement 👥, et une petite mascotte pour garder la motivation.
 
 ## Prérequis
 
@@ -18,7 +18,7 @@ Faire pratiquer un peu de musique chaque jour : XP ✨, série de jours 🔥, c�
 ## Entrée / sortie
 
 - **Entrée** : les taps/clics de l'utilisateur (réponses aux exercices, taps de rythme) et les leçons JSON de `lessons/`.
-- **Sortie** : écran, sons synthétisés, vibrations ; la progression (XP, série, cœurs, leçons faites) est stockée dans `localStorage`.
+- **Sortie** : écran, sons synthétisés, vibrations ; la progression (XP, série, cœurs, leçons faites, badges, amis, records) est stockée dans `localStorage`.
 
 ## Commandes
 
@@ -27,7 +27,7 @@ npm ci
 npm run dev          # serveur de dev Vite
 npm run build        # vérification TypeScript + build dans dist/
 npx cap sync android # copie dist/ dans le projet Android
-npm run test:e2e     # Playwright : accueil + toutes les leçons (après npm run build)
+npm run test:e2e     # Playwright : leçons, duel, progrès, badges, amis (après npm run build)
 ```
 
 Le test e2e utilise Chromium ; indique son chemin avec `CHROMIUM_PATH` si besoin.
@@ -36,20 +36,44 @@ Le test e2e utilise Chromium ; indique son chemin avec `CHROMIUM_PATH` si besoin
 
 ```
 lessons/*.json     leçons déclaratives (triées par nom de fichier)
+data/badges.json   badges : statistique suivie + seuil
+data/challenges.json  défis du jour (un tiré chaque jour)
+data/duels.json    duels de vitesse (notes, nombre, chrono, déblocage)
 src/types.ts       types des leçons et exercices (qcm, ear, tapnote, rhythm)
 src/lessons.ts     charge tous les JSON de lessons/ (import.meta.glob)
 src/session.ts     moteur de séance : file d'exercices, cœurs, XP, écran de fin
-src/home.ts        écran d'accueil : chemin des leçons, stats
+src/router.ts      onglets Leçons / Progrès / Badges / Amis
+src/home.ts        écran d'accueil : objectif et défi du jour, duels, chemin des leçons
+src/progress.ts    niveau, XP des 7 derniers jours, statistiques, rappel quotidien
+src/badges.ts      grille des badges (src/achievements.ts les évalue)
+src/friends.ts     pseudo, code ami, classement (src/friendcode.ts encode/décode)
+src/challenge.ts   défi du jour
+src/duel.ts        duel de vitesse
+src/native.ts      Capacitor : Haptics et notification locale quotidienne
 src/staff.ts       génère la portée SVG (clé de sol / fa, lignes supplémentaires)
 src/audio.ts       synthé Web Audio, métronome, effets sonores
-src/store.ts       progression dans localStorage (try/catch partout)
+src/store.ts       progression dans localStorage (try/catch partout), niveaux, XP par jour
 src/mascot.ts      la croche pressée en SVG
 android/           projet Capacitor versionné
-.github/workflows  android.yml (APK sur tag v*) et pages.yml (version web)
+.github/workflows  ci.yml (build + e2e), android.yml (APK), pages.yml (web)
 ```
 
 Une leçon est un fichier JSON `{ id, title, emoji, unit, exercises: [...] }`. Les erreurs sont rejouées en fin de séance. Ajouter une leçon = ajouter un fichier dans `lessons/`.
 
+## Amis sans serveur
+
+Chaque joueur a un **code ami** (`DRM1-…`, sa progression résumée en base64). On le partage par message ; l'ami le colle dans l'onglet Amis pour l'ajouter au classement. Pour mettre à jour la progression d'un ami, on recolle un code plus récent (même identifiant → mise à jour).
+
 ## Releases
 
-Un tag `v*` déclenche le build de l'APK (signé si les secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` existent, sinon APK debug) attaché à la Release GitHub. La version web est publiée sur GitHub Pages à chaque push sur `main`.
+Un tag `v*` déclenche le build de l'APK (signé si les secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` existent, sinon APK debug) attaché à la Release GitHub. L'APK peut aussi être construit à la main : Actions → « APK Android » → *Run workflow* (artefact `apk`).
+
+La version web est publiée sur GitHub Pages à chaque push sur `main`, **une fois Pages activé** : Settings → Pages → Source « GitHub Actions », puis créer la variable de dépôt `PAGES_ENABLED` = `true` (Settings → Secrets and variables → Actions → Variables). Sans cela le job est ignoré (le jeton du workflow ne peut pas activer Pages lui-même).
+
+### Clé de signature (une fois)
+
+```bash
+keytool -genkeypair -v -keystore release.jks -alias doreminute -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 release.jks   # → secret ANDROID_KEYSTORE_BASE64
+```
+Garder `release.jks` hors du dépôt : la perdre empêche de publier des mises à jour de l'appli.

@@ -6,7 +6,7 @@ export interface StaffSpec {
   notes: string[];
 }
 
-/** Position sur le manche : corde 1 = Mi aigu … 6 = Mi grave ; case 0 = corde à vide. */
+/** Position sur le manche : corde 1 = Mi aigu … 6 = Mi grave ; case 0 = corde à vide, -1 = corde non jouée. */
 export interface FretPos { string: number; fret: number }
 
 export interface QcmExercise {
@@ -17,6 +17,8 @@ export interface QcmExercise {
   staff?: StaffSpec;
   /** points affichés sur un manche de guitare */
   fretboard?: FretPos[];
+  /** 🔊 gratte les positions du manche (accord) */
+  strum?: boolean;
   /** tablature à lire (positions jouées l'une après l'autre) */
   tab?: FretPos[];
   /** notes à jouer au clic sur 🔊 */

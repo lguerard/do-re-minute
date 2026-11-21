@@ -1,0 +1,285 @@
+{
+  "id": "guitare-c-g-d",
+  "title": "Do, Sol et Ré",
+  "emoji": "☀️",
+  "unit": "Guitare 2",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Voici C (Do majeur). Sur quelle case est le doigt de la corde de La ?",
+      "choices": [
+        "Case 1",
+        "Case 2",
+        "Case 3"
+      ],
+      "answer": 2,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": 3
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 0
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel est cet accord ?",
+      "choices": [
+        "C",
+        "Am",
+        "D"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": 3
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 0
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Voici G (Sol majeur). Quelles cordes sont jouées à la case 3 ?",
+      "choices": [
+        "Mi grave et Mi aigu",
+        "La et Ré",
+        "Sol et Si"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 3
+        },
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 3,
+          "fret": 0
+        },
+        {
+          "string": 2,
+          "fret": 0
+        },
+        {
+          "string": 1,
+          "fret": 3
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel est cet accord ?",
+      "choices": [
+        "Em",
+        "G",
+        "C"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 3
+        },
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 3,
+          "fret": 0
+        },
+        {
+          "string": 2,
+          "fret": 0
+        },
+        {
+          "string": 1,
+          "fret": 3
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Voici D (Ré majeur). Combien de cordes ne sont pas jouées ?",
+      "choices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": -1
+        },
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 2
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel est cet accord ?",
+      "choices": [
+        "D",
+        "G",
+        "Am"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": -1
+        },
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 2
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "fret",
+      "prompt": "D : où va le doigt sur la corde de Si ?",
+      "answer": {
+        "string": 2,
+        "fret": 3
+      }
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel est cet accord ?",
+      "choices": [
+        "C",
+        "Am",
+        "Em"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": 0
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Em, Am, C, G, D : avec ces 5 accords on peut jouer…",
+      "choices": [
+        "des centaines de chansons",
+        "une seule chanson",
+        "seulement des gammes"
+      ],
+      "answer": 0
+    }
+  ]
+}

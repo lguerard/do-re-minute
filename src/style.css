@@ -218,3 +218,4 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 .tab .tlabel { font-size: 10px; font-weight: 900; fill: var(--muted); letter-spacing: .1em; }
 .tab .sl { stroke: var(--ink); stroke-width: 1.2; opacity: .6; }
 .fretboard .sname, .tab .sname { font-size: 13px; }
+.fretboard .mute { font-size: 18px; font-weight: 900; text-anchor: middle; fill: var(--red); }

@@ -1,7 +1,7 @@
 import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
 import { click, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
-import { fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
+import { chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
 import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
@@ -85,9 +85,10 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         const visual = ex.type === 'qcm'
           ? (ex.staff ? staffSvg(ex.staff.notes, ex.staff.clef) : '') + (ex.fretboard ? fretboardSvg(ex.fretboard) : '') + (tab ? tabSvg(tab) : '')
           : '';
-        const speaker = play || tab ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
+        const strum = ex.type === 'qcm' && ex.strum && ex.fretboard ? ex.fretboard : undefined;
+        const speaker = play || tab || strum ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
         shell(`<h2>${ex.prompt}</h2>${speaker}${visual}<div class="choices">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
-        const playIt = () => { if (play) playNotes(play, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); };
+        const playIt = () => { if (play) playNotes(play, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); else if (strum) pluck(chordMidis(strum), 0.05); };
         env.root.querySelector('[data-act=play]')?.addEventListener('click', playIt);
         if (ex.type === 'ear') playIt();
         env.root.querySelectorAll<HTMLButtonElement>('.choice').forEach(b => b.addEventListener('click', () => {

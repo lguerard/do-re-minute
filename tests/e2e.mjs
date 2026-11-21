@@ -96,6 +96,37 @@ await page.waitForSelector('.home .node');
 if (!(await page.textContent(`[data-duel="${duel.id}"]`)).includes(`record ${duel.count}`)) fail('record absent de l\'accueil');
 console.log('✔ duel de vitesse');
 
+// Révision : on simule deux exercices ratés hier, à revoir aujourd'hui
+await page.evaluate(() => {
+  const k = 'doreminute.save.v1';
+  const s = JSON.parse(localStorage.getItem(k));
+  const d = new Date(); d.setDate(d.getDate() - 1);
+  const y = d.toISOString().slice(0, 10);
+  s.review = { 'decouverte#0': { lesson: 'decouverte', idx: 0, box: 0, due: y }, 'sol-lignes#1': { lesson: 'sol-lignes', idx: 1, box: 2, due: y } };
+  localStorage.setItem(k, JSON.stringify(s));
+});
+await page.reload();
+await page.waitForSelector('[data-act=review]');
+if (!(await page.textContent('[data-act=review]')).includes('2 exercices')) fail('révision : 2 exercices attendus');
+await page.click('[data-act=review]');
+for (const [lid, idx] of [['decouverte', 0], ['sol-lignes', 1]]) {
+  const ex = lessons.find(l => l.id === lid).exercises[idx];
+  await page.waitForSelector('.ex');
+  if (ex.type === 'qcm' || ex.type === 'ear') await page.click(`.choice[data-idx="${ex.answer}"]`);
+  else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
+  else fail('type inattendu en révision : ' + ex.type);
+  await page.waitForSelector('.feedback.good [data-act=next]');
+  await page.click('[data-act=next]');
+}
+await page.waitForSelector('.end h1');
+await page.click('[data-act=home]');
+await page.waitForSelector('.home .node');
+if (await page.$('[data-act=review]')) fail('révision encore proposée après réussite');
+const rev = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).review);
+if (rev['decouverte#0']?.box !== 1 || rev['sol-lignes#1']?.box !== 3) fail('boîtes de Leitner incorrectes : ' + JSON.stringify(rev));
+if (Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('doreminute.save.v1'))).done).includes('revision')) fail('la révision compte comme une leçon');
+console.log('✔ révision du jour');
+
 // Progrès
 await page.click('[data-tab=progress]');
 await page.waitForSelector('.level .lvnum');
@@ -106,7 +137,7 @@ await page.screenshot({ path: 'test-results/progress.png' });
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'objectif-1', 'xp-100']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'objectif-1', 'xp-100']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');

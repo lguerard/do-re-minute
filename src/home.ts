@@ -2,6 +2,7 @@ import { LESSONS } from './lessons';
 import { mascot } from './mascot';
 import { currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
 import { bindTabs, tabbar, type Go } from './nav';
+import { CHALLENGE_XP, challengeProgress } from './challenge';
 import { startSession } from './session';
 import { unlockAudio } from './audio';
 
@@ -18,6 +19,7 @@ export function renderHome(root: HTMLElement, go: Go): void {
   const dayXp = todayXp();
   const goalPct = Math.min(100, Math.round((dayXp / DAILY_GOAL) * 100));
   const lvl = levelOf(s.xp);
+  const ch = challengeProgress();
   const doneIds = new Set(Object.keys(s.done));
   let firstOpen = LESSONS.findIndex(l => !doneIds.has(l.id));
   if (firstOpen < 0) firstOpen = LESSONS.length;
@@ -43,6 +45,12 @@ export function renderHome(root: HTMLElement, go: Go): void {
       <span>${goalPct >= 100 ? '🎯 Objectif du jour atteint !' : '🎯 Objectif du jour'}</span>
       <div class="gbar"><i style="width:${goalPct}%"></i></div>
       <small>${Math.min(dayXp, DAILY_GOAL)}/${DAILY_GOAL} XP · niveau ${lvl.level}</small>
+    </div>
+    <div class="challenge${ch.won ? ' ok' : ''}" aria-label="Défi du jour">
+      <span class="ce">${ch.won ? '✅' : ch.c.emoji}</span>
+      <div><small>Défi du jour · +${CHALLENGE_XP} XP</small><b>${ch.c.title}</b>
+      <div class="gbar"><i style="width:${(ch.value / ch.c.goal) * 100}%"></i></div></div>
+      <em>${ch.value}/${ch.c.goal}</em>
     </div>
     <div class="path">${nodes}</div>
   </section>${tabbar('learn')}`;

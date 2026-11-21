@@ -23,6 +23,20 @@ export interface Stats {
   rhythm: number;
 }
 
+export interface Daily {
+  day: string;
+  lessons: number;
+  perfect: number;
+  maxCombo: number;
+  rhythm: number;
+  correct: number;
+  xp: number;
+  /** défi du jour réussi */
+  won: boolean;
+}
+
+export const freshDaily = (day: string): Daily => ({ day, lessons: 0, perfect: 0, maxCombo: 0, rhythm: 0, correct: 0, xp: 0, won: false });
+
 export interface Save {
   xp: number;
   streak: number;
@@ -41,6 +55,9 @@ export interface Save {
   id: string;
   name: string;
   friends: Friend[];
+  daily: Daily;
+  /** nombre de défis du jour réussis */
+  challenges: number;
 }
 
 const rid = () => Math.random().toString(36).slice(2, 10);
@@ -48,8 +65,16 @@ const rid = () => Math.random().toString(36).slice(2, 10);
 const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
-  id: rid(), name: '', friends: [],
+  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0,
 });
+
+/** Compteurs du jour, remis à zéro chaque jour. */
+export function daily(now = new Date()): Daily {
+  const s = load();
+  const t = today(now);
+  if (s.daily.day !== t) s.daily = freshDaily(t);
+  return s.daily;
+}
 
 let mem: Save | null = null;
 
@@ -119,9 +144,27 @@ export function todayXp(now = new Date()): number { return load().history[today(
 /** Enregistre une réponse (pour la précision globale). */
 export function recordAnswer(ok: boolean, rhythm = false): void {
   const st = load().stats;
+  const d = daily();
   st.answers++;
-  if (ok) { st.correct++; if (rhythm) st.rhythm++; }
+  if (ok) { st.correct++; d.correct++; if (rhythm) { st.rhythm++; d.rhythm++; } }
   save();
+}
+
+export function recordCombo(n: number): void {
+  const d = daily();
+  if (n > d.maxCombo) { d.maxCombo = n; save(); }
+}
+
+/** Ajoute des XP ; renvoie true si l'objectif du jour vient d'être atteint. */
+export function addXp(xp: number, now = new Date()): boolean {
+  const s = load();
+  const before = s.history[today(now)] ?? 0;
+  s.xp += xp;
+  s.history[today(now)] = before + xp;
+  const goalReached = before < DAILY_GOAL && before + xp >= DAILY_GOAL;
+  if (goalReached) s.goalDays++;
+  save();
+  return goalReached;
 }
 
 export interface LessonResult { goalReached: boolean; levelUp: boolean }
@@ -129,13 +172,11 @@ export interface LessonResult { goalReached: boolean; levelUp: boolean }
 export function completeLesson(id: string, xp: number, perfect = false, now = new Date()): LessonResult {
   const s = load();
   const before = levelOf(s.xp).level;
-  const beforeDay = s.history[today(now)] ?? 0;
-  s.xp += xp;
-  s.history[today(now)] = beforeDay + xp;
+  const goalReached = addXp(xp, now);
   s.done[id] = (s.done[id] ?? 0) + 1;
   if (perfect) s.stats.perfect++;
-  const goalReached = beforeDay < DAILY_GOAL && beforeDay + xp >= DAILY_GOAL;
-  if (goalReached) s.goalDays++;
+  const d = daily(now);
+  d.lessons++; d.xp += xp; if (perfect) d.perfect++;
   touchStreak(now);
   save();
   return { goalReached, levelUp: levelOf(s.xp).level > before };

@@ -16,5 +16,7 @@
   { "id": "rythme-1", "emoji": "🪘", "title": "Dans le groove", "desc": "Termine l'unité Rythme 1", "stat": "unit:Rythme 1", "min": 1 },
   { "id": "ami-1", "emoji": "🤝", "title": "Duo", "desc": "Ajoute un ami", "stat": "friends", "min": 1 },
   { "id": "ami-3", "emoji": "🎻", "title": "Quatuor", "desc": "Ajoute 3 amis", "stat": "friends", "min": 3 },
+  { "id": "defi-1", "emoji": "⚔️", "title": "Défi relevé", "desc": "Réussis un défi du jour", "stat": "challenges", "min": 1 },
+  { "id": "defi-7", "emoji": "🛡️", "title": "Chevalier des défis", "desc": "Réussis 7 défis du jour", "stat": "challenges", "min": 7 },
   { "id": "niveau-5", "emoji": "👑", "title": "Clé de sol", "desc": "Atteins le niveau 5", "stat": "level", "min": 5 }
 ]

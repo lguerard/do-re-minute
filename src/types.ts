@@ -60,3 +60,12 @@ export interface Badge {
   stat: string;
   min: number;
 }
+
+export interface Challenge {
+  id: string;
+  emoji: string;
+  title: string;
+  /** compteur du jour : lessons, perfect, maxCombo, rhythm, correct, xp */
+  stat: 'lessons' | 'perfect' | 'maxCombo' | 'rhythm' | 'correct' | 'xp';
+  goal: number;
+}

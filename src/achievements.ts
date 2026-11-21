@@ -22,6 +22,7 @@ export function statValue(stat: string, s: Save = load()): number {
     case 'correct': return s.stats.correct;
     case 'friends': return s.friends.length;
     case 'level': return levelOf(s.xp).level;
+    case 'challenges': return s.challenges;
     default: return 0;
   }
 }

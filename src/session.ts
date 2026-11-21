@@ -2,8 +2,9 @@ import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
 import { click, frName, playNotes, sfx, unlockAudio } from './audio';
 import { mascot } from './mascot';
-import { completeLesson, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer } from './store';
+import { completeLesson, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
+import { CHALLENGE_XP, checkChallenge } from './challenge';
 
 const XP_PER_OK = 10;
 
@@ -53,6 +54,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   const answered = (ex: Exercise, ok: boolean, goodMsg: string, badMsg: string) => {
     recordAnswer(ok, ex.type === 'rhythm');
     combo = ok ? combo + 1 : 0;
+    recordCombo(combo);
     if (ok && combo >= 3) goodMsg += ` <span class="combo">🔥 Combo x${combo}</span>`;
     if (ok) { okCount++; done++; sfx('ok'); feedback(true, goodMsg); }
     else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
@@ -161,16 +163,19 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const perfect = mistakes === 0;
     const xp = okCount * XP_PER_OK + (perfect ? 10 : 0);
     const res = completeLesson(lesson.id, xp, perfect);
+    const ch = checkChallenge();
+    if (ch?.goalReached) res.goalReached = true;
     const badges = checkBadges();
     sfx('win');
     const acc = Math.round((total / (total + mistakes)) * 100);
     const extras = [
       perfect ? `<li>💎 Sans faute : +10 XP bonus</li>` : '',
+      ch ? `<li class="newbadge">${ch.c.emoji} Défi du jour réussi : +${CHALLENGE_XP} XP</li>` : '',
       res.goalReached ? `<li>🎯 Objectif du jour atteint !</li>` : '',
       res.levelUp ? `<li>⬆️ Niveau ${levelOf(load().xp).level} : ${levelOf(load().xp).name}</li>` : '',
       ...badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`),
     ].join('');
-    const party = perfect || badges.length > 0 || res.levelUp || res.goalReached;
+    const party = perfect || badges.length > 0 || res.levelUp || res.goalReached || ch !== null;
     env.root.innerHTML = `<section class="end">${party ? confetti() : ''}${mascot('happy', 140)}<h1>Séance terminée !</h1>
       <div class="stats"><div><b>+${xp}</b><span>XP ✨</span></div><div><b>${acc}%</b><span>précision 🎯</span></div><div><b>${MAX_HEARTS > 0 ? hearts() : 0}</b><span>cœurs ❤️</span></div></div>
       ${extras ? `<ul class="rewards">${extras}</ul>` : ''}

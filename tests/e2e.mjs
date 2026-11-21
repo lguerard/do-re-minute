@@ -29,6 +29,7 @@ const fail = msg => { console.error('ÉCHEC :', msg); process.exitCode = 1; };
 
 await page.goto(url);
 await page.waitForSelector('.home .node');
+if (!(await page.$('[data-duel][disabled]'))) fail('duel accessible avant le solfège');
 if (!(await page.textContent('.title')).includes('Do Ré Minute')) fail('titre absent');
 fs.mkdirSync('test-results', { recursive: true });
 await page.screenshot({ path: 'test-results/home.png' });
@@ -62,6 +63,10 @@ for (const lesson of lessons) {
   }
   await page.waitForSelector('.end h1');
   if (!(await page.textContent('.end h1')).includes('terminée')) fail('fin de séance inattendue : ' + lesson.id);
+  if (lesson === lessons[0]) {
+    if (!(await page.$('.rewards .newbadge'))) fail('aucun badge annoncé après la 1re leçon');
+    await page.screenshot({ path: 'test-results/end.png' });
+  }
   await page.click('[data-act=home]');
   await page.waitForSelector('.home .node');
   console.log('✔ leçon', lesson.id);
@@ -69,6 +74,75 @@ for (const lesson of lessons) {
 await page.screenshot({ path: 'test-results/home-done.png' });
 const xp = await page.textContent('.stats-bar .pill:nth-child(2)');
 console.log('XP :', xp.trim());
+if (!(await page.textContent('.goal')).includes('atteint')) fail('objectif du jour non atteint');
+if (!(await page.$('.challenge.ok'))) fail('défi du jour non réussi');
+
+// Duel de vitesse : verrouillé au départ, débloqué après le solfège
+const duels = JSON.parse(fs.readFileSync('data/duels.json', 'utf8'));
+const duel = duels[0];
+await page.click(`[data-duel="${duel.id}"]`);
+await page.waitForSelector('[data-staff][data-note]');
+for (let i = 0; i < duel.count; i++) {
+  const n = await page.getAttribute('[data-staff]', 'data-note');
+  if (i === 0) await page.screenshot({ path: 'test-results/duel.png' });
+  await page.click(`[data-l="${n[0]}"]`);
+  if (i < duel.count - 1) await page.waitForFunction(prev => document.querySelector('[data-staff]')?.dataset.note !== prev || document.querySelector('.end'), n);
+}
+await page.waitForSelector('.end h1');
+if (!(await page.textContent('.end')).includes('Nouveau record')) fail('record de duel non enregistré');
+await page.screenshot({ path: 'test-results/duel-end.png' });
+await page.click('[data-act=home]');
+await page.waitForSelector('.home .node');
+if (!(await page.textContent(`[data-duel="${duel.id}"]`)).includes(`record ${duel.count}`)) fail('record absent de l\'accueil');
+console.log('✔ duel de vitesse');
+
+// Progrès
+await page.click('[data-tab=progress]');
+await page.waitForSelector('.level .lvnum');
+if (Number(await page.textContent('.lvnum')) < 2) fail('niveau attendu ≥ 2');
+if (!(await page.textContent('.screen')).includes(`${lessons.length}/${lessons.length}`)) fail('leçons terminées non comptées');
+await page.screenshot({ path: 'test-results/progress.png' });
+
+// Badges
+await page.click('[data-tab=badges]');
+await page.waitForSelector('.badges');
+for (const id of ['eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'objectif-1', 'xp-100']) {
+  if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
+}
+if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');
+await page.screenshot({ path: 'test-results/badges.png' });
+
+// Amis : pseudo, code perso refusé, ami ajouté puis classé
+await page.click('[data-tab=friends]');
+await page.fill('#pseudo', 'Testeur');
+await page.click('[data-act=name]');
+await page.waitForSelector('.board li.me');
+const myCode = (await page.textContent('[data-code]')).trim();
+await page.fill('#fcode', myCode);
+await page.click('[data-act=add]');
+if (await page.$('[data-rm]')) fail('son propre code a été accepté');
+await page.fill('#fcode', 'n\'importe quoi');
+await page.click('[data-act=add]');
+if (await page.$('[data-rm]')) fail('code invalide accepté');
+const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, d: '2026-11-20' };
+const code = 'DRM1-' + Buffer.from(JSON.stringify(friend)).toString('base64url');
+await page.fill('#fcode', `Ajoute-moi sur Do Ré Minute 🎵 : ${code}`);
+await page.click('[data-act=add]');
+await page.waitForSelector('[data-friend="ami42"]');
+if (!(await page.textContent('.board li:first-child')).includes('Mélodie')) fail('classement : Mélodie devrait être 1re');
+if (!(await page.textContent('.board li.me')).includes('Testeur')) fail('pseudo absent du classement');
+await page.screenshot({ path: 'test-results/friends.png' });
+await page.click('[data-tab=badges]');
+if (!(await page.$('.badge.on[data-badge="ami-1"]'))) fail('badge Duo non débloqué');
+
+// La progression survit au rechargement
+await page.reload();
+await page.click('[data-tab=friends]');
+if (!(await page.$('[data-friend="ami42"]'))) fail('ami perdu au rechargement');
+page.once('dialog', d => d.accept());
+await page.click('[data-rm="ami42"]');
+if (await page.$('[data-friend="ami42"]')) fail('ami non retiré');
+console.log('✔ progrès, badges, amis');
 if (errors.length) fail('erreurs console : ' + errors.join(' | '));
 await browser.close();
 server.close();

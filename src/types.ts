@@ -50,3 +50,35 @@ export interface Lesson {
   unit: string;
   exercises: Exercise[];
 }
+
+export interface Badge {
+  id: string;
+  emoji: string;
+  title: string;
+  desc: string;
+  /** statistique suivie : lessons, perfect, bestStreak, xp, goalDays, rhythm, correct, friends, level, ou « unit:<début du nom d'unité> » */
+  stat: string;
+  min: number;
+}
+
+export interface Challenge {
+  id: string;
+  emoji: string;
+  title: string;
+  /** compteur du jour : lessons, perfect, maxCombo, rhythm, correct, xp */
+  stat: 'lessons' | 'perfect' | 'maxCombo' | 'rhythm' | 'correct' | 'xp';
+  goal: number;
+}
+
+/** Duel de vitesse : lire un maximum de notes avant la fin du chrono. */
+export interface Duel {
+  id: string;
+  title: string;
+  emoji: string;
+  clef: Clef;
+  notes: string[];
+  count: number;
+  seconds: number;
+  /** id de la leçon à terminer pour débloquer le duel */
+  unlockAfter?: string;
+}

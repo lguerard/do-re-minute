@@ -2,7 +2,10 @@ import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
 import { click, frName, playNotes, sfx, unlockAudio } from './audio';
 import { mascot } from './mascot';
-import { completeLesson, hearts, loseHeart, MAX_HEARTS } from './store';
+import { completeLesson, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
+import { checkBadges } from './achievements';
+import { buzz } from './native';
+import { CHALLENGE_XP, checkChallenge } from './challenge';
 
 const XP_PER_OK = 10;
 
@@ -48,12 +51,17 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     f.querySelector<HTMLElement>('[data-act=next]')!.focus();
   };
 
+  let combo = 0;
   const answered = (ex: Exercise, ok: boolean, goodMsg: string, badMsg: string) => {
+    recordAnswer(ok, ex.type === 'rhythm');
+    combo = ok ? combo + 1 : 0;
+    recordCombo(combo);
+    if (ok && combo >= 3) goodMsg += ` <span class="combo">🔥 Combo x${combo}</span>`;
     if (ok) { okCount++; done++; sfx('ok'); feedback(true, goodMsg); }
     else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
     const h = env.root.querySelector('.hearts'); if (h) h.textContent = `❤️ ${hearts()}`;
     const i = env.root.querySelector<HTMLElement>('.bar i'); if (i) i.style.width = `${Math.round((done / total) * 100)}%`;
-    try { if (!ok) navigator.vibrate?.(60); } catch { /* ignoré */ }
+    buzz(ok ? 'ok' : 'ko');
   };
 
   const renderExercise = (ex: Exercise) => {
@@ -133,6 +141,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       if (!running) return;
       taps.push(performance.now() - t0);
       click(taps.length === 1);
+      buzz('tap');
       tapBtn.classList.add('hot'); setTimeout(() => tapBtn.classList.remove('hot'), 90);
     });
     const evaluate = () => {
@@ -153,15 +162,35 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       env.root.querySelector('[data-act=home]')!.addEventListener('click', env.onExit);
       return;
     }
-    const xp = okCount * XP_PER_OK + (mistakes === 0 ? 10 : 0);
-    completeLesson(lesson.id, xp);
+    const perfect = mistakes === 0;
+    const xp = okCount * XP_PER_OK + (perfect ? 10 : 0);
+    const res = completeLesson(lesson.id, xp, perfect);
+    const ch = checkChallenge();
+    if (ch?.goalReached) res.goalReached = true;
+    const badges = checkBadges();
     sfx('win');
+    buzz('win');
     const acc = Math.round((total / (total + mistakes)) * 100);
-    env.root.innerHTML = `<section class="end">${mascot('happy', 140)}<h1>Séance terminée !</h1>
+    const extras = [
+      perfect ? `<li>💎 Sans faute : +10 XP bonus</li>` : '',
+      ch ? `<li class="newbadge">${ch.c.emoji} Défi du jour réussi : +${CHALLENGE_XP} XP</li>` : '',
+      res.goalReached ? `<li>🎯 Objectif du jour atteint !</li>` : '',
+      res.levelUp ? `<li>⬆️ Niveau ${levelOf(load().xp).level} : ${levelOf(load().xp).name}</li>` : '',
+      ...badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`),
+    ].join('');
+    const party = perfect || badges.length > 0 || res.levelUp || res.goalReached || ch !== null;
+    env.root.innerHTML = `<section class="end">${party ? confetti() : ''}${mascot('happy', 140)}<h1>Séance terminée !</h1>
       <div class="stats"><div><b>+${xp}</b><span>XP ✨</span></div><div><b>${acc}%</b><span>précision 🎯</span></div><div><b>${MAX_HEARTS > 0 ? hearts() : 0}</b><span>cœurs ❤️</span></div></div>
+      ${extras ? `<ul class="rewards">${extras}</ul>` : ''}
       <button class="btn" data-act="home">Continuer</button></section>`;
     env.root.querySelector('[data-act=home]')!.addEventListener('click', env.onExit);
   };
 
   next();
+}
+
+function confetti(): string {
+  const colors = ['#ffd23f', '#ff5d73', '#3ab0ff', '#3ddc84', '#9b5de5'];
+  return `<div class="confetti" aria-hidden="true">${Array.from({ length: 24 }, (_, i) =>
+    `<i style="left:${(i * 37) % 100}%;background:${colors[i % 5]};animation-delay:${(i % 8) * 0.12}s"></i>`).join('')}</div>`;
 }

@@ -16,6 +16,9 @@ concurrency:
 
 jobs:
   deploy:
+    # Pages doit être activé à la main (Settings > Pages > Source : GitHub Actions),
+    # puis la variable de dépôt PAGES_ENABLED=true créée ; sinon le job est ignoré.
+    if: ${{ vars.PAGES_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -27,7 +30,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v5
-        with: { enablement: true }
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: deployment

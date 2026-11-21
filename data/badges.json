@@ -1,0 +1,23 @@
+[
+  { "id": "premiere-note", "emoji": "🎵", "title": "Première note", "desc": "Termine ta première leçon", "stat": "lessons", "min": 1 },
+  { "id": "sans-faute", "emoji": "💎", "title": "Sans fausse note", "desc": "Termine une leçon sans aucune erreur", "stat": "perfect", "min": 1 },
+  { "id": "perfectionniste", "emoji": "🏆", "title": "Perfectionniste", "desc": "5 leçons sans erreur", "stat": "perfect", "min": 5 },
+  { "id": "serie-3", "emoji": "🔥", "title": "Ça chauffe", "desc": "Série de 3 jours", "stat": "bestStreak", "min": 3 },
+  { "id": "serie-7", "emoji": "😎", "title": "Semaine en musique", "desc": "Série de 7 jours", "stat": "bestStreak", "min": 7 },
+  { "id": "serie-30", "emoji": "🌋", "title": "Volcan musical", "desc": "Série de 30 jours", "stat": "bestStreak", "min": 30 },
+  { "id": "xp-100", "emoji": "✨", "title": "Cent étincelles", "desc": "Gagne 100 XP", "stat": "xp", "min": 100 },
+  { "id": "xp-500", "emoji": "🌟", "title": "Étoile montante", "desc": "Gagne 500 XP", "stat": "xp", "min": 500 },
+  { "id": "xp-1000", "emoji": "💫", "title": "Mille étoiles", "desc": "Gagne 1000 XP", "stat": "xp", "min": 1000 },
+  { "id": "objectif-1", "emoji": "🎯", "title": "Dans le mille", "desc": "Atteins ton objectif du jour", "stat": "goalDays", "min": 1 },
+  { "id": "objectif-10", "emoji": "🏹", "title": "Archer assidu", "desc": "Atteins l'objectif 10 jours", "stat": "goalDays", "min": 10 },
+  { "id": "metronome", "emoji": "🥁", "title": "Métronome humain", "desc": "Réussis 10 exercices de rythme", "stat": "rhythm", "min": 10 },
+  { "id": "bonnes-50", "emoji": "🧠", "title": "Oreille d'or", "desc": "50 bonnes réponses", "stat": "correct", "min": 50 },
+  { "id": "solfege-1", "emoji": "🎼", "title": "Lecteur de portée", "desc": "Termine l'unité Solfège 1", "stat": "unit:Solfège 1", "min": 1 },
+  { "id": "rythme-1", "emoji": "🪘", "title": "Dans le groove", "desc": "Termine l'unité Rythme 1", "stat": "unit:Rythme 1", "min": 1 },
+  { "id": "ami-1", "emoji": "🤝", "title": "Duo", "desc": "Ajoute un ami", "stat": "friends", "min": 1 },
+  { "id": "ami-3", "emoji": "🎻", "title": "Quatuor", "desc": "Ajoute 3 amis", "stat": "friends", "min": 3 },
+  { "id": "defi-1", "emoji": "⚔️", "title": "Défi relevé", "desc": "Réussis un défi du jour", "stat": "challenges", "min": 1 },
+  { "id": "defi-7", "emoji": "🛡️", "title": "Chevalier des défis", "desc": "Réussis 7 défis du jour", "stat": "challenges", "min": 7 },
+  { "id": "eclair", "emoji": "⚡", "title": "Éclair", "desc": "Lis 8 notes dans un duel de vitesse", "stat": "duelBest", "min": 8 },
+  { "id": "niveau-5", "emoji": "👑", "title": "Clé de sol", "desc": "Atteins le niveau 5", "stat": "level", "min": 5 }
+]

@@ -56,6 +56,8 @@ export interface Save {
   name: string;
   friends: Friend[];
   daily: Daily;
+  /** heure du rappel quotidien (-1 : désactivé) */
+  reminder: number;
   /** nombre de défis du jour réussis */
   challenges: number;
 }
@@ -65,7 +67,7 @@ const rid = () => Math.random().toString(36).slice(2, 10);
 const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
-  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0,
+  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1,
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -190,6 +192,8 @@ export function levelOf(xp: number): { level: number; name: string; from: number
   while (25 * (level + 1) * level <= xp) level++;
   return { level, name: LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)], from: 25 * level * (level - 1), to: 25 * (level + 1) * level };
 }
+
+export function setReminderHour(h: number): void { load().reminder = h; save(); }
 
 export function setName(name: string): void { load().name = name.trim().slice(0, 20); save(); }
 

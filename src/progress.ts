@@ -1,6 +1,8 @@
 // Écran « Progrès » : niveau, objectif du jour, 7 derniers jours, statistiques.
 import { LESSONS } from './lessons';
-import { currentStreak, DAILY_GOAL, levelOf, load, today } from './store';
+import { currentStreak, DAILY_GOAL, levelOf, load, setReminderHour, today } from './store';
+import { isNative, setReminder } from './native';
+import { toast } from './nav';
 import { bindTabs, tabbar, type Go } from './nav';
 import { BADGES } from './achievements';
 
@@ -43,6 +45,16 @@ export function renderProgress(root: HTMLElement, go: Go): void {
       <div class="card stat"><b>💎 ${s.stats.perfect}</b><span>leçons sans faute</span></div>
       <div class="card stat"><b>🏅 ${Object.keys(s.badges).length}/${BADGES.length}</b><span>badges</span></div>
     </div>
+    ${isNative() ? `<div class="card">
+      <label class="lbl" for="rem">⏰ Rappel quotidien</label>
+      <select id="rem">${[-1, 8, 12, 17, 18, 19, 20, 21].map(h => `<option value="${h}"${h === s.reminder ? ' selected' : ''}>${h < 0 ? 'Désactivé' : `Chaque jour à ${h} h`}</option>`).join('')}</select>
+    </div>` : ''}
   </section>${tabbar('progress')}`;
   bindTabs(root, go);
+  root.querySelector<HTMLSelectElement>('#rem')?.addEventListener('change', async e => {
+    const sel = e.target as HTMLSelectElement;
+    const h = Number(sel.value);
+    if (await setReminder(h)) { setReminderHour(h); toast(h < 0 ? 'Rappel désactivé' : `Rappel programmé à ${h} h ⏰`); }
+    else { sel.value = String(s.reminder); toast('Notifications refusées 🙁'); }
+  });
 }

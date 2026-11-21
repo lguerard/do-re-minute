@@ -173,3 +173,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rewards li:nth-child(2) { animation-delay: .1s; } .rewards li:nth-child(3) { animation-delay: .2s; }
 .rewards li:nth-child(4) { animation-delay: .3s; } .rewards li:nth-child(n+5) { animation-delay: .4s; }
 @keyframes fadein { from { opacity: 0; transform: scale(.9); } }
+select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002; border-radius: 12px; background: #fff; color: var(--ink); }

@@ -4,6 +4,7 @@ import { click, frName, playNotes, sfx, unlockAudio } from './audio';
 import { mascot } from './mascot';
 import { completeLesson, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
+import { buzz } from './native';
 import { CHALLENGE_XP, checkChallenge } from './challenge';
 
 const XP_PER_OK = 10;
@@ -60,7 +61,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
     const h = env.root.querySelector('.hearts'); if (h) h.textContent = `❤️ ${hearts()}`;
     const i = env.root.querySelector<HTMLElement>('.bar i'); if (i) i.style.width = `${Math.round((done / total) * 100)}%`;
-    try { if (!ok) navigator.vibrate?.(60); } catch { /* ignoré */ }
+    buzz(ok ? 'ok' : 'ko');
   };
 
   const renderExercise = (ex: Exercise) => {
@@ -140,6 +141,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       if (!running) return;
       taps.push(performance.now() - t0);
       click(taps.length === 1);
+      buzz('tap');
       tapBtn.classList.add('hot'); setTimeout(() => tapBtn.classList.remove('hot'), 90);
     });
     const evaluate = () => {
@@ -167,6 +169,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     if (ch?.goalReached) res.goalReached = true;
     const badges = checkBadges();
     sfx('win');
+    buzz('win');
     const acc = Math.round((total / (total + mistakes)) * 100);
     const extras = [
       perfect ? `<li>💎 Sans faute : +10 XP bonus</li>` : '',

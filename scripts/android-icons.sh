@@ -22,3 +22,12 @@ for d in "${!LEGACY[@]}"; do
   rsvg-convert -w "${FG[$d]}" -h "${FG[$d]}" "$TMP/fg.svg" -o "$RES/mipmap-$d/ic_launcher_foreground.png"
 done
 echo "Icônes générées dans $RES/mipmap-*"
+
+# Écrans de démarrage : fond jaune, croche au centre (40 % du plus petit côté)
+for f in "$RES"/drawable*/splash.png; do
+  read -r w h < <(identify -format '%w %h\n' "$f")
+  m=$(( (w < h ? w : h) * 2 / 5 ))
+  rsvg-convert -w "$m" -h "$m" "$TMP/fg.svg" -o "$TMP/splash-fg.png"
+  convert -size "${w}x${h}" xc:'#FFD23F' "$TMP/splash-fg.png" -gravity center -composite "$f"
+done
+echo "Écrans de démarrage générés"

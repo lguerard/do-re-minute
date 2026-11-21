@@ -29,6 +29,7 @@ const fail = msg => { console.error('ÉCHEC :', msg); process.exitCode = 1; };
 
 await page.goto(url);
 await page.waitForSelector('.home .node');
+if (!(await page.$('[data-duel][disabled]'))) fail('duel accessible avant le solfège');
 if (!(await page.textContent('.title')).includes('Do Ré Minute')) fail('titre absent');
 fs.mkdirSync('test-results', { recursive: true });
 await page.screenshot({ path: 'test-results/home.png' });
@@ -76,6 +77,25 @@ console.log('XP :', xp.trim());
 if (!(await page.textContent('.goal')).includes('atteint')) fail('objectif du jour non atteint');
 if (!(await page.$('.challenge.ok'))) fail('défi du jour non réussi');
 
+// Duel de vitesse : verrouillé au départ, débloqué après le solfège
+const duels = JSON.parse(fs.readFileSync('data/duels.json', 'utf8'));
+const duel = duels[0];
+await page.click(`[data-duel="${duel.id}"]`);
+await page.waitForSelector('[data-staff][data-note]');
+for (let i = 0; i < duel.count; i++) {
+  const n = await page.getAttribute('[data-staff]', 'data-note');
+  if (i === 0) await page.screenshot({ path: 'test-results/duel.png' });
+  await page.click(`[data-l="${n[0]}"]`);
+  if (i < duel.count - 1) await page.waitForFunction(prev => document.querySelector('[data-staff]')?.dataset.note !== prev || document.querySelector('.end'), n);
+}
+await page.waitForSelector('.end h1');
+if (!(await page.textContent('.end')).includes('Nouveau record')) fail('record de duel non enregistré');
+await page.screenshot({ path: 'test-results/duel-end.png' });
+await page.click('[data-act=home]');
+await page.waitForSelector('.home .node');
+if (!(await page.textContent(`[data-duel="${duel.id}"]`)).includes(`record ${duel.count}`)) fail('record absent de l\'accueil');
+console.log('✔ duel de vitesse');
+
 // Progrès
 await page.click('[data-tab=progress]');
 await page.waitForSelector('.level .lvnum');
@@ -86,7 +106,7 @@ await page.screenshot({ path: 'test-results/progress.png' });
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'objectif-1', 'xp-100']) {
+for (const id of ['eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'objectif-1', 'xp-100']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');

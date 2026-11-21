@@ -12,6 +12,8 @@ export interface Friend {
   streak: number;
   badges: number;
   lessons: number;
+  /** meilleur score en duel de vitesse */
+  duel?: number;
   /** date (AAAA-MM-JJ) du code reçu */
   at: string;
 }

@@ -1,7 +1,8 @@
 # Changelog
 
 ## Non publié
-- 👷 Workflow APK : champ `tag` pour créer tag et Release à la main, seulement sur `main`
+- 👷 Workflow APK : champ `tag` pour créer tag et Release à la main, seulement sur `main` (champ `commit` pour recréer un ancien tag)
+- 🔧 Notes de release générées par git-cliff (`cliff.toml`)
 
 ## v0.4.0
 - ✨ Rythme 2 : silences (soupir, demi-soupir, demi-pause), notes pointées, valse à 3 temps

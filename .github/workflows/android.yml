@@ -63,6 +63,8 @@ jobs:
           args: ${{ inputs.tag != '' && format('--unreleased --tag {0} --strip header', inputs.tag) || '--current --strip header' }}
         env:
           OUTPUT: NOTES.md
+          # [remote.github] de cliff.toml : retrouve les pseudos des contributeurs (dépôt privé)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v4
         if: env.BUILD_APK == 'true'
         with: { node-version: 22, cache: npm }

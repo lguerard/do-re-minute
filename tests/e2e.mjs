@@ -34,7 +34,7 @@ if (!(await page.textContent('.title')).includes('Do Ré Minute')) fail('titre a
 fs.mkdirSync('test-results', { recursive: true });
 await page.screenshot({ path: 'test-results/home.png' });
 
-for (const lesson of lessons) {
+async function playLesson(lesson, first = false) {
   await page.click(`[data-lesson="${lesson.id}"]`);
   const queue = [...lesson.exercises];
   let guard = 0;
@@ -69,12 +69,16 @@ for (const lesson of lessons) {
   }
   await page.waitForSelector('.end h1');
   if (!(await page.textContent('.end h1')).includes('terminée')) fail('fin de séance inattendue : ' + lesson.id);
-  if (lesson === lessons[0]) {
+  if (first) {
     if (!(await page.$('.rewards .newbadge'))) fail('aucun badge annoncé après la 1re leçon');
     await page.screenshot({ path: 'test-results/end.png' });
   }
   await page.click('[data-act=home]');
   await page.waitForSelector('.home .node');
+}
+
+for (const lesson of lessons) {
+  await playLesson(lesson, lesson === lessons[0]);
   console.log('✔ leçon', lesson.id);
 }
 await page.screenshot({ path: 'test-results/home-done.png' });
@@ -132,6 +136,40 @@ const rev = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminut
 if (rev['decouverte#0']?.box !== 1 || rev['sol-lignes#1']?.box !== 3) fail('boîtes de Leitner incorrectes : ' + JSON.stringify(rev));
 if (Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('doreminute.save.v1'))).done).includes('revision')) fail('la révision compte comme une leçon');
 console.log('✔ révision du jour');
+
+// Boutique : acheter et porter une casquette, acheter un gel de série
+await page.click('[data-tab=shop]');
+await page.waitForSelector('.shop');
+const coins = Number((await page.textContent('[data-coins]')).replace(/\D/g, ''));
+if (coins < 30) fail('pas assez de croches gagnées : ' + coins);
+await page.click('[data-buy="casquette"]');
+await page.waitForSelector('[data-item="casquette"].on');
+await page.click('[data-buy="gel"]');
+await page.waitForSelector('[data-item="gel"]');
+if (!(await page.textContent('[data-item="gel"]')).includes('1/2')) fail('gel non acheté');
+if (Number((await page.textContent('[data-coins]')).replace(/\D/g, '')) !== coins - 30) fail('prix mal débité');
+await page.screenshot({ path: 'test-results/shop.png' });
+await page.click('[data-tab=learn]');
+if (!(await page.innerHTML('.hero')).includes('🧢')) fail('casquette non portée');
+
+// Gel de série : un jour manqué, la série de 5 est protégée puis continue
+await page.evaluate(() => {
+  const k = 'doreminute.save.v1';
+  const s = JSON.parse(localStorage.getItem(k));
+  const d = new Date(); d.setDate(d.getDate() - 2);
+  const p = n => String(n).padStart(2, '0');
+  s.lastDay = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  s.streak = 5;
+  localStorage.setItem(k, JSON.stringify(s));
+});
+await page.reload();
+await page.waitForSelector('.home .node');
+if ((await page.textContent('.stats-bar .pill:first-child')).trim() !== '🔥 5') fail('série non protégée par le gel');
+if (!(await page.textContent('.bubble')).includes('gel')) fail('message du gel absent');
+await playLesson(lessons[0]);
+const after = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')));
+if (after.streak !== 6 || after.freezes !== 0) fail(`gel : série ${after.streak}, gels ${after.freezes}`);
+console.log('✔ boutique et gel de série');
 
 // Progrès
 await page.click('[data-tab=progress]');

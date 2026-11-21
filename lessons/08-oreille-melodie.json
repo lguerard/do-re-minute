@@ -1,0 +1,129 @@
+{
+  "id": "oreille-melodie",
+  "title": "Ça monte ou ça descend ?",
+  "emoji": "🎢",
+  "unit": "Oreille 1",
+  "exercises": [
+    {
+      "type": "ear",
+      "prompt": "Ça monte ou ça descend ?",
+      "play": [
+        "C4",
+        "E4",
+        "G4"
+      ],
+      "choices": [
+        "⬆️ Ça monte",
+        "⬇️ Ça descend",
+        "➡️ Ça reste"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Ça monte ou ça descend ?",
+      "play": [
+        "G4",
+        "E4",
+        "C4"
+      ],
+      "choices": [
+        "⬆️ Ça monte",
+        "⬇️ Ça descend",
+        "➡️ Ça reste"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Ça monte ou ça descend ?",
+      "play": [
+        "A4",
+        "A4",
+        "A4"
+      ],
+      "choices": [
+        "⬆️ Ça monte",
+        "⬇️ Ça descend",
+        "➡️ Ça reste"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "ear",
+      "prompt": "Ça monte ou ça descend ?",
+      "play": [
+        "D4",
+        "F4",
+        "A4"
+      ],
+      "choices": [
+        "⬆️ Ça monte",
+        "⬇️ Ça descend",
+        "➡️ Ça reste"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Ça monte ou ça descend ?",
+      "play": [
+        "C5",
+        "B4",
+        "A4"
+      ],
+      "choices": [
+        "⬆️ Ça monte",
+        "⬇️ Ça descend",
+        "➡️ Ça reste"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Ça monte ou ça descend ?",
+      "play": [
+        "E4",
+        "E4",
+        "E4"
+      ],
+      "choices": [
+        "⬆️ Ça monte",
+        "⬇️ Ça descend",
+        "➡️ Ça reste"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "ear",
+      "prompt": "Ça monte ou ça descend ?",
+      "play": [
+        "C4",
+        "D4",
+        "E4",
+        "F4"
+      ],
+      "choices": [
+        "⬆️ Ça monte",
+        "⬇️ Ça descend",
+        "➡️ Ça reste"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Ça monte ou ça descend ?",
+      "play": [
+        "G5",
+        "E5",
+        "C5"
+      ],
+      "choices": [
+        "⬆️ Ça monte",
+        "⬇️ Ça descend",
+        "➡️ Ça reste"
+      ],
+      "answer": 1
+    }
+  ]
+}

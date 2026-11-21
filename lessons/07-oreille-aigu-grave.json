@@ -1,0 +1,112 @@
+{
+  "id": "oreille-aigu-grave",
+  "title": "Aigu ou grave ?",
+  "emoji": "👂",
+  "unit": "Oreille 1",
+  "exercises": [
+    {
+      "type": "ear",
+      "prompt": "Laquelle est la plus aiguë ?",
+      "play": [
+        "C4",
+        "C5"
+      ],
+      "choices": [
+        "🔼 La 1re",
+        "🔼 La 2e"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Laquelle est la plus aiguë ?",
+      "play": [
+        "G4",
+        "C4"
+      ],
+      "choices": [
+        "🔼 La 1re",
+        "🔼 La 2e"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Laquelle est la plus grave ?",
+      "play": [
+        "E5",
+        "E4"
+      ],
+      "choices": [
+        "🔽 La 1re",
+        "🔽 La 2e"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Laquelle est la plus aiguë ?",
+      "play": [
+        "C4",
+        "G4"
+      ],
+      "choices": [
+        "🔼 La 1re",
+        "🔼 La 2e"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Laquelle est la plus grave ?",
+      "play": [
+        "A4",
+        "D4"
+      ],
+      "choices": [
+        "🔽 La 1re",
+        "🔽 La 2e"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Laquelle est la plus aiguë ?",
+      "play": [
+        "E4",
+        "D4"
+      ],
+      "choices": [
+        "🔼 La 1re",
+        "🔼 La 2e"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Laquelle est la plus grave ?",
+      "play": [
+        "F4",
+        "G4"
+      ],
+      "choices": [
+        "🔽 La 1re",
+        "🔽 La 2e"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Laquelle est la plus aiguë ?",
+      "play": [
+        "C5",
+        "B4"
+      ],
+      "choices": [
+        "🔼 La 1re",
+        "🔼 La 2e"
+      ],
+      "answer": 0
+    }
+  ]
+}

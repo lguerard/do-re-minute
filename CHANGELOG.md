@@ -9,6 +9,7 @@
 - ✨ Amis : le code ami contient le record de duel, bouton ⚔️ pour défier un ami
 - ✨ Boutique : ♪ croches gagnées en jouant, chapeaux et couleurs pour la mascotte, gel de série 🧊
 - 🐛 Les points de la clé de fa entourent maintenant la ligne du Fa
+- ✅ Tests unitaires de la progression (`npm run test:unit`, lancés aussi par la CI)
 
 ## v0.2.0
 - 🐛 APK : le workflow Android plantait (paquet « tools » obsolète dans setup-android, puis `versionCode (x).toInteger()` mal lu par Groovy) ; l'APK debug se construit désormais, aussi à la main (*Run workflow*)

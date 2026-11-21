@@ -60,7 +60,7 @@ export function renderHome(root: HTMLElement, go: Go): void {
     ${due.length ? `<button class="reviewbtn" data-act="review"><span>🧠</span><b>Révision du jour</b><small>${due.length} exercice${due.length > 1 ? 's' : ''} raté${due.length > 1 ? 's' : ''} à revoir</small></button>` : ''}
     <div class="duels">${DUELS.map(d => {
       const open = duelUnlocked(d);
-      return `<button class="duelbtn" data-duel="${d.id}" ${open ? '' : 'disabled'}><span>${open ? d.emoji : '🔒'}</span><b>${d.title}</b><small>${open ? `${d.count} notes en ${d.seconds} s · record ${s.records[d.id] ?? 0}` : 'Termine le solfège pour débloquer'}</small></button>`;
+      return `<button class="duelbtn" data-duel="${d.id}" ${open ? '' : 'disabled'}><span>${open ? d.emoji : '🔒'}</span><b>${d.title}</b><small>${open ? `${d.count} notes en ${d.seconds} s · record ${s.records[d.id] ?? 0}` : `Termine « ${LESSONS.find(l => l.id === d.unlockAfter)?.title ?? '…'} » pour débloquer`}</small></button>`;
     }).join('')}</div>
     <div class="path">${nodes}</div>
   </section>${tabbar('learn')}`;

@@ -20,7 +20,8 @@ const lessons = fs.readdirSync(lessonDir).sort().map(f => JSON.parse(fs.readFile
 
 const executablePath = process.env.CHROMIUM_PATH || undefined;
 const browser = await chromium.launch({ executablePath, args: ['--autoplay-policy=no-user-gesture-required'] });
-const page = await browser.newPage({ viewport: { width: 390, height: 780 } });
+// animations coupées (prefers-reduced-motion) : clics stables et chemin « mouvement réduit » vérifié
+const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
 const errors = [];
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push(String(e)));
@@ -95,21 +96,24 @@ if (!(await page.$('.challenge.ok'))) fail('défi du jour non réussi');
 // Duel de vitesse : verrouillé au départ, débloqué après le solfège
 const duels = JSON.parse(fs.readFileSync('data/duels.json', 'utf8'));
 const duel = duels[0];
-await page.click(`[data-duel="${duel.id}"]`);
-await page.waitForSelector('[data-staff][data-note]');
-for (let i = 0; i < duel.count; i++) {
-  const n = await page.getAttribute('[data-staff]', 'data-note');
-  if (i === 0) await page.screenshot({ path: 'test-results/duel.png' });
-  await page.click(`[data-l="${n[0]}"]`);
-  if (i < duel.count - 1) await page.waitForFunction(prev => document.querySelector('[data-staff]')?.dataset.note !== prev || document.querySelector('.end'), n);
+for (const d of duels) {
+  await page.click(`[data-duel="${d.id}"]`);
+  await page.waitForSelector('[data-staff][data-note]');
+  // la note change parfois de position sans changer de nom : on attend le compteur
+  for (let i = 0; i < d.count; i++) {
+    const n = await page.getAttribute('[data-staff]', 'data-note');
+    if (i === 0 && d.positions) await page.screenshot({ path: 'test-results/duel-manche.png' });
+    if (i === 0 && d === duel) await page.screenshot({ path: 'test-results/duel.png' });
+    await page.click(`[data-l="${n[0]}"]`);
+    if (i < d.count - 1) await page.waitForFunction(k => document.querySelector('[data-score]')?.textContent.includes(`${k}/`), i + 1);
+  }
+  await page.waitForSelector('.end h1');
+  if (!(await page.textContent('.end')).includes('Nouveau record')) fail('record de duel non enregistré : ' + d.id);
+  if (d === duel) await page.screenshot({ path: 'test-results/duel-end.png' });
+  await page.click('[data-act=home]');
+  await page.waitForSelector('.home .node');
+  if (!(await page.textContent(`[data-duel="${d.id}"]`)).includes(`record ${d.count}`)) fail('record absent de l\'accueil : ' + d.id);
 }
-await page.waitForSelector('.end h1');
-if (!(await page.textContent('.end')).includes('Nouveau record')) fail('record de duel non enregistré');
-await page.screenshot({ path: 'test-results/duel-end.png' });
-await page.click('[data-act=home]');
-await page.waitForSelector('.home .node');
-if (!(await page.textContent(`[data-duel="${duel.id}"]`)).includes(`record ${duel.count}`)) fail('record absent de l\'accueil');
-for (const d of duels) if (await page.$(`[data-duel="${d.id}"][disabled]`)) fail('duel encore verrouillé : ' + d.id);
 console.log('✔ duel de vitesse');
 
 // Révision : on simule deux exercices ratés hier, à revoir aujourd'hui
@@ -223,7 +227,7 @@ await page.waitForSelector('.rival');
 for (let i = 0; i < duel.count; i++) {
   const n = await page.getAttribute('[data-staff]', 'data-note');
   await page.click(`[data-l="${n[0]}"]`);
-  if (i < duel.count - 1) await page.waitForFunction(prev => document.querySelector('[data-staff]')?.dataset.note !== prev, n);
+  if (i < duel.count - 1) await page.waitForFunction(k => document.querySelector('[data-score]')?.textContent.includes(`${k}/`), i + 1);
 }
 await page.waitForSelector('.end h1');
 if (!(await page.textContent('.end')).includes('Tu as battu Mélodie')) fail('victoire contre l\'ami non annoncée');

@@ -71,7 +71,7 @@ Chaque joueur a un **code ami** (`DRM1-…`, sa progression résumée en base64)
 
 ## Releases
 
-Un tag `v*` déclenche le build de l'APK (signé si les secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` existent, sinon APK debug) attaché à la Release GitHub. L'APK peut aussi être construit à la main : Actions → « APK Android » → *Run workflow* (artefact `apk`). Lancé **sur `main`** avec le champ **tag** rempli (ex. `v0.5.0`), le workflow crée ce tag et la Release avec l'APK ; il refuse les autres branches, les tags mal formés et les tags existants.
+Un tag `v*` déclenche le build de l'APK (signé si les secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` existent, sinon APK debug) attaché à la Release GitHub. L'APK peut aussi être construit à la main : Actions → « APK Android » → *Run workflow* (artefact `apk`). Lancé **sur `main`** avec le champ **tag** rempli (ex. `v0.5.0`), le workflow crée ce tag et la Release avec l'APK ; il refuse les autres branches, les tags mal formés et les tags existants. Le champ **commit** (un commit de `main`) recrée un ancien tag ; si ce commit a d'autres fichiers de workflow que `main`, il faut le secret `RELEASE_TOKEN` (jeton personnel *fine-grained* sur ce dépôt : Contents et Workflows en écriture). Les notes de release viennent de git-cliff (`cliff.toml`).
 
 La version web est publiée sur GitHub Pages à chaque push sur `main`, **une fois Pages activé** : Settings → Pages → Source « GitHub Actions », puis créer la variable de dépôt `PAGES_ENABLED` = `true` (Settings → Secrets and variables → Actions → Variables). Sans cela le job est ignoré (le jeton du workflow ne peut pas activer Pages lui-même).
 

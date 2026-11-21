@@ -2,14 +2,19 @@ import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
 import { click, frName, playNotes, sfx, unlockAudio } from './audio';
 import { mascot } from './mascot';
-import { completeLesson, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
+import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
 import { buzz } from './native';
 import { CHALLENGE_XP, checkChallenge } from './challenge';
 
 const XP_PER_OK = 10;
 
-export interface SessionEnv { root: HTMLElement; onExit: () => void }
+export interface SessionEnv {
+  root: HTMLElement;
+  onExit: () => void;
+  /** séance de révision : les exercices viennent de plusieurs leçons */
+  review?: { lesson: string; idx: number }[];
+}
 
 /** Lance une séance : file d'exercices, les erreurs sont rejouées en fin de séance. */
 export function startSession(lesson: Lesson, env: SessionEnv): void {
@@ -52,8 +57,14 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   };
 
   let combo = 0;
+  const failed = new Set<string>();
   const answered = (ex: Exercise, ok: boolean, goodMsg: string, badMsg: string) => {
     recordAnswer(ok, ex.type === 'rhythm');
+    const src = env.review ? env.review[lesson.exercises.indexOf(ex)] : { lesson: lesson.id, idx: lesson.exercises.indexOf(ex) };
+    // une erreur dans la séance annule la promotion de l'exercice quand il est rejoué
+    const key = src ? `${src.lesson}#${src.idx}` : '';
+    if (!ok) failed.add(key);
+    if (src && (!ok || !failed.has(key))) reviewAnswer(src.lesson, src.idx, ok, Boolean(env.review));
     combo = ok ? combo + 1 : 0;
     recordCombo(combo);
     if (ok && combo >= 3) goodMsg += ` <span class="combo">🔥 Combo x${combo}</span>`;
@@ -164,7 +175,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     }
     const perfect = mistakes === 0;
     const xp = okCount * XP_PER_OK + (perfect ? 10 : 0);
-    const res = completeLesson(lesson.id, xp, perfect);
+    const res = env.review ? completeReview(xp) : completeLesson(lesson.id, xp, perfect);
     const ch = checkChallenge();
     if (ch?.goalReached) res.goalReached = true;
     const badges = checkBadges();

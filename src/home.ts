@@ -1,10 +1,11 @@
 import { LESSONS } from './lessons';
 import { mascot } from './mascot';
-import { currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
+import { dueReviews, currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
 import { bindTabs, tabbar, type Go } from './nav';
 import { CHALLENGE_XP, challengeProgress } from './challenge';
 import { DUELS, duelUnlocked, startDuel } from './duel';
 import { startSession } from './session';
+import type { Lesson } from './types';
 import { unlockAudio } from './audio';
 
 const HELLO = [
@@ -21,6 +22,8 @@ export function renderHome(root: HTMLElement, go: Go): void {
   const goalPct = Math.min(100, Math.round((dayXp / DAILY_GOAL) * 100));
   const lvl = levelOf(s.xp);
   const ch = challengeProgress();
+  // révision : exercices ratés les jours précédents, encore présents dans les leçons
+  const due = dueReviews().filter(r => LESSONS.find(l => l.id === r.lesson)?.exercises[r.idx]);
   const doneIds = new Set(Object.keys(s.done));
   let firstOpen = LESSONS.findIndex(l => !doneIds.has(l.id));
   if (firstOpen < 0) firstOpen = LESSONS.length;
@@ -53,6 +56,7 @@ export function renderHome(root: HTMLElement, go: Go): void {
       <div class="gbar"><i style="width:${(ch.value / ch.c.goal) * 100}%"></i></div></div>
       <em>${ch.value}/${ch.c.goal}</em>
     </div>
+    ${due.length ? `<button class="reviewbtn" data-act="review"><span>🧠</span><b>Révision du jour</b><small>${due.length} exercice${due.length > 1 ? 's' : ''} raté${due.length > 1 ? 's' : ''} à revoir</small></button>` : ''}
     <div class="duels">${DUELS.map(d => {
       const open = duelUnlocked(d);
       return `<button class="duelbtn" data-duel="${d.id}" ${open ? '' : 'disabled'}><span>${open ? d.emoji : '🔒'}</span><b>${d.title}</b><small>${open ? `${d.count} notes en ${d.seconds} s · record ${s.records[d.id] ?? 0}` : 'Termine le solfège pour débloquer'}</small></button>`;
@@ -60,6 +64,12 @@ export function renderHome(root: HTMLElement, go: Go): void {
     <div class="path">${nodes}</div>
   </section>${tabbar('learn')}`;
   bindTabs(root, go);
+  root.querySelector('[data-act=review]')?.addEventListener('click', () => {
+    unlockAudio();
+    if (hearts() <= 0) { alert('Plus de cœurs ! Un cœur revient toutes les 10 minutes. 💔'); return; }
+    const review: Lesson = { id: 'revision', title: 'Révision du jour', emoji: '🧠', unit: 'Révision', exercises: due.map(r => LESSONS.find(l => l.id === r.lesson)!.exercises[r.idx]) };
+    startSession(review, { root, onExit: () => go('learn'), review: due.map(r => ({ lesson: r.lesson, idx: r.idx })) });
+  });
   root.querySelectorAll<HTMLButtonElement>('[data-duel]:not([disabled])').forEach(b => b.addEventListener('click', () => {
     unlockAudio();
     startDuel(DUELS.find(d => d.id === b.dataset.duel)!, root, () => go('learn'));

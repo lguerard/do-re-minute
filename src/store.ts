@@ -37,6 +37,9 @@ export interface Daily {
 
 export const freshDaily = (day: string): Daily => ({ day, lessons: 0, perfect: 0, maxCombo: 0, rhythm: 0, correct: 0, xp: 0, won: false });
 
+/** Exercice à réviser (boîtes de Leitner). */
+export interface ReviewItem { lesson: string; idx: number; box: number; due: string }
+
 export interface Save {
   xp: number;
   streak: number;
@@ -60,6 +63,10 @@ export interface Save {
   reminder: number;
   /** record (notes justes) par duel */
   records: Record<string, number>;
+  /** exercices ratés à revoir, clé « leçon#index » */
+  review: Record<string, ReviewItem>;
+  /** séances de révision terminées */
+  reviews: number;
   /** nombre de défis du jour réussis */
   challenges: number;
 }
@@ -69,7 +76,7 @@ const rid = () => Math.random().toString(36).slice(2, 10);
 const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
-  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, records: {},
+  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, records: {}, review: {}, reviews: 0,
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -193,6 +200,43 @@ export function levelOf(xp: number): { level: number; name: string; from: number
   let level = 1;
   while (25 * (level + 1) * level <= xp) level++;
   return { level, name: LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)], from: 25 * level * (level - 1), to: 25 * (level + 1) * level };
+}
+
+/** Intervalles en jours selon la boîte ; au-delà de la dernière, l'exercice est su. */
+const REVIEW_DAYS = [1, 3, 7, 14];
+
+function addDays(day: Date, n: number): string { const d = new Date(day); d.setDate(d.getDate() + n); return today(d); }
+
+/** Met à jour la file de révision après une réponse. inReview : réponse donnée pendant une révision. */
+export function reviewAnswer(lesson: string, idx: number, ok: boolean, inReview: boolean, now = new Date()): void {
+  if (idx < 0) return;
+  const s = load();
+  const key = `${lesson}#${idx}`;
+  const it = s.review[key];
+  if (!ok) s.review[key] = { lesson, idx, box: 0, due: addDays(now, 1) };
+  else if (it && inReview) {
+    it.box++;
+    if (it.box >= REVIEW_DAYS.length) delete s.review[key];
+    else it.due = addDays(now, REVIEW_DAYS[it.box]);
+  }
+  save();
+}
+
+/** Exercices à réviser aujourd'hui (les plus anciens d'abord). */
+export function dueReviews(now = new Date(), max = 10): ReviewItem[] {
+  const t = today(now);
+  return Object.values(load().review).filter(r => r.due <= t).sort((a, b) => a.due.localeCompare(b.due)).slice(0, max);
+}
+
+export function completeReview(xp: number, now = new Date()): LessonResult {
+  const s = load();
+  const before = levelOf(s.xp).level;
+  const goalReached = addXp(xp, now);
+  s.reviews++;
+  daily(now).xp += xp;
+  touchStreak(now);
+  save();
+  return { goalReached, levelUp: levelOf(s.xp).level > before };
 }
 
 /** Enregistre un score de duel ; renvoie true si c'est un nouveau record. */

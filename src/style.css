@@ -187,3 +187,11 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 .timer i { transition: none; background: var(--blue); }
 .timer i.hurry { background: var(--red); }
 .end .row { justify-content: center; }
+
+/* Révision du jour */
+.reviewbtn { width: 100%; margin-top: 10px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; text-align: left; align-items: center; background: linear-gradient(135deg, #ff9f1c, #ff5d73); color: #fff; border: 0; border-radius: 18px; padding: 10px 14px; box-shadow: 0 5px 0 #c0233b; }
+.reviewbtn span { animation: bounce-soft 2s ease-in-out infinite; }
+.reviewbtn span { grid-row: span 2; font-size: 30px; }
+.reviewbtn small { opacity: .95; font-weight: 700; }
+.reviewbtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c0233b; }
+@keyframes bounce-soft { 50% { transform: translateY(-3px); } }

@@ -19,5 +19,7 @@
   { "id": "defi-1", "emoji": "⚔️", "title": "Défi relevé", "desc": "Réussis un défi du jour", "stat": "challenges", "min": 1 },
   { "id": "defi-7", "emoji": "🛡️", "title": "Chevalier des défis", "desc": "Réussis 7 défis du jour", "stat": "challenges", "min": 7 },
   { "id": "eclair", "emoji": "⚡", "title": "Éclair", "desc": "Lis 8 notes dans un duel de vitesse", "stat": "duelBest", "min": 8 },
+  { "id": "revision-1", "emoji": "🧠", "title": "Mémoire de poisson ? Non !", "desc": "Termine une révision", "stat": "reviews", "min": 1 },
+  { "id": "revision-10", "emoji": "🐘", "title": "Mémoire d'éléphant", "desc": "Termine 10 révisions", "stat": "reviews", "min": 10 },
   { "id": "niveau-5", "emoji": "👑", "title": "Clé de sol", "desc": "Atteins le niveau 5", "stat": "level", "min": 5 }
 ]

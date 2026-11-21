@@ -1,0 +1,99 @@
+{
+  "id": "rythme-valse",
+  "title": "Valse et notes pointées",
+  "emoji": "💃",
+  "unit": "Rythme 2",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Une valse se compte en…",
+      "choices": [
+        "3 temps : UN-deux-trois",
+        "4 temps",
+        "2 temps"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Valse : 3 noires par mesure",
+      "bpm": 90,
+      "pattern": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "beats": 3
+    },
+    {
+      "type": "qcm",
+      "prompt": "Le point après une note l'allonge de…",
+      "choices": [
+        "la moitié de sa durée",
+        "un temps entier",
+        "rien du tout"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Une blanche pointée dure…",
+      "choices": [
+        "3 temps",
+        "2 temps",
+        "4 temps"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Blanche pointée : une mesure de valse entière",
+      "bpm": 90,
+      "pattern": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "beats": 3
+    },
+    {
+      "type": "qcm",
+      "prompt": "Une noire pointée dure…",
+      "choices": [
+        "1 temps ½",
+        "2 temps",
+        "½ temps"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Noire pointée + croche",
+      "bpm": 70,
+      "pattern": [
+        1.5,
+        0.5,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Valse avec un silence",
+      "bpm": 90,
+      "pattern": [
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "beats": 3
+    }
+  ]
+}

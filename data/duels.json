@@ -45,5 +45,83 @@
     "count": 10,
     "seconds": 30,
     "unlockAfter": "fa-interlignes"
+  },
+  {
+    "id": "manche-duel",
+    "title": "Duel sur le manche",
+    "emoji": "🎸",
+    "positions": [
+      {
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "string": 6,
+        "fret": 1
+      },
+      {
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "string": 5,
+        "fret": 2
+      },
+      {
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "string": 4,
+        "fret": 0
+      },
+      {
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "string": 3,
+        "fret": 0
+      },
+      {
+        "string": 3,
+        "fret": 2
+      },
+      {
+        "string": 2,
+        "fret": 0
+      },
+      {
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "string": 1,
+        "fret": 0
+      },
+      {
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "string": 1,
+        "fret": 3
+      }
+    ],
+    "count": 10,
+    "seconds": 40,
+    "unlockAfter": "guitare-cases"
   }
 ]

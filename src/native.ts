@@ -2,6 +2,8 @@
 import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { App } from '@capacitor/app';
+import { handleBack } from './nav';
 
 export const isNative = (): boolean => { try { return Capacitor.isNativePlatform(); } catch { return false; } };
 
@@ -38,4 +40,12 @@ export async function setReminder(hour: number): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** Bouton retour Android : quitte la séance ou l'onglet, puis l'appli. */
+export function initBackButton(): void {
+  if (!isNative()) return;
+  try {
+    void App.addListener('backButton', () => { if (!handleBack()) void App.exitApp(); });
+  } catch { /* ignoré */ }
 }

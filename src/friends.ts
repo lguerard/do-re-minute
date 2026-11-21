@@ -65,7 +65,7 @@ export function renderFriends(root: HTMLElement, go: Go): void {
   });
   root.querySelectorAll<HTMLButtonElement>('[data-defy]').forEach(b => b.addEventListener('click', () => {
     const f = s.friends.find(x => x.id === b.dataset.defy)!;
-    startDuel(duel, root, () => renderFriends(root, go), { name: f.name, score: f.duel ?? 0 });
+    startDuel(duel, root, () => go('friends'), { name: f.name, score: f.duel ?? 0 });
   }));
   root.querySelectorAll<HTMLButtonElement>('[data-rm]').forEach(b => b.addEventListener('click', () => {
     if (!confirm('Retirer cet ami ?')) return;

@@ -46,8 +46,10 @@ export interface RhythmExercise {
   type: 'rhythm';
   prompt: string;
   bpm: number;
-  /** durées en temps (1 = noire, 2 = blanche, 0.5 = croche) */
+  /** durées en temps (1 = noire, 2 = blanche, 0.5 = croche, 1.5 = noire pointée) ; négatif = silence */
   pattern: number[];
+  /** temps par mesure (décompte) : 4 par défaut, 3 pour une valse */
+  beats?: number;
 }
 
 /** « Touche la case X » sur un manche de guitare. */
@@ -93,8 +95,11 @@ export interface Duel {
   id: string;
   title: string;
   emoji: string;
-  clef: Clef;
-  notes: string[];
+  /** duel sur portée : clé et notes possibles */
+  clef?: Clef;
+  notes?: string[];
+  /** duel sur le manche : positions possibles (notes naturelles) */
+  positions?: FretPos[];
   count: number;
   seconds: number;
   /** id de la leçon à terminer pour débloquer le duel */

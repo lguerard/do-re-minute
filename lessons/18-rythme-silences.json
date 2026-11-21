@@ -1,0 +1,81 @@
+{
+  "id": "rythme-silences",
+  "title": "Les silences",
+  "emoji": "🤫",
+  "unit": "Rythme 2",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Un soupir 𝄽, c'est un silence qui dure…",
+      "choices": [
+        "1 temps (comme une noire)",
+        "2 temps",
+        "½ temps"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "La demi-pause dure autant qu'une…",
+      "choices": [
+        "noire",
+        "blanche",
+        "croche"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Tape les noires, pas le soupir !",
+      "bpm": 80,
+      "pattern": [
+        1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Silence au début !",
+      "bpm": 80,
+      "pattern": [
+        -1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Le demi-soupir 𝄾 dure autant qu'une…",
+      "choices": [
+        "croche",
+        "noire",
+        "ronde"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Noire, soupir, noire, soupir",
+      "bpm": 80,
+      "pattern": [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Avec une demi-pause",
+      "bpm": 80,
+      "pattern": [
+        1,
+        1,
+        -2
+      ]
+    }
+  ]
+}

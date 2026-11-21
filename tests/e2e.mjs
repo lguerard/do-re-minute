@@ -20,7 +20,8 @@ const lessons = fs.readdirSync(lessonDir).sort().map(f => JSON.parse(fs.readFile
 
 const executablePath = process.env.CHROMIUM_PATH || undefined;
 const browser = await chromium.launch({ executablePath, args: ['--autoplay-policy=no-user-gesture-required'] });
-const page = await browser.newPage({ viewport: { width: 390, height: 780 } });
+// animations coupées (prefers-reduced-motion) : clics stables et chemin « mouvement réduit » vérifié
+const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
 const errors = [];
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push(String(e)));
@@ -51,16 +52,20 @@ async function playLesson(lesson, first = false) {
       if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
       const beat = 60000 / ex.bpm;
       await page.click('[data-act=go]');
-      await page.waitForTimeout(4 * beat);
+      // horloge absolue : chaque tap est calé sur sa date prévue, sans dérive cumulée
+      const start = Date.now() + (ex.beats ?? 4) * beat;
       let at = 0;
       for (const d of ex.pattern) {
-        await page.dispatchEvent('[data-act=tap]', 'pointerdown');
-        await page.waitForTimeout(d * beat);
-        at += d;
+        if (d > 0) {
+          await page.waitForTimeout(Math.max(0, start + at * beat - Date.now()));
+          await page.dispatchEvent('[data-act=tap]', 'pointerdown');
+        }
+        at += Math.abs(d);
       }
     }
     if (ex.strum && !fs.existsSync('test-results/chord.png')) await page.screenshot({ path: 'test-results/chord.png' });
     if (ex.staff?.clef === 'bass' && !fs.existsSync('test-results/bass.png')) await page.screenshot({ path: 'test-results/bass.png' });
+    if (ex.type === 'rhythm' && ex.pattern.some(d => d < 0) && !fs.existsSync('test-results/rests.png')) await page.screenshot({ path: 'test-results/rests.png' });
     if (ex.tab && !fs.existsSync('test-results/tab.png')) await page.screenshot({ path: 'test-results/tab.png' });
     if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
     await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
@@ -91,21 +96,24 @@ if (!(await page.$('.challenge.ok'))) fail('défi du jour non réussi');
 // Duel de vitesse : verrouillé au départ, débloqué après le solfège
 const duels = JSON.parse(fs.readFileSync('data/duels.json', 'utf8'));
 const duel = duels[0];
-await page.click(`[data-duel="${duel.id}"]`);
-await page.waitForSelector('[data-staff][data-note]');
-for (let i = 0; i < duel.count; i++) {
-  const n = await page.getAttribute('[data-staff]', 'data-note');
-  if (i === 0) await page.screenshot({ path: 'test-results/duel.png' });
-  await page.click(`[data-l="${n[0]}"]`);
-  if (i < duel.count - 1) await page.waitForFunction(prev => document.querySelector('[data-staff]')?.dataset.note !== prev || document.querySelector('.end'), n);
+for (const d of duels) {
+  await page.click(`[data-duel="${d.id}"]`);
+  await page.waitForSelector('[data-staff][data-note]');
+  // la note change parfois de position sans changer de nom : on attend le compteur
+  for (let i = 0; i < d.count; i++) {
+    const n = await page.getAttribute('[data-staff]', 'data-note');
+    if (i === 0 && d.positions) await page.screenshot({ path: 'test-results/duel-manche.png' });
+    if (i === 0 && d === duel) await page.screenshot({ path: 'test-results/duel.png' });
+    await page.click(`[data-l="${n[0]}"]`);
+    if (i < d.count - 1) await page.waitForFunction(k => document.querySelector('[data-score]')?.textContent.includes(`${k}/`), i + 1);
+  }
+  await page.waitForSelector('.end h1');
+  if (!(await page.textContent('.end')).includes('Nouveau record')) fail('record de duel non enregistré : ' + d.id);
+  if (d === duel) await page.screenshot({ path: 'test-results/duel-end.png' });
+  await page.click('[data-act=home]');
+  await page.waitForSelector('.home .node');
+  if (!(await page.textContent(`[data-duel="${d.id}"]`)).includes(`record ${d.count}`)) fail('record absent de l\'accueil : ' + d.id);
 }
-await page.waitForSelector('.end h1');
-if (!(await page.textContent('.end')).includes('Nouveau record')) fail('record de duel non enregistré');
-await page.screenshot({ path: 'test-results/duel-end.png' });
-await page.click('[data-act=home]');
-await page.waitForSelector('.home .node');
-if (!(await page.textContent(`[data-duel="${duel.id}"]`)).includes(`record ${duel.count}`)) fail('record absent de l\'accueil');
-for (const d of duels) if (await page.$(`[data-duel="${d.id}"][disabled]`)) fail('duel encore verrouillé : ' + d.id);
 console.log('✔ duel de vitesse');
 
 // Révision : on simule deux exercices ratés hier, à revoir aujourd'hui
@@ -183,7 +191,7 @@ await page.screenshot({ path: 'test-results/progress.png' });
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'objectif-1', 'xp-100']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');
@@ -219,7 +227,7 @@ await page.waitForSelector('.rival');
 for (let i = 0; i < duel.count; i++) {
   const n = await page.getAttribute('[data-staff]', 'data-note');
   await page.click(`[data-l="${n[0]}"]`);
-  if (i < duel.count - 1) await page.waitForFunction(prev => document.querySelector('[data-staff]')?.dataset.note !== prev, n);
+  if (i < duel.count - 1) await page.waitForFunction(k => document.querySelector('[data-score]')?.textContent.includes(`${k}/`), i + 1);
 }
 await page.waitForSelector('.end h1');
 if (!(await page.textContent('.end')).includes('Tu as battu Mélodie')) fail('victoire contre l\'ami non annoncée');

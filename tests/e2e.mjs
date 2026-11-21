@@ -62,6 +62,10 @@ for (const lesson of lessons) {
   }
   await page.waitForSelector('.end h1');
   if (!(await page.textContent('.end h1')).includes('terminée')) fail('fin de séance inattendue : ' + lesson.id);
+  if (lesson === lessons[0]) {
+    if (!(await page.$('.rewards .newbadge'))) fail('aucun badge annoncé après la 1re leçon');
+    await page.screenshot({ path: 'test-results/end.png' });
+  }
   await page.click('[data-act=home]');
   await page.waitForSelector('.home .node');
   console.log('✔ leçon', lesson.id);
@@ -70,6 +74,7 @@ await page.screenshot({ path: 'test-results/home-done.png' });
 const xp = await page.textContent('.stats-bar .pill:nth-child(2)');
 console.log('XP :', xp.trim());
 if (!(await page.textContent('.goal')).includes('atteint')) fail('objectif du jour non atteint');
+if (!(await page.$('.challenge.ok'))) fail('défi du jour non réussi');
 
 // Progrès
 await page.click('[data-tab=progress]');
@@ -81,7 +86,7 @@ await page.screenshot({ path: 'test-results/progress.png' });
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'objectif-1', 'xp-100']) {
+for (const id of ['defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'objectif-1', 'xp-100']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');

@@ -131,6 +131,9 @@ jobs:
         if: env.RELEASE == 'true'
         with:
           # lancement manuel sur main : le tag et la release sont créés sur le commit choisi
+          # RELEASE_TOKEN (PAT : Contents + Workflows en écriture) : le jeton par défaut ne peut pas
+          # tagger un commit dont les fichiers de workflow diffèrent de main
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
           tag_name: ${{ inputs.tag || github.ref_name }}
           target_commitish: ${{ env.TARGET_SHA }}
           body_path: NOTES.md

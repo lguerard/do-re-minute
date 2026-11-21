@@ -1,5 +1,4 @@
 import './style.css';
-import { renderHome } from './home';
+import { initRouter } from './router';
 
-const root = document.getElementById('app')!;
-renderHome(root);
+initRouter(document.getElementById('app')!);

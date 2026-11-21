@@ -50,3 +50,13 @@ export interface Lesson {
   unit: string;
   exercises: Exercise[];
 }
+
+export interface Badge {
+  id: string;
+  emoji: string;
+  title: string;
+  desc: string;
+  /** statistique suivie : lessons, perfect, bestStreak, xp, goalDays, rhythm, correct, friends, level, ou « unit:<début du nom d'unité> » */
+  stat: string;
+  min: number;
+}

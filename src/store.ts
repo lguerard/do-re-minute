@@ -3,16 +3,53 @@ export const MAX_HEARTS = 5;
 export const HEART_REGEN_MS = 10 * 60 * 1000;
 const KEY = 'doreminute.save.v1';
 
+export const DAILY_GOAL = 30;
+
+export interface Friend {
+  id: string;
+  name: string;
+  xp: number;
+  streak: number;
+  badges: number;
+  lessons: number;
+  /** date (AAAA-MM-JJ) du code reçu */
+  at: string;
+}
+
+export interface Stats {
+  answers: number;
+  correct: number;
+  perfect: number;
+  rhythm: number;
+}
+
 export interface Save {
   xp: number;
   streak: number;
+  bestStreak: number;
   lastDay: string;
   hearts: number;
   heartsAt: number;
   done: Record<string, number>;
+  /** XP gagnés par jour (AAAA-MM-JJ) */
+  history: Record<string, number>;
+  /** badge → date de déblocage */
+  badges: Record<string, string>;
+  stats: Stats;
+  /** jours où l'objectif quotidien a été atteint */
+  goalDays: number;
+  id: string;
+  name: string;
+  friends: Friend[];
 }
 
-const fresh = (): Save => ({ xp: 0, streak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {} });
+const rid = () => Math.random().toString(36).slice(2, 10);
+
+const fresh = (): Save => ({
+  xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
+  history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
+  id: rid(), name: '', friends: [],
+});
 
 let mem: Save | null = null;
 
@@ -26,7 +63,11 @@ export function load(): Save {
   let s = fresh();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) s = { ...s, ...JSON.parse(raw) };
+    if (raw) {
+      const old = JSON.parse(raw) as Partial<Save>;
+      s = { ...s, ...old, stats: { ...s.stats, ...old.stats } };
+      if (!old.bestStreak) s.bestStreak = s.streak;
+    }
   } catch { /* stockage indisponible : on reste en mémoire */ }
   mem = s;
   regen(s);
@@ -62,6 +103,7 @@ export function touchStreak(now = new Date()): void {
   if (s.lastDay === t) return;
   const y = new Date(now); y.setDate(y.getDate() - 1);
   s.streak = s.lastDay === today(y) ? s.streak + 1 : 1;
+  s.bestStreak = Math.max(s.bestStreak, s.streak);
   s.lastDay = t;
   save();
 }
@@ -72,10 +114,57 @@ export function currentStreak(now = new Date()): number {
   return s.lastDay === today(now) || s.lastDay === today(y) ? s.streak : 0;
 }
 
-export function completeLesson(id: string, xp: number): void {
-  const s = load();
-  s.xp += xp;
-  s.done[id] = (s.done[id] ?? 0) + 1;
-  touchStreak();
+export function todayXp(now = new Date()): number { return load().history[today(now)] ?? 0; }
+
+/** Enregistre une réponse (pour la précision globale). */
+export function recordAnswer(ok: boolean, rhythm = false): void {
+  const st = load().stats;
+  st.answers++;
+  if (ok) { st.correct++; if (rhythm) st.rhythm++; }
   save();
 }
+
+export interface LessonResult { goalReached: boolean; levelUp: boolean }
+
+export function completeLesson(id: string, xp: number, perfect = false, now = new Date()): LessonResult {
+  const s = load();
+  const before = levelOf(s.xp).level;
+  const beforeDay = s.history[today(now)] ?? 0;
+  s.xp += xp;
+  s.history[today(now)] = beforeDay + xp;
+  s.done[id] = (s.done[id] ?? 0) + 1;
+  if (perfect) s.stats.perfect++;
+  const goalReached = beforeDay < DAILY_GOAL && beforeDay + xp >= DAILY_GOAL;
+  if (goalReached) s.goalDays++;
+  touchStreak(now);
+  save();
+  return { goalReached, levelUp: levelOf(s.xp).level > before };
+}
+
+const LEVEL_NAMES = ['Croche curieuse', 'Noire motivée', 'Blanche assurée', 'Ronde rayonnante', 'Clé de sol', 'Chef·fe d\'orchestre', 'Virtuose'];
+
+/** Niveau n atteint à 25·n·(n−1) XP : 0, 50, 150, 300, 500… */
+export function levelOf(xp: number): { level: number; name: string; from: number; to: number } {
+  let level = 1;
+  while (25 * (level + 1) * level <= xp) level++;
+  return { level, name: LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)], from: 25 * level * (level - 1), to: 25 * (level + 1) * level };
+}
+
+export function setName(name: string): void { load().name = name.trim().slice(0, 20); save(); }
+
+export function upsertFriend(f: Friend): 'added' | 'updated' | 'self' {
+  const s = load();
+  if (f.id === s.id) return 'self';
+  const i = s.friends.findIndex(x => x.id === f.id);
+  if (i >= 0) s.friends[i] = f; else s.friends.push(f);
+  save();
+  return i >= 0 ? 'updated' : 'added';
+}
+
+export function removeFriend(id: string): void {
+  const s = load();
+  s.friends = s.friends.filter(f => f.id !== id);
+  save();
+}
+
+export function unlockBadge(id: string): void { load().badges[id] = today(); save(); }

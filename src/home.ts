@@ -1,6 +1,7 @@
 import { LESSONS } from './lessons';
 import { mascot } from './mascot';
-import { currentStreak, hearts, load, MAX_HEARTS } from './store';
+import { currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
+import { bindTabs, tabbar, type Go } from './nav';
 import { startSession } from './session';
 import { unlockAudio } from './audio';
 
@@ -11,9 +12,12 @@ const HELLO = [
   'Une croche par jour, la gamme toujours.',
 ];
 
-export function renderHome(root: HTMLElement): void {
+export function renderHome(root: HTMLElement, go: Go): void {
   const s = load();
   const streak = currentStreak();
+  const dayXp = todayXp();
+  const goalPct = Math.min(100, Math.round((dayXp / DAILY_GOAL) * 100));
+  const lvl = levelOf(s.xp);
   const doneIds = new Set(Object.keys(s.done));
   let firstOpen = LESSONS.findIndex(l => !doneIds.has(l.id));
   if (firstOpen < 0) firstOpen = LESSONS.length;
@@ -33,14 +37,20 @@ export function renderHome(root: HTMLElement): void {
       <span title="XP" class="pill">✨ <b>${s.xp}</b></span>
       <span title="Cœurs" class="pill">❤️ <b>${hearts()}/${MAX_HEARTS}</b></span>
     </header>
-    <div class="hero">${mascot('happy', 110)}<p class="bubble">${HELLO[new Date().getDate() % HELLO.length]}</p></div>
+    <div class="hero">${mascot('happy', 110, streak >= 7)}<p class="bubble">${streak >= 7 ? 'Série de feu, j\'ai sorti les lunettes ! 😎' : HELLO[new Date().getDate() % HELLO.length]}</p></div>
     <h1 class="title">Do Ré Minute</h1>
+    <div class="goal${goalPct >= 100 ? ' ok' : ''}" aria-label="Objectif du jour">
+      <span>${goalPct >= 100 ? '🎯 Objectif du jour atteint !' : '🎯 Objectif du jour'}</span>
+      <div class="gbar"><i style="width:${goalPct}%"></i></div>
+      <small>${Math.min(dayXp, DAILY_GOAL)}/${DAILY_GOAL} XP · niveau ${lvl.level}</small>
+    </div>
     <div class="path">${nodes}</div>
-  </section>`;
+  </section>${tabbar('learn')}`;
+  bindTabs(root, go);
   root.querySelectorAll<HTMLButtonElement>('.node:not([disabled])').forEach(b => b.addEventListener('click', () => {
     unlockAudio();
     const lesson = LESSONS.find(l => l.id === b.dataset.lesson)!;
     if (hearts() <= 0) { alert('Plus de cœurs ! Un cœur revient toutes les 10 minutes. 💔'); return; }
-    startSession(lesson, { root, onExit: () => renderHome(root) });
+    startSession(lesson, { root, onExit: () => go('learn') });
   }));
 }

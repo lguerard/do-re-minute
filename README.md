@@ -27,6 +27,7 @@ npm ci
 npm run dev          # serveur de dev Vite
 npm run build        # vérification TypeScript + build dans dist/
 npx cap sync android # copie dist/ dans le projet Android
+npm run test:unit    # logique de progression (série, gels, révision, boutique), Node 22.18+
 npm run test:e2e     # Playwright : leçons, duel, progrès, badges, amis (après npm run build)
 ```
 

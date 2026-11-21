@@ -1,0 +1,89 @@
+// Tests unitaires de la logique de progression (src/store.ts), sans navigateur.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+const mem = new Map();
+globalThis.localStorage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) };
+
+const store = await import('../src/store.ts');
+const D = (s) => new Date(`${s}T12:00:00`);
+
+test('niveaux : 0, 50, 150, 300 XP', () => {
+  assert.equal(store.levelOf(0).level, 1);
+  assert.equal(store.levelOf(49).level, 1);
+  assert.equal(store.levelOf(50).level, 2);
+  assert.equal(store.levelOf(150).level, 3);
+  assert.deepEqual([store.levelOf(300).from, store.levelOf(300).to], [300, 500]);
+});
+
+test('série : +1 le lendemain, remise à 1 après un trou, gels consommés', () => {
+  const s = store.load();
+  store.touchStreak(D('2026-11-01'));
+  store.touchStreak(D('2026-11-01'));
+  assert.equal(s.streak, 1);
+  store.touchStreak(D('2026-11-02'));
+  assert.equal(s.streak, 2);
+  assert.equal(store.currentStreak(D('2026-11-03')), 2);
+  assert.equal(store.currentStreak(D('2026-11-04')), 0);
+  s.freezes = 1;
+  assert.equal(store.currentStreak(D('2026-11-04')), 2);
+  assert.equal(store.pendingFreezes(D('2026-11-04')), 1);
+  store.touchStreak(D('2026-11-04'));
+  assert.deepEqual([s.streak, s.freezes], [3, 0]);
+  store.touchStreak(D('2026-11-07'));
+  assert.equal(s.streak, 1);
+  assert.equal(s.bestStreak, 3);
+});
+
+test('objectif du jour : atteint une seule fois', () => {
+  const s = store.load();
+  const before = s.goalDays;
+  assert.equal(store.addXp(20, D('2026-11-10')), false);
+  assert.equal(store.addXp(15, D('2026-11-10')), true);
+  assert.equal(store.addXp(15, D('2026-11-10')), false);
+  assert.equal(s.goalDays, before + 1);
+  assert.equal(s.history['2026-11-10'], 50);
+});
+
+test('révision : erreur → demain, puis 3, 7, 14 jours, puis sue', () => {
+  const s = store.load();
+  store.reviewAnswer('l', 2, false, false, D('2026-11-10'));
+  assert.deepEqual(s.review['l#2'], { lesson: 'l', idx: 2, box: 0, due: '2026-11-11' });
+  assert.equal(store.dueReviews(D('2026-11-10')).length, 0);
+  assert.equal(store.dueReviews(D('2026-11-11')).length, 1);
+  store.reviewAnswer('l', 2, true, false, D('2026-11-11'));
+  assert.equal(s.review['l#2'].box, 0, 'une bonne réponse hors révision ne promeut pas');
+  for (const [box, due] of [[1, '2026-11-14'], [2, '2026-11-18'], [3, '2026-11-25']]) {
+    store.reviewAnswer('l', 2, true, true, D('2026-11-11'));
+    assert.deepEqual([s.review['l#2'].box, s.review['l#2'].due], [box, due]);
+  }
+  store.reviewAnswer('l', 2, true, true, D('2026-11-11'));
+  assert.equal(s.review['l#2'], undefined);
+});
+
+test('boutique : achat refusé sans croches, gel cumulé', () => {
+  const s = store.load();
+  s.coins = 12;
+  assert.equal(store.buy('couronne', 80, false), false);
+  assert.equal(store.buy('gel', 10, true), true);
+  assert.deepEqual([s.coins, s.freezes], [2, 1]);
+  store.equip('hat', 'casquette');
+  assert.equal(s.hat, 'casquette');
+  store.equip('hat', 'casquette');
+  assert.equal(s.hat, '');
+});
+
+test('amis : ajout, mise à jour, refus de son propre code', () => {
+  const s = store.load();
+  const f = { id: 'x1', name: 'Ana', xp: 10, streak: 1, badges: 0, lessons: 1, at: '2026-11-01' };
+  assert.equal(store.upsertFriend(f), 'added');
+  assert.equal(store.upsertFriend({ ...f, xp: 99 }), 'updated');
+  assert.equal(s.friends.length, 1);
+  assert.equal(s.friends[0].xp, 99);
+  assert.equal(store.upsertFriend({ ...f, id: s.id }), 'self');
+});
+
+test('sauvegarde relue depuis localStorage', () => {
+  const raw = JSON.parse(mem.get('doreminute.save.v1'));
+  assert.equal(raw.friends[0].name, 'Ana');
+});

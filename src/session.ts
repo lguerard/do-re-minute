@@ -1,6 +1,6 @@
 import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
-import { click, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
+import { click, comboSfx, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
 import { chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
 import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
@@ -70,8 +70,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     if (src && (!ok || !failed.has(key))) reviewAnswer(src.lesson, src.idx, ok, Boolean(env.review));
     combo = ok ? combo + 1 : 0;
     recordCombo(combo);
-    if (ok && combo >= 3) goodMsg += ` <span class="combo">🔥 Combo x${combo}</span>`;
-    if (ok) { okCount++; done++; sfx('ok'); feedback(true, goodMsg); }
+    if (ok && combo >= 3) goodMsg += ` <span class="combo${combo >= 10 ? ' mega' : ''}">${combo >= 10 ? '🚀' : combo >= 5 ? '⚡' : '🔥'} Combo x${combo}</span>`;
+    if (ok) { okCount++; done++; comboSfx(combo); feedback(true, goodMsg); }
     else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
     const h = env.root.querySelector('.hearts'); if (h) h.textContent = `❤️ ${hearts()}`;
     const i = env.root.querySelector<HTMLElement>('.bar i'); if (i) i.style.width = `${Math.round((done / total) * 100)}%`;

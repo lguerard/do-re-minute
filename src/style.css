@@ -153,6 +153,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rewards li { background: var(--card); border-radius: 12px; padding: 8px 14px; font-weight: 800; box-shadow: 0 3px 0 #0001; animation: up .4s both; }
 .rewards li.newbadge { background: #fff3c4; }
 .combo { display: inline-block; margin-left: 6px; color: #ff6b00; animation: pop .4s; }
+.combo.mega { color: #9b5de5; font-size: 1.15em; }
 .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
 .confetti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: fall 2.2s ease-in forwards; }
 @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .4; } }

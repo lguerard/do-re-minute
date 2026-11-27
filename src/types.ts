@@ -50,6 +50,8 @@ export interface RhythmExercise {
   pattern: number[];
   /** temps par mesure (décompte) : 4 par défaut, 3 pour une valse */
   beats?: number;
+  /** guitare : accord gratté à chaque note (un nom par élément de pattern, voir data/chords.json) */
+  chords?: string[];
 }
 
 /** « Touche la case X » sur un manche de guitare. */

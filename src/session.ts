@@ -1,7 +1,7 @@
 import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
 import { click, comboSfx, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
-import { chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
+import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
 import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
@@ -149,10 +149,11 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   const renderRhythm = (ex: Extract<Exercise, { type: 'rhythm' }>) => {
     const beat = 60000 / ex.bpm;
     const count = ex.beats ?? 4;
-    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" style="flex:${Math.abs(d)}"><b>${symbol(d)}</b><small>${durName(d)}</small></span>`).join('');
+    const chordOf = (i: number) => (d => d && CHORDS[d] ? d : '')(ex.chords?.[i]);
+    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" style="flex:${Math.abs(d)}">${d > 0 && chordOf(i) ? `<em class="chord">${chordOf(i)}</em>` : ''}<b>${symbol(d)}</b><small>${durName(d)}</small></span>`).join('');
     shell(`<h2>${ex.prompt}</h2>${count !== 4 ? `<span class="meter">${count}/4</span>` : ''}<div class="rhythm">${blocks}</div>
-      <p class="hint" id="rh">Écoute les ${count} clics, puis tape sur le gros bouton ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
-      <button class="tap" data-act="tap" disabled>TAP</button>
+      <p class="hint" id="rh">Écoute les ${count} clics, puis ${ex.chords ? 'gratte' : 'tape'} sur le gros bouton ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
+      <button class="tap${ex.chords ? ' strum' : ''}" data-act="tap" disabled>${ex.chords ? '🎸 GRATTE' : 'TAP'}</button>
       <button class="btn ghost" data-act="go">▶ Démarrer</button>`);
     const tapBtn = env.root.querySelector<HTMLButtonElement>('[data-act=tap]')!;
     const goBtn = env.root.querySelector<HTMLButtonElement>('[data-act=go]')!;
@@ -181,7 +182,10 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       e.preventDefault();
       if (!running) return;
       taps.push(performance.now() - t0);
-      click(taps.length === 1);
+      // grattage : l'accord de la note attendue sonne (rapide balayage des cordes)
+      const chord = chordOf(noteBlocks[taps.length - 1] ?? -1);
+      if (chord) pluck(chordMidis(CHORDS[chord]), 0.012);
+      else click(taps.length === 1);
       buzz('tap');
       tapBtn.classList.add('hot'); setTimeout(() => tapBtn.classList.remove('hot'), 90);
     });

@@ -239,3 +239,6 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 .rb.rest { background: #eef0f6; border-style: dashed; }
 .rb.rest b { color: var(--muted); }
 .meter { font-weight: 900; font-size: 20px; background: var(--card); border-radius: 10px; padding: 2px 10px; box-shadow: 0 3px 0 #0001; }
+
+.rb .chord { font-style: normal; font-weight: 900; font-size: 15px; color: #fff; background: var(--purple, #9b5de5); border-radius: 8px; padding: 1px 6px; align-self: center; margin-bottom: 4px; }
+.tap.strum { font-size: 24px; }

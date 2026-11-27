@@ -1,0 +1,197 @@
+{
+  "id": "guitare-chansons",
+  "title": "Petites chansons",
+  "emoji": "🎶",
+  "unit": "Guitare 3",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Écoute cette tab : quelle chanson commence ainsi ?",
+      "choices": [
+        "Au clair de la lune",
+        "Frère Jacques",
+        "Joyeux anniversaire"
+      ],
+      "answer": 0,
+      "tab": [
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ]
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Au clair de la lune : C puis G",
+      "bpm": 70,
+      "pattern": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chords": [
+        "C",
+        "C",
+        "G",
+        "G"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel accord est-ce ?",
+      "choices": [
+        "G",
+        "C",
+        "Em"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 3
+        },
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 3,
+          "fret": 0
+        },
+        {
+          "string": 2,
+          "fret": 0
+        },
+        {
+          "string": 1,
+          "fret": 3
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "rhythm",
+      "prompt": "La fin du couplet : G, G, C, C",
+      "bpm": 70,
+      "pattern": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chords": [
+        "G",
+        "G",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Pour passer de C à G, combien de doigts changent de case ?",
+      "choices": [
+        "Tous les doigts bougent",
+        "Aucun",
+        "Un seul"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Feu de camp : G, D, Em, C",
+      "bpm": 70,
+      "pattern": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chords": [
+        "G",
+        "D",
+        "Em",
+        "C"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel accord est-ce ?",
+      "choices": [
+        "D",
+        "Am",
+        "C"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": -1
+        },
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 2
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Valse à la guitare : Am puis Em",
+      "bpm": 90,
+      "pattern": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "chords": [
+        "Am",
+        "Am",
+        "Am",
+        "Em",
+        "Em",
+        "Em"
+      ],
+      "beats": 3
+    }
+  ]
+}

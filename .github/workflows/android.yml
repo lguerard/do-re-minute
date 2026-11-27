@@ -31,7 +31,7 @@ jobs:
       BUILD_APK: ${{ github.event_name != 'workflow_dispatch' || inputs.apk }}
       RELEASE: ${{ startsWith(github.ref, 'refs/tags/') || inputs.tag != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.commit || github.sha }}
           # historique complet et tags : git-cliff et la vérification d'ascendance en ont besoin
@@ -67,11 +67,11 @@ jobs:
           OUTPUT: NOTES.md
           # [remote.github] de cliff.toml : retrouve les pseudos des contributeurs (dépôt privé)
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: env.BUILD_APK == 'true'
         with: { node-version: 22, cache: npm }
       # Capacitor 8 exige JDK 21
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         if: env.BUILD_APK == 'true'
         with: { distribution: temurin, java-version: 21 }
       # Paquets explicites : le défaut de l'action (« tools ») n'existe plus
@@ -139,7 +139,7 @@ jobs:
           body_path: NOTES.md
           files: do-re-minute-*.apk
           fail_on_unmatched_files: ${{ env.BUILD_APK == 'true' }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: env.RELEASE != 'true' && env.BUILD_APK == 'true'
         with:
           name: apk

@@ -1,6 +1,6 @@
 import { LESSONS } from './lessons';
 import { mascot, myLook } from './mascot';
-import { pendingFreezes, dueReviews, currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
+import { chestReady, pendingFreezes, dueReviews, currentStreak, DAILY_GOAL, hearts, levelOf, load, MAX_HEARTS, todayXp } from './store';
 import { bindTabs, tabbar, type Go } from './nav';
 import { CHALLENGE_XP, challengeProgress } from './challenge';
 import { DUELS, duelUnlocked, startDuel } from './duel';
@@ -57,6 +57,7 @@ export function renderHome(root: HTMLElement, go: Go): void {
       <div class="gbar"><i style="width:${(ch.value / ch.c.goal) * 100}%"></i></div></div>
       <em>${ch.value}/${ch.c.goal}</em>
     </div>
+    ${chestReady() > 0 ? `<button class="reviewbtn chestbtn" data-act="chest"><span>🎁</span><b>Coffre de la semaine</b><small>Un palier est atteint : viens l'ouvrir !</small></button>` : ''}
     ${due.length ? `<button class="reviewbtn" data-act="review"><span>🧠</span><b>Révision du jour</b><small>${due.length} exercice${due.length > 1 ? 's' : ''} raté${due.length > 1 ? 's' : ''} à revoir</small></button>` : ''}
     <div class="duels">${DUELS.map(d => {
       const open = duelUnlocked(d);
@@ -65,6 +66,7 @@ export function renderHome(root: HTMLElement, go: Go): void {
     <div class="path">${nodes}</div>
   </section>${tabbar('learn')}`;
   bindTabs(root, go);
+  root.querySelector('[data-act=chest]')?.addEventListener('click', () => go('progress'));
   root.querySelector('[data-act=review]')?.addEventListener('click', () => {
     unlockAudio();
     if (hearts() <= 0) { alert('Plus de cœurs ! Un cœur revient toutes les 10 minutes. 💔'); return; }

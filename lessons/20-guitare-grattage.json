@@ -1,0 +1,147 @@
+{
+  "id": "guitare-grattage",
+  "title": "Gratter en rythme",
+  "emoji": "🪕",
+  "unit": "Guitare 3",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Pour gratter un accord, la main droite…",
+      "choices": [
+        "balaie les cordes d'un seul geste",
+        "pince une seule corde",
+        "appuie sur les cases"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Gratte Em sur chaque temps",
+      "bpm": 80,
+      "pattern": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "chords": [
+        "Em",
+        "Em",
+        "Em",
+        "Em"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Un grattage vers le bas part de…",
+      "choices": [
+        "la corde de Mi grave (en haut)",
+        "la corde de Mi aigu (en bas)",
+        "du milieu du manche"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Em puis Am : deux temps chacun",
+      "bpm": 80,
+      "pattern": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "chords": [
+        "Em",
+        "Em",
+        "Am",
+        "Am"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quand faut-il préparer l'accord suivant ?",
+      "choices": [
+        "Pendant le dernier temps de l'accord en cours",
+        "Après le premier temps du nouvel accord",
+        "On s'arrête une mesure entière"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Blanches : Em, Am, Em, Am",
+      "bpm": 70,
+      "pattern": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chords": [
+        "Em",
+        "Am",
+        "Em",
+        "Am"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel accord gratte-t-on ici ?",
+      "choices": [
+        "Am",
+        "Em",
+        "D"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": 0
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Croches sur Em, puis Am",
+      "bpm": 70,
+      "pattern": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        1,
+        1
+      ],
+      "chords": [
+        "Em",
+        "Em",
+        "Em",
+        "Em",
+        "Am",
+        "Am"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "oreille-majeur-mineur",
+  "title": "Majeur ou mineur ?",
+  "emoji": "🎭",
+  "unit": "Oreille 2",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Un accord majeur sonne plutôt…",
+      "choices": [
+        "triste, sombre",
+        "joyeux, lumineux"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Écoute l'arpège : majeur ou mineur ?",
+      "play": [
+        "C4",
+        "E4",
+        "G4"
+      ],
+      "choices": [
+        "Majeur 😀",
+        "Mineur 😢"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Et celui-ci ?",
+      "play": [
+        "A3",
+        "C4",
+        "E4"
+      ],
+      "choices": [
+        "Majeur 😀",
+        "Mineur 😢"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "qcm",
+      "prompt": "Entre Do majeur (Do Mi Sol) et Do mineur (Do Mi♭ Sol), qu'est-ce qui change ?",
+      "choices": [
+        "La note grave",
+        "La note du milieu",
+        "La note aiguë"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Majeur ou mineur ?",
+      "play": [
+        "G3",
+        "B3",
+        "D4"
+      ],
+      "choices": [
+        "Majeur 😀",
+        "Mineur 😢"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "ear",
+      "prompt": "Majeur ou mineur ?",
+      "play": [
+        "D4",
+        "F4",
+        "A4"
+      ],
+      "choices": [
+        "Majeur 😀",
+        "Mineur 😢"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Même Do, deux couleurs : lequel est mineur ?",
+      "play": [
+        "C4",
+        "E4",
+        "G4",
+        "C4",
+        "Eb4",
+        "G4"
+      ],
+      "choices": [
+        "Le 1er",
+        "Le 2e"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Majeur ou mineur ?",
+      "play": [
+        "E4",
+        "G4",
+        "B4"
+      ],
+      "choices": [
+        "Majeur 😀",
+        "Mineur 😢"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "ear",
+      "prompt": "Majeur ou mineur ?",
+      "play": [
+        "F3",
+        "A3",
+        "C4"
+      ],
+      "choices": [
+        "Majeur 😀",
+        "Mineur 😢"
+      ],
+      "answer": 0
+    }
+  ]
+}

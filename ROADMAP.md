@@ -11,10 +11,14 @@
 - [x] 8. Défis quotidiens, badges ; Haptics + notification locale quotidienne « ta séance de 5 min t'attend 🎵 »
 - [x] 9. Répétition espacée : rejouer les notes/exercices ratés les jours suivants (« Révision du jour »)
 - [x] 10. Amis 2 : défis entre amis (battre le record de duel d'un ami)
-- [ ] 10b. Partage du code ami par QR code (scan avec la caméra)
+- [x] 10b. Partage du code ami par QR code (scan avec la caméra)
+- [x] 10c. Ligue de la semaine et comparaison « Toi vs ami »
 - [x] 11. Boutique de la mascotte : dépenser des « croches » gagnées (chapeaux, couleurs), gel de série
 - [x] 12. Rythme 2 : silences, notes pointées, mesures à 3 temps
-- [ ] 13. Guitare 3 : changer d'accord en rythme (grattage), petites chansons
+- [x] 13. Guitare 3 : changer d'accord en rythme (grattage), petites chansons
+- [x] 13b. Oreille 2 (majeur/mineur, gammes) et Rythme 3 (doubles croches, syncopes)
+- [ ] 15. Solfège 3 : lire en rythme (notes + durées sur la portée), premières mélodies
+- [ ] 16. Guitare 4 : accords barrés faciles (F, Bm), arpèges
 - [ ] 14. Synchro en ligne optionnelle des amis (nécessite un serveur : à décider)
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
 - [x] Bouton retour Android
@@ -27,4 +31,8 @@
 - [x] Mode « Duel de vitesse » : 10 notes à lire en 30 secondes, record perso
 - [x] Duel de vitesse en clé de fa
 - [x] Duel de vitesse sur le manche de guitare
-- [ ] Sons de récompense différents selon le combo
+- [x] Sons de récompense différents selon le combo
+- [x] Coffre de la semaine (paliers d'XP → ♪ croches)
+- [x] Paliers de série récompensés
+- [ ] Quêtes entre amis (objectif commun de la semaine)
+- [ ] Mascotte animée qui danse au rythme pendant les exercices de rythme

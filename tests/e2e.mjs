@@ -18,8 +18,22 @@ const url = `http://127.0.0.1:${server.address().port}/`;
 const lessonDir = path.resolve('lessons');
 const lessons = fs.readdirSync(lessonDir).sort().map(f => JSON.parse(fs.readFileSync(path.join(lessonDir, f), 'utf8')));
 
+// Caméra simulée : une vidéo Y4M qui montre le QR code d'un ami (scan de bout en bout)
+const { qrMatrix } = await import('../src/qr.ts');
+const scanned = { i: 'ami99', n: 'Scanné 📷', x: 10, s: 1, b: 0, l: 1, r: 0, d: '2026-11-28' };
+const scannedCode = 'DRM1-' + Buffer.from(JSON.stringify(scanned)).toString('base64url');
+fs.mkdirSync('test-results', { recursive: true });
+{
+  const m = qrMatrix(scannedCode), W = 640, k = Math.floor(W * 0.8 / m.length), off = Math.floor((W - m.length * k) / 2);
+  const y = Buffer.alloc(W * W, 235);
+  m.forEach((row, r) => row.forEach((dark, c) => {
+    if (dark) for (let dy = 0; dy < k; dy++) y.fill(16, (off + r * k + dy) * W + off + c * k, (off + r * k + dy) * W + off + (c + 1) * k);
+  }));
+  const uv = Buffer.alloc((W / 2) * (W / 2) * 2, 128);
+  fs.writeFileSync('test-results/qr.y4m', Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${W} F10:1 Ip A1:1 C420jpeg\nFRAME\n`), y, uv]));
+}
 const executablePath = process.env.CHROMIUM_PATH || undefined;
-const browser = await chromium.launch({ executablePath, args: ['--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ executablePath, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${path.resolve('test-results/qr.y4m')}`] });
 // animations coupées (prefers-reduced-motion) : clics stables et chemin « mouvement réduit » vérifié
 const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
 const errors = [];
@@ -181,17 +195,26 @@ const after = await page.evaluate(() => JSON.parse(localStorage.getItem('doremin
 if (after.streak !== 6 || after.freezes !== 0) fail(`gel : série ${after.streak}, gels ${after.freezes}`);
 console.log('✔ boutique et gel de série');
 
+if (!(await page.$('[data-act=chest]'))) fail('raccourci du coffre absent de l\'accueil');
 // Progrès
 await page.click('[data-tab=progress]');
 await page.waitForSelector('.level .lvnum');
 if (Number(await page.textContent('.lvnum')) < 2) fail('niveau attendu ≥ 2');
 if (!(await page.textContent('.screen')).includes(`${lessons.length}/${lessons.length}`)) fail('leçons terminées non comptées');
 await page.screenshot({ path: 'test-results/progress.png' });
+// Coffre de la semaine : tous les paliers atteints, ouverts d'un coup
+const coinsBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).coins);
+await page.click('[data-act=chest]');
+await page.waitForSelector('.chest .tier.open');
+const afterChest = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')));
+if (afterChest.coins !== coinsBefore + 35 || afterChest.chests !== 3) fail(`coffre : ${afterChest.coins - coinsBefore} ♪, ${afterChest.chests} coffres`);
+if (await page.$('[data-act=chest]')) fail('coffre encore ouvrable');
+console.log('✔ coffre de la semaine');
 
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100', 'guitare-3', 'oreille-2', 'rythme-3', 'coffre-1']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');
@@ -209,14 +232,47 @@ if (await page.$('[data-rm]')) fail('son propre code a été accepté');
 await page.fill('#fcode', 'n\'importe quoi');
 await page.click('[data-act=add]');
 if (await page.$('[data-rm]')) fail('code invalide accepté');
-const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, r: 6, d: '2026-11-20' };
+// lundi de la semaine en cours (heure locale du navigateur = celle de Node ici)
+const now = new Date(); const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, r: 6, d: '2026-11-20', w: 5000, k: ymd(mon) };
 const code = 'DRM1-' + Buffer.from(JSON.stringify(friend)).toString('base64url');
+// code d'une ancienne semaine : 0 XP dans la ligue, mais 1er depuis le début
+const old = { i: 'ami7', n: 'Vieux code', x: 999999, s: 1, b: 1, l: 1, r: 0, d: '2026-01-05', w: 9999, k: '2026-01-05' };
+const oldCode = 'DRM1-' + Buffer.from(JSON.stringify(old)).toString('base64url');
 await page.fill('#fcode', `Ajoute-moi sur Do Ré Minute 🎵 : ${code}`);
 await page.click('[data-act=add]');
 await page.waitForSelector('[data-friend="ami42"]');
-if (!(await page.textContent('.board li:first-child')).includes('Mélodie')) fail('classement : Mélodie devrait être 1re');
+await page.fill('#fcode', oldCode);
+await page.click('[data-act=add]');
+await page.waitForSelector('[data-friend="ami7"]');
+if (!(await page.textContent('.board li:first-child')).includes('Mélodie')) fail('ligue : Mélodie devrait être 1re');
+if (!(await page.textContent('.board li:last-child')).includes('Vieux code')) fail('ligue : le vieux code devrait être dernier');
+await page.click('[data-board=all]');
+if (!(await page.textContent('.board li:first-child')).includes('Vieux code')) fail('classement général : vieux code 1er');
+await page.click('[data-board=week]');
+page.once('dialog', d => d.accept());
+await page.click('[data-rm="ami7"]');
+await page.waitForSelector('[data-friend="ami7"]', { state: 'detached' });
 if (!(await page.textContent('.board li.me')).includes('Testeur')) fail('pseudo absent du classement');
 await page.screenshot({ path: 'test-results/friends.png' });
+await page.click('[data-cmp="ami42"]');
+await page.waitForSelector('[data-compare]');
+if (!(await page.textContent('[data-compare]')).includes('Mélodie')) fail('comparaison : nom absent');
+if ((await page.$$('[data-compare] .cmp')).length !== 6) fail('comparaison : 6 lignes attendues');
+await page.screenshot({ path: 'test-results/compare.png', fullPage: true });
+await page.click('[data-act=uncompare]');
+if (await page.$('[data-compare]')) fail('comparaison non fermée');
+// QR code : affiché, puis un ami ajouté en scannant la caméra (simulée)
+await page.click('[data-act=qr]');
+await page.waitForSelector('.qrbox svg.qr');
+await page.click('[data-act=scan]');
+await page.waitForSelector('[data-friend="ami99"]', { timeout: 15000 });
+if (await page.$('.scan')) fail('scanner encore ouvert après lecture');
+console.log('✔ QR code scanné');
+page.once('dialog', d => d.accept());
+await page.click('[data-rm="ami99"]');
+await page.waitForSelector('[data-friend="ami99"]', { state: 'detached' });
 await page.click('[data-tab=badges]');
 if (!(await page.$('.badge.on[data-badge="ami-1"]'))) fail('badge Duo non débloqué');
 

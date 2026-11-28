@@ -1,0 +1,88 @@
+{
+  "id": "rythme-syncopes",
+  "title": "Syncopes et contretemps",
+  "emoji": "🕺",
+  "unit": "Rythme 3",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Une syncope, c'est une note…",
+      "choices": [
+        "très aiguë",
+        "qui part sur un temps faible et déborde sur le temps fort",
+        "jouée plus fort"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Croche, noire, croche : la noire tombe entre deux temps",
+      "bpm": 70,
+      "pattern": [
+        0.5,
+        1,
+        0.5,
+        2
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Dans « croche, noire, croche », la noire commence…",
+      "choices": [
+        "sur le temps",
+        "à la fin de la mesure",
+        "entre deux temps"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Syncope au milieu de la mesure",
+      "bpm": 70,
+      "pattern": [
+        1,
+        0.5,
+        1,
+        0.5,
+        1
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Un contretemps, c'est une note jouée…",
+      "choices": [
+        "entre les temps, après un silence sur le temps",
+        "exactement sur le temps",
+        "deux fois plus fort"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Contretemps : demi-soupir, puis croche",
+      "bpm": 70,
+      "pattern": [
+        -0.5,
+        0.5,
+        -0.5,
+        0.5,
+        -0.5,
+        0.5,
+        1
+      ]
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Groove funky : syncopes et contretemps",
+      "bpm": 70,
+      "pattern": [
+        0.5,
+        1,
+        0.5,
+        -0.5,
+        0.5,
+        1
+      ]
+    }
+  ]
+}

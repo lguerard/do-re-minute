@@ -23,6 +23,7 @@ export function statValue(stat: string, s: Save = load()): number {
     case 'friends': return s.friends.length;
     case 'level': return levelOf(s.xp).level;
     case 'challenges': return s.challenges;
+    case 'chests': return s.chests;
     case 'reviews': return s.reviews;
     case 'duelBest': return Math.max(0, ...Object.values(s.records));
     default: return 0;

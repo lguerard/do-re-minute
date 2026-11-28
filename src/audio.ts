@@ -70,6 +70,22 @@ export function sfx(kind: 'ok' | 'ko' | 'win'): void {
   else [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.12, 0.3));
 }
 
+/** Son de bonne réponse selon le combo : plus le combo est long, plus c'est aigu et festif. */
+export function comboSfx(combo: number): void {
+  if (combo < 3) return sfx('ok');
+  // montée d'un demi-ton par bonne réponse, plafonnée à une octave
+  const up = Math.pow(2, Math.min(combo - 3, 12) / 12);
+  const base = 660 * up;
+  if (combo < 5) { tone(base, 0, 0.1); tone(base * 1.25, 0.08, 0.1); tone(base * 1.5, 0.16, 0.2); }
+  else if (combo < 10) [1, 1.25, 1.5, 2].forEach((r, i) => tone(base * r, i * 0.07, 0.18, 0.22));
+  else {
+    // fanfare : accord majeur en carré + petite cloche
+    [1, 1.25, 1.5].forEach(r => tone(base * r, 0, 0.35, 0.12, 'square'));
+    tone(base * 2, 0.12, 0.4, 0.2);
+    tone(base * 3, 0.24, 0.5, 0.1, 'sine');
+  }
+}
+
 export function unlockAudio(): void { ac(); }
 
 /** Corde pincée (approximation) : notes MIDI jouées l'une après l'autre. */

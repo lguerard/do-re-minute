@@ -8,7 +8,7 @@ Appli Android (Capacitor) et web, **un seul code**. Interface en français, mobi
 
 ## But
 
-Faire pratiquer un peu de musique chaque jour : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, amis et classement 👥, boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
+Faire pratiquer un peu de musique chaque jour : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
 
 ## Prérequis
 
@@ -28,7 +28,7 @@ npm run dev          # serveur de dev Vite
 npm run build        # vérification TypeScript + build dans dist/
 npx cap sync android # copie dist/ dans le projet Android
 npm run test:unit    # logique de progression (série, gels, révision, boutique), Node 22.18+
-npm run test:e2e     # Playwright : leçons, duel, progrès, badges, amis (après npm run build)
+npm run test:e2e     # Playwright : leçons, duel, coffre, QR code (caméra simulée), progrès, badges, amis (après npm run build)
 ```
 
 Le test e2e utilise Chromium ; indique son chemin avec `CHROMIUM_PATH` si besoin.
@@ -41,6 +41,7 @@ data/badges.json   badges : statistique suivie + seuil
 data/challenges.json  défis du jour (un tiré chaque jour)
 data/duels.json    duels de vitesse (notes, nombre, chrono, déblocage)
 data/shop.json     boutique : gel de série, chapeaux, couleurs
+data/chords.json   formes d'accords de guitare (grattage en rythme : champ « chords » des exercices de rythme)
 src/types.ts       types des leçons et exercices (qcm, ear, tapnote, rhythm, fret)
 src/lessons.ts     charge tous les JSON de lessons/ (import.meta.glob)
 src/session.ts     moteur de séance : file d'exercices, cœurs, XP, écran de fin
@@ -48,7 +49,8 @@ src/router.ts      onglets Leçons / Progrès / Badges / Amis
 src/home.ts        écran d'accueil : objectif et défi du jour, duels, chemin des leçons
 src/progress.ts    niveau, XP des 7 derniers jours, statistiques, rappel quotidien
 src/badges.ts      grille des badges (src/achievements.ts les évalue)
-src/friends.ts     pseudo, code ami, classement (src/friendcode.ts encode/décode)
+src/friends.ts     pseudo, code ami, ligue de la semaine, comparaison (src/friendcode.ts encode/décode)
+src/qr.ts          QR code du code ami (qrcode-generator) et scan caméra (jsqr, chargé à la demande)
 src/challenge.ts   défi du jour
 src/duel.ts        duel de vitesse
 src/native.ts      Capacitor : Haptics, notification locale quotidienne, bouton retour
@@ -57,7 +59,7 @@ src/guitar.ts      manche de guitare (diagrammes d'accords, cases à toucher) et
 src/shop.ts        boutique (♪ croches) ; src/mascot.ts dessine la tenue choisie
 src/audio.ts       synthé Web Audio, métronome, effets sonores
 src/store.ts       progression dans localStorage (try/catch partout), niveaux, XP par jour,
-                   série et gels, file de révision (Leitner), croches
+                   série et gels (paliers récompensés), file de révision (Leitner), croches, coffre de la semaine
 src/mascot.ts      la croche pressée en SVG
 android/           projet Capacitor versionné
 .github/workflows  ci.yml (build + e2e), android.yml (APK), pages.yml (web)
@@ -67,7 +69,7 @@ Une leçon est un fichier JSON `{ id, title, emoji, unit, exercises: [...] }`. L
 
 ## Amis sans serveur
 
-Chaque joueur a un **code ami** (`DRM1-…`, sa progression résumée en base64). On le partage par message ; l'ami le colle dans l'onglet Amis pour l'ajouter au classement. Pour mettre à jour la progression d'un ami, on recolle un code plus récent (même identifiant → mise à jour).
+Chaque joueur a un **code ami** (`DRM1-…`, sa progression résumée en base64, XP de la semaine compris). On le partage par message ou en **QR code** (🔳, scanné avec 📷 dans l'onglet Amis) ; l'ami l'ajoute au classement. La **ligue de la semaine** ne compte que les codes de la semaine en cours (elle repart de zéro le lundi). Pour mettre à jour la progression d'un ami, on recolle un code plus récent (même identifiant → mise à jour).
 
 ## Releases
 

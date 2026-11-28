@@ -1,9 +1,9 @@
 import type { Exercise, Lesson } from './types';
 import { staffSvg } from './staff';
-import { click, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
-import { chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
+import { click, comboSfx, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
+import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
-import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
+import { STREAK_REWARDS, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
 import { buzz } from './native';
 import { setBack } from './nav';
@@ -70,8 +70,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     if (src && (!ok || !failed.has(key))) reviewAnswer(src.lesson, src.idx, ok, Boolean(env.review));
     combo = ok ? combo + 1 : 0;
     recordCombo(combo);
-    if (ok && combo >= 3) goodMsg += ` <span class="combo">🔥 Combo x${combo}</span>`;
-    if (ok) { okCount++; done++; sfx('ok'); feedback(true, goodMsg); }
+    if (ok && combo >= 3) goodMsg += ` <span class="combo${combo >= 10 ? ' mega' : ''}">${combo >= 10 ? '🚀' : combo >= 5 ? '⚡' : '🔥'} Combo x${combo}</span>`;
+    if (ok) { okCount++; done++; comboSfx(combo); feedback(true, goodMsg); }
     else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
     const h = env.root.querySelector('.hearts'); if (h) h.textContent = `❤️ ${hearts()}`;
     const i = env.root.querySelector<HTMLElement>('.bar i'); if (i) i.style.width = `${Math.round((done / total) * 100)}%`;
@@ -149,10 +149,11 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   const renderRhythm = (ex: Extract<Exercise, { type: 'rhythm' }>) => {
     const beat = 60000 / ex.bpm;
     const count = ex.beats ?? 4;
-    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" style="flex:${Math.abs(d)}"><b>${symbol(d)}</b><small>${durName(d)}</small></span>`).join('');
+    const chordOf = (i: number) => (d => d && CHORDS[d] ? d : '')(ex.chords?.[i]);
+    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" title="${durName(d)}" style="flex:${Math.abs(d)}">${d > 0 && chordOf(i) ? `<em class="chord">${chordOf(i)}</em>` : ''}<b>${symbol(d)}</b>${Math.abs(d) >= 0.5 ? `<small>${durName(d)}</small>` : ''}</span>`).join('');
     shell(`<h2>${ex.prompt}</h2>${count !== 4 ? `<span class="meter">${count}/4</span>` : ''}<div class="rhythm">${blocks}</div>
-      <p class="hint" id="rh">Écoute les ${count} clics, puis tape sur le gros bouton ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
-      <button class="tap" data-act="tap" disabled>TAP</button>
+      <p class="hint" id="rh">Écoute les ${count} clics, puis ${ex.chords ? 'gratte' : 'tape'} sur le gros bouton ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
+      <button class="tap${ex.chords ? ' strum' : ''}" data-act="tap" disabled>${ex.chords ? '🎸 GRATTE' : 'TAP'}</button>
       <button class="btn ghost" data-act="go">▶ Démarrer</button>`);
     const tapBtn = env.root.querySelector<HTMLButtonElement>('[data-act=tap]')!;
     const goBtn = env.root.querySelector<HTMLButtonElement>('[data-act=go]')!;
@@ -181,7 +182,10 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       e.preventDefault();
       if (!running) return;
       taps.push(performance.now() - t0);
-      click(taps.length === 1);
+      // grattage : l'accord de la note attendue sonne (rapide balayage des cordes)
+      const chord = chordOf(noteBlocks[taps.length - 1] ?? -1);
+      if (chord) pluck(chordMidis(CHORDS[chord]), 0.012);
+      else click(taps.length === 1);
       buzz('tap');
       tapBtn.classList.add('hot'); setTimeout(() => tapBtn.classList.remove('hot'), 90);
     });
@@ -217,10 +221,11 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       perfect ? `<li>💎 Sans faute : +10 XP bonus</li>` : '',
       ch ? `<li class="newbadge">${ch.c.emoji} Défi du jour réussi : +${CHALLENGE_XP} XP</li>` : '',
       res.goalReached ? `<li>🎯 Objectif du jour atteint !</li>` : '',
+      res.milestone ? `<li class="newbadge">🔥 Série de ${res.milestone} jours ! +${STREAK_REWARDS[res.milestone]} ♪</li>` : '',
       res.levelUp ? `<li>⬆️ Niveau ${levelOf(load().xp).level} : ${levelOf(load().xp).name}</li>` : '',
       ...badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`),
     ].join('');
-    const party = perfect || badges.length > 0 || res.levelUp || res.goalReached || ch !== null;
+    const party = perfect || badges.length > 0 || res.levelUp || res.goalReached || res.milestone > 0 || ch !== null;
     env.root.innerHTML = `<section class="end">${party ? confetti() : ''}${mascot('happy', 140)}<h1>Séance terminée !</h1>
       <div class="stats"><div><b>+${xp}</b><span>XP ✨</span></div><div><b>${acc}%</b><span>précision 🎯</span></div><div><b>${MAX_HEARTS > 0 ? hearts() : 0}</b><span>cœurs ❤️</span></div></div>
       ${extras ? `<ul class="rewards">${extras}</ul>` : ''}
@@ -231,15 +236,15 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   next();
 }
 
-const DUR_NAMES: Record<string, string> = { '4': 'ronde', '3': 'blanche pointée', '2': 'blanche', '1.5': 'noire pointée', '1': 'noire', '0.5': 'croche' };
+const DUR_NAMES: Record<string, string> = { '4': 'ronde', '3': 'blanche pointée', '2': 'blanche', '1.5': 'noire pointée', '1': 'noire', '0.75': 'croche pointée', '0.5': 'croche', '0.25': 'double' };
 const REST_NAMES: Record<string, string> = { '4': 'pause', '2': 'demi-pause', '1': 'soupir', '0.5': 'demi-soupir' };
 
 function durName(d: number): string { return (d < 0 ? REST_NAMES : DUR_NAMES)[String(Math.abs(d))] ?? `${Math.abs(d)} temps`; }
 
 function symbol(d: number): string {
   if (d < 0) return Math.abs(d) >= 2 ? '▬' : Math.abs(d) >= 1 ? '𝄽' : '𝄾';
-  const dotted = d === 1.5 || d === 3 ? '.' : '';
-  return (d >= 1 ? '♩' : '♪') + dotted;
+  const dotted = d === 1.5 || d === 3 || d === 0.75 ? '.' : '';
+  return (d >= 1 ? '♩' : d >= 0.5 ? '♪' : '♬') + dotted;
 }
 
 function confetti(): string {

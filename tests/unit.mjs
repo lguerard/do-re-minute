@@ -83,7 +83,61 @@ test('amis : ajout, mise à jour, refus de son propre code', () => {
   assert.equal(store.upsertFriend({ ...f, id: s.id }), 'self');
 });
 
+test('semaine : lundi, XP depuis lundi, coffre par paliers', () => {
+  const s = store.load();
+  assert.equal(store.weekStart(D('2026-11-29')), '2026-11-23'); // dimanche → lundi précédent
+  assert.equal(store.weekStart(D('2026-11-23')), '2026-11-23');
+  s.history = { '2026-11-22': 500, '2026-11-23': 60, '2026-11-25': 60 };
+  const wed = D('2026-11-25');
+  assert.equal(store.weekXp(wed), 120);
+  assert.equal(store.chestReady(wed), 1);
+  const coins = s.coins;
+  assert.equal(store.openChest(wed), 5);
+  assert.equal(s.coins, coins + 5);
+  assert.equal(store.openChest(wed), 0);
+  s.history['2026-11-26'] = 400;
+  const thu = D('2026-11-26');
+  assert.equal(store.chestReady(thu), 2);
+  assert.equal(store.openChest(thu), 30);
+  assert.equal(s.chests, 3);
+  // nouvelle semaine : tout repart de zéro
+  assert.equal(store.chestOpened(D('2026-11-30')), 0);
+  assert.equal(store.chestReady(D('2026-11-30')), 0);
+});
+
+test('paliers de série : croches à 3 et 7 jours, une seule fois par jour', () => {
+  const s = store.load();
+  s.lastDay = ''; s.streak = 0;
+  const c0 = s.coins;
+  assert.equal(store.touchStreak(D('2026-12-01')), 0);
+  assert.equal(store.touchStreak(D('2026-12-02')), 0);
+  assert.equal(store.touchStreak(D('2026-12-03')), 3);
+  assert.equal(store.touchStreak(D('2026-12-03')), 0);
+  assert.equal(s.coins, c0 + store.STREAK_REWARDS[3]);
+  for (const d of ['04', '05', '06']) store.touchStreak(D(`2026-12-${d}`));
+  assert.equal(store.touchStreak(D('2026-12-07')), 7);
+  assert.equal(s.coins, c0 + store.STREAK_REWARDS[3] + store.STREAK_REWARDS[7]);
+});
+
 test('sauvegarde relue depuis localStorage', () => {
   const raw = JSON.parse(mem.get('doreminute.save.v1'));
   assert.equal(raw.friends[0].name, 'Ana');
+});
+
+test('QR code du code ami : relu à l\'identique par jsQR', async () => {
+  const { qrMatrix, qrSvg } = await import('../src/qr.ts');
+  const { default: jsQR } = await import('jsqr');
+  const text = 'DRM1-' + Buffer.from(JSON.stringify({ i: 'abc', n: 'Ana 🎻', x: 1234, s: 5, b: 3, l: 7, r: 9, d: '2026-11-28', w: 120, k: '2026-11-23' })).toString('base64url');
+  const m = qrMatrix(text);
+  const k = 4, pad = 4 * k, n = m.length * k + 2 * pad;
+  const px = new Uint8ClampedArray(n * n * 4).fill(255);
+  m.forEach((row, r) => row.forEach((dark, c) => {
+    if (!dark) return;
+    for (let y = 0; y < k; y++) for (let x = 0; x < k; x++) {
+      const i = ((pad + r * k + y) * n + pad + c * k + x) * 4;
+      px[i] = px[i + 1] = px[i + 2] = 0;
+    }
+  }));
+  assert.equal(jsQR(px, n, n)?.data, text);
+  assert.match(qrSvg(text), /^<svg class="qr"/);
 });

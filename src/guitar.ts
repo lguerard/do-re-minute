@@ -1,5 +1,9 @@
 // Manche de guitare et tablature en SVG ; hauteur des sons de chaque position.
 import type { FretPos } from './types';
+import CHORDS_JSON from '../data/chords.json';
+
+/** Formes d'accords (data/chords.json) : nom → positions. */
+export const CHORDS: Record<string, FretPos[]> = CHORDS_JSON as Record<string, FretPos[]>;
 
 /** Cordes à vide (MIDI) : 1 = Mi aigu (E4) … 6 = Mi grave (E2). */
 const OPEN_MIDI = [64, 59, 55, 50, 45, 40];

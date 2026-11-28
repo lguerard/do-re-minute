@@ -1,0 +1,202 @@
+{
+  "id": "sol-melodies",
+  "title": "Premières mélodies",
+  "emoji": "🎼",
+  "unit": "Solfège 3",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Ces notes montent ou descendent ?",
+      "choices": [
+        "Elles descendent",
+        "Elles montent"
+      ],
+      "answer": 1,
+      "staff": {
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      },
+      "play": [
+        "C4",
+        "D4",
+        "E4",
+        "F4",
+        "G4"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Lis ces notes : quelle chanson est-ce ?",
+      "choices": [
+        "Frère Jacques",
+        "Au clair de la lune",
+        "L'Hymne à la joie"
+      ],
+      "answer": 0,
+      "staff": {
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "C4"
+        ]
+      },
+      "play": [
+        "C4",
+        "D4",
+        "E4",
+        "C4"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est la 3e note ?",
+      "choices": [
+        "Ré",
+        "Do",
+        "Mi"
+      ],
+      "answer": 2,
+      "staff": {
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "C4"
+        ]
+      }
+    },
+    {
+      "type": "qcm",
+      "prompt": "Et cette mélodie ?",
+      "choices": [
+        "Frère Jacques",
+        "Au clair de la lune",
+        "L'Hymne à la joie"
+      ],
+      "answer": 1,
+      "staff": {
+        "notes": [
+          "C4",
+          "C4",
+          "C4",
+          "D4",
+          "E4",
+          "D4"
+        ]
+      },
+      "play": [
+        "C4",
+        "C4",
+        "C4",
+        "D4",
+        "E4",
+        "D4"
+      ]
+    },
+    {
+      "type": "tapnote",
+      "prompt": "Dans Au clair de la lune, touche le Ré",
+      "notes": [
+        "C4",
+        "C4",
+        "C4",
+        "D4",
+        "E4"
+      ],
+      "answer": 3
+    },
+    {
+      "type": "qcm",
+      "prompt": "Cette mélodie ?",
+      "choices": [
+        "Frère Jacques",
+        "Au clair de la lune",
+        "L'Hymne à la joie"
+      ],
+      "answer": 2,
+      "staff": {
+        "notes": [
+          "E4",
+          "E4",
+          "F4",
+          "G4",
+          "G4",
+          "F4",
+          "E4",
+          "D4"
+        ]
+      },
+      "play": [
+        "E4",
+        "E4",
+        "F4",
+        "G4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "L'Hymne à la joie commence par deux…",
+      "choices": [
+        "Do",
+        "Mi",
+        "Sol"
+      ],
+      "answer": 1,
+      "staff": {
+        "notes": [
+          "E4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "type": "qcm",
+      "prompt": "Ces notes vont…",
+      "choices": [
+        "par grands sauts",
+        "par degrés conjoints (notes voisines)"
+      ],
+      "answer": 1,
+      "staff": {
+        "notes": [
+          "G4",
+          "F4",
+          "E4",
+          "D4",
+          "C4"
+        ]
+      },
+      "play": [
+        "G4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+      ]
+    },
+    {
+      "type": "tapnote",
+      "prompt": "Touche la note la plus aiguë",
+      "notes": [
+        "E4",
+        "E4",
+        "F4",
+        "G4",
+        "F4"
+      ],
+      "answer": 3
+    }
+  ]
+}

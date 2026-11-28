@@ -83,6 +83,28 @@ test('amis : ajout, mise à jour, refus de son propre code', () => {
   assert.equal(store.upsertFriend({ ...f, id: s.id }), 'self');
 });
 
+test('semaine : lundi, XP depuis lundi, coffre par paliers', () => {
+  const s = store.load();
+  assert.equal(store.weekStart(D('2026-11-29')), '2026-11-23'); // dimanche → lundi précédent
+  assert.equal(store.weekStart(D('2026-11-23')), '2026-11-23');
+  s.history = { '2026-11-22': 500, '2026-11-23': 60, '2026-11-25': 60 };
+  const wed = D('2026-11-25');
+  assert.equal(store.weekXp(wed), 120);
+  assert.equal(store.chestReady(wed), 1);
+  const coins = s.coins;
+  assert.equal(store.openChest(wed), 5);
+  assert.equal(s.coins, coins + 5);
+  assert.equal(store.openChest(wed), 0);
+  s.history['2026-11-26'] = 400;
+  const thu = D('2026-11-26');
+  assert.equal(store.chestReady(thu), 2);
+  assert.equal(store.openChest(thu), 30);
+  assert.equal(s.chests, 3);
+  // nouvelle semaine : tout repart de zéro
+  assert.equal(store.chestOpened(D('2026-11-30')), 0);
+  assert.equal(store.chestReady(D('2026-11-30')), 0);
+});
+
 test('sauvegarde relue depuis localStorage', () => {
   const raw = JSON.parse(mem.get('doreminute.save.v1'));
   assert.equal(raw.friends[0].name, 'Ana');

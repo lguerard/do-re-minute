@@ -78,7 +78,7 @@ export interface Badge {
   emoji: string;
   title: string;
   desc: string;
-  /** statistique suivie : lessons, perfect, bestStreak, xp, goalDays, rhythm, correct, friends, level, ou « unit:<début du nom d'unité> » */
+  /** statistique suivie : lessons, perfect, bestStreak, xp, goalDays, rhythm, correct, friends, level, chests, ou « unit:<début du nom d'unité> » */
   stat: string;
   min: number;
 }

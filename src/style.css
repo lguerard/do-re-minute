@@ -242,3 +242,12 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 
 .rb .chord { font-style: normal; font-weight: 900; font-size: 15px; color: #fff; background: var(--purple, #9b5de5); border-radius: 8px; padding: 1px 6px; align-self: center; margin-bottom: 4px; }
 .tap.strum { font-size: 24px; }
+.chest .tiers { display: flex; gap: 8px; margin: 8px 0 10px; }
+.chest .tier { flex: 1; text-align: center; background: #f3f4fa; border-radius: 12px; padding: 8px 4px; display: flex; flex-direction: column; gap: 2px; }
+.chest .tier span { font-size: 24px; }
+.chest .tier small { color: var(--muted); font-weight: 800; }
+.chest .tier.got { background: #fff3c4; box-shadow: 0 0 0 3px var(--yellow, #ffd23f) inset; animation: pop .6s; }
+.chest .tier.open { background: #d7ffe6; }
+.board-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.board-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 8px; font-weight: 800; background: #f3f4fa; color: var(--muted); }
+.board-tabs button[aria-pressed=true] { background: var(--purple); color: #fff; }

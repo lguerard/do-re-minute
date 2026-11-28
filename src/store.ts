@@ -16,6 +16,9 @@ export interface Friend {
   duel?: number;
   /** date (AAAA-MM-JJ) du code reçu */
   at: string;
+  /** XP de la semaine au moment du code, et lundi de cette semaine */
+  weekXp?: number;
+  week?: string;
 }
 
 export interface Stats {
@@ -78,6 +81,10 @@ export interface Save {
   freezes: number;
   /** nombre de défis du jour réussis */
   challenges: number;
+  /** coffre de la semaine : semaine (lundi AAAA-MM-JJ) et nombre de paliers déjà ouverts */
+  chest: { week: string; opened: number };
+  /** coffres ouverts au total */
+  chests: number;
 }
 
 const rid = () => Math.random().toString(36).slice(2, 10);
@@ -86,6 +93,7 @@ const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
   id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
+  chest: { week: '', opened: 0 }, chests: 0,
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -315,3 +323,45 @@ export function removeFriend(id: string): void {
 }
 
 export function unlockBadge(id: string): void { load().badges[id] = today(); save(); }
+
+/** Paliers du coffre de la semaine : XP à atteindre depuis lundi → ♪ croches gagnées. */
+export const WEEK_CHEST = [{ xp: 100, coins: 5 }, { xp: 250, coins: 10 }, { xp: 500, coins: 20 }];
+
+/** Lundi de la semaine (AAAA-MM-JJ). */
+export function weekStart(now = new Date()): string {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return today(d);
+}
+
+/** XP gagnés depuis lundi. */
+export function weekXp(now = new Date(), s: Save = load()): number {
+  const from = weekStart(now), to = today(now);
+  return Object.entries(s.history).filter(([d]) => d >= from && d <= to).reduce((a, [, x]) => a + x, 0);
+}
+
+/** Paliers du coffre déjà ouverts cette semaine. */
+export function chestOpened(now = new Date()): number {
+  const c = load().chest;
+  return c.week === weekStart(now) ? c.opened : 0;
+}
+
+/** Paliers atteints mais pas encore ouverts cette semaine. */
+export function chestReady(now = new Date()): number {
+  const reached = WEEK_CHEST.filter(t => weekXp(now) >= t.xp).length;
+  return reached - chestOpened(now);
+}
+
+/** Ouvre les paliers atteints ; renvoie les ♪ croches gagnées (0 si rien à ouvrir). */
+export function openChest(now = new Date()): number {
+  const s = load();
+  const opened = chestOpened(now);
+  const ready = chestReady(now);
+  if (ready <= 0) return 0;
+  const coins = WEEK_CHEST.slice(opened, opened + ready).reduce((a, t) => a + t.coins, 0);
+  s.chest = { week: weekStart(now), opened: opened + ready };
+  s.chests += ready;
+  s.coins += coins;
+  save();
+  return coins;
+}

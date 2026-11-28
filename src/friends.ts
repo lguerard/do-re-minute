@@ -1,16 +1,22 @@
 // Écran « Amis » : pseudo, code ami à partager, ajout d'amis et classement.
-import { load, removeFriend, setName, upsertFriend, currentStreak } from './store';
+import { load, removeFriend, setName, upsertFriend, currentStreak, weekStart, weekXp } from './store';
 import { bindTabs, esc, tabbar, toast, type Go } from './nav';
 import { myCode, parseCode } from './friendcode';
 import { checkBadges } from './achievements';
 import { DUELS, duelUnlocked, startDuel } from './duel';
 
+/** classement affiché : de la semaine (ligue) ou depuis le début */
+let weekly = true;
+
 export function renderFriends(root: HTMLElement, go: Go): void {
   const s = load();
-  const me = { id: s.id, name: s.name || 'Moi', xp: s.xp, streak: currentStreak(), badges: Object.keys(s.badges).length, lessons: Object.keys(s.done).length, duel: Math.max(0, ...Object.values(s.records)), at: '', me: true };
+  const wk = weekStart();
+  const me = { id: s.id, name: s.name || 'Moi', xp: s.xp, weekXp: weekXp(), week: wk, streak: currentStreak(), badges: Object.keys(s.badges).length, lessons: Object.keys(s.done).length, duel: Math.max(0, ...Object.values(s.records)), at: '', me: true };
   const duel = DUELS[0];
   const canDuel = duel !== undefined && duelUnlocked(duel);
-  const board = [me, ...s.friends.map(f => ({ ...f, me: false }))].sort((a, b) => b.xp - a.xp);
+  // XP de la semaine d'un ami : seulement si son code date de cette semaine
+  const score = (f: { xp: number; weekXp?: number; week?: string }) => (weekly ? (f.week === wk ? f.weekXp ?? 0 : 0) : f.xp);
+  const board = [me, ...s.friends.map(f => ({ ...f, me: false }))].sort((a, b) => score(b) - score(a));
   const medal = (i: number) => ['🥇', '🥈', '🥉'][i] ?? `${i + 1}.`;
   const code = myCode(s);
   root.innerHTML = `
@@ -29,18 +35,21 @@ export function renderFriends(root: HTMLElement, go: Go): void {
       <small class="hint">Pas de serveur : pour voir ses derniers progrès, demande-lui un nouveau code et colle-le ici.</small>
     </div>
     <div class="card">
-      <h2>Classement ✨</h2>
+      <h2>${weekly ? 'Ligue de la semaine 🏆' : 'Classement ✨'}</h2>
+      <div class="board-tabs" role="group" aria-label="Type de classement"><button data-board="week" aria-pressed="${weekly}">Cette semaine</button><button data-board="all" aria-pressed="${!weekly}">Depuis le début</button></div>
       <ol class="board">${board.map((f, i) => `<li class="${f.me ? 'me' : ''}" data-friend="${esc(f.id)}">
         <span class="rk">${medal(i)}</span>
         <span class="who"><b>${esc(f.name)}${f.me ? ' (moi)' : ''}</b><small>🔥 ${f.streak} · 🏅 ${f.badges} · 📚 ${f.lessons} · ⚡ ${f.duel ?? 0}${f.at ? ` · code du ${f.at.split('-').reverse().join('/')}` : ''}</small></span>
-        <span class="xp">${f.xp} XP</span>
+        <span class="xp">${score(f)} XP</span>
         ${!f.me && canDuel && (f.duel ?? 0) > 0 ? `<button class="btn small ghost defy" data-defy="${esc(f.id)}" aria-label="Défier ${esc(f.name)}">⚔️</button>` : ''}
         ${f.me ? '' : `<button class="rm" data-rm="${esc(f.id)}" aria-label="Retirer ${esc(f.name)}">✕</button>`}
       </li>`).join('')}</ol>
       ${s.friends.length === 0 ? '<p class="hint">Ajoute un ami pour vous comparer et vous motiver ! 🎶</p>' : ''}
+      ${weekly && s.friends.length > 0 ? '<p class="hint">La ligue repart de zéro chaque lundi. Les codes d\'une autre semaine comptent pour 0 : échangez vos codes !</p>' : ''}
     </div>
   </section>${tabbar('friends')}`;
   bindTabs(root, go);
+  root.querySelectorAll<HTMLButtonElement>('[data-board]').forEach(b => b.addEventListener('click', () => { weekly = b.dataset.board === 'week'; renderFriends(root, go); }));
   const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
   $('[data-act=name]').addEventListener('click', () => { setName($<HTMLInputElement>('#pseudo').value); toast('Pseudo enregistré ✅'); renderFriends(root, go); });
   $('[data-act=copy]').addEventListener('click', async () => {

@@ -3,7 +3,7 @@ import { staffSvg } from './staff';
 import { click, comboSfx, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
 import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
-import { completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
+import { STREAK_REWARDS, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
 import { buzz } from './native';
 import { setBack } from './nav';
@@ -221,10 +221,11 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       perfect ? `<li>💎 Sans faute : +10 XP bonus</li>` : '',
       ch ? `<li class="newbadge">${ch.c.emoji} Défi du jour réussi : +${CHALLENGE_XP} XP</li>` : '',
       res.goalReached ? `<li>🎯 Objectif du jour atteint !</li>` : '',
+      res.milestone ? `<li class="newbadge">🔥 Série de ${res.milestone} jours ! +${STREAK_REWARDS[res.milestone]} ♪</li>` : '',
       res.levelUp ? `<li>⬆️ Niveau ${levelOf(load().xp).level} : ${levelOf(load().xp).name}</li>` : '',
       ...badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`),
     ].join('');
-    const party = perfect || badges.length > 0 || res.levelUp || res.goalReached || ch !== null;
+    const party = perfect || badges.length > 0 || res.levelUp || res.goalReached || res.milestone > 0 || ch !== null;
     env.root.innerHTML = `<section class="end">${party ? confetti() : ''}${mascot('happy', 140)}<h1>Séance terminée !</h1>
       <div class="stats"><div><b>+${xp}</b><span>XP ✨</span></div><div><b>${acc}%</b><span>précision 🎯</span></div><div><b>${MAX_HEARTS > 0 ? hearts() : 0}</b><span>cœurs ❤️</span></div></div>
       ${extras ? `<ul class="rewards">${extras}</ul>` : ''}

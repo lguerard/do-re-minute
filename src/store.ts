@@ -158,18 +158,27 @@ function missedDays(s: Save, now: Date): number {
   return Math.max(0, Math.round((cur.getTime() - last.getTime()) / 86400000) - 1);
 }
 
-/** Série de jours : +1 si on a joué hier ; les gels 🧊 couvrent les jours manqués ; sinon remise à 1. */
-export function touchStreak(now = new Date()): void {
+/** Paliers de série récompensés : jours → ♪ croches. */
+export const STREAK_REWARDS: Record<number, number> = { 3: 5, 7: 10, 14: 15, 30: 30, 50: 40, 100: 60, 365: 100 };
+
+/**
+ * Série de jours : +1 si on a joué hier ; les gels 🧊 couvrent les jours manqués ; sinon remise à 1.
+ * Renvoie le palier de série atteint aujourd'hui (0 sinon) ; ses ♪ croches sont déjà créditées.
+ */
+export function touchStreak(now = new Date()): number {
   const s = load();
   const t = today(now);
-  if (s.lastDay === t) return;
+  if (s.lastDay === t) return 0;
   const miss = missedDays(s, now);
   if (miss === 0) s.streak++;
   else if (s.streak > 0 && miss <= s.freezes) { s.freezes -= miss; s.streak++; }
   else s.streak = 1;
   s.bestStreak = Math.max(s.bestStreak, s.streak);
   s.lastDay = t;
+  const reward = STREAK_REWARDS[s.streak] ?? 0;
+  s.coins += reward;
   save();
+  return reward ? s.streak : 0;
 }
 
 export function currentStreak(now = new Date()): number {
@@ -231,7 +240,8 @@ export function addXp(xp: number, now = new Date()): boolean {
   return goalReached;
 }
 
-export interface LessonResult { goalReached: boolean; levelUp: boolean }
+/** milestone : palier de série atteint (0 sinon) */
+export interface LessonResult { goalReached: boolean; levelUp: boolean; milestone: number }
 
 export function completeLesson(id: string, xp: number, perfect = false, now = new Date()): LessonResult {
   const s = load();
@@ -242,9 +252,9 @@ export function completeLesson(id: string, xp: number, perfect = false, now = ne
   s.coins += perfect ? 3 : 1;
   const d = daily(now);
   d.lessons++; d.xp += xp; if (perfect) d.perfect++;
-  touchStreak(now);
+  const milestone = touchStreak(now);
   save();
-  return { goalReached, levelUp: levelOf(s.xp).level > before };
+  return { goalReached, levelUp: levelOf(s.xp).level > before, milestone };
 }
 
 const LEVEL_NAMES = ['Croche curieuse', 'Noire motivée', 'Blanche assurée', 'Ronde rayonnante', 'Clé de sol', 'Chef·fe d\'orchestre', 'Virtuose'];
@@ -289,9 +299,9 @@ export function completeReview(xp: number, now = new Date()): LessonResult {
   s.reviews++;
   s.coins += 2;
   daily(now).xp += xp;
-  touchStreak(now);
+  const milestone = touchStreak(now);
   save();
-  return { goalReached, levelUp: levelOf(s.xp).level > before };
+  return { goalReached, levelUp: levelOf(s.xp).level > before, milestone };
 }
 
 /** Enregistre un score de duel ; renvoie true si c'est un nouveau record. */

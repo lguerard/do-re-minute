@@ -105,6 +105,20 @@ test('semaine : lundi, XP depuis lundi, coffre par paliers', () => {
   assert.equal(store.chestReady(D('2026-11-30')), 0);
 });
 
+test('paliers de série : croches à 3 et 7 jours, une seule fois par jour', () => {
+  const s = store.load();
+  s.lastDay = ''; s.streak = 0;
+  const c0 = s.coins;
+  assert.equal(store.touchStreak(D('2026-12-01')), 0);
+  assert.equal(store.touchStreak(D('2026-12-02')), 0);
+  assert.equal(store.touchStreak(D('2026-12-03')), 3);
+  assert.equal(store.touchStreak(D('2026-12-03')), 0);
+  assert.equal(s.coins, c0 + store.STREAK_REWARDS[3]);
+  for (const d of ['04', '05', '06']) store.touchStreak(D(`2026-12-${d}`));
+  assert.equal(store.touchStreak(D('2026-12-07')), 7);
+  assert.equal(s.coins, c0 + store.STREAK_REWARDS[3] + store.STREAK_REWARDS[7]);
+});
+
 test('sauvegarde relue depuis localStorage', () => {
   const raw = JSON.parse(mem.get('doreminute.save.v1'));
   assert.equal(raw.friends[0].name, 'Ana');

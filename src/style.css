@@ -268,3 +268,4 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 .scan .cam { position: relative; width: min(320px, 85vw); aspect-ratio: 1; }
 .scan video { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; background: #000; display: block; }
 .scan .frame { position: absolute; inset: 15%; border: 4px dashed var(--yellow); border-radius: 18px; pointer-events: none; }
+.chestbtn { background: linear-gradient(135deg, #ffd23f, #ff9f1c); color: #1f2a44; box-shadow: 0 5px 0 #c97a00; }

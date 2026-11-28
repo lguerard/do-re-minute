@@ -195,6 +195,7 @@ const after = await page.evaluate(() => JSON.parse(localStorage.getItem('doremin
 if (after.streak !== 6 || after.freezes !== 0) fail(`gel : série ${after.streak}, gels ${after.freezes}`);
 console.log('✔ boutique et gel de série');
 
+if (!(await page.$('[data-act=chest]'))) fail('raccourci du coffre absent de l\'accueil');
 // Progrès
 await page.click('[data-tab=progress]');
 await page.waitForSelector('.level .lvnum');

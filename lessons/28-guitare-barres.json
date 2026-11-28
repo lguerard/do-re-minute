@@ -1,0 +1,205 @@
+{
+  "id": "guitare-barres",
+  "title": "Premiers barrés",
+  "emoji": "🦾",
+  "unit": "Guitare 4",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Un barré, c'est…",
+      "choices": [
+        "l'index couché sur plusieurs cordes à la même case",
+        "jouer sans la main gauche",
+        "gratter très fort"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Voici F (Fa majeur) en barré : sur quelle case est l'index ?",
+      "choices": [
+        "Case 3",
+        "Case 1",
+        "Case 2"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 1
+        },
+        {
+          "string": 5,
+          "fret": 3
+        },
+        {
+          "string": 4,
+          "fret": 3
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 1
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "La forme de F, c'est la forme de…",
+      "choices": [
+        "E, décalée d'une case avec un barré",
+        "D, à l'envers",
+        "C sans le petit doigt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Voici Bm (Si mineur) : quelle corde ne joue-t-on pas ?",
+      "choices": [
+        "Mi grave",
+        "La",
+        "Mi aigu"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 4
+        },
+        {
+          "string": 3,
+          "fret": 4
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 2
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel est cet accord ?",
+      "choices": [
+        "G",
+        "F",
+        "Em"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 1
+        },
+        {
+          "string": 5,
+          "fret": 3
+        },
+        {
+          "string": 4,
+          "fret": 3
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 1
+        },
+        {
+          "string": 1,
+          "fret": 1
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "rhythm",
+      "prompt": "C puis F : le grand classique",
+      "bpm": 60,
+      "pattern": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chords": [
+        "C",
+        "C",
+        "F",
+        "F"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Écoute cet arpège : quel accord ?",
+      "choices": [
+        "Bm",
+        "D",
+        "E"
+      ],
+      "answer": 0,
+      "tab": [
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 4
+        },
+        {
+          "string": 3,
+          "fret": 4
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 2
+        }
+      ]
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Am, F, C, G : la suite pop",
+      "bpm": 60,
+      "pattern": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chords": [
+        "Am",
+        "F",
+        "C",
+        "G"
+      ]
+    }
+  ]
+}

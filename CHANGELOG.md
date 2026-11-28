@@ -1,6 +1,18 @@
 # Changelog
 
-## Non publié
+## v0.5.0
+- ✨ Guitare 3 : gratter les accords en rythme (bouton 🎸 GRATTE, accords de `data/chords.json`), petites chansons (Au clair de la lune, feu de camp, valse)
+- ✨ Oreille 2 : majeur ou mineur, gammes justes ou fausses
+- ✨ Rythme 3 : doubles croches, croche pointée, syncopes et contretemps
+- ✨ Coffre de la semaine 🎁 : 3 paliers d'XP depuis lundi (100, 250, 500) qui rapportent des ♪ croches ; signalé à l'accueil
+- ✨ Ligue de la semaine entre amis 🏆 (le code ami contient l'XP de la semaine) et classement depuis le début
+- ✨ Comparaison « Toi vs ami » 📊 statistique par statistique
+- ✨ Code ami en QR code 🔳 et ajout d'un ami en le scannant 📷 (permission caméra Android)
+- ✨ Paliers de série (3, 7, 14, 30… jours) récompensés en ♪ croches
+- ✨ Sons de bonne réponse qui montent avec le combo (🔥, ⚡, 🚀)
+- 🏅 5 nouveaux badges : Guitare 3, Oreille 2, Rythme 3, 1 et 9 coffres
+- 👷 Actions GitHub en v5 (Node 24) : checkout, setup-node, setup-java, upload-artifact
+- ✅ Tests : coffre, ligue, comparaison, scan de QR code avec une caméra simulée, paliers de série
 - 👷 Workflow APK : champ `tag` pour créer tag et Release à la main, seulement sur `main` (champ `commit` pour recréer un ancien tag)
 - 🔧 Notes de release générées par git-cliff (`cliff.toml`)
 

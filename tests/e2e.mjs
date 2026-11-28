@@ -199,7 +199,7 @@ console.log('✔ coffre de la semaine');
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100', 'guitare-3', 'coffre-1']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100', 'guitare-3', 'oreille-2', 'coffre-1']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');
@@ -241,6 +241,13 @@ await page.click('[data-rm="ami7"]');
 await page.waitForSelector('[data-friend="ami7"]', { state: 'detached' });
 if (!(await page.textContent('.board li.me')).includes('Testeur')) fail('pseudo absent du classement');
 await page.screenshot({ path: 'test-results/friends.png' });
+await page.click('[data-cmp="ami42"]');
+await page.waitForSelector('[data-compare]');
+if (!(await page.textContent('[data-compare]')).includes('Mélodie')) fail('comparaison : nom absent');
+if ((await page.$$('[data-compare] .cmp')).length !== 6) fail('comparaison : 6 lignes attendues');
+await page.screenshot({ path: 'test-results/compare.png', fullPage: true });
+await page.click('[data-act=uncompare]');
+if (await page.$('[data-compare]')) fail('comparaison non fermée');
 await page.click('[data-tab=badges]');
 if (!(await page.$('.badge.on[data-badge="ami-1"]'))) fail('badge Duo non débloqué');
 

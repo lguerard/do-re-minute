@@ -7,6 +7,36 @@ import { DUELS, duelUnlocked, startDuel } from './duel';
 
 /** classement affiché : de la semaine (ligue) ou depuis le début */
 let weekly = true;
+/** ami comparé avec moi (panneau « Toi vs … ») */
+let compareId = '';
+
+type Row = { name: string; xp: number; streak: number; badges: number; lessons: number; duel?: number; weekXp?: number; week?: string };
+
+/** Panneau de comparaison : une barre par statistique, la meilleure valeur en couleur. */
+function compareCard(me: Row, f: Row, wk: string): string {
+  const rows: [string, number, number][] = [
+    ['✨ XP', me.xp, f.xp],
+    ['🏆 XP cette semaine', me.weekXp ?? 0, f.week === wk ? f.weekXp ?? 0 : 0],
+    ['🔥 Série', me.streak, f.streak],
+    ['📚 Leçons', me.lessons, f.lessons],
+    ['🏅 Badges', me.badges, f.badges],
+    ['⚡ Record de duel', me.duel ?? 0, f.duel ?? 0],
+  ];
+  const wins = rows.filter(([, a, b]) => a > b).length, losses = rows.filter(([, a, b]) => b > a).length;
+  const verdict = wins > losses ? 'Tu mènes ! 💪' : wins < losses ? `${esc(f.name)} mène… à toi de jouer ! 🎯` : 'Égalité parfaite ! 🤝';
+  return `<div class="card compare" data-compare>
+    <h2>Toi vs ${esc(f.name)}</h2>
+    <p class="legend"><span class="dot me"></span> Toi <span class="dot"></span> ${esc(f.name)}</p>
+    ${rows.map(([lbl, a, b]) => {
+      const m = Math.max(a, b, 1);
+      return `<div class="cmp"><small>${lbl}</small>
+        <div class="cbar me${a >= b ? ' lead' : ''}"><i style="width:${(a / m) * 100}%"></i><b>${a}</b></div>
+        <div class="cbar${b >= a ? ' lead' : ''}"><i style="width:${(b / m) * 100}%"></i><b>${b}</b></div></div>`;
+    }).join('')}
+    <p class="verdict">${verdict} <small>(${wins} – ${losses})</small></p>
+    <button class="btn small ghost" data-act="uncompare">Fermer</button>
+  </div>`;
+}
 
 export function renderFriends(root: HTMLElement, go: Go): void {
   const s = load();
@@ -41,14 +71,22 @@ export function renderFriends(root: HTMLElement, go: Go): void {
         <span class="rk">${medal(i)}</span>
         <span class="who"><b>${esc(f.name)}${f.me ? ' (moi)' : ''}</b><small>🔥 ${f.streak} · 🏅 ${f.badges} · 📚 ${f.lessons} · ⚡ ${f.duel ?? 0}${f.at ? ` · code du ${f.at.split('-').reverse().join('/')}` : ''}</small></span>
         <span class="xp">${score(f)} XP</span>
+        ${f.me ? '' : `<button class="btn small ghost cmpbtn" data-cmp="${esc(f.id)}" aria-label="Comparer avec ${esc(f.name)}">📊</button>`}
         ${!f.me && canDuel && (f.duel ?? 0) > 0 ? `<button class="btn small ghost defy" data-defy="${esc(f.id)}" aria-label="Défier ${esc(f.name)}">⚔️</button>` : ''}
         ${f.me ? '' : `<button class="rm" data-rm="${esc(f.id)}" aria-label="Retirer ${esc(f.name)}">✕</button>`}
       </li>`).join('')}</ol>
       ${s.friends.length === 0 ? '<p class="hint">Ajoute un ami pour vous comparer et vous motiver ! 🎶</p>' : ''}
       ${weekly && s.friends.length > 0 ? '<p class="hint">La ligue repart de zéro chaque lundi. Les codes d\'une autre semaine comptent pour 0 : échangez vos codes !</p>' : ''}
     </div>
+    ${(c => (c ? compareCard(me, c, wk) : ''))(s.friends.find(f => f.id === compareId))}
   </section>${tabbar('friends')}`;
   bindTabs(root, go);
+  root.querySelectorAll<HTMLButtonElement>('[data-cmp]').forEach(b => b.addEventListener('click', () => {
+    compareId = b.dataset.cmp!;
+    renderFriends(root, go);
+    root.querySelector('[data-compare]')?.scrollIntoView({ block: 'nearest' });
+  }));
+  root.querySelector('[data-act=uncompare]')?.addEventListener('click', () => { compareId = ''; renderFriends(root, go); });
   root.querySelectorAll<HTMLButtonElement>('[data-board]').forEach(b => b.addEventListener('click', () => { weekly = b.dataset.board === 'week'; renderFriends(root, go); }));
   const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
   $('[data-act=name]').addEventListener('click', () => { setName($<HTMLInputElement>('#pseudo').value); toast('Pseudo enregistré ✅'); renderFriends(root, go); });

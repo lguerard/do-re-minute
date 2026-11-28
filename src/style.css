@@ -251,3 +251,14 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 3px solid #0002
 .board-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
 .board-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 8px; font-weight: 800; background: #f3f4fa; color: var(--muted); }
 .board-tabs button[aria-pressed=true] { background: var(--purple); color: #fff; }
+.compare .cmp { margin: 8px 0; }
+.compare .cmp small { font-weight: 800; color: var(--muted); }
+.cbar { position: relative; height: 18px; border-radius: 9px; background: #f3f4fa; margin-top: 3px; overflow: hidden; }
+.cbar i { position: absolute; inset: 0 auto 0 0; background: #c9cfe0; border-radius: 9px; transition: width .4s; }
+.cbar.lead i { background: var(--blue); }
+.cbar.me.lead i { background: var(--purple); }
+.cbar b { position: relative; padding-left: 8px; font-size: 12px; line-height: 18px; }
+.compare .verdict { font-weight: 900; text-align: center; }
+.legend { font-size: 13px; font-weight: 800; color: var(--muted); margin: 0; }
+.legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); margin: 0 4px 0 8px; }
+.legend .dot.me { background: var(--purple); margin-left: 0; }

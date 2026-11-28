@@ -152,6 +152,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const chordOf = (i: number) => (d => d && CHORDS[d] ? d : '')(ex.chords?.[i]);
     const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" title="${durName(d)}" style="flex:${Math.abs(d)}">${d > 0 && chordOf(i) ? `<em class="chord">${chordOf(i)}</em>` : ''}<b>${symbol(d)}</b>${Math.abs(d) >= 0.5 ? `<small>${durName(d)}</small>` : ''}</span>`).join('');
     shell(`<h2>${ex.prompt}</h2>${count !== 4 ? `<span class="meter">${count}/4</span>` : ''}<div class="rhythm">${blocks}</div>
+      <div class="dancer" aria-hidden="true">${mascot('happy', 64)}</div>
       <p class="hint" id="rh">Écoute les ${count} clics, puis ${ex.chords ? 'gratte' : 'tape'} sur le gros bouton ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
       <button class="tap${ex.chords ? ' strum' : ''}" data-act="tap" disabled>${ex.chords ? '🎸 GRATTE' : 'TAP'}</button>
       <button class="btn ghost" data-act="go">▶ Démarrer</button>`);
@@ -174,6 +175,14 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       running = true;
       t0 = performance.now() + count * beat;
       for (let i = 0; i < count; i++) timers.push(window.setTimeout(() => { click(i === 0); hint.textContent = `${count - i}…`; }, i * beat));
+      // la mascotte danse sur chaque temps (décompte puis mesure)
+      const dancer = env.root.querySelector<HTMLElement>('.dancer');
+      for (let i = 0; i < count + Math.ceil(totalBeats); i++) timers.push(window.setTimeout(() => {
+        if (!dancer) return;
+        dancer.classList.remove('l', 'r');
+        void dancer.offsetWidth; // relance l'animation
+        dancer.classList.add(i % 2 ? 'r' : 'l');
+      }, i * beat));
       timers.push(window.setTimeout(() => { tapBtn.disabled = false; hint.textContent = 'Go !'; tapBtn.focus(); }, (count - 1) * beat + beat * 0.6));
       // fin : on laisse une marge après le dernier temps
       timers.push(window.setTimeout(evaluate, count * beat + totalBeats * beat + beat * 0.8));

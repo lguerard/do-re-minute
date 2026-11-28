@@ -1,6 +1,7 @@
 // Écran « Amis » : pseudo, code ami à partager, ajout d'amis et classement.
 import { load, removeFriend, setName, upsertFriend, currentStreak, weekStart, weekXp } from './store';
-import { bindTabs, esc, tabbar, toast, type Go } from './nav';
+import { bindTabs, esc, setBack, tabbar, toast, type Go } from './nav';
+import { qrSvg, scanQr } from './qr';
 import { myCode, parseCode } from './friendcode';
 import { checkBadges } from './achievements';
 import { DUELS, duelUnlocked, startDuel } from './duel';
@@ -9,6 +10,8 @@ import { DUELS, duelUnlocked, startDuel } from './duel';
 let weekly = true;
 /** ami comparé avec moi (panneau « Toi vs … ») */
 let compareId = '';
+/** QR code du code ami affiché */
+let showQr = false;
 
 type Row = { name: string; xp: number; streak: number; badges: number; lessons: number; duel?: number; weekXp?: number; week?: string };
 
@@ -57,11 +60,12 @@ export function renderFriends(root: HTMLElement, go: Go): void {
       <div class="row"><input id="pseudo" maxlength="20" placeholder="Ton pseudo" value="${esc(s.name)}"><button class="btn small" data-act="name">OK</button></div>
       <label class="lbl">Mon code ami</label>
       <div class="code" data-code>${code}</div>
-      <div class="row"><button class="btn small ghost" data-act="copy">📋 Copier</button><button class="btn small ghost" data-act="share">📤 Partager</button></div>
+      <div class="row"><button class="btn small ghost" data-act="copy">📋 Copier</button><button class="btn small ghost" data-act="share">📤 Partager</button><button class="btn small ghost" data-act="qr" aria-pressed="${showQr}">🔳 QR</button></div>
+      ${showQr ? `<div class="qrbox">${qrSvg(code, 'QR code de mon code ami')}<small class="hint">Ton ami le scanne avec 📷 dans son onglet Amis.</small></div>` : ''}
     </div>
     <div class="card">
       <label class="lbl" for="fcode">Ajouter un ami</label>
-      <div class="row"><input id="fcode" placeholder="Colle son code DRM1-…"><button class="btn small" data-act="add">Ajouter</button></div>
+      <div class="row"><input id="fcode" placeholder="Colle son code DRM1-…"><button class="btn small" data-act="add">Ajouter</button><button class="btn small ghost" data-act="scan" aria-label="Scanner un QR code">📷</button></div>
       <small class="hint">Pas de serveur : pour voir ses derniers progrès, demande-lui un nouveau code et colle-le ici.</small>
     </div>
     <div class="card">
@@ -100,8 +104,26 @@ export function renderFriends(root: HTMLElement, go: Go): void {
       else { await navigator.clipboard.writeText(text); toast('Message copié 📋'); }
     } catch { /* partage annulé */ }
   });
-  $('[data-act=add]').addEventListener('click', () => {
-    const f = parseCode($<HTMLInputElement>('#fcode').value);
+  $('[data-act=qr]').addEventListener('click', () => { showQr = !showQr; renderFriends(root, go); });
+  $('[data-act=scan]').addEventListener('click', () => {
+    const ov = document.createElement('div');
+    ov.className = 'scan';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-label', 'Scanner le QR code d\'un ami');
+    ov.innerHTML = `<div class="cam"><video muted playsinline></video><div class="frame" aria-hidden="true"></div></div><p>Vise le QR code de ton ami 🎯</p><button class="btn" data-act="close">Fermer</button>`;
+    document.body.append(ov);
+    const close = () => { sc.stop(); ov.remove(); setBack(() => { go('learn'); return true; }); };
+    const sc = scanQr(ov.querySelector('video')!, text => {
+      if (!parseCode(text)) return false;
+      close();
+      addFriend(text);
+      return true;
+    }, msg => { close(); toast(msg); });
+    ov.querySelector('[data-act=close]')!.addEventListener('click', close);
+    setBack(() => { close(); return true; });
+  });
+  const addFriend = (text: string) => {
+    const f = parseCode(text);
     if (!f) { toast('Code invalide 🤔'); return; }
     const r = upsertFriend(f);
     if (r === 'self') { toast("C'est ton propre code 😄"); return; }
@@ -109,7 +131,8 @@ export function renderFriends(root: HTMLElement, go: Go): void {
     toast(r === 'added' ? `${esc(f.name)} ajouté·e 🤝` : `${esc(f.name)} mis·e à jour 🔄`);
     badges.forEach((b, i) => setTimeout(() => toast(`${b.emoji} Badge débloqué : <b>${esc(b.title)}</b>`), 2700 * (i + 1)));
     renderFriends(root, go);
-  });
+  };
+  $('[data-act=add]').addEventListener('click', () => addFriend($<HTMLInputElement>('#fcode').value));
   root.querySelectorAll<HTMLButtonElement>('[data-defy]').forEach(b => b.addEventListener('click', () => {
     const f = s.friends.find(x => x.id === b.dataset.defy)!;
     startDuel(duel, root, () => go('friends'), { name: f.name, score: f.duel ?? 0 });

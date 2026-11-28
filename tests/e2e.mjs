@@ -18,8 +18,22 @@ const url = `http://127.0.0.1:${server.address().port}/`;
 const lessonDir = path.resolve('lessons');
 const lessons = fs.readdirSync(lessonDir).sort().map(f => JSON.parse(fs.readFileSync(path.join(lessonDir, f), 'utf8')));
 
+// Caméra simulée : une vidéo Y4M qui montre le QR code d'un ami (scan de bout en bout)
+const { qrMatrix } = await import('../src/qr.ts');
+const scanned = { i: 'ami99', n: 'Scanné 📷', x: 10, s: 1, b: 0, l: 1, r: 0, d: '2026-11-28' };
+const scannedCode = 'DRM1-' + Buffer.from(JSON.stringify(scanned)).toString('base64url');
+fs.mkdirSync('test-results', { recursive: true });
+{
+  const m = qrMatrix(scannedCode), W = 640, k = Math.floor(W * 0.8 / m.length), off = Math.floor((W - m.length * k) / 2);
+  const y = Buffer.alloc(W * W, 235);
+  m.forEach((row, r) => row.forEach((dark, c) => {
+    if (dark) for (let dy = 0; dy < k; dy++) y.fill(16, (off + r * k + dy) * W + off + c * k, (off + r * k + dy) * W + off + (c + 1) * k);
+  }));
+  const uv = Buffer.alloc((W / 2) * (W / 2) * 2, 128);
+  fs.writeFileSync('test-results/qr.y4m', Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${W} F10:1 Ip A1:1 C420jpeg\nFRAME\n`), y, uv]));
+}
 const executablePath = process.env.CHROMIUM_PATH || undefined;
-const browser = await chromium.launch({ executablePath, args: ['--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ executablePath, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${path.resolve('test-results/qr.y4m')}`] });
 // animations coupées (prefers-reduced-motion) : clics stables et chemin « mouvement réduit » vérifié
 const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
 const errors = [];
@@ -248,6 +262,16 @@ if ((await page.$$('[data-compare] .cmp')).length !== 6) fail('comparaison : 6 l
 await page.screenshot({ path: 'test-results/compare.png', fullPage: true });
 await page.click('[data-act=uncompare]');
 if (await page.$('[data-compare]')) fail('comparaison non fermée');
+// QR code : affiché, puis un ami ajouté en scannant la caméra (simulée)
+await page.click('[data-act=qr]');
+await page.waitForSelector('.qrbox svg.qr');
+await page.click('[data-act=scan]');
+await page.waitForSelector('[data-friend="ami99"]', { timeout: 15000 });
+if (await page.$('.scan')) fail('scanner encore ouvert après lecture');
+console.log('✔ QR code scanné');
+page.once('dialog', d => d.accept());
+await page.click('[data-rm="ami99"]');
+await page.waitForSelector('[data-friend="ami99"]', { state: 'detached' });
 await page.click('[data-tab=badges]');
 if (!(await page.$('.badge.on[data-badge="ami-1"]'))) fail('badge Duo non débloqué');
 

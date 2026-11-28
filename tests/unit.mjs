@@ -109,3 +109,21 @@ test('sauvegarde relue depuis localStorage', () => {
   const raw = JSON.parse(mem.get('doreminute.save.v1'));
   assert.equal(raw.friends[0].name, 'Ana');
 });
+
+test('QR code du code ami : relu à l\'identique par jsQR', async () => {
+  const { qrMatrix, qrSvg } = await import('../src/qr.ts');
+  const { default: jsQR } = await import('jsqr');
+  const text = 'DRM1-' + Buffer.from(JSON.stringify({ i: 'abc', n: 'Ana 🎻', x: 1234, s: 5, b: 3, l: 7, r: 9, d: '2026-11-28', w: 120, k: '2026-11-23' })).toString('base64url');
+  const m = qrMatrix(text);
+  const k = 4, pad = 4 * k, n = m.length * k + 2 * pad;
+  const px = new Uint8ClampedArray(n * n * 4).fill(255);
+  m.forEach((row, r) => row.forEach((dark, c) => {
+    if (!dark) return;
+    for (let y = 0; y < k; y++) for (let x = 0; x < k; x++) {
+      const i = ((pad + r * k + y) * n + pad + c * k + x) * 4;
+      px[i] = px[i + 1] = px[i + 2] = 0;
+    }
+  }));
+  assert.equal(jsQR(px, n, n)?.data, text);
+  assert.match(qrSvg(text), /^<svg class="qr"/);
+});

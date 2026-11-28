@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.0
+- ✨ Guitare 4 : accords A, E, Dm, premiers barrés (F, Bm), arpèges à reconnaître, suite pop Am-F-C-G
+- ✨ Solfège 3 : premières mélodies à lire sur la portée (Frère Jacques, Au clair de la lune, l'Hymne à la joie)
+- 💄 La mascotte danse sur les temps pendant les exercices de rythme
+- 🏅 2 nouveaux badges : Solfège 3, Guitare 4
+
 ## v0.5.0
 - ✨ Guitare 3 : gratter les accords en rythme (bouton 🎸 GRATTE, accords de `data/chords.json`), petites chansons (Au clair de la lune, feu de camp, valse)
 - ✨ Oreille 2 : majeur ou mineur, gammes justes ou fausses

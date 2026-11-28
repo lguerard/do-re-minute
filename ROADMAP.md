@@ -17,12 +17,13 @@
 - [x] 12. Rythme 2 : silences, notes pointées, mesures à 3 temps
 - [x] 13. Guitare 3 : changer d'accord en rythme (grattage), petites chansons
 - [x] 13b. Oreille 2 (majeur/mineur, gammes) et Rythme 3 (doubles croches, syncopes)
-- [ ] 15. Solfège 3 : lire en rythme (notes + durées sur la portée), premières mélodies
-- [ ] 16. Guitare 4 : accords barrés faciles (F, Bm), arpèges
+- [x] 15. Solfège 3 : premières mélodies sur la portée
+- [ ] 15b. Solfège 4 : lire en rythme (notes + durées sur la portée)
+- [x] 16. Guitare 4 : accords A, E, Dm, barrés faciles (F, Bm), arpèges
 - [ ] 14. Synchro en ligne optionnelle des amis (nécessite un serveur : à décider)
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
 - [x] Bouton retour Android
-- [ ] Release signée : créer la clé et les 4 secrets `ANDROID_KEYSTORE_*` (voir README), puis pousser les tags v0.2.0 à v0.4.0
+- [ ] Release signée : créer la clé et les 4 secrets `ANDROID_KEYSTORE_*` (voir README), puis pousser les tags v0.2.0 à v0.6.0 (refusés depuis les séances automatiques : à créer via « APK Android » → Run workflow sur main)
 - [x] Icône et écran de démarrage Android aux couleurs de la croche
 
 ## Idées fun
@@ -35,4 +36,4 @@
 - [x] Coffre de la semaine (paliers d'XP → ♪ croches)
 - [x] Paliers de série récompensés
 - [ ] Quêtes entre amis (objectif commun de la semaine)
-- [ ] Mascotte animée qui danse au rythme pendant les exercices de rythme
+- [x] Mascotte animée qui danse au rythme pendant les exercices de rythme

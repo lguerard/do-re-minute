@@ -1,0 +1,232 @@
+{
+  "id": "guitare-a-e-dm",
+  "title": "La, Mi et Ré mineur",
+  "emoji": "🌙",
+  "unit": "Guitare 4",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Voici A (La majeur). Combien de doigts sur la case 2 ?",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": 0
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 2
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel est cet accord ?",
+      "choices": [
+        "Am",
+        "E",
+        "A"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": 0
+        },
+        {
+          "string": 5,
+          "fret": 2
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 1
+        },
+        {
+          "string": 2,
+          "fret": 0
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "qcm",
+      "prompt": "E ressemble à Am, mais…",
+      "choices": [
+        "une corde plus grave (tout descend d'une corde)",
+        "tout sur la case 5",
+        "sans aucun doigt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "qcm",
+      "prompt": "Voici Dm (Ré mineur). Combien de cordes gratte-t-on ?",
+      "choices": [
+        "6",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": -1
+        },
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 1
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "rhythm",
+      "prompt": "A puis E, deux temps chacun",
+      "bpm": 70,
+      "pattern": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chords": [
+        "A",
+        "E",
+        "A",
+        "E"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel accord est-ce ?",
+      "choices": [
+        "Dm",
+        "D",
+        "Am"
+      ],
+      "answer": 0,
+      "fretboard": [
+        {
+          "string": 6,
+          "fret": -1
+        },
+        {
+          "string": 5,
+          "fret": -1
+        },
+        {
+          "string": 4,
+          "fret": 0
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 3
+        },
+        {
+          "string": 1,
+          "fret": 1
+        }
+      ],
+      "strum": true
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Dm, A, Dm, A",
+      "bpm": 70,
+      "pattern": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "chords": [
+        "Dm",
+        "Dm",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Écoute cet arpège (une corde après l'autre) : quel accord ?",
+      "choices": [
+        "Em",
+        "A",
+        "C"
+      ],
+      "answer": 1,
+      "tab": [
+        {
+          "string": 5,
+          "fret": 0
+        },
+        {
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "string": 3,
+          "fret": 2
+        },
+        {
+          "string": 2,
+          "fret": 2
+        },
+        {
+          "string": 1,
+          "fret": 0
+        }
+      ]
+    }
+  ]
+}

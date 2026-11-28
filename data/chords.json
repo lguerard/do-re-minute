@@ -128,5 +128,135 @@
       "string": 1,
       "fret": 2
     }
+  ],
+  "A": [
+    {
+      "string": 6,
+      "fret": -1
+    },
+    {
+      "string": 5,
+      "fret": 0
+    },
+    {
+      "string": 4,
+      "fret": 2
+    },
+    {
+      "string": 3,
+      "fret": 2
+    },
+    {
+      "string": 2,
+      "fret": 2
+    },
+    {
+      "string": 1,
+      "fret": 0
+    }
+  ],
+  "E": [
+    {
+      "string": 6,
+      "fret": 0
+    },
+    {
+      "string": 5,
+      "fret": 2
+    },
+    {
+      "string": 4,
+      "fret": 2
+    },
+    {
+      "string": 3,
+      "fret": 1
+    },
+    {
+      "string": 2,
+      "fret": 0
+    },
+    {
+      "string": 1,
+      "fret": 0
+    }
+  ],
+  "Dm": [
+    {
+      "string": 6,
+      "fret": -1
+    },
+    {
+      "string": 5,
+      "fret": -1
+    },
+    {
+      "string": 4,
+      "fret": 0
+    },
+    {
+      "string": 3,
+      "fret": 2
+    },
+    {
+      "string": 2,
+      "fret": 3
+    },
+    {
+      "string": 1,
+      "fret": 1
+    }
+  ],
+  "F": [
+    {
+      "string": 6,
+      "fret": 1
+    },
+    {
+      "string": 5,
+      "fret": 3
+    },
+    {
+      "string": 4,
+      "fret": 3
+    },
+    {
+      "string": 3,
+      "fret": 2
+    },
+    {
+      "string": 2,
+      "fret": 1
+    },
+    {
+      "string": 1,
+      "fret": 1
+    }
+  ],
+  "Bm": [
+    {
+      "string": 6,
+      "fret": -1
+    },
+    {
+      "string": 5,
+      "fret": 2
+    },
+    {
+      "string": 4,
+      "fret": 4
+    },
+    {
+      "string": 3,
+      "fret": 4
+    },
+    {
+      "string": 2,
+      "fret": 3
+    },
+    {
+      "string": 1,
+      "fret": 2
+    }
   ]
 }

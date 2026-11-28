@@ -1,0 +1,92 @@
+{
+  "id": "rythme-doubles",
+  "title": "Doubles croches",
+  "emoji": "🐇",
+  "unit": "Rythme 3",
+  "exercises": [
+    {
+      "type": "qcm",
+      "prompt": "Une double croche dure…",
+      "choices": [
+        "un demi-temps",
+        "un quart de temps",
+        "un temps"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "qcm",
+      "prompt": "Combien de doubles croches dans une noire ?",
+      "choices": [
+        "2",
+        "8",
+        "4"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "rhythm",
+      "prompt": "4 doubles croches, puis 3 noires",
+      "bpm": 50,
+      "pattern": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Noire, 4 doubles croches, noire, noire",
+      "bpm": 50,
+      "pattern": [
+        1,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Croche pointée + double croche, ça fait…",
+      "choices": [
+        "1 temps",
+        "1 temps et demi",
+        "2 temps"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "rhythm",
+      "prompt": "Le galop : croche pointée, double croche",
+      "bpm": 50,
+      "pattern": [
+        0.75,
+        0.25,
+        0.75,
+        0.25,
+        2
+      ]
+    },
+    {
+      "type": "rhythm",
+      "prompt": "2 croches puis 4 doubles croches",
+      "bpm": 50,
+      "pattern": [
+        0.5,
+        0.5,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        2
+      ]
+    }
+  ]
+}

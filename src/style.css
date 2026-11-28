@@ -55,8 +55,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .choice.wrong { background: #ffe0e4; border-color: var(--red); animation: shake .3s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
-.rhythm { display: flex; gap: 6px; width: 100%; }
-.rb { background: var(--card); border-radius: 12px; padding: 14px 4px; text-align: center; border: 3px solid #0002; font-size: 26px; }
+.rhythm { display: flex; gap: 4px; width: 100%; }
+.rb { background: var(--card); border-radius: 12px; padding: 14px 2px; min-width: 0; text-align: center; border: 3px solid #0002; font-size: 26px; }
 .rb.right { background: #d7ffe6; border-color: var(--green); }
 .rb.wrong { background: #ffe0e4; border-color: var(--red); }
 .hint { color: var(--muted); font-weight: 700; margin: 0; }
@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stats span { font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .rb { display: flex; flex-direction: column; justify-content: center; }
-.rb small { font-size: 11px; font-weight: 800; color: var(--muted); }
+.rb small { font-size: 11px; font-weight: 800; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Navigation */
 .home, .screen { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }

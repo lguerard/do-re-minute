@@ -150,7 +150,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const beat = 60000 / ex.bpm;
     const count = ex.beats ?? 4;
     const chordOf = (i: number) => (d => d && CHORDS[d] ? d : '')(ex.chords?.[i]);
-    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" style="flex:${Math.abs(d)}">${d > 0 && chordOf(i) ? `<em class="chord">${chordOf(i)}</em>` : ''}<b>${symbol(d)}</b><small>${durName(d)}</small></span>`).join('');
+    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" title="${durName(d)}" style="flex:${Math.abs(d)}">${d > 0 && chordOf(i) ? `<em class="chord">${chordOf(i)}</em>` : ''}<b>${symbol(d)}</b>${Math.abs(d) >= 0.5 ? `<small>${durName(d)}</small>` : ''}</span>`).join('');
     shell(`<h2>${ex.prompt}</h2>${count !== 4 ? `<span class="meter">${count}/4</span>` : ''}<div class="rhythm">${blocks}</div>
       <p class="hint" id="rh">Écoute les ${count} clics, puis ${ex.chords ? 'gratte' : 'tape'} sur le gros bouton ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
       <button class="tap${ex.chords ? ' strum' : ''}" data-act="tap" disabled>${ex.chords ? '🎸 GRATTE' : 'TAP'}</button>
@@ -236,15 +236,15 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   next();
 }
 
-const DUR_NAMES: Record<string, string> = { '4': 'ronde', '3': 'blanche pointée', '2': 'blanche', '1.5': 'noire pointée', '1': 'noire', '0.5': 'croche' };
+const DUR_NAMES: Record<string, string> = { '4': 'ronde', '3': 'blanche pointée', '2': 'blanche', '1.5': 'noire pointée', '1': 'noire', '0.75': 'croche pointée', '0.5': 'croche', '0.25': 'double' };
 const REST_NAMES: Record<string, string> = { '4': 'pause', '2': 'demi-pause', '1': 'soupir', '0.5': 'demi-soupir' };
 
 function durName(d: number): string { return (d < 0 ? REST_NAMES : DUR_NAMES)[String(Math.abs(d))] ?? `${Math.abs(d)} temps`; }
 
 function symbol(d: number): string {
   if (d < 0) return Math.abs(d) >= 2 ? '▬' : Math.abs(d) >= 1 ? '𝄽' : '𝄾';
-  const dotted = d === 1.5 || d === 3 ? '.' : '';
-  return (d >= 1 ? '♩' : '♪') + dotted;
+  const dotted = d === 1.5 || d === 3 || d === 0.75 ? '.' : '';
+  return (d >= 1 ? '♩' : d >= 0.5 ? '♪' : '♬') + dotted;
 }
 
 function confetti(): string {

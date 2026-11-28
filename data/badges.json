@@ -22,6 +22,7 @@
   { "id": "rythme-2", "emoji": "💃", "title": "Roi·reine de la valse", "desc": "Termine l'unité Rythme 2", "stat": "unit:Rythme 2", "min": 1 },
   { "id": "coffre-1", "emoji": "🎁", "title": "Chasseur·se de trésor", "desc": "Ouvre un coffre de la semaine", "stat": "chests", "min": 1 },
   { "id": "coffre-9", "emoji": "👑", "title": "Trésor royal", "desc": "Ouvre 9 coffres de la semaine", "stat": "chests", "min": 9 },
+  { "id": "oreille-2", "emoji": "🎭", "title": "Oreille d'artiste", "desc": "Termine l'unité Oreille 2 (majeur, mineur, gammes)", "stat": "unit:Oreille 2", "min": 1 },
   { "id": "guitare-3", "emoji": "🎤", "title": "Chansonnier·ère", "desc": "Termine l'unité Guitare 3 (grattage et chansons)", "stat": "unit:Guitare 3", "min": 1 },
   { "id": "ami-1", "emoji": "🤝", "title": "Duo", "desc": "Ajoute un ami", "stat": "friends", "min": 1 },
   { "id": "ami-3", "emoji": "🎻", "title": "Quatuor", "desc": "Ajoute 3 amis", "stat": "friends", "min": 3 },

@@ -81,11 +81,13 @@ h1, h2, h3 { font-weight: 800; }
 .ex h2 { align-self: stretch; text-align: left; margin: 8px 0; font-size: 22px; font-weight: 900; }
 .staff { width: 100%; max-width: 420px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 8px; }
 .staff .sl { stroke: var(--ink); stroke-width: 1.4; }
-.staff .clef { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.staff .clef { fill: var(--ink); }
+.staff .bar { stroke: var(--ink); stroke-width: 1.4; }
+.staff .bar.end { stroke-width: 3.5; }
 .staff .dot { fill: var(--ink); }
 .staff .head { fill: var(--ink); }
 .staff .stem { stroke: var(--ink); stroke-width: 1.8; }
-.staff .acc { font-size: 18px; fill: var(--ink); }
+.staff .acc { fill: var(--ink); }
 .staff .hit { fill: transparent; cursor: pointer; }
 .staff .hit:hover, .staff .hit:focus { fill: #1cb0f633; outline: none; }
 .staff .hit.off { pointer-events: none; }
@@ -352,9 +354,9 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 /* mascotte : contour clair sur fond sombre */
 .mascot path[stroke="#1f2a44"][stroke-width="6"], .mascot ellipse[stroke="#1f2a44"] { stroke: var(--mascot-ink); }
 :root[data-theme=dark] .staff, :root[data-theme=dark] .fretboard, :root[data-theme=dark] svg.tab { background: #f7f7f2; }
-:root[data-theme=dark] .staff .sl, :root[data-theme=dark] .staff .stem { stroke: #3c3c3c; }
+:root[data-theme=dark] .staff .sl, :root[data-theme=dark] .staff .stem, :root[data-theme=dark] .staff .bar { stroke: #3c3c3c; }
 :root[data-theme=dark] .staff .head, :root[data-theme=dark] .staff .dot, :root[data-theme=dark] .staff .acc, :root[data-theme=dark] .tab .tnum { fill: #3c3c3c; }
-:root[data-theme=dark] .staff .clef { stroke: #3c3c3c; }
+:root[data-theme=dark] .staff .clef { fill: #3c3c3c; }
 :root[data-theme=dark] .tab .tbg { fill: #f7f7f2; }
 :root[data-theme=dark] .tab .sl { stroke: #3c3c3c; }
 :root[data-theme=dark] .fretboard .nut { fill: #3c3c3c; }

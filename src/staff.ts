@@ -1,49 +1,144 @@
+// Portée SVG dessinée avec les glyphes SMuFL de Bravura (src/glyphs.ts) : clés, têtes, hampes, crochets, silences.
 import type { Clef } from './types';
 import { parseNote } from './audio';
+import { GLYPHS, type GlyphName } from './glyphs';
 
 const LETTER_IDX: Record<string, number> = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
 const step = (n: string) => { const p = parseNote(n); return LETTER_IDX[p.letter] + 7 * p.octave; };
-// pas diatonique de la ligne du bas : Mi4 (clé de sol) / Sol2 (clé de fa)
-const BOTTOM: Record<Clef, number> = { treble: step('E4'), bass: step('G2') };
+// pas diatonique de la ligne du bas : Mi4 (clé de sol) / Sol2 (clé de fa) / Fa3 (clé d'ut 3e ligne)
+const BOTTOM: Record<Clef, number> = { treble: step('E4'), bass: step('G2'), alto: step('F3') };
 
 const BOTTOM_Y = 90;
 const SP = 10;
+/** échelle des glyphes : 1 interligne SMuFL (250 unités) = SP pixels */
+const K = SP / 250;
 const Y0 = 22;
 const H = 98;
+const HEAD_W = GLYPHS.noteheadBlack.w * K;
 
-const TREBLE_PATH =
-  'M33 102 C33 108 24 109 23 103 C22 98 29 98 30 102 L30 96 C30 70 38 52 38 38 C38 26 33 24 30 30 C27 38 34 60 37 78 ' +
-  'C40 92 40 96 33 96 C24 96 20 86 26 80 C32 75 40 80 38 87 C36 92 29 90 30 85';
-const BASS_PATH = 'M22 60 C34 58 40 64 40 72 C40 86 30 94 16 100';
+/** Ordre des dièses et des bémols, positions sur la portée selon la clé. */
+const SHARPS: Record<Clef, string[]> = {
+  treble: ['F5', 'C5', 'G5', 'D5', 'A4', 'E5', 'B4'],
+  bass: ['F3', 'C3', 'G3', 'D3', 'A2', 'E3', 'B2'],
+  alto: ['F4', 'C4', 'G4', 'D4', 'A3', 'E4', 'B3'],
+};
+const FLATS: Record<Clef, string[]> = {
+  treble: ['B4', 'E5', 'A4', 'D5', 'G4', 'C5', 'F4'],
+  bass: ['B2', 'E3', 'A2', 'D3', 'G2', 'C3', 'F2'],
+  alto: ['B3', 'E4', 'A3', 'D4', 'G3', 'C4', 'F3'],
+};
 
 export function noteY(n: string, clef: Clef): number {
   return BOTTOM_Y - (step(n) - BOTTOM[clef]) * (SP / 2);
 }
 
+/** Glyphe placé avec son origine SMuFL en (x, y). */
+function glyph(name: GlyphName, x: number, y: number, cls = 'gl'): string {
+  return `<path class="${cls}" d="${GLYPHS[name].d}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${K} ${-K})"/>`;
+}
+
+/** Altération de l'armure pour une lettre (+1 dièse, -1 bémol, 0). */
+export function keyAlter(letter: string, key = 0): number {
+  const order = key > 0 ? 'FCGDAEB' : 'BEADGCF';
+  return order.slice(0, Math.abs(key)).includes(letter) ? Math.sign(key) : 0;
+}
+
+export interface StaffOpts {
+  /** chaque note devient touchable (data-idx, classe .hit) */
+  clickable?: boolean;
+  /** durées en temps (1 = noire, 2 = blanche, 0.5 = croche…) ; note « r » = silence */
+  durations?: number[];
+  /** chiffrage de mesure, ex. [3, 4] : barres de mesure ajoutées */
+  time?: [number, number];
+  /** armure : nombre de dièses (> 0) ou de bémols (< 0) */
+  key?: number;
+}
+
 /** Portée SVG. Si `clickable`, chaque note reçoit un data-idx et la classe .hit. */
-export function staffSvg(notes: string[], clef: Clef = 'treble', clickable = false): string {
-  const width = 300;
-  const left = 62;
-  const gap = notes.length > 1 ? Math.min(46, (width - left - 24) / (notes.length - 1)) : 0;
+export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | StaffOpts = false): string {
+  const opts: StaffOpts = typeof o === 'boolean' ? { clickable: o } : o;
+  const key = opts.key ?? 0;
+  const durs = opts.durations;
+  const clefGlyph: GlyphName = clef === 'treble' ? 'gClef' : clef === 'bass' ? 'fClef' : 'cClef';
+  // la clé de sol s'enroule autour de la ligne du Sol, la clé de fa encadre la ligne du Fa, la clé d'ut est centrée sur le Do
+  const clefY = clef === 'treble' ? noteY('G4', clef) : clef === 'bass' ? noteY('F3', clef) : noteY('C4', clef);
+  let x = 12;
+  let head = glyph(clefGlyph, x, clefY, 'clef');
+  x += GLYPHS[clefGlyph].w * K + 8;
+  (key > 0 ? SHARPS : FLATS)[clef].slice(0, Math.abs(key)).forEach(n => {
+    head += glyph(key > 0 ? 'accidentalSharp' : 'accidentalFlat', x, noteY(n, clef), 'acc');
+    x += 9;
+  });
+  if (key) x += 4;
+  if (opts.time) {
+    const [num, den] = opts.time;
+    head += glyph(`timeSig${num}` as GlyphName, x - 1, BOTTOM_Y - 3 * SP, 'acc') + glyph(`timeSig${den}` as GlyphName, x - 1, BOTTOM_Y - SP, 'acc');
+    x += 22;
+  }
+  const left = Math.max(x + 14, 62);
+  // espacement : un peu plus large pour les notes longues
+  const space = (i: number) => (durs ? 24 + 10 * Math.min(Math.abs(durs[i] ?? 1), 2) : 46);
+  const measure = opts.time ? opts.time[0] * (4 / opts.time[1]) : 0;
+  const xs: number[] = [];
+  const bars: number[] = [];
+  let cx = left, beats = 0;
+  // place pour une altération devant la note
+  const accRoom = (n: string) => { if (n === 'r') return 0; const p = parseNote(n); return p.alter !== keyAlter(p.letter, key) ? 10 : 0; };
+  notes.forEach((n, i) => {
+    if (durs) cx += accRoom(n);
+    xs.push(cx);
+    cx += space(i);
+    beats += Math.abs(durs?.[i] ?? 0);
+    if (measure && Math.abs(beats / measure - Math.round(beats / measure)) < 1e-6 && i < notes.length - 1) { bars.push(cx - 8); cx += 6; }
+  });
+  let width = Math.max(300, cx + (measure ? 8 : 0));
+  if (notes.length > 1 && !durs) {
+    // sans rythme : notes réparties sur toute la largeur, comme avant
+    const gap = Math.min(46, (300 - left - 24) / (notes.length - 1));
+    notes.forEach((_, i) => (xs[i] = left + i * gap));
+    width = 300;
+  } else if (notes.length === 1 && !durs) xs[0] = (left + width - 8) / 2;
   const lines = [0, 1, 2, 3, 4].map(i => `<line x1="8" x2="${width - 8}" y1="${BOTTOM_Y - i * SP}" y2="${BOTTOM_Y - i * SP}" class="sl"/>`).join('');
-  const clefSvg = clef === 'treble'
-    ? `<path d="${TREBLE_PATH}" class="clef"/>`
-    : `<path d="${BASS_PATH}" class="clef"/><circle cx="46" cy="55" r="2.6" class="dot"/><circle cx="46" cy="65" r="2.6" class="dot"/>`;
+  const barSvg = bars.map(bx => `<line x1="${bx}" x2="${bx}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/>`).join('')
+    + (measure ? `<line x1="${width - 12}" x2="${width - 12}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/><line x1="${width - 8.5}" x2="${width - 8.5}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar end"/>` : '');
+  const middle = BOTTOM_Y - 2 * SP;
   const body = notes.map((n, i) => {
+    const x = xs[i];
+    const d = durs ? Math.abs(durs[i] ?? 1) : 1;
+    const hit = (y: number) => opts.clickable ? `<rect x="${x - 17}" y="${y - 13}" width="34" height="26" rx="8" class="hit" data-idx="${i}" tabindex="0"/>` : '';
+    if (n === 'r') {
+      const rest: GlyphName = d >= 4 ? 'restWhole' : d >= 2 ? 'restHalf' : d >= 1 ? 'restQuarter' : d >= 0.5 ? 'rest8th' : 'rest16th';
+      const ry = d >= 4 ? BOTTOM_Y - 3 * SP : middle;
+      const dot = [3, 1.5, 0.75].includes(d) ? glyph('augmentationDot', x + 10, middle - SP / 2, 'head') : '';
+      return `<g class="n rest" data-n="${i}">${glyph(rest, x - GLYPHS[rest].w * K / 2, ry, 'head')}${dot}</g>`;
+    }
     const p = parseNote(n);
-    const x = notes.length > 1 ? left + i * gap : (left + width - 8) / 2;
     const y = noteY(n, clef);
+    const hx = x - HEAD_W / 2;
+    const hname: GlyphName = d >= 4 ? 'noteheadWhole' : d >= 2 ? 'noteheadHalf' : 'noteheadBlack';
+    const hw = GLYPHS[hname].w * K;
     let ledgers = '';
-    const bottomLine = BOTTOM_Y, topLine = BOTTOM_Y - 4 * SP;
-    for (let ly = bottomLine + SP; ly <= y + 1; ly += SP) ledgers += `<line x1="${x - 11}" x2="${x + 11}" y1="${ly}" y2="${ly}" class="sl"/>`;
-    for (let ly = topLine - SP; ly >= y - 1; ly -= SP) ledgers += `<line x1="${x - 11}" x2="${x + 11}" y1="${ly}" y2="${ly}" class="sl"/>`;
-    const acc = p.alter ? `<text x="${x - 20}" y="${y + 6}" class="acc">${p.alter > 0 ? '♯' : '♭'}</text>` : '';
-    const up = y > BOTTOM_Y - 2 * SP;
-    const stem = up
-      ? `<line x1="${x + 6.5}" x2="${x + 6.5}" y1="${y}" y2="${y - 32}" class="stem"/>`
-      : `<line x1="${x - 6.5}" x2="${x - 6.5}" y1="${y}" y2="${y + 32}" class="stem"/>`;
-    const hit = clickable ? `<rect x="${x - 17}" y="${y - 13}" width="34" height="26" rx="8" class="hit" data-idx="${i}" tabindex="0"/>` : '';
-    return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}<ellipse cx="${x}" cy="${y}" rx="7.5" ry="5.4" transform="rotate(-20 ${x} ${y})" class="head"/>${hit}</g>`;
+    for (let ly = BOTTOM_Y + SP; ly <= y + 1; ly += SP) ledgers += `<line x1="${x - hw / 2 - 4}" x2="${x + hw / 2 + 4}" y1="${ly}" y2="${ly}" class="sl"/>`;
+    for (let ly = BOTTOM_Y - 5 * SP; ly >= y - 1; ly -= SP) ledgers += `<line x1="${x - hw / 2 - 4}" x2="${x + hw / 2 + 4}" y1="${ly}" y2="${ly}" class="sl"/>`;
+    const ka = keyAlter(p.letter, key);
+    const accName: GlyphName | null = p.alter === ka ? null : p.alter > 0 ? 'accidentalSharp' : p.alter < 0 ? 'accidentalFlat' : 'accidentalNatural';
+    const acc = accName ? glyph(accName, x - hw / 2 - 3 - GLYPHS[accName].w * K, y, 'acc') : '';
+    // hampe en haut à droite sous la 3e ligne, en bas à gauche à partir de la 3e ligne (Si en clé de sol)
+    const up = y > middle;
+    let stem = '';
+    if (d < 4) {
+      // une hampe atteint au moins la ligne du milieu pour les notes très hautes ou très basses
+      const len = Math.max(35, Math.abs(y - middle));
+      const sx = up ? hx + HEAD_W - 0.6 : hx + 0.6;
+      const tip = up ? y - len : y + len;
+      stem = `<line x1="${sx}" x2="${sx}" y1="${up ? y - 1.5 : y + 1.5}" y2="${tip}" class="stem"/>`;
+      const flag: GlyphName | null = d < 0.5 ? (up ? 'flag16thUp' : 'flag16thDown') : d < 1 ? (up ? 'flag8thUp' : 'flag8thDown') : null;
+      if (flag) stem += glyph(flag, sx - 0.6, tip, 'head');
+    }
+    // point : dans l'interligne au-dessus si la note est sur une ligne
+    const onLine = Math.round((BOTTOM_Y - y) / (SP / 2)) % 2 === 0;
+    const dot = [3, 1.5, 0.75].includes(d) ? glyph('augmentationDot', x + hw / 2 + 3, onLine ? y - SP / 2 : y, 'head') : '';
+    return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${hit(y)}</g>`;
   }).join('');
-  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${clefSvg}${body}</svg>`;
+  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}</svg>`;
 }

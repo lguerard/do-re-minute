@@ -1,4 +1,4 @@
-export type Clef = 'treble' | 'bass';
+export type Clef = 'treble' | 'bass' | 'alto';
 
 export interface StaffSpec {
   clef?: Clef;

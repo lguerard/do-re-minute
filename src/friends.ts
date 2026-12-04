@@ -73,7 +73,7 @@ export function renderFriends(root: HTMLElement, go: Go): void {
       <div class="board-tabs" role="group" aria-label="Type de classement"><button data-board="week" aria-pressed="${weekly}">Cette semaine</button><button data-board="all" aria-pressed="${!weekly}">Depuis le début</button></div>
       <ol class="board">${board.map((f, i) => `<li class="${f.me ? 'me' : ''}" data-friend="${esc(f.id)}">
         <span class="rk">${medal(i)}</span>
-        <span class="who"><b>${esc(f.name)}${f.me ? ' (moi)' : ''}</b><small>🔥 ${f.streak} · 🏅 ${f.badges} · 📚 ${f.lessons} · ⚡ ${f.duel ?? 0}${f.at ? ` · code du ${f.at.split('-').reverse().join('/')}` : ''}</small></span>
+        <span class="who"><b>${esc(f.name)}${f.me && s.name ? ' (moi)' : ''}</b><small>🔥 ${f.streak} · 🏅 ${f.badges} · 📚 ${f.lessons} · ⚡ ${f.duel ?? 0}${f.at ? ` · code du ${f.at.split('-').reverse().join('/')}` : ''}</small></span>
         <span class="xp">${score(f)} XP</span>
         ${f.me ? '' : `<button class="btn small ghost cmpbtn" data-cmp="${esc(f.id)}" aria-label="Comparer avec ${esc(f.name)}">📊</button>`}
         ${!f.me && canDuel && (f.duel ?? 0) > 0 ? `<button class="btn small ghost defy" data-defy="${esc(f.id)}" aria-label="Défier ${esc(f.name)}">⚔️</button>` : ''}

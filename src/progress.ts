@@ -1,8 +1,10 @@
 // Écran « Progrès » : niveau, objectif du jour, 7 derniers jours, statistiques.
 import { LESSONS } from './lessons';
-import { chestOpened, chestReady, currentStreak, DAILY_GOAL, levelOf, load, openChest, setReminderTime, today, WEEK_CHEST, weekXp } from './store';
+import { chestOpened, chestReady, currentStreak, DAILY_GOAL, levelOf, load, openChest, setReminderTime, setTheme, today, WEEK_CHEST, weekXp } from './store';
 import { isNative, syncReminders, testReminder, type ReminderResult } from './native';
 import { parseTime } from './reminders';
+import { applyTheme } from './theme';
+import { SHOP } from './mascot';
 import { toast } from './nav';
 import { bindTabs, tabbar, type Go } from './nav';
 import { BADGES, checkBadges } from './achievements';
@@ -56,6 +58,11 @@ export function renderProgress(root: HTMLElement, go: Go): void {
       <div class="card stat"><b>💎 ${s.stats.perfect}</b><span>leçons sans faute</span></div>
       <div class="card stat"><b>🏅 ${Object.keys(s.badges).length}/${BADGES.length}</b><span>badges</span></div>
     </div>
+    <div class="card appearance" aria-label="Apparence">
+      <h2>🎨 Apparence</h2>
+      <div class="seg" role="group" aria-label="Thème">${([['auto', '📱 Auto'], ['light', '☀️ Clair'], ['dark', '🌙 Sombre']] as const).map(([t, l]) => `<button data-theme-set="${t}" aria-pressed="${s.theme === t}">${l}</button>`).join('')}</div>
+      <div class="remrow accentrow"><span>Couleur : <b>${SHOP.find(i => i.id === (s.accent || 'vert'))?.title ?? 'Vert'}</b></span><button class="btn small ghost" data-act="accents">🛍️ Changer</button></div>
+    </div>
     <div class="card reminder" aria-label="Rappel quotidien">
       <h2>⏰ Rappel quotidien</h2>
       <div class="remrow">
@@ -78,6 +85,12 @@ export function renderProgress(root: HTMLElement, go: Go): void {
     badges.forEach((b, i) => setTimeout(() => toast(`${b.emoji} Badge débloqué : <b>${esc(b.title)}</b>`), 2700 * (i + 1)));
     renderProgress(root, go);
   });
+  root.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
+    setTheme(b.dataset.themeSet as 'auto' | 'light' | 'dark');
+    applyTheme();
+    renderProgress(root, go);
+  }));
+  root.querySelector('[data-act=accents]')?.addEventListener('click', () => go('shop'));
   const on = root.querySelector<HTMLInputElement>('#remon')!;
   const at = root.querySelector<HTMLInputElement>('#remat')!;
   const say = (r: ReminderResult, t: string) => toast(

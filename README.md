@@ -53,7 +53,8 @@ src/friends.ts     pseudo, code ami, ligue de la semaine, comparaison (src/frien
 src/qr.ts          QR code du code ami (qrcode-generator) et scan caméra (jsqr, chargé à la demande)
 src/challenge.ts   défi du jour
 src/duel.ts        duel de vitesse
-src/native.ts      Capacitor : Haptics, notification locale quotidienne, bouton retour
+src/native.ts      Capacitor : Haptics, rappels quotidiens (notifications locales), bouton retour
+src/reminders.ts   planification des rappels (heure choisie, 14 jours d'avance, jour déjà joué sauté)
 src/staff.ts       génère la portée SVG (clé de sol / fa, lignes supplémentaires)
 src/guitar.ts      manche de guitare (diagrammes d'accords, cases à toucher) et tablature SVG
 src/shop.ts        boutique (♪ croches) ; src/mascot.ts dessine la tenue choisie

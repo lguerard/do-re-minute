@@ -1,7 +1,8 @@
 // Écran « Progrès » : niveau, objectif du jour, 7 derniers jours, statistiques.
 import { LESSONS } from './lessons';
-import { chestOpened, chestReady, currentStreak, DAILY_GOAL, levelOf, load, openChest, setReminderHour, today, WEEK_CHEST, weekXp } from './store';
-import { isNative, setReminder } from './native';
+import { chestOpened, chestReady, currentStreak, DAILY_GOAL, levelOf, load, openChest, setReminderTime, today, WEEK_CHEST, weekXp } from './store';
+import { isNative, syncReminders, testReminder, type ReminderResult } from './native';
+import { parseTime } from './reminders';
 import { toast } from './nav';
 import { bindTabs, tabbar, type Go } from './nav';
 import { BADGES, checkBadges } from './achievements';
@@ -55,10 +56,17 @@ export function renderProgress(root: HTMLElement, go: Go): void {
       <div class="card stat"><b>💎 ${s.stats.perfect}</b><span>leçons sans faute</span></div>
       <div class="card stat"><b>🏅 ${Object.keys(s.badges).length}/${BADGES.length}</b><span>badges</span></div>
     </div>
-    ${isNative() ? `<div class="card">
-      <label class="lbl" for="rem">⏰ Rappel quotidien</label>
-      <select id="rem">${[-1, 8, 12, 17, 18, 19, 20, 21].map(h => `<option value="${h}"${h === s.reminder ? ' selected' : ''}>${h < 0 ? 'Désactivé' : `Chaque jour à ${h} h`}</option>`).join('')}</select>
-    </div>` : ''}
+    <div class="card reminder" aria-label="Rappel quotidien">
+      <h2>⏰ Rappel quotidien</h2>
+      <div class="remrow">
+        <label class="switch"><input type="checkbox" id="remon" ${s.reminderAt ? 'checked' : ''}><span></span> ${s.reminderAt ? 'Activé' : 'Désactivé'}</label>
+        <input type="time" id="remat" value="${s.reminderAt || '18:00'}" ${s.reminderAt ? '' : 'disabled'} aria-label="Heure du rappel">
+      </div>
+      <small class="hint">${isNative()
+        ? 'Une notification chaque jour à cette heure, sauf si tu as déjà joué. Pour l\'heure exacte, autorise « Alarmes et rappels ».'
+        : 'Les notifications arrivent dans l\'appli Android.'}</small>
+      ${isNative() ? '<button class="btn small ghost" data-act="remtest">🔔 Tester (dans 5 s)</button>' : ''}
+    </div>
   </section>${tabbar('progress')}`;
   bindTabs(root, go);
   root.querySelector('[data-act=chest]')?.addEventListener('click', () => {
@@ -70,10 +78,23 @@ export function renderProgress(root: HTMLElement, go: Go): void {
     badges.forEach((b, i) => setTimeout(() => toast(`${b.emoji} Badge débloqué : <b>${esc(b.title)}</b>`), 2700 * (i + 1)));
     renderProgress(root, go);
   });
-  root.querySelector<HTMLSelectElement>('#rem')?.addEventListener('change', async e => {
-    const sel = e.target as HTMLSelectElement;
-    const h = Number(sel.value);
-    if (await setReminder(h)) { setReminderHour(h); toast(h < 0 ? 'Rappel désactivé' : `Rappel programmé à ${h} h ⏰`); }
-    else { sel.value = String(s.reminder); toast('Notifications refusées 🙁'); }
+  const on = root.querySelector<HTMLInputElement>('#remon')!;
+  const at = root.querySelector<HTMLInputElement>('#remat')!;
+  const say = (r: ReminderResult, t: string) => toast(
+    r === 'ok' ? `Rappel chaque jour à ${t.replace(':', ' h ')} ⏰` : r === 'off' ? 'Rappel désactivé'
+      : r === 'denied' ? 'Notifications refusées 🙁 (Réglages Android → Applis → Do Ré Minute)' : 'Rappel enregistré : il sonnera dans l\'appli Android 📱');
+  const apply = async () => {
+    const t = on.checked && parseTime(at.value) !== null ? at.value : '';
+    setReminderTime(t);
+    const r = await syncReminders(true);
+    if (r === 'denied') { setReminderTime(''); on.checked = false; }
+    say(r, t);
+    renderProgress(root, go);
+  };
+  on.addEventListener('change', () => { void apply(); });
+  at.addEventListener('change', () => { if (on.checked) void apply(); });
+  root.querySelector('[data-act=remtest]')?.addEventListener('click', async () => {
+    const r = await testReminder();
+    toast(r === 'ok' ? 'Notification de test dans 5 secondes 🔔' : 'Notifications refusées 🙁');
   });
 }

@@ -319,3 +319,14 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .duels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; gap: 10px; margin: 10px -16px 0; padding: 2px 16px 8px; scrollbar-width: none; }
 .duels::-webkit-scrollbar { display: none; }
 .duelbtn { flex: 0 0 78%; scroll-snap-align: start; }
+.reminder .remrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.reminder input[type=time] { font: inherit; font-size: 22px; font-weight: 900; padding: 6px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--ink); }
+.reminder input[type=time]:disabled { color: var(--faint); }
+.reminder .btn { margin-top: 10px; }
+.switch { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch span { position: relative; width: 52px; height: 30px; border-radius: 99px; background: var(--line); transition: background .2s; }
+.switch span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 #0002; transition: transform .2s; }
+.switch input:checked + span { background: var(--green); }
+.switch input:checked + span::after { transform: translateX(22px); }
+.switch input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }

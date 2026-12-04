@@ -5,7 +5,7 @@ import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabS
 import { mascot } from './mascot';
 import { STREAK_REWARDS, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
-import { buzz } from './native';
+import { buzz, syncReminders } from './native';
 import { setBack } from './nav';
 import { CHALLENGE_XP, checkChallenge } from './challenge';
 
@@ -220,6 +220,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const perfect = mistakes === 0;
     const xp = okCount * XP_PER_OK + (perfect ? 10 : 0);
     const res = env.review ? completeReview(xp) : completeLesson(lesson.id, xp, perfect);
+    // déjà joué aujourd'hui : pas de rappel ce soir
+    void syncReminders();
     const ch = checkChallenge();
     if (ch?.goalReached) res.goalReached = true;
     const badges = checkBadges();

@@ -12,6 +12,11 @@ const config: CapacitorConfig = {
       initialViewportFitValueHint: 'cover',
       style: 'LIGHT',
     },
+    // rappels quotidiens : petite icône blanche (res/drawable/ic_stat_note.xml), teinte verte
+    LocalNotifications: {
+      smallIcon: 'ic_stat_note',
+      iconColor: '#58CC02',
+    },
   },
 };
 

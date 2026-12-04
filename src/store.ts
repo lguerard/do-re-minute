@@ -64,8 +64,10 @@ export interface Save {
   name: string;
   friends: Friend[];
   daily: Daily;
-  /** heure du rappel quotidien (-1 : désactivé) */
+  /** ancienne heure du rappel (-1 : désactivé), remplacée par reminderAt */
   reminder: number;
+  /** heure du rappel quotidien « HH:MM » ('' : désactivé) */
+  reminderAt: string;
   /** record (notes justes) par duel */
   records: Record<string, number>;
   /** exercices ratés à revoir, clé « leçon#index » */
@@ -92,7 +94,7 @@ const rid = () => Math.random().toString(36).slice(2, 10);
 const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
-  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
+  id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, reminderAt: '', records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
   chest: { week: '', opened: 0 }, chests: 0,
 });
 
@@ -120,6 +122,8 @@ export function load(): Save {
       const old = JSON.parse(raw) as Partial<Save>;
       s = { ...s, ...old, stats: { ...s.stats, ...old.stats } };
       if (!old.bestStreak) s.bestStreak = s.streak;
+      // rappel à l'heure pile des anciennes versions → « HH:00 »
+      if (old.reminderAt === undefined && typeof old.reminder === 'number' && old.reminder >= 0) s.reminderAt = `${String(old.reminder).padStart(2, '0')}:00`;
     }
   } catch { /* stockage indisponible : on reste en mémoire */ }
   mem = s;
@@ -313,7 +317,7 @@ export function recordDuel(id: string, score: number): boolean {
   return score > best;
 }
 
-export function setReminderHour(h: number): void { load().reminder = h; save(); }
+export function setReminderTime(t: string): void { load().reminderAt = t; save(); }
 
 export function setName(name: string): void { load().name = name.trim().slice(0, 20); save(); }
 

@@ -57,7 +57,8 @@ src/native.ts      Capacitor : Haptics, rappels quotidiens (notifications locale
 src/reminders.ts   planification des rappels (heure choisie, 14 jours d'avance, jour déjà joué sauté)
 src/staff.ts       génère la portée SVG (clé de sol / fa, lignes supplémentaires)
 src/guitar.ts      manche de guitare (diagrammes d'accords, cases à toucher) et tablature SVG
-src/shop.ts        boutique (♪ croches) ; src/mascot.ts dessine la tenue choisie
+src/shop.ts        boutique (♪ croches : bonus, tenues, couleurs) ; src/mascot.ts dessine la tenue choisie
+src/theme.ts       thème clair/sombre/auto, couleur de l'appli, Material You (plugin natif android/…/DynamicColorPlugin.java)
 src/audio.ts       synthé Web Audio, métronome, effets sonores
 src/store.ts       progression dans localStorage (try/catch partout), niveaux, XP par jour,
                    série et gels (paliers récompensés), file de révision (Leitner), croches, coffre de la semaine

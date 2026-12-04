@@ -210,6 +210,14 @@ const afterChest = await page.evaluate(() => JSON.parse(localStorage.getItem('do
 if (afterChest.coins !== coinsBefore + 35 || afterChest.chests !== 3) fail(`coffre : ${afterChest.coins - coinsBefore} ♪, ${afterChest.chests} coffres`);
 if (await page.$('[data-act=chest]')) fail('coffre encore ouvrable');
 console.log('✔ coffre de la semaine');
+// Rappel quotidien : heure libre, enregistrée (la notification elle-même n'existe que sur Android)
+// case à cocher masquée (interrupteur) : clic direct sur l'élément
+await page.$eval('#remon', el => el.click());
+await page.waitForSelector('#remat:not([disabled])');
+await page.fill('#remat', '07:45');
+await page.dispatchEvent('#remat', 'change');
+await page.waitForFunction(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).reminderAt === '07:45');
+console.log('✔ rappel quotidien');
 
 // Badges
 await page.click('[data-tab=badges]');

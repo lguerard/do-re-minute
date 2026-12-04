@@ -141,3 +141,32 @@ test('QR code du code ami : relu à l\'identique par jsQR', async () => {
   assert.equal(jsQR(px, n, n)?.data, text);
   assert.match(qrSvg(text), /^<svg class="qr"/);
 });
+
+test('rappels : heure choisie, aujourd\'hui sauté si déjà joué ou passé', async () => {
+  const r = await import('../src/reminders.ts');
+  assert.equal(r.parseTime('07:05'), 425);
+  assert.equal(r.parseTime('24:00'), null);
+  assert.equal(r.parseTime(''), null);
+  const now = new Date(2026, 11, 5, 9, 0);
+  const plan = r.planReminders(now, '18:30', false, 4);
+  assert.equal(plan.length, r.REMINDER_DAYS);
+  assert.equal(plan[0].at.getTime(), new Date(2026, 11, 5, 18, 30).getTime());
+  assert.match(plan[0].title, /série de 4 jours/);
+  assert.equal(new Set(plan.map(p => p.id)).size, plan.length);
+  // déjà joué aujourd'hui : premier rappel demain, qui parle de la série
+  const played = r.planReminders(now, '18:30', true, 5);
+  assert.equal(played.length, r.REMINDER_DAYS - 1);
+  assert.equal(played[0].at.getDate(), 6);
+  assert.match(played[0].title, /série de 5 jours/);
+  // heure déjà passée : demain
+  assert.equal(r.planReminders(new Date(2026, 11, 5, 19, 0), '18:30', false, 0)[0].at.getDate(), 6);
+  // changement de mois
+  assert.equal(r.planReminders(new Date(2026, 11, 31, 20, 0), '08:00', false, 0)[0].at.getMonth(), 0);
+  assert.deepEqual(r.planReminders(now, 'n\'importe quoi', false, 0), []);
+});
+
+test('rappel des anciennes versions (heure pile) repris en « HH:00 »', async () => {
+  mem.set('doreminute.save.v1', JSON.stringify({ reminder: 8 }));
+  const fresh = await import('../src/store.ts?migration');
+  assert.equal(fresh.load().reminderAt, '08:00');
+});

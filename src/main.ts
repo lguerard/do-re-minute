@@ -1,6 +1,9 @@
+import '@fontsource-variable/nunito';
 import './style.css';
 import { initRouter } from './router';
-import { initBackButton } from './native';
+import { initBackButton, syncReminders } from './native';
 
 initRouter(document.getElementById('app')!);
 initBackButton();
+// rappels des prochains jours recalculés à chaque ouverture (série, jour déjà joué)
+void syncReminders();

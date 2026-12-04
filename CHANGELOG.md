@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.0
+- 🐛 Android : l'appli ne passe plus sous la barre d'état (marges système de Capacitor SystemBars, bande fixe en haut, icônes sombres)
+- 💄 Nouveau look : police Nunito embarquée, fond blanc, cartes à bordure, boutons « 3D », chemin de leçons en pastilles rondes avec « COMMENCER », bandeaux d'unité colorés, barre du haut fixe, duels en rangée défilante
+- ✨ Rappel quotidien à l'heure de son choix (interrupteur + heure libre dans Progrès) : vraies notifications Android programmées 14 jours d'avance, sautées si on a déjà joué, message qui parle de la série, heure exacte si « Alarmes et rappels » est autorisé, bouton de test, petite icône de croche
+- ✅ Tests : planification des rappels, reprise de l'ancien réglage, rappel dans le parcours e2e
+
 ## v0.6.0
 - ✨ Guitare 4 : accords A, E, Dm, premiers barrés (F, Bm), arpèges à reconnaître, suite pop Am-F-C-G
 - ✨ Solfège 3 : premières mélodies à lire sur la portée (Frère Jacques, Au clair de la lune, l'Hymne à la joie)

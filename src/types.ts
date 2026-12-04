@@ -110,11 +110,16 @@ export interface Duel {
 
 export interface ShopItem {
   id: string;
-  kind: 'freeze' | 'hat' | 'color';
+  /** freeze : gel de série · hearts : recharge des cœurs · boost : double XP · hat / color : tenue de la mascotte · accent : couleur de l'appli */
+  kind: 'freeze' | 'hearts' | 'boost' | 'hat' | 'color' | 'accent';
   emoji: string;
   title: string;
   desc?: string;
   /** couleur du corps de la mascotte (kind = color) */
   color?: string;
+  /** couleur de l'appli (kind = accent) : [principale, ombre] ; « you » = couleurs Material You du téléphone */
+  accent?: [string, string];
+  /** texte sombre sur cette couleur (couleurs claires comme l'or) */
+  darkText?: boolean;
   price: number;
 }

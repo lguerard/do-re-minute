@@ -165,6 +165,19 @@ test('rappels : heure choisie, aujourd\'hui sauté si déjà joué ou passé', a
   assert.deepEqual(r.planReminders(now, 'n\'importe quoi', false, 0), []);
 });
 
+test('boutique : recharge de cœurs, double XP cumulable', () => {
+  const s = store.load();
+  s.coins = 100; s.hearts = 1;
+  assert.equal(store.buy('coeurs', 15, 'hearts', 1000), true);
+  assert.equal(s.hearts, store.MAX_HEARTS);
+  assert.equal(store.buy('double-xp', 30, 'boost', 1000), true);
+  assert.equal(store.boostActive(1000 + store.BOOST_MS - 1), true);
+  store.buy('double-xp', 30, 'boost', 2000);
+  assert.equal(s.boostUntil, 1000 + 2 * store.BOOST_MS);
+  assert.equal(s.coins, 25);
+  assert.equal(s.owned.includes('coeurs'), false);
+});
+
 test('rappel des anciennes versions (heure pile) repris en « HH:00 »', async () => {
   mem.set('doreminute.save.v1', JSON.stringify({ reminder: 8 }));
   const fresh = await import('../src/store.ts?migration');

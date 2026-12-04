@@ -218,6 +218,20 @@ await page.fill('#remat', '07:45');
 await page.dispatchEvent('#remat', 'change');
 await page.waitForFunction(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).reminderAt === '07:45');
 console.log('✔ rappel quotidien');
+// Apparence : thème sombre, puis couleur de l'appli achetée en boutique
+await page.click('[data-theme-set=dark]');
+if (await page.getAttribute('html', 'data-theme') !== 'dark') fail('thème sombre non appliqué');
+await page.screenshot({ path: 'test-results/dark.png' });
+await page.click('[data-theme-set=light]');
+if (await page.getAttribute('html', 'data-theme') !== 'light') fail('thème clair non appliqué');
+await page.click('[data-tab=shop]');
+await page.click('[data-buy="ocean"]');
+await page.waitForSelector('[data-item="ocean"].on');
+if ((await page.evaluate(() => document.documentElement.style.getPropertyValue('--accent'))) !== '#1cb0f6') fail('couleur Océan non appliquée');
+if (await page.$('[data-item="you"]')) fail('Material You proposé hors Android');
+await page.click('[data-equip="vert"]');
+await page.click('[data-tab=progress]');
+console.log('✔ apparence');
 
 // Badges
 await page.click('[data-tab=badges]');

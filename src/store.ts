@@ -87,6 +87,12 @@ export interface Save {
   chest: { week: string; opened: number };
   /** coffres ouverts au total */
   chests: number;
+  /** apparence : clair, sombre ou comme le système */
+  theme: 'auto' | 'light' | 'dark';
+  /** couleur de l'appli (id d'un article « accent » de la boutique, '' = vert) */
+  accent: string;
+  /** double XP actif jusqu'à cette date (ms) */
+  boostUntil: number;
 }
 
 const rid = () => Math.random().toString(36).slice(2, 10);
@@ -95,7 +101,7 @@ const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
   id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, reminderAt: '', records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
-  chest: { week: '', opened: 0 }, chests: 0,
+  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0,
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -199,22 +205,34 @@ export function pendingFreezes(now = new Date()): number {
 
 export function addCoins(n: number): void { load().coins += n; save(); }
 
-/** Achat en boutique ; renvoie false si pas assez de croches. */
-export function buy(id: string, price: number, consumable: boolean): boolean {
+export const BOOST_MS = 15 * 60 * 1000;
+export type Effect = 'own' | 'freeze' | 'hearts' | 'boost';
+
+/** Achat en boutique ; renvoie false si pas assez de croches. true (ancien appel) = gel de série. */
+export function buy(id: string, price: number, effect: Effect | boolean = 'own', now = Date.now()): boolean {
   const s = load();
   if (s.coins < price) return false;
+  const e: Effect = effect === true ? 'freeze' : effect === false ? 'own' : effect;
   s.coins -= price;
-  if (consumable) s.freezes++;
+  if (e === 'freeze') s.freezes++;
+  else if (e === 'hearts') { s.hearts = MAX_HEARTS; s.heartsAt = now; }
+  else if (e === 'boost') s.boostUntil = Math.max(now, s.boostUntil) + BOOST_MS;
   else if (!s.owned.includes(id)) s.owned.push(id);
   save();
   return true;
 }
+
+/** Double XP en cours ? */
+export function boostActive(now = Date.now()): boolean { return load().boostUntil > now; }
 
 export function equip(kind: 'hat' | 'color', id: string): void {
   const s = load();
   s[kind] = s[kind] === id ? '' : id;
   save();
 }
+
+export function setAccent(id: string): void { load().accent = id; save(); }
+export function setTheme(t: Save['theme']): void { load().theme = t; save(); }
 
 export function todayXp(now = new Date()): number { return load().history[today(now)] ?? 0; }
 

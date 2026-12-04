@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.0
+- ✨ Thème clair, sombre ou automatique (comme le téléphone), dans Progrès → Apparence ; barre d'état assortie
+- ✨ Couleur de l'appli au choix (boutons, chemin, onglet actif) : Vert, Océan, Lavande, Mandarine, Framboise, Lagon, Indigo, Or, et **Material You** (couleurs du téléphone, Android 12+, plugin natif `DynamicColor`)
+- ✨ Boutique agrandie : recharge de cœurs, Double XP 15 min (cumulable), 5 chapeaux et 4 couleurs de croche en plus, 9 couleurs d'appli
+- ✅ Tests : achats (cœurs, double XP), thème sombre et couleur d'appli dans le parcours e2e
+
 ## v0.7.0
 - 🐛 Android : l'appli ne passe plus sous la barre d'état (marges système de Capacitor SystemBars, bande fixe en haut, icônes sombres)
 - 💄 Nouveau look : police Nunito embarquée, fond blanc, cartes à bordure, boutons « 3D », chemin de leçons en pastilles rondes avec « COMMENCER », bandeaux d'unité colorés, barre du haut fixe, duels en rangée défilante

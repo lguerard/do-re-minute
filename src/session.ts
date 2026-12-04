@@ -3,7 +3,7 @@ import { staffSvg } from './staff';
 import { click, comboSfx, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
 import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
-import { STREAK_REWARDS, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
+import { STREAK_REWARDS, boostActive, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
 import { checkBadges } from './achievements';
 import { buzz, syncReminders } from './native';
 import { setBack } from './nav';
@@ -218,7 +218,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       return;
     }
     const perfect = mistakes === 0;
-    const xp = okCount * XP_PER_OK + (perfect ? 10 : 0);
+    const boosted = boostActive();
+    const xp = (okCount * XP_PER_OK + (perfect ? 10 : 0)) * (boosted ? 2 : 1);
     const res = env.review ? completeReview(xp) : completeLesson(lesson.id, xp, perfect);
     // déjà joué aujourd'hui : pas de rappel ce soir
     void syncReminders();
@@ -229,6 +230,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     buzz('win');
     const acc = Math.round((total / (total + mistakes)) * 100);
     const extras = [
+      boosted ? `<li class="newbadge">⚡ Double XP !</li>` : '',
       perfect ? `<li>💎 Sans faute : +10 XP bonus</li>` : '',
       ch ? `<li class="newbadge">${ch.c.emoji} Défi du jour réussi : +${CHALLENGE_XP} XP</li>` : '',
       res.goalReached ? `<li>🎯 Objectif du jour atteint !</li>` : '',

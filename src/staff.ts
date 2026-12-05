@@ -83,7 +83,7 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
   const bars: number[] = [];
   let cx = left, beats = 0;
   // place pour une altération devant la note
-  const accRoom = (n: string) => { if (n === 'r') return 0; const p = parseNote(n); return p.alter !== keyAlter(p.letter, key) ? 10 : 0; };
+  const accRoom = (n: string) => { if (n === 'r' || n.includes('+')) return 0; const p = parseNote(n); return p.alter !== keyAlter(p.letter, key) ? 10 : 0; };
   notes.forEach((n, i) => {
     if (durs) cx += accRoom(n);
     xs.push(cx);
@@ -111,6 +111,26 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
       const ry = d >= 4 ? BOTTOM_Y - 3 * SP : middle;
       const dot = [3, 1.5, 0.75].includes(d) ? glyph('augmentationDot', x + 10, middle - SP / 2, 'head') : '';
       return `<g class="n rest" data-n="${i}">${glyph(rest, x - GLYPHS[rest].w * K / 2, ry, 'head')}${dot}</g>`;
+    }
+    if (n.includes('+')) {
+      // accord : têtes superposées (rondes), lignes supplémentaires jusqu'à la note extrême
+      const parts = n.split('+');
+      const ys = parts.map(q => noteY(q, clef));
+      const hw = GLYPHS.noteheadWhole.w * K;
+      let led = '';
+      const lo = Math.max(...ys), hi = Math.min(...ys);
+      for (let ly = BOTTOM_Y + SP; ly <= lo + 1; ly += SP) led += `<line x1="${x - hw / 2 - 4}" x2="${x + hw / 2 + 4}" y1="${ly}" y2="${ly}" class="sl"/>`;
+      for (let ly = BOTTOM_Y - 5 * SP; ly >= hi - 1; ly -= SP) led += `<line x1="${x - hw / 2 - 4}" x2="${x + hw / 2 + 4}" y1="${ly}" y2="${ly}" class="sl"/>`;
+      // altérations décalées en escalier pour ne pas se chevaucher
+      let accs = '', k = 0;
+      parts.forEach((q, j) => {
+        const pq = parseNote(q);
+        const ka = keyAlter(pq.letter, key);
+        if (pq.alter === ka) return;
+        const an: GlyphName = pq.alter > 0 ? 'accidentalSharp' : pq.alter < 0 ? 'accidentalFlat' : 'accidentalNatural';
+        accs += glyph(an, x - hw / 2 - 3 - GLYPHS[an].w * K - (k++ % 2) * 9, ys[j], 'acc');
+      });
+      return `<g class="n" data-n="${i}">${led}${accs}${ys.map(y => glyph('noteheadWhole', x - hw / 2, y, 'head')).join('')}${hit(lo)}</g>`;
     }
     const p = parseNote(n);
     const y = noteY(n, clef);

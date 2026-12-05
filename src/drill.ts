@@ -1,0 +1,193 @@
+// Exercices générés : une ligne « drill » en JSON produit une série variée d'exercices.
+// Le JSON décrit la pédagogie (clé, notes, intervalles, accords…), ce module ne fait que tirer au sort.
+import type { Clef, DrillSpec, Exercise, Lesson } from './types';
+import { parseNote } from './audio.ts';
+import { CHORD_TYPES, INTERVALS, chordNotes, intervalNotes, keyName, naturalRange, pitchName, SCALES, scaleNotes } from './theory.ts';
+
+export type Rng = () => number;
+
+const pick = <T>(a: T[], rnd: Rng): T => a[Math.floor(rnd() * a.length)];
+
+function shuffle<T>(a: T[], rnd: Rng): T[] {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+}
+
+/** Choix multiples : la bonne réponse + des intrus distincts, mélangés. */
+function choicesOf(answer: string, pool: string[], n: number, rnd: Rng): { choices: string[]; answer: number } {
+  const others = shuffle([...new Set(pool.filter(p => p !== answer))], rnd).slice(0, n - 1);
+  const choices = shuffle([answer, ...others], rnd);
+  return { choices, answer: choices.indexOf(answer) };
+}
+
+const valid = (n: string) => { try { parseNote(n); return true; } catch { return false; } };
+
+export function drillNotes(d: DrillSpec): string[] {
+  return d.notes ?? (d.range ? naturalRange(d.range[0], d.range[1]) : naturalRange('E4', 'F5'));
+}
+
+/** Pondération : `weight(skill)` renvoie le poids d'une compétence (points faibles plus fréquents). */
+export type Weigher = (skill: string) => number;
+
+function weighted<T>(items: T[], skill: (t: T) => string, rnd: Rng, weight?: Weigher): T {
+  if (!weight) return pick(items, rnd);
+  const w = items.map(i => Math.max(0.05, weight(skill(i))));
+  let r = rnd() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < items.length; i++) { r -= w[i]; if (r <= 0) return items[i]; }
+  return items[items.length - 1];
+}
+
+/** Un exercice tiré au sort selon la description. `last` évite de reposer la même question deux fois de suite. */
+export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher, last?: string): Exercise {
+  const clef: Clef = d.clef ?? 'treble';
+  const nc = d.choices ?? 4;
+  const avoid = <T>(items: T[], skill: (t: T) => string): T => {
+    const pool = items.length > 1 ? items.filter(i => skill(i) !== last) : items;
+    return weighted(pool, skill, rnd, weight);
+  };
+  switch (d.kind) {
+    case 'name':
+    case 'tap':
+    case 'place':
+    case 'ear-note': {
+      const notes = drillNotes(d);
+      const sk = (n: string) => `note:${clef}:${n}`;
+      const n = avoid(notes, sk);
+      const name = pitchName(n);
+      const names = [...new Set(notes.map(pitchName))];
+      if (d.kind === 'name') {
+        const c = choicesOf(name, names.length >= nc ? names : ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'], nc, rnd);
+        return { type: 'qcm', prompt: d.prompt ?? 'Quelle est cette note ?', staff: { clef, notes: [n] }, ...c, skill: sk(n), gen: true };
+      }
+      if (d.kind === 'place') {
+        return { type: 'place', prompt: d.prompt ?? `Place le ${name}`, clef, answer: n, range: [notes[0], notes[notes.length - 1]], skill: sk(n), gen: true };
+      }
+      if (d.kind === 'ear-note') {
+        // note de référence (Do) puis la note à reconnaître
+        const ref = d.ref ?? 'C4';
+        const c = choicesOf(name, names, nc, rnd);
+        return { type: 'ear', prompt: d.prompt ?? `Voici ${pitchName(ref)}, puis une autre note. Laquelle ?`, play: [ref, n], ...c, skill: sk(n), gen: true };
+      }
+      // toucher : la bonne note et des intrus de noms différents
+      const others = shuffle(notes.filter(x => pitchName(x) !== name), rnd);
+      const set: string[] = [n];
+      for (const o of others) { if (set.length >= Math.min(nc, 4)) break; if (!set.some(s => pitchName(s) === pitchName(o))) set.push(o); }
+      const shown = shuffle(set, rnd);
+      return { type: 'tapnote', prompt: d.prompt ?? `Touche le ${name}`, clef, notes: shown, answer: shown.indexOf(n), skill: sk(n), gen: true };
+    }
+    case 'interval':
+    case 'ear-interval': {
+      const codes = d.intervals ?? ['2M', '3M', '4J', '5J', '6M', '7M', '8J'];
+      const roots = drillNotes(d);
+      const skillOf = (c: string) => `interval:${d.quality ? c : c[0]}`;
+      const code = avoid(codes, skillOf);
+      let low = pick(roots, rnd);
+      let pair = intervalNotes(low, code);
+      for (let k = 0; k < 8 && !pair.every(valid); k++) { low = pick(roots, rnd); pair = intervalNotes(low, code); }
+      // par nombre (« tierce ») ou par nom complet (« tierce majeure »)
+      const label = (c: string) => (d.quality ? INTERVALS[c][2] : INTERVALS[c][2].split(' ')[0]);
+      const labels = [...new Set(codes.map(label))];
+      const c = choicesOf(label(code), labels, Math.min(nc, labels.length), rnd);
+      const skill = skillOf(code);
+      if (d.kind === 'ear-interval') {
+        return { type: 'ear', prompt: d.prompt ?? 'Quel intervalle entends-tu ?', play: pair, ...c, skill, gen: true };
+      }
+      return { type: 'qcm', prompt: d.prompt ?? 'Quel est cet intervalle ?', staff: { clef, notes: pair }, play: pair, ...c, skill, gen: true };
+    }
+    case 'chord':
+    case 'ear-chord': {
+      const qs = d.qualities ?? ['M', 'm'];
+      const roots = d.roots ?? ['C4', 'D4', 'E4', 'F4', 'G4', 'A4'];
+      const q = avoid(qs, x => `chord:${x}`);
+      let root = pick(roots, rnd);
+      let inv = d.inversions ? Math.floor(rnd() * 3) : 0;
+      let notes = chordNotes(root, q, inv);
+      for (let k = 0; k < 8 && !notes.every(valid); k++) { root = pick(roots, rnd); notes = chordNotes(root, q, inv); }
+      const names = [...new Set(qs.map(x => CHORD_TYPES[x].name))];
+      if (d.ask === 'root') {
+        // « Quelle est la fondamentale ? » (utile avec les renversements)
+        const rn = pitchName(root);
+        const c = choicesOf(rn, notes.map(pitchName).concat(['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si']), nc, rnd);
+        return { type: 'qcm', prompt: d.prompt ?? 'Quelle est la fondamentale de cet accord ?', staff: { clef, notes: [notes.join('+')] }, play: notes, ...c, skill: `chord:root:${inv}`, gen: true };
+      }
+      if (d.ask === 'inversion') {
+        const invNames = ['état fondamental', '1er renversement', '2e renversement'];
+        const c = choicesOf(invNames[inv], invNames, 3, rnd);
+        return { type: 'qcm', prompt: d.prompt ?? `Accord de ${pitchName(root)} : quelle position ?`, staff: { clef, notes: [notes.join('+')] }, play: notes, ...c, skill: `chord:inv:${inv}`, gen: true };
+      }
+      const c = choicesOf(CHORD_TYPES[q].name, names, Math.min(nc, names.length), rnd);
+      if (d.kind === 'ear-chord') {
+        return { type: 'ear', prompt: d.prompt ?? 'Cet accord est…', play: [notes.join('+')], ...c, skill: `chord:${q}`, gen: true };
+      }
+      return { type: 'qcm', prompt: d.prompt ?? `Accord sur ${pitchName(root)} : il est…`, staff: { clef, notes: [notes.join('+')] }, play: [notes.join('+')], ...c, skill: `chord:${q}`, gen: true };
+    }
+    case 'key': {
+      const keys = d.keys ?? [0, 1, 2, -1, -2];
+      const key = avoid(keys, k => `key:${k}${d.minor ? 'm' : ''}`);
+      const name = keyName(key, d.minor);
+      const c = choicesOf(name, keys.map(k => keyName(k, d.minor)), Math.min(nc, keys.length), rnd);
+      return { type: 'qcm', prompt: d.prompt ?? `Quelle tonalité ${d.minor ? 'mineure ' : 'majeure '}a cette armure ?`, staff: { clef, notes: [], key }, ...c, skill: `key:${key}${d.minor ? 'm' : ''}`, gen: true };
+    }
+    case 'scale':
+    case 'ear-scale': {
+      const kinds = d.scales ?? ['major', 'minor'];
+      const kind = avoid(kinds, k => `scale:${k}`);
+      const tonic = pick(d.roots ?? ['C4', 'D4', 'G4', 'A4'], rnd);
+      const notes = scaleNotes(tonic, kind);
+      const c = choicesOf(SCALES[kind].name, kinds.map(k => SCALES[k].name), Math.min(nc, kinds.length), rnd);
+      if (d.kind === 'ear-scale') return { type: 'ear', prompt: d.prompt ?? 'Quelle gamme entends-tu ?', play: notes, ...c, skill: `scale:${kind}`, gen: true };
+      return { type: 'qcm', prompt: d.prompt ?? `Gamme de ${pitchName(tonic)} : laquelle ?`, staff: { clef, notes }, play: notes, ...c, skill: `scale:${kind}`, gen: true };
+    }
+    case 'rhythm': {
+      const cells = d.cells ?? [[1], [1], [2], [0.5, 0.5]];
+      const beats = d.beats ?? 4;
+      const total = beats * (d.bars ?? 1);
+      // assemble des cellules jusqu'à remplir la mesure ; commence par une note jouée
+      let pattern: number[] = [];
+      for (let k = 0; k < 30; k++) {
+        pattern = [];
+        let sum = 0;
+        while (sum < total - 1e-9) {
+          const fit = cells.filter(c => sum + c.reduce((a, b) => a + Math.abs(b), 0) <= total + 1e-9);
+          if (!fit.length) break;
+          const cell = pick(fit, rnd);
+          pattern.push(...cell);
+          sum += cell.reduce((a, b) => a + Math.abs(b), 0);
+        }
+        if (Math.abs(sum - total) < 1e-9 && pattern[0] > 0 && pattern.join() !== last) break;
+      }
+      return { type: 'rhythm', prompt: d.prompt ?? 'Tape ce rythme', bpm: d.bpm ?? 80, pattern, beats, skill: 'rhythm:' + pattern.join(' '), gen: true };
+    }
+  }
+}
+
+/** Série de `count` exercices, en évitant les répétitions immédiates. */
+export function drillSeries(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher): Exercise[] {
+  const out: Exercise[] = [];
+  let last: string | undefined;
+  for (let i = 0; i < d.count; i++) {
+    const ex = drillOne(d, rnd, weight, last);
+    last = ex.type === 'rhythm' ? ex.pattern.join() : ex.skill;
+    out.push(ex);
+  }
+  return out;
+}
+
+/** Exercices d'une leçon : les « drill » sont développés, les séries sont mélangées entre elles. */
+export function expandLesson(lesson: Lesson, rnd: Rng = Math.random): Exercise[] {
+  const fixed: Exercise[] = [];
+  const gen: Exercise[] = [];
+  for (const ex of lesson.exercises) {
+    if (ex.type === 'drill') gen.push(...drillSeries(ex, rnd));
+    else fixed.push(ex);
+  }
+  // les exercices écrits à la main (explications, exemples) d'abord, puis la pratique générée
+  return [...fixed, ...(lesson.mix === false ? gen : shuffle(gen, rnd))];
+}
+
+/** Générateur pseudo-aléatoire reproductible (tests). */
+export function seeded(seed: number): Rng {
+  let s = seed >>> 0;
+  return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}

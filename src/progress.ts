@@ -1,6 +1,6 @@
 // Écran « Progrès » : niveau, objectif du jour, 7 derniers jours, statistiques.
 import { LESSONS } from './lessons';
-import { chestOpened, chestReady, currentStreak, DAILY_GOAL, levelOf, load, openChest, setReminderTime, setTheme, today, WEEK_CHEST, weekXp } from './store';
+import { chestOpened, chestReady, currentStreak, setRhythmOffset, DAILY_GOAL, levelOf, load, openChest, setReminderTime, setTheme, today, WEEK_CHEST, weekXp } from './store';
 import { isNative, syncReminders, testReminder, type ReminderResult } from './native';
 import { parseTime } from './reminders';
 import { applyTheme } from './theme';
@@ -8,7 +8,8 @@ import { SHOP } from './mascot';
 import { toast } from './nav';
 import { bindTabs, tabbar, type Go } from './nav';
 import { BADGES, checkBadges } from './achievements';
-import { sfx } from './audio';
+import { click, sfx, unlockAudio } from './audio';
+import { calibrationOffset } from './rhythm';
 import { esc } from './nav';
 
 const DAYS = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
@@ -63,6 +64,12 @@ export function renderProgress(root: HTMLElement, go: Go): void {
       <div class="seg" role="group" aria-label="Thème">${([['auto', '📱 Auto'], ['light', '☀️ Clair'], ['dark', '🌙 Sombre']] as const).map(([t, l]) => `<button data-theme-set="${t}" aria-pressed="${s.theme === t}">${l}</button>`).join('')}</div>
       <div class="remrow accentrow"><span>Couleur : <b>${SHOP.find(i => i.id === (s.accent || 'vert'))?.title ?? 'Vert'}</b></span><button class="btn small ghost" data-act="accents">🛍️ Changer</button></div>
     </div>
+    <div class="card calib" aria-label="Calibrage du rythme">
+      <h2>🥁 Calibrage du rythme</h2>
+      <p class="hint" id="calmsg">${s.rhythmOffset ? `Décalage enregistré : ${s.rhythmOffset > 0 ? '+' : ''}${s.rhythmOffset} ms` : 'Automatique (latence du téléphone)'}. Tes taps semblent toujours en retard ? Calibre : tape sur chacun des 8 clics.</p>
+      <button class="tap small" data-act="caltap" disabled>TAP</button>
+      <div class="remrow"><button class="btn small" data-act="calib">▶ Calibrer</button>${s.rhythmOffset ? '<button class="btn small ghost" data-act="calreset">Réinitialiser</button>' : ''}</div>
+    </div>
     <div class="card reminder" aria-label="Rappel quotidien">
       <h2>⏰ Rappel quotidien</h2>
       <div class="remrow">
@@ -91,6 +98,7 @@ export function renderProgress(root: HTMLElement, go: Go): void {
     renderProgress(root, go);
   }));
   root.querySelector('[data-act=accents]')?.addEventListener('click', () => go('shop'));
+  bindCalibration(root, () => renderProgress(root, go));
   const on = root.querySelector<HTMLInputElement>('#remon')!;
   const at = root.querySelector<HTMLInputElement>('#remat')!;
   const say = (r: ReminderResult, t: string) => toast(
@@ -110,4 +118,36 @@ export function renderProgress(root: HTMLElement, go: Go): void {
     const r = await testReminder();
     toast(r === 'ok' ? 'Notification de test dans 5 secondes 🔔' : 'Notifications refusées 🙁');
   });
+}
+
+/** Calibrage : 8 clics à 90 BPM, l'écart médian des taps devient le décalage du rythme. */
+function bindCalibration(root: HTMLElement, rerender: () => void): void {
+  const btn = root.querySelector<HTMLButtonElement>('[data-act=calib]');
+  const tap = root.querySelector<HTMLButtonElement>('[data-act=caltap]');
+  const msg = root.querySelector<HTMLElement>('#calmsg');
+  root.querySelector('[data-act=calreset]')?.addEventListener('click', () => { setRhythmOffset(0); toast('Calibrage remis en automatique'); rerender(); });
+  if (!btn || !tap || !msg) return;
+  const N = 8, beat = 60000 / 90, LEAD = 0.2;
+  let t0 = 0;
+  const taps: number[] = [];
+  btn.addEventListener('click', () => {
+    unlockAudio();
+    btn.disabled = true;
+    taps.length = 0;
+    for (let i = 0; i < N + 2; i++) click(i < 2, LEAD + (i * beat) / 1000);
+    // les 2 premiers clics servent de décompte
+    t0 = performance.now() + LEAD * 1000 + 2 * beat;
+    tap.disabled = false;
+    tap.dataset.start = String(Date.now() + (t0 - performance.now()));
+    msg.textContent = '1, 2… puis tape sur chaque clic !';
+    setTimeout(() => {
+      tap.disabled = true;
+      const deltas = taps.map(t => { const k = Math.round(t / beat); return k >= 0 && k < N ? t - k * beat : NaN; });
+      const ok = deltas.filter(Number.isFinite).length >= 5;
+      if (ok) { setRhythmOffset(calibrationOffset(deltas) || 1); toast(`Calibré : ${calibrationOffset(deltas)} ms 🥁`); }
+      else toast('Pas assez de taps : réessaie 🙂');
+      rerender();
+    }, LEAD * 1000 + (N + 2) * beat + 400);
+  });
+  tap.addEventListener('pointerdown', e => { e.preventDefault(); if (!tap.disabled) taps.push(performance.now() - t0); tap.classList.add('hot'); setTimeout(() => tap.classList.remove('hot'), 90); });
 }

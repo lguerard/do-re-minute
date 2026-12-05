@@ -1,9 +1,13 @@
-import type { Exercise, Lesson } from './types';
+import type { Exercise, Lesson, StaffSpec } from './types';
+import { expandLesson } from './drill';
+import { pitchName } from './theory';
+import { naturalRange } from './theory';
 import { staffSvg } from './staff';
-import { click, comboSfx, frName, playNotes, pluck, sfx, unlockAudio } from './audio';
+import { audioLatencyMs, click, comboSfx, freq, frName, playMelody, playNotes, playRhythm, pluck, sfx, tone, unlockAudio } from './audio';
+import { expectedOnsets, scoreTaps } from './rhythm';
 import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
-import { STREAK_REWARDS, boostActive, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo } from './store';
+import { STREAK_REWARDS, setRhythmTuto, boostActive, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo, recordSkill, completePractice } from './store';
 import { checkBadges } from './achievements';
 import { buzz, syncReminders } from './native';
 import { setBack } from './nav';
@@ -16,12 +20,26 @@ export interface SessionEnv {
   onExit: () => void;
   /** séance de révision : les exercices viennent de plusieurs leçons */
   review?: { lesson: string; idx: number }[];
+  /** entraînement illimité : exercices tirés un par un, pas de cœurs perdus */
+  practice?: { next: () => Exercise; skillName: (skill: string) => string };
+}
+
+/** Portée d'un exercice (durées, chiffrage, armure). */
+const staffOf = (st: StaffSpec, clickable = false) => staffSvg(st.notes, st.clef, { durations: st.durations, time: st.time, key: st.key, clickable });
+
+/** Joue les notes d'un exercice : mélodie avec durées si elles sont données. */
+function playEx(play: string[], dur?: number[], bpm?: number, step = 0.6): void {
+  if (dur) playMelody(play, dur, bpm ?? 100);
+  else playNotes(play, step);
 }
 
 /** Lance une séance : file d'exercices, les erreurs sont rejouées en fin de séance. */
 export function startSession(lesson: Lesson, env: SessionEnv): void {
-  const queue: Exercise[] = [...lesson.exercises];
-  const total = queue.length;
+  const practice = env.practice;
+  const queue: Exercise[] = practice ? [] : expandLesson(lesson);
+  const total = practice ? 1 : queue.length;
+  let shownAt = 0;
+  const seen: { skill: string; ok: boolean; ms: number }[] = [];
   let done = 0, mistakes = 0, okCount = 0;
   let cleanup: () => void = () => {};
 
@@ -30,10 +48,14 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
 
   const next = () => {
     cleanup();
-    if (hearts() <= 0) return finish(true);
-    const ex = queue.shift();
+    if (!practice && hearts() <= 0) return finish(true);
+    const ex = queue.shift() ?? practice?.next();
     if (!ex) return finish(false);
     renderExercise(ex);
+    // tests e2e : l'exercice courant est exposé (les séries générées sont tirées au sort)
+    if ((window as unknown as { __DRM_TEST__?: boolean }).__DRM_TEST__) env.root.querySelector<HTMLElement>('.ex')?.setAttribute('data-ex', JSON.stringify(ex));
+    shownAt = performance.now();
+    if (practice) env.root.querySelector('[data-act=quit]')?.setAttribute('aria-label', 'Terminer');
   };
 
   const shell = (inner: string) => {
@@ -41,13 +63,16 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     <section class="session">
       <header class="topbar">
         <button class="x" aria-label="Quitter" data-act="quit">✕</button>
-        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${Math.round((done / total) * 100)}%"></i></div>
-        <div class="hearts" aria-label="Cœurs">❤️ ${hearts()}</div>
+        ${practice
+          ? `<div class="pstat" data-pstat>✅ ${okCount} / ${seen.length} · 🔥 ${combo}</div><button class="btn small ghost" data-act="stop">Terminer</button>`
+          : `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${Math.round((done / total) * 100)}%"></i></div>
+        <div class="hearts" aria-label="Cœurs">❤️ ${hearts()}</div>`}
       </header>
       <main class="ex">${inner}</main>
       <footer class="feedback" hidden></footer>
     </section>`;
-    env.root.querySelector('[data-act=quit]')!.addEventListener('click', exit);
+    env.root.querySelector('[data-act=quit]')!.addEventListener('click', practice && seen.length ? () => finish(false) : exit);
+    env.root.querySelector('[data-act=stop]')?.addEventListener('click', () => (seen.length ? finish(false) : exit()));
   };
 
   const feedback = (ok: boolean, msg: string) => {
@@ -63,17 +88,26 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   const failed = new Set<string>();
   const answered = (ex: Exercise, ok: boolean, goodMsg: string, badMsg: string) => {
     recordAnswer(ok, ex.type === 'rhythm');
-    const src = env.review ? env.review[lesson.exercises.indexOf(ex)] : { lesson: lesson.id, idx: lesson.exercises.indexOf(ex) };
+    const ms = performance.now() - shownAt;
+    if (ex.skill) { recordSkill(ex.skill, ok, ms, Boolean(practice)); seen.push({ skill: ex.skill, ok, ms }); }
+    else if (practice) seen.push({ skill: '', ok, ms });
+    const idx = lesson.exercises.indexOf(ex);
+    const src = practice || ex.gen || idx < 0 ? undefined : env.review ? env.review[idx] : { lesson: lesson.id, idx };
     // une erreur dans la séance annule la promotion de l'exercice quand il est rejoué
     const key = src ? `${src.lesson}#${src.idx}` : '';
     if (!ok) failed.add(key);
     if (src && (!ok || !failed.has(key))) reviewAnswer(src.lesson, src.idx, ok, Boolean(env.review));
     combo = ok ? combo + 1 : 0;
     recordCombo(combo);
+    // œuvre classique : compositeur et titre rappelés après la réponse
+    const credit = ex.work ? `<small class="work">🎼 ${ex.work}</small>` : '';
+    goodMsg += credit; badMsg += credit;
     if (ok && combo >= 3) goodMsg += ` <span class="combo${combo >= 10 ? ' mega' : ''}">${combo >= 10 ? '🚀' : combo >= 5 ? '⚡' : '🔥'} Combo x${combo}</span>`;
     if (ok) { okCount++; done++; comboSfx(combo); feedback(true, goodMsg); }
+    else if (practice) { mistakes++; queue.splice(2, 0, ex); sfx('ko'); feedback(false, badMsg); }
     else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
     const h = env.root.querySelector('.hearts'); if (h) h.textContent = `❤️ ${hearts()}`;
+    const ps = env.root.querySelector('[data-pstat]'); if (ps) ps.textContent = `✅ ${okCount} / ${seen.length} · 🔥 ${combo}`;
     const i = env.root.querySelector<HTMLElement>('.bar i'); if (i) i.style.width = `${Math.round((done / total) * 100)}%`;
     buzz(ok ? 'ok' : 'ko');
   };
@@ -85,12 +119,12 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         const play = ex.play;
         const tab = ex.type === 'qcm' ? ex.tab : undefined;
         const visual = ex.type === 'qcm'
-          ? (ex.staff ? staffSvg(ex.staff.notes, ex.staff.clef) : '') + (ex.fretboard ? fretboardSvg(ex.fretboard) : '') + (tab ? tabSvg(tab) : '')
+          ? (ex.staff ? staffOf(ex.staff) : '') + (ex.fretboard ? fretboardSvg(ex.fretboard) : '') + (tab ? tabSvg(tab) : '')
           : '';
         const strum = ex.type === 'qcm' && ex.strum && ex.fretboard ? ex.fretboard : undefined;
         const speaker = play || tab || strum ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
         shell(`<h2>${ex.prompt}</h2>${speaker}${visual}<div class="choices">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
-        const playIt = () => { if (play) playNotes(play, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); else if (strum) pluck(chordMidis(strum), 0.05); };
+        const playIt = () => { if (play) playEx(play, ex.playDur, ex.bpm, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); else if (strum) pluck(chordMidis(strum), 0.05); };
         env.root.querySelector('[data-act=play]')?.addEventListener('click', playIt);
         if (ex.type === 'ear') playIt();
         env.root.querySelectorAll<HTMLButtonElement>('.choice').forEach(b => b.addEventListener('click', () => {
@@ -104,7 +138,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         break;
       }
       case 'tapnote': {
-        shell(`<h2>${ex.prompt}</h2>${staffSvg(ex.notes, ex.clef, true)}`);
+        shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}${staffSvg(ex.notes, ex.clef, true)}`);
+        env.root.querySelector('[data-act=play]')?.addEventListener('click', () => { unlockAudio(); playEx(ex.play!, ex.playDur, ex.bpm); });
         env.root.querySelectorAll<SVGElement>('.hit').forEach(h => {
           const go = () => {
             const idx = Number(h.dataset.idx);
@@ -122,6 +157,41 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       case 'rhythm':
         renderRhythm(ex);
         break;
+      case 'info': {
+        shell(`<div class="info card"><h2>${ex.title}</h2><p>${ex.text}</p>${ex.staff ? staffOf(ex.staff) : ''}${ex.play ? '<button class="btn ghost small" data-act="play">🔊 Écouter</button>' : ''}</div>`);
+        env.root.querySelector('[data-act=play]')?.addEventListener('click', () => { unlockAudio(); playEx(ex.play!, ex.playDur, ex.bpm); });
+        const f = env.root.querySelector<HTMLElement>('.feedback')!;
+        f.hidden = false;
+        f.className = 'feedback info';
+        f.innerHTML = `<div class="fmsg">${mascot('happy', 48)}<strong>Retiens bien !</strong></div><button class="btn" data-act="next">Compris !</button>`;
+        f.querySelector('[data-act=next]')!.addEventListener('click', next);
+        break;
+      }
+      case 'place': {
+        const clef = ex.clef ?? 'treble';
+        const range = naturalRange(...(ex.range ?? (clef === 'bass' ? ['E2', 'C4'] : ['C4', 'A5'])) as [string, string]);
+        // départ au milieu de la plage, jamais sur la réponse
+        let pos = Math.floor(range.length / 2);
+        if (range[pos] === ex.answer) pos = Math.max(0, pos - 2);
+        shell(`<h2>${ex.prompt}</h2><div data-place>${staffSvg([range[pos]], clef)}</div>
+          <div class="placebtns"><button class="btn ghost" data-act="down" aria-label="Descendre">▼</button><button class="btn ghost" data-act="up" aria-label="Monter">▲</button></div>
+          <button class="btn" data-act="check">Valider</button>`);
+        const box = env.root.querySelector<HTMLElement>('[data-place]')!;
+        const draw = () => { box.innerHTML = staffSvg([range[pos]], clef); box.dataset.note = range[pos]; };
+        draw();
+        const move = (d: number) => { pos = Math.max(0, Math.min(range.length - 1, pos + d)); draw(); playNotes([range[pos]], 0.3); };
+        env.root.querySelector('[data-act=up]')!.addEventListener('click', () => { unlockAudio(); move(1); });
+        env.root.querySelector('[data-act=down]')!.addEventListener('click', () => { unlockAudio(); move(-1); });
+        env.root.querySelector('[data-act=check]')!.addEventListener('click', () => {
+          env.root.querySelectorAll<HTMLButtonElement>('.placebtns button, [data-act=check]').forEach(b => (b.disabled = true));
+          const ok = range[pos] === ex.answer;
+          box.innerHTML = ok ? staffSvg([range[pos]], clef) : staffSvg([range[pos], ex.answer], clef);
+          box.querySelector('.n[data-n="0"]')?.classList.add(ok ? 'right' : 'wrong');
+          box.querySelector('.n[data-n="1"]')?.classList.add('right');
+          answered(ex, ok, 'Bien placé !', `Le ${pitchName(ex.answer)} est ici (en vert)`);
+        });
+        break;
+      }
       case 'fret': {
         shell(`<h2>${ex.prompt}</h2>${fretboardSvg([], ex.frets ?? 5, true)}`);
         const svg = env.root.querySelector<SVGSVGElement>('.fretboard')!;
@@ -150,66 +220,120 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const beat = 60000 / ex.bpm;
     const count = ex.beats ?? 4;
     const chordOf = (i: number) => (d => d && CHORDS[d] ? d : '')(ex.chords?.[i]);
-    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" title="${durName(d)}" style="flex:${Math.abs(d)}">${d > 0 && chordOf(i) ? `<em class="chord">${chordOf(i)}</em>` : ''}<b>${symbol(d)}</b>${Math.abs(d) >= 0.5 ? `<small>${durName(d)}</small>` : ''}</span>`).join('');
+    const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" title="${durName(d)}" style="flex:${Math.abs(d)}">${d > 0 && chordOf(i) ? `<em class="chord">${chordOf(i)}</em>` : ''}<b>${symbol(d)}</b>${Math.abs(d) >= 0.5 ? `<small>${durName(d)}</small>` : ''}<i class="when"></i></span>`).join('');
+    const totalBeats = ex.pattern.reduce((a, b) => a + Math.abs(b), 0);
+    const nBeats = Math.ceil(totalBeats - 1e-6);
+    const beatDots = Array.from({ length: count }, (_, i) => `<span data-b="${i}">${i + 1}</span>`).join('');
+    const tuto = load().rhythmTuto ? '' : `<div class="tuto card" role="dialog" aria-label="Comment ça marche">
+        <h3>🥁 Comment ça marche ?</h3>
+        <ol><li><b>🔊 Écoute</b> le rythme autant de fois que tu veux.</li>
+        <li><b>▶ À moi !</b> : le métronome compte ${count} clics (${Array.from({ length: count }, (_, i) => i + 1).join(', ')})…</li>
+        <li>… puis <b>tape</b> chaque note sur le gros bouton, en suivant les clics qui continuent.</li></ol>
+        <p class="hint">Pas besoin d'être parfait : si presque toutes les notes tombent dans le temps, c'est gagné. Rythme décalé ? Calibre-le dans Progrès.</p>
+        <button class="btn" data-act="tuto">C'est parti !</button></div>`;
     shell(`<h2>${ex.prompt}</h2>${count !== 4 ? `<span class="meter">${count}/4</span>` : ''}<div class="rhythm">${blocks}</div>
-      <div class="dancer" aria-hidden="true">${mascot('happy', 64)}</div>
-      <p class="hint" id="rh">Écoute les ${count} clics, puis ${ex.chords ? 'gratte' : 'tape'} sur le gros bouton ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
+      <div class="beats" aria-hidden="true">${beatDots}</div>
+      <div class="dancer" aria-hidden="true">${mascot('happy', 56)}</div>
+      <p class="hint" id="rh">Écoute le modèle, puis ${ex.chords ? 'gratte' : 'tape'} en rythme ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
       <button class="tap${ex.chords ? ' strum' : ''}" data-act="tap" disabled>${ex.chords ? '🎸 GRATTE' : 'TAP'}</button>
-      <button class="btn ghost" data-act="go">▶ Démarrer</button>`);
+      <div class="rbtns"><button class="btn ghost" data-act="listen">🔊 Écouter le rythme</button><button class="btn" data-act="go">▶ À moi !</button></div>${tuto}`);
+    env.root.querySelector('[data-act=tuto]')?.addEventListener('click', () => { setRhythmTuto(); env.root.querySelector('.tuto')?.remove(); });
     const tapBtn = env.root.querySelector<HTMLButtonElement>('[data-act=tap]')!;
     const goBtn = env.root.querySelector<HTMLButtonElement>('[data-act=go]')!;
+    const listenBtn = env.root.querySelector<HTMLButtonElement>('[data-act=listen]')!;
     const hint = env.root.querySelector<HTMLElement>('#rh')!;
+    const dots = env.root.querySelectorAll<HTMLElement>('.beats span');
+    const rb = env.root.querySelectorAll<HTMLElement>('.rb');
+    const dancer = env.root.querySelector<HTMLElement>('.dancer');
     const timers: number[] = [];
     cleanup = () => timers.forEach(clearTimeout);
+    const later = (ms: number, f: () => void) => timers.push(window.setTimeout(f, Math.max(0, ms)));
+    const expected = expectedOnsets(ex.pattern, beat);
+    const noteBlocks = ex.pattern.map((d, i) => (d > 0 ? i : -1)).filter(i => i >= 0);
     const taps: number[] = [];
-    let t0 = 0, running = false;
-    // dates attendues (ms après le 1er temps) des notes jouées ; les silences ne se tapent pas
-    const expected: number[] = [];
-    const noteBlocks: number[] = [];
-    ex.pattern.reduce((acc, d, i) => { if (d > 0) { expected.push(acc * beat); noteBlocks.push(i); } return acc + Math.abs(d); }, 0);
-    const totalBeats = ex.pattern.reduce((a, b) => a + Math.abs(b), 0);
+    let t0 = 0, running = false, busy = false;
+    const LEAD = 0.15; // s : marge pour programmer l'audio
+
+    // pulsation visuelle : temps du décompte puis temps de la mesure ; la mascotte danse
+    const pulse = (i: number) => {
+      dots.forEach(d => d.classList.remove('on'));
+      dots[i % count]?.classList.add('on');
+      if (dancer) { dancer.classList.remove('l', 'r'); void dancer.offsetWidth; dancer.classList.add(i % 2 ? 'r' : 'l'); }
+    };
+    const lightNotes = (startMs: number) => noteBlocks.forEach((b, k) => later(startMs + expected[k], () => {
+      rb[b].classList.add('play'); later(Math.min(beat * 0.5, 250), () => rb[b].classList.remove('play'));
+    }));
+
+    listenBtn.addEventListener('click', () => {
+      if (busy) return;
+      unlockAudio();
+      busy = true; listenBtn.disabled = goBtn.disabled = true;
+      // un temps de clic, puis le rythme avec le métronome en fond
+      const startS = LEAD + beat / 1000;
+      click(true, LEAD, 0.2);
+      for (let j = 0; j < nBeats; j++) click(j % count === 0, startS + (j * beat) / 1000, 0.1);
+      playRhythm(ex.pattern, ex.bpm, 'C5', startS);
+      for (let j = 0; j <= nBeats; j++) later((LEAD * 1000) + j * beat, () => pulse(j));
+      lightNotes(startS * 1000);
+      later(startS * 1000 + totalBeats * beat + 200, () => { busy = false; listenBtn.disabled = goBtn.disabled = false; dots.forEach(d => d.classList.remove('on')); });
+    });
 
     goBtn.addEventListener('click', () => {
+      if (busy) return;
       unlockAudio();
-      goBtn.hidden = true;
+      busy = true;
+      env.root.querySelector('.rbtns')!.setAttribute('hidden', '');
       running = true;
-      t0 = performance.now() + count * beat;
-      for (let i = 0; i < count; i++) timers.push(window.setTimeout(() => { click(i === 0); hint.textContent = `${count - i}…`; }, i * beat));
-      // la mascotte danse sur chaque temps (décompte puis mesure)
-      const dancer = env.root.querySelector<HTMLElement>('.dancer');
-      for (let i = 0; i < count + Math.ceil(totalBeats); i++) timers.push(window.setTimeout(() => {
-        if (!dancer) return;
-        dancer.classList.remove('l', 'r');
-        void dancer.offsetWidth; // relance l'animation
-        dancer.classList.add(i % 2 ? 'r' : 'l');
-      }, i * beat));
-      timers.push(window.setTimeout(() => { tapBtn.disabled = false; hint.textContent = 'Go !'; tapBtn.focus(); }, (count - 1) * beat + beat * 0.6));
-      // fin : on laisse une marge après le dernier temps
-      timers.push(window.setTimeout(evaluate, count * beat + totalBeats * beat + beat * 0.8));
+      // décompte puis métronome pendant toute la mesure (horloge audio)
+      for (let i = 0; i < count; i++) click(i === 0, LEAD + (i * beat) / 1000, 0.3);
+      for (let j = 0; j < nBeats; j++) click(j % count === 0, LEAD + ((count + j) * beat) / 1000, 0.14);
+      t0 = performance.now() + LEAD * 1000 + count * beat;
+      tapBtn.dataset.start = String(Date.now() + (t0 - performance.now()));
+      for (let i = 0; i < count + nBeats; i++) later(LEAD * 1000 + i * beat, () => {
+        pulse(i);
+        hint.textContent = i < count ? `${i + 1}…` : i === count ? 'Tape !' : hint.textContent;
+        hint.classList.toggle('count', i < count);
+      });
+      later(LEAD * 1000 + (count - 1) * beat, () => { tapBtn.disabled = false; tapBtn.focus(); });
+      later(LEAD * 1000 + count * beat + totalBeats * beat + beat * 0.8, evaluate);
     });
-    tapBtn.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      if (!running) return;
+    const onTap = () => {
+      if (!running || tapBtn.disabled) return;
       taps.push(performance.now() - t0);
       // grattage : l'accord de la note attendue sonne (rapide balayage des cordes)
       const chord = chordOf(noteBlocks[taps.length - 1] ?? -1);
       if (chord) pluck(chordMidis(CHORDS[chord]), 0.012);
-      else click(taps.length === 1);
+      else tone(freq('C5'), 0, 0.12, 0.2);
       buzz('tap');
       tapBtn.classList.add('hot'); setTimeout(() => tapBtn.classList.remove('hot'), 90);
-    });
+    };
+    tapBtn.addEventListener('pointerdown', e => { e.preventDefault(); onTap(); });
+    tapBtn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) onTap(); } });
+    // pas de menu ni de zoom sur appui long / double tap
+    tapBtn.addEventListener('contextmenu', e => e.preventDefault());
     const evaluate = () => {
       running = false; tapBtn.disabled = true;
-      const tol = Math.max(0.35 * beat, 130);
-      const ok = taps.length === expected.length && expected.every((e, i) => Math.abs(taps[i] - e) <= tol);
-      const rb = env.root.querySelectorAll('.rb');
-      noteBlocks.forEach((b, k) => rb[b].classList.add(taps[k] !== undefined && Math.abs(taps[k] - expected[k]) <= tol ? 'right' : 'wrong'));
-      answered(ex, ok, 'Dans le tempo !', taps.length > expected.length ? 'Trop de taps : attention aux silences !' : 'Presque ! On réessaie plus tard.');
+      dots.forEach(d => d.classList.remove('on'));
+      hint.classList.remove('count');
+      // latence : calibrage de l'utilisateur, sinon latence annoncée par le navigateur
+      const s = load();
+      const comp = s.rhythmOffset || audioLatencyMs();
+      const sc = scoreTaps(taps.map(t => t - comp), expected, beat);
+      noteBlocks.forEach((b, k) => {
+        const h = sc.hits[k];
+        rb[b].classList.add(h === 'miss' ? 'wrong' : 'right');
+        const w = rb[b].querySelector('.when');
+        if (w) w.textContent = h === 'early' ? 'tôt' : h === 'late' ? 'tard' : h === 'miss' ? '✗' : '✓';
+      });
+      const n = expected.length;
+      const msg = `${sc.good}/${n} note${n > 1 ? 's' : ''} dans le temps`;
+      answered(ex, sc.ok, `Dans le tempo ! ${msg}`, sc.extra > 0 && sc.good === n ? `Trop de taps (${sc.extra}) : attention aux silences !` : `${msg}. Écoute le modèle et réessaie !`);
     };
   };
 
   const finish = (outOfHearts: boolean) => {
     cleanup();
+    if (practice) return finishPractice();
     if (outOfHearts) {
       env.root.innerHTML = `<section class="end">${mascot('sad', 140)}<h1>Plus de cœurs 💔</h1>
         <p>Reviens dans quelques minutes : un cœur revient toutes les 10 min.</p>
@@ -242,6 +366,28 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     env.root.innerHTML = `<section class="end">${party ? confetti() : ''}${mascot('happy', 140)}<h1>Séance terminée !</h1>
       <div class="stats"><div><b>+${xp}</b><span>XP ✨</span></div><div><b>${acc}%</b><span>précision 🎯</span></div><div><b>${MAX_HEARTS > 0 ? hearts() : 0}</b><span>cœurs ❤️</span></div></div>
       ${extras ? `<ul class="rewards">${extras}</ul>` : ''}
+      <button class="btn" data-act="home">Continuer</button></section>`;
+    env.root.querySelector('[data-act=home]')!.addEventListener('click', env.onExit);
+  };
+
+  /** Bilan de l'entraînement : précision, temps moyen, points faibles de la séance. */
+  const finishPractice = () => {
+    const n = seen.length;
+    const ok = seen.filter(x => x.ok).length;
+    const xp = Math.min(60, ok * 2) * (boostActive() ? 2 : 1);
+    const res = completePractice(xp);
+    void syncReminders();
+    const badges = checkBadges();
+    sfx('win');
+    const avg = ok ? Math.round(seen.filter(x => x.ok).reduce((a, x) => a + x.ms, 0) / ok / 100) / 10 : 0;
+    // points faibles : erreurs ou réponses lentes de cette séance
+    const by = new Map<string, { n: number; ok: number; ms: number }>();
+    for (const x of seen) if (x.skill) { const b = by.get(x.skill) ?? { n: 0, ok: 0, ms: 0 }; b.n++; if (x.ok) b.ok++; b.ms += x.ms; by.set(x.skill, b); }
+    const weak = [...by.entries()].filter(([, b]) => b.ok < b.n || b.ms / b.n > 4000).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).slice(0, 5);
+    env.root.innerHTML = `<section class="end">${mascot('happy', 120)}<h1>Entraînement terminé !</h1>
+      <div class="stats"><div><b>${ok}/${n}</b><span>justes ✅</span></div><div><b>${n ? Math.round((ok / n) * 100) : 0}%</b><span>précision 🎯</span></div><div><b>${avg} s</b><span>par réponse ⏱️</span></div></div>
+      <ul class="rewards"><li>✨ +${xp} XP</li>${res.goalReached ? '<li>🎯 Objectif du jour atteint !</li>' : ''}${badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`).join('')}
+      ${weak.length ? `<li>🧐 À retravailler : ${weak.map(([k]) => `<b>${practice!.skillName(k)}</b>`).join(', ')}</li>` : n >= 5 ? '<li>💎 Aucun point faible dans cette séance !</li>' : ''}</ul>
       <button class="btn" data-act="home">Continuer</button></section>`;
     env.root.querySelector('[data-act=home]')!.addEventListener('click', env.onExit);
   };

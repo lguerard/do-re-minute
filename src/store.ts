@@ -93,7 +93,18 @@ export interface Save {
   accent: string;
   /** double XP actif jusqu'à cette date (ms) */
   boostUntil: number;
+  /** calibrage du rythme : retard moyen (ms) des taps par rapport aux clics entendus */
+  rhythmOffset: number;
+  /** tutoriel du rythme déjà vu */
+  rhythmTuto: boolean;
+  /** statistiques par compétence (note, intervalle, accord…) : entraînement ciblé */
+  skills: Record<string, SkillStat>;
+  /** questions répondues en mode Entraînement */
+  practiced: number;
 }
+
+/** Suivi d'une compétence : essais, réussites, temps moyen (ms) des bonnes réponses, série en cours. */
+export interface SkillStat { n: number; ok: number; ms: number; run: number; day: string }
 
 const rid = () => Math.random().toString(36).slice(2, 10);
 
@@ -101,7 +112,7 @@ const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
   id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, reminderAt: '', records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
-  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0,
+  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0, rhythmOffset: 0, rhythmTuto: false, skills: {}, practiced: 0,
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -233,6 +244,8 @@ export function equip(kind: 'hat' | 'color', id: string): void {
 
 export function setAccent(id: string): void { load().accent = id; save(); }
 export function setTheme(t: Save['theme']): void { load().theme = t; save(); }
+export function setRhythmOffset(ms: number): void { load().rhythmOffset = Math.round(ms); save(); }
+export function setRhythmTuto(): void { load().rhythmTuto = true; save(); }
 
 export function todayXp(now = new Date()): number { return load().history[today(now)] ?? 0; }
 
@@ -396,4 +409,57 @@ export function openChest(now = new Date()): number {
   s.coins += coins;
   save();
   return coins;
+}
+
+/** Enregistre une réponse sur une compétence (temps de réponse en ms). */
+export function recordSkill(skill: string, ok: boolean, ms: number, practice = false, now = new Date()): void {
+  const s = load();
+  const k = s.skills[skill] ?? { n: 0, ok: 0, ms: 0, run: 0, day: '' };
+  k.n++;
+  if (ok) {
+    k.ok++;
+    // moyenne glissante du temps de réponse, bornée (une pause ne fausse pas tout)
+    const t = Math.min(Math.max(ms, 200), 15000);
+    k.ms = k.ms ? Math.round(k.ms * 0.7 + t * 0.3) : Math.round(t);
+    k.run++;
+  } else k.run = 0;
+  k.day = today(now);
+  s.skills[skill] = k;
+  if (practice) s.practiced++;
+  save();
+}
+
+/** Précision lissée d'une compétence (0..1) ; 0.5 si jamais vue. */
+export function skillAccuracy(k?: SkillStat): number {
+  return k ? (k.ok + 1) / (k.n + 2) : 0.5;
+}
+
+/**
+ * Poids de tirage pour l'entraînement : les compétences ratées, lentes ou jamais vues reviennent plus souvent ;
+ * une compétence maîtrisée (longue série juste et rapide) devient rare sans disparaître.
+ */
+export function skillWeight(skill: string, s: Save = load()): number {
+  const k = s.skills[skill];
+  if (!k) return 2;
+  let w = 0.3 + (1 - skillAccuracy(k)) * 4;
+  if (k.run === 0) w += 1.5;
+  if (k.ms > 4000) w += 0.8; else if (k.ms > 2500) w += 0.4;
+  if (k.run >= 5 && k.ms && k.ms < 2000) w *= 0.5;
+  return w;
+}
+
+/** Compétences suivies dont la clé commence par `prefix`, des plus faibles aux plus solides. */
+export function weakest(prefix: string, s: Save = load()): [string, SkillStat][] {
+  return Object.entries(s.skills).filter(([k]) => k.startsWith(prefix)).sort((a, b) => skillWeight(b[0], s) - skillWeight(a[0], s));
+}
+
+/** Fin d'une séance d'entraînement : XP et série, sans compter de leçon. */
+export function completePractice(xp: number, now = new Date()): LessonResult {
+  const s = load();
+  const before = levelOf(s.xp).level;
+  const goalReached = xp > 0 ? addXp(xp, now) : false;
+  daily(now).xp += xp;
+  const milestone = xp > 0 ? touchStreak(now) : 0;
+  save();
+  return { goalReached, levelUp: levelOf(s.xp).level > before, milestone };
 }

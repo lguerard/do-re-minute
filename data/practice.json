@@ -1,0 +1,41 @@
+[
+  { "id": "p-sol", "title": "Notes en clé de sol", "emoji": "🎼", "prefix": "note:treble:", "unlockAfter": "sol-lignes",
+    "drills": [
+      { "type": "drill", "kind": "name", "count": 1, "clef": "treble", "range": ["C4", "G5"] },
+      { "type": "drill", "kind": "tap", "count": 1, "clef": "treble", "range": ["C4", "G5"] },
+      { "type": "drill", "kind": "place", "count": 1, "clef": "treble", "range": ["C4", "G5"] }
+    ] },
+  { "id": "p-fa", "title": "Notes en clé de fa", "emoji": "🎻", "prefix": "note:bass:", "unlockAfter": "fa-lignes",
+    "drills": [
+      { "type": "drill", "kind": "name", "count": 1, "clef": "bass", "range": ["E2", "C4"] },
+      { "type": "drill", "kind": "tap", "count": 1, "clef": "bass", "range": ["E2", "C4"] },
+      { "type": "drill", "kind": "place", "count": 1, "clef": "bass", "range": ["E2", "C4"] }
+    ] },
+  { "id": "p-ledger", "title": "Lignes supplémentaires", "emoji": "🪜", "prefix": "note:", "unlockAfter": "sol-ledgers",
+    "drills": [
+      { "type": "drill", "kind": "name", "count": 1, "clef": "treble", "notes": ["F3", "G3", "A3", "B3", "C4", "D4", "G5", "A5", "B5", "C6", "D6"] },
+      { "type": "drill", "kind": "name", "count": 1, "clef": "bass", "notes": ["A1", "B1", "C2", "D2", "E2", "B3", "C4", "D4", "E4", "F4"] }
+    ] },
+  { "id": "p-alt", "title": "Altérations", "emoji": "♯", "prefix": "note:treble:", "unlockAfter": "alterations",
+    "drills": [
+      { "type": "drill", "kind": "name", "count": 1, "clef": "treble", "notes": ["C#4", "Db4", "D#4", "Eb4", "F#4", "Gb4", "G#4", "Ab4", "A#4", "Bb4", "C#5", "Eb5", "F#5"] }
+    ] },
+  { "id": "p-int", "title": "Intervalles", "emoji": "📏", "prefix": "interval:", "unlockAfter": "intervalles-lire",
+    "drills": [
+      { "type": "drill", "kind": "interval", "count": 1, "range": ["C4", "C5"], "intervals": ["2M", "3M", "4J", "5J", "6M", "7M", "8J"] },
+      { "type": "drill", "kind": "ear-interval", "count": 1, "range": ["C4", "G4"], "intervals": ["2M", "3M", "4J", "5J", "8J"] }
+    ] },
+  { "id": "p-acc", "title": "Accords", "emoji": "🎹", "prefix": "chord:", "unlockAfter": "accords-triades",
+    "drills": [
+      { "type": "drill", "kind": "chord", "count": 1, "qualities": ["M", "m", "dim", "aug"], "roots": ["C4", "D4", "E4", "F4", "G4", "A4"] },
+      { "type": "drill", "kind": "ear-chord", "count": 1, "qualities": ["M", "m"], "roots": ["C4", "D4", "F4", "G4"] }
+    ] },
+  { "id": "p-armures", "title": "Armures", "emoji": "🗝️", "prefix": "key:", "unlockAfter": "armures-dieses",
+    "drills": [
+      { "type": "drill", "kind": "key", "count": 1, "keys": [0, 1, 2, 3, 4, -1, -2, -3, -4] }
+    ] },
+  { "id": "p-rythme", "title": "Rythmes", "emoji": "🥁", "prefix": "rhythm:", "unlockAfter": "rythme-croches",
+    "drills": [
+      { "type": "drill", "kind": "rhythm", "count": 1, "bpm": 76, "cells": [[1], [1], [2], [0.5, 0.5], [-1]] }
+    ] }
+]

@@ -36,6 +36,7 @@ const executablePath = process.env.CHROMIUM_PATH || undefined;
 const browser = await chromium.launch({ executablePath, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${path.resolve('test-results/qr.y4m')}`] });
 // animations coupées (prefers-reduced-motion) : clics stables et chemin « mouvement réduit » vérifié
 const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
+await page.addInitScript(() => { window.__DRM_TEST__ = true; });
 const errors = [];
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push(String(e)));
@@ -49,43 +50,75 @@ if (!(await page.textContent('.title')).includes('Do Ré Minute')) fail('titre a
 fs.mkdirSync('test-results', { recursive: true });
 await page.screenshot({ path: 'test-results/home.png' });
 
+/** Répond juste à l'exercice affiché (lu dans data-ex, exposé en mode test). */
+async function answerCurrent(lesson) {
+  await page.waitForSelector('.ex[data-ex]');
+  const ex = JSON.parse(await page.getAttribute('.ex', 'data-ex'));
+  if (ex.type === 'info') {
+    if (!fs.existsSync('test-results/info.png')) await page.screenshot({ path: 'test-results/info.png' });
+    await page.click('[data-act=next]');
+    return ex;
+  }
+  if (ex.type === 'qcm' || ex.type === 'ear') await page.click(`.choice[data-idx="${ex.answer}"]`);
+  else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
+  else if (ex.type === 'place') {
+    if (!fs.existsSync('test-results/place.png')) await page.screenshot({ path: 'test-results/place.png' });
+    const order = n => 'CDEFGAB'.indexOf(n[0]) + 7 * Number(n.slice(-1));
+    for (let k = 0; k < 30; k++) {
+      const cur = await page.getAttribute('[data-place]', 'data-note');
+      if (cur === ex.answer) break;
+      await page.click(order(cur) < order(ex.answer) ? '[data-act=up]' : '[data-act=down]');
+    }
+    await page.click('[data-act=check]');
+  }
+  else if (ex.type === 'fret') {
+    if (!fs.existsSync('test-results/fret.png')) await page.screenshot({ path: 'test-results/fret.png' });
+    await page.click(`.fhit[data-s="${ex.answer.string}"][data-f="${ex.answer.fret}"]`, { force: true });
+  }
+  else if (ex.type === 'rhythm') {
+    if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
+    const beat = 60000 / ex.bpm;
+    // 1er exercice de rythme : tutoriel, puis écoute du modèle
+    if (await page.$('[data-act=tuto]')) {
+      await page.screenshot({ path: 'test-results/rhythm-tuto.png' });
+      await page.click('[data-act=tuto]');
+      await page.click('[data-act=listen]');
+      await page.waitForSelector('[data-act=go]:not([disabled])', { timeout: 15000 });
+    }
+    await page.click('[data-act=go]');
+    // horloge absolue : chaque tap est calé sur la date annoncée par l'appli, sans dérive cumulée
+    await page.waitForSelector('[data-act=tap][data-start]');
+    const start = Number(await page.getAttribute('[data-act=tap]', 'data-start'));
+    let at = 0;
+    for (const d of ex.pattern) {
+      if (d > 0) {
+        await page.waitForTimeout(Math.max(0, start + at * beat - Date.now()));
+        await page.dispatchEvent('[data-act=tap]', 'pointerdown');
+      }
+      at += Math.abs(d);
+    }
+  }
+  if (ex.strum && !fs.existsSync('test-results/chord.png')) await page.screenshot({ path: 'test-results/chord.png' });
+  if (ex.staff?.clef === 'bass' && !fs.existsSync('test-results/bass.png')) await page.screenshot({ path: 'test-results/bass.png' });
+  if (ex.type === 'rhythm' && ex.pattern.some(d => d < 0) && !fs.existsSync('test-results/rests.png')) await page.screenshot({ path: 'test-results/rests.png' });
+  if (ex.tab && !fs.existsSync('test-results/tab.png')) await page.screenshot({ path: 'test-results/tab.png' });
+  if (ex.work && !fs.existsSync('test-results/classique.png')) await page.screenshot({ path: 'test-results/classique.png' });
+  if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
+  await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
+  const good = await page.$('.feedback.good');
+  if (!good) fail(`réponse refusée dans ${lesson.id} : ${ex.prompt}`);
+  if (ex.type === 'rhythm' && !fs.existsSync('test-results/rhythm-result.png')) await page.screenshot({ path: 'test-results/rhythm-result.png' });
+  await page.click('[data-act=next]');
+  return ex;
+}
+
 async function playLesson(lesson, first = false) {
   await page.click(`[data-lesson="${lesson.id}"]`);
-  const queue = [...lesson.exercises];
   let guard = 0;
-  while (queue.length && guard++ < 40) {
-    const ex = queue.shift();
-    await page.waitForSelector('.ex');
-    if (ex.type === 'qcm' || ex.type === 'ear') await page.click(`.choice[data-idx="${ex.answer}"]`);
-    else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
-    else if (ex.type === 'fret') {
-      if (!fs.existsSync('test-results/fret.png')) await page.screenshot({ path: 'test-results/fret.png' });
-      await page.click(`.fhit[data-s="${ex.answer.string}"][data-f="${ex.answer.fret}"]`, { force: true });
-    }
-    else if (ex.type === 'rhythm') {
-      if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
-      const beat = 60000 / ex.bpm;
-      await page.click('[data-act=go]');
-      // horloge absolue : chaque tap est calé sur sa date prévue, sans dérive cumulée
-      const start = Date.now() + (ex.beats ?? 4) * beat;
-      let at = 0;
-      for (const d of ex.pattern) {
-        if (d > 0) {
-          await page.waitForTimeout(Math.max(0, start + at * beat - Date.now()));
-          await page.dispatchEvent('[data-act=tap]', 'pointerdown');
-        }
-        at += Math.abs(d);
-      }
-    }
-    if (ex.strum && !fs.existsSync('test-results/chord.png')) await page.screenshot({ path: 'test-results/chord.png' });
-    if (ex.staff?.clef === 'bass' && !fs.existsSync('test-results/bass.png')) await page.screenshot({ path: 'test-results/bass.png' });
-    if (ex.type === 'rhythm' && ex.pattern.some(d => d < 0) && !fs.existsSync('test-results/rests.png')) await page.screenshot({ path: 'test-results/rests.png' });
-    if (ex.tab && !fs.existsSync('test-results/tab.png')) await page.screenshot({ path: 'test-results/tab.png' });
-    if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
-    await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
-    const good = await page.$('.feedback.good');
-    if (!good) fail(`réponse refusée dans ${lesson.id} : ${ex.prompt}`);
-    await page.click('[data-act=next]');
+  while (guard++ < 80) {
+    await page.waitForSelector('.ex[data-ex], .end h1');
+    if (await page.$('.end h1')) break;
+    await answerCurrent(lesson);
   }
   await page.waitForSelector('.end h1');
   if (!(await page.textContent('.end h1')).includes('terminée')) fail('fin de séance inattendue : ' + lesson.id);

@@ -2,14 +2,30 @@ export type Clef = 'treble' | 'bass' | 'alto';
 
 export interface StaffSpec {
   clef?: Clef;
-  /** notes en notation scientifique : "E4", "F#4"… */
+  /** notes en notation scientifique : "E4", "F#4"… ; accord : "C4+E4+G4" ; silence : "r" (avec durations) */
   notes: string[];
+  /** durées en temps (1 = noire…) : la portée dessine les vraies figures */
+  durations?: number[];
+  /** chiffrage, ex. [3, 4] */
+  time?: [number, number];
+  /** armure : dièses (> 0) ou bémols (< 0) */
+  key?: number;
+}
+
+/** Champs communs : compétence suivie (statistiques, entraînement) et exercice généré. */
+interface Common {
+  /** compétence travaillée, ex. « note:treble:E4 », « interval:3M » */
+  skill?: string;
+  /** produit par un « drill » : pas de révision Leitner (l'entraînement s'en charge) */
+  gen?: boolean;
+  /** œuvre utilisée (musique classique du domaine public) */
+  work?: string;
 }
 
 /** Position sur le manche : corde 1 = Mi aigu … 6 = Mi grave ; case 0 = corde à vide, -1 = corde non jouée. */
 export interface FretPos { string: number; fret: number }
 
-export interface QcmExercise {
+export interface QcmExercise extends Common {
   type: 'qcm';
   prompt: string;
   choices: string[];
@@ -23,26 +39,35 @@ export interface QcmExercise {
   tab?: FretPos[];
   /** notes à jouer au clic sur 🔊 */
   play?: string[];
+  /** durées des notes jouées (en temps) et tempo */
+  playDur?: number[];
+  bpm?: number;
 }
 
-export interface EarExercise {
+export interface EarExercise extends Common {
   type: 'ear';
   prompt: string;
   play: string[];
+  playDur?: number[];
+  bpm?: number;
   choices: string[];
   answer: number;
 }
 
 /** « Touche la note X » : plusieurs notes sur la portée, une seule est la bonne. */
-export interface TapNoteExercise {
+export interface TapNoteExercise extends Common {
   type: 'tapnote';
   prompt: string;
   clef?: Clef;
   notes: string[];
   answer: number;
+  /** 🔊 modèle à écouter (ex. le vrai thème pour trouver la fausse note) */
+  play?: string[];
+  playDur?: number[];
+  bpm?: number;
 }
 
-export interface RhythmExercise {
+export interface RhythmExercise extends Common {
   type: 'rhythm';
   prompt: string;
   bpm: number;
@@ -55,7 +80,7 @@ export interface RhythmExercise {
 }
 
 /** « Touche la case X » sur un manche de guitare. */
-export interface FretExercise {
+export interface FretExercise extends Common {
   type: 'fret';
   prompt: string;
   /** nombre de cases affichées (5 par défaut) */
@@ -63,14 +88,77 @@ export interface FretExercise {
   answer: FretPos;
 }
 
-export type Exercise = QcmExercise | EarExercise | TapNoteExercise | RhythmExercise | FretExercise;
+/** « Place la note » : on monte ou descend une note sur la portée avec ▲ ▼ puis on valide. */
+export interface PlaceExercise extends Common {
+  type: 'place';
+  prompt: string;
+  clef?: Clef;
+  answer: string;
+  /** plage autorisée [grave, aigu] (notes naturelles) */
+  range?: [string, string];
+}
+
+/** Petite explication (non notée) : un texte court, un exemple sur la portée, un son. */
+export interface InfoExercise extends Common {
+  type: 'info';
+  title: string;
+  text: string;
+  staff?: StaffSpec;
+  play?: string[];
+  playDur?: number[];
+  bpm?: number;
+}
+
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm';
+
+/** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
+export interface DrillSpec {
+  type: 'drill';
+  kind: DrillKind;
+  /** nombre d'exercices produits */
+  count: number;
+  prompt?: string;
+  clef?: Clef;
+  /** notes possibles ; sinon `range` : toutes les notes naturelles de [grave, aigu] */
+  notes?: string[];
+  range?: [string, string];
+  /** nombre de choix (4 par défaut) */
+  choices?: number;
+  /** ear-note : note de référence jouée d'abord */
+  ref?: string;
+  /** intervalles : codes « 2m », « 3M », « 4J », « 5d »… ; quality : demander le nom complet (majeure, juste…) */
+  intervals?: string[];
+  quality?: boolean;
+  /** accords : qualités (M, m, dim, aug, 7, M7, m7), fondamentales, renversements, question posée */
+  qualities?: string[];
+  roots?: string[];
+  inversions?: boolean;
+  ask?: 'quality' | 'root' | 'inversion';
+  /** armures : nombres d'altérations ; minor : tonalité mineure relative */
+  keys?: number[];
+  minor?: boolean;
+  /** gammes : major, minor, harmonic, melodic */
+  scales?: string[];
+  /** rythme : cellules à assembler (durées), tempo, temps par mesure, nombre de mesures */
+  cells?: number[][];
+  bpm?: number;
+  beats?: number;
+  bars?: number;
+}
+
+export type Exercise = QcmExercise | EarExercise | TapNoteExercise | RhythmExercise | FretExercise | PlaceExercise | InfoExercise;
+export type LessonItem = Exercise | DrillSpec;
 
 export interface Lesson {
   id: string;
   title: string;
   emoji: string;
   unit: string;
-  exercises: Exercise[];
+  exercises: LessonItem[];
+  /** false : garder l'ordre des séries générées */
+  mix?: boolean;
+  /** mini-boss de fin d'unité */
+  boss?: boolean;
 }
 
 export interface Badge {

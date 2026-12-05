@@ -1,0 +1,104 @@
+// Théorie musicale de base (logique pure, testée dans tests/unit.mjs) : intervalles, accords, armures.
+import { FR_NAMES, midi, parseNote } from './audio.ts';
+
+const LETTERS = 'CDEFGAB';
+const NAT: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+export function noteStr(letter: string, alter: number, octave: number): string {
+  return letter + (alter > 0 ? '#'.repeat(alter) : alter < 0 ? 'b'.repeat(-alter) : '') + octave;
+}
+
+/** Note située `steps` degrés diatoniques au-dessus (lettres), avec l'altération qui donne `semis` demi-tons. */
+export function above(n: string, steps: number, semis: number): string {
+  const p = parseNote(n);
+  const li = LETTERS.indexOf(p.letter) + steps;
+  const letter = LETTERS[((li % 7) + 7) % 7];
+  const octave = p.octave + Math.floor(li / 7);
+  const target = midi(n) + semis;
+  const nat = 12 * (octave + 1) + NAT[letter];
+  return noteStr(letter, target - nat, octave);
+}
+
+/** Intervalles : code → [degrés, demi-tons, nom français]. */
+export const INTERVALS: Record<string, [number, number, string]> = {
+  '2m': [1, 1, 'seconde mineure'], '2M': [1, 2, 'seconde majeure'],
+  '3m': [2, 3, 'tierce mineure'], '3M': [2, 4, 'tierce majeure'],
+  '4J': [3, 5, 'quarte juste'], '4A': [3, 6, 'quarte augmentée'],
+  '5d': [4, 6, 'quinte diminuée'], '5J': [4, 7, 'quinte juste'], '5A': [4, 8, 'quinte augmentée'],
+  '6m': [5, 8, 'sixte mineure'], '6M': [5, 9, 'sixte majeure'],
+  '7m': [6, 10, 'septième mineure'], '7M': [6, 11, 'septième majeure'],
+  '8J': [7, 12, 'octave'],
+};
+export const NUMBER_NAMES = ['unisson', 'seconde', 'tierce', 'quarte', 'quinte', 'sixte', 'septième', 'octave'];
+
+export function intervalNotes(low: string, code: string): [string, string] {
+  const [st, se] = INTERVALS[code];
+  return [low, above(low, st, se)];
+}
+
+/** Intervalle entre deux notes (b au-dessus de a) : nombre (2..8) et code s'il est connu. */
+export function intervalOf(a: string, b: string): { number: number; semis: number; code: string | null } {
+  const pa = parseNote(a), pb = parseNote(b);
+  const steps = LETTERS.indexOf(pb.letter) + 7 * pb.octave - (LETTERS.indexOf(pa.letter) + 7 * pa.octave);
+  const semis = midi(b) - midi(a);
+  const code = Object.keys(INTERVALS).find(k => INTERVALS[k][0] === steps && INTERVALS[k][1] === semis) ?? null;
+  return { number: steps + 1, semis, code };
+}
+
+/** Accords : qualité → intervalles depuis la fondamentale [degrés, demi-tons], nom. */
+export const CHORD_TYPES: Record<string, { name: string; parts: [number, number][] }> = {
+  M: { name: 'majeur', parts: [[0, 0], [2, 4], [4, 7]] },
+  m: { name: 'mineur', parts: [[0, 0], [2, 3], [4, 7]] },
+  dim: { name: 'diminué', parts: [[0, 0], [2, 3], [4, 6]] },
+  aug: { name: 'augmenté', parts: [[0, 0], [2, 4], [4, 8]] },
+  '7': { name: 'de septième (dominante)', parts: [[0, 0], [2, 4], [4, 7], [6, 10]] },
+  M7: { name: 'majeur 7', parts: [[0, 0], [2, 4], [4, 7], [6, 11]] },
+  m7: { name: 'mineur 7', parts: [[0, 0], [2, 3], [4, 7], [6, 10]] },
+};
+
+export function chordNotes(root: string, quality: string, inversion = 0): string[] {
+  const notes = CHORD_TYPES[quality].parts.map(([st, se]) => above(root, st, se));
+  for (let i = 0; i < inversion; i++) {
+    const low = notes.shift()!;
+    const p = parseNote(low);
+    notes.push(noteStr(p.letter, p.alter, p.octave + 1));
+  }
+  return notes;
+}
+
+/** Nom français d'une note sans octave : « Fa♯ », « Si♭ ». */
+export function pitchName(n: string): string {
+  const p = parseNote(n);
+  return FR_NAMES[p.letter] + (p.alter > 0 ? '♯'.repeat(p.alter) : p.alter < 0 ? '♭'.repeat(-p.alter) : '');
+}
+
+/** Armures : nombre d'altérations (dièses > 0, bémols < 0) → tonique majeure et relative mineure. */
+const MAJOR_KEYS: Record<number, string> = { 0: 'C4', 1: 'G4', 2: 'D4', 3: 'A4', 4: 'E4', 5: 'B4', 6: 'F#4', 7: 'C#4', [-1]: 'F4', [-2]: 'Bb4', [-3]: 'Eb4', [-4]: 'Ab4', [-5]: 'Db4', [-6]: 'Gb4', [-7]: 'Cb4' };
+
+export function keyName(key: number, minor = false): string {
+  const tonic = MAJOR_KEYS[key];
+  return minor ? `${pitchName(above(tonic, 5, 9))} mineur` : `${pitchName(tonic)} majeur`;
+}
+
+/** Gammes : majeure et mineures, à partir d'une tonique. */
+export const SCALES: Record<string, { name: string; semis: number[] }> = {
+  major: { name: 'majeure', semis: [0, 2, 4, 5, 7, 9, 11, 12] },
+  minor: { name: 'mineure naturelle', semis: [0, 2, 3, 5, 7, 8, 10, 12] },
+  harmonic: { name: 'mineure harmonique', semis: [0, 2, 3, 5, 7, 8, 11, 12] },
+  melodic: { name: 'mineure mélodique', semis: [0, 2, 3, 5, 7, 9, 11, 12] },
+};
+
+export function scaleNotes(tonic: string, kind: string): string[] {
+  return SCALES[kind].semis.map((se, i) => above(tonic, i, se));
+}
+
+/** Toutes les notes naturelles de `low` à `high` inclus. */
+export function naturalRange(low: string, high: string): string[] {
+  const out: string[] = [];
+  const pl = parseNote(low);
+  let li = LETTERS.indexOf(pl.letter) + 7 * pl.octave;
+  const ph = parseNote(high);
+  const hi = LETTERS.indexOf(ph.letter) + 7 * ph.octave;
+  for (; li <= hi; li++) out.push(LETTERS[li % 7] + Math.floor(li / 7));
+  return out;
+}

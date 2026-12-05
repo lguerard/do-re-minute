@@ -1,0 +1,80 @@
+// Entraînement illimité par notion (data/practice.json) : tirage pondéré vers les points faibles.
+import type { DrillSpec, Exercise } from './types';
+import practiceData from '../data/practice.json';
+import { drillOne } from './drill';
+import { load, skillAccuracy, skillWeight, weakest } from './store';
+import { LESSONS } from './lessons';
+import { mascot } from './mascot';
+import { startSession } from './session';
+import { setBack, type Go } from './nav';
+import { unlockAudio } from './audio';
+import { CHORD_TYPES, INTERVALS, keyName, pitchName, SCALES } from './theory';
+
+export interface PracticeTopic { id: string; title: string; emoji: string; prefix: string; unlockAfter?: string; drills: DrillSpec[] }
+
+export const TOPICS = practiceData as PracticeTopic[];
+
+const CLEF_FR: Record<string, string> = { treble: 'sol', bass: 'fa', alto: 'ut' };
+
+/** Nom lisible d'une compétence : « Mi4 (clé de sol) », « tierce majeure », « accord mineur »… */
+export function skillName(skill: string): string {
+  const [kind, a, b] = skill.split(':');
+  try {
+    if (kind === 'note') return `${pitchName(b)}${b.slice(-1)} (clé de ${CLEF_FR[a] ?? a})`;
+    if (kind === 'interval') return INTERVALS[a]?.[2] ?? Object.values(INTERVALS).find(v => v[0] === Number(a) - 1)?.[2].split(' ')[0] ?? a;
+    if (kind === 'chord') return a === 'inv' ? ['état fondamental', '1er renversement', '2e renversement'][Number(b)] : a === 'root' ? 'fondamentale' : `accord ${CHORD_TYPES[a]?.name ?? a}`;
+    if (kind === 'key') return keyName(Number(a.replace('m', '')), a.endsWith('m'));
+    if (kind === 'scale') return `gamme ${SCALES[a]?.name ?? a}`;
+    if (kind === 'rhythm') return `rythme ${a}`;
+  } catch { /* nom brut */ }
+  return skill;
+}
+
+export function topicUnlocked(t: PracticeTopic): boolean {
+  return !t.unlockAfter || Boolean(load().done[t.unlockAfter]) || !LESSONS.some(l => l.id === t.unlockAfter);
+}
+
+/** Exercice suivant : une des formes de la notion, notes tirées selon leur poids (erreurs, lenteur, nouveauté). */
+export function practiceNext(t: PracticeTopic, last?: string): Exercise {
+  const spec = t.drills[Math.floor(Math.random() * t.drills.length)];
+  return drillOne(spec, Math.random, skill => skillWeight(skill), last);
+}
+
+/** Précision moyenne d'une notion et nombre de compétences vues. */
+export function topicStats(t: PracticeTopic): { acc: number; seen: number } {
+  const ks = weakest(t.prefix);
+  if (!ks.length) return { acc: 0, seen: 0 };
+  return { acc: Math.round((ks.reduce((a, [, k]) => a + k.ok / k.n, 0) / ks.length) * 100), seen: ks.length };
+}
+
+export function renderPractice(root: HTMLElement, go: Go): void {
+  setBack(() => { go('learn'); return true; });
+  root.innerHTML = `<section class="screen practice">
+    <header class="phead"><button class="x" data-act="back" aria-label="Retour">←</button><h1 class="title">Entraînement 🏋️</h1></header>
+    <div class="hero">${mascot('happy', 72)}<p class="bubble">Choisis une notion et entraîne-toi sans limite. Je ressors surtout ce que tu rates ou lis lentement !</p></div>
+    ${TOPICS.map(t => {
+      const open = topicUnlocked(t);
+      const st = topicStats(t);
+      const weak = weakest(t.prefix).slice(0, 6);
+      return `<div class="card ptopic${open ? '' : ' locked'}" data-topic="${t.id}">
+        <button class="pgo" data-practice="${t.id}" ${open ? '' : 'disabled'}><span>${open ? t.emoji : '🔒'}</span><b>${t.title}</b>
+        <small>${open ? (st.seen ? `Précision ${st.acc} % · ${st.seen} élément${st.seen > 1 ? 's' : ''} suivi${st.seen > 1 ? 's' : ''}` : 'Pas encore commencé') : `Termine « ${LESSONS.find(l => l.id === t.unlockAfter)?.title ?? '…'} »`}</small></button>
+        ${open && weak.length ? `<div class="chips">${weak.map(([k, v]) => {
+          const acc = Math.round(skillAccuracy(v) * 100);
+          return `<span class="chip ${acc >= 80 ? 'good' : acc >= 55 ? 'mid' : 'bad'}" title="${v.ok}/${v.n} · ${v.ms ? (v.ms / 1000).toFixed(1) + ' s' : '–'}">${skillName(k)} <em>${Math.round((v.ok / v.n) * 100)}%${v.ms ? ` · ${(v.ms / 1000).toFixed(1)} s` : ''}</em></span>`;
+        }).join('')}</div>` : ''}
+      </div>`;
+    }).join('')}
+  </section>`;
+  root.querySelector('[data-act=back]')!.addEventListener('click', () => go('learn'));
+  root.querySelectorAll<HTMLButtonElement>('[data-practice]:not([disabled])').forEach(b => b.addEventListener('click', () => {
+    unlockAudio();
+    const t = TOPICS.find(x => x.id === b.dataset.practice)!;
+    let last: string | undefined;
+    startSession({ id: 'entrainement', title: t.title, emoji: t.emoji, unit: 'Entraînement', exercises: [] }, {
+      root,
+      onExit: () => renderPractice(root, go),
+      practice: { next: () => { const ex = practiceNext(t, last); last = ex.type === 'rhythm' ? ex.pattern.join() : ex.skill; return ex; }, skillName },
+    });
+  }));
+}

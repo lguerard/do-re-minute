@@ -370,3 +370,51 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .appearance .accentrow { margin: 12px 0 0; }
 .boostbar { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: var(--yellow-l); border: 2px solid var(--yellow); font-weight: 900; text-align: center; }
 .item small.on { color: var(--accent-d); font-weight: 900; }
+
+/* Rythme : pulsation, écoute du modèle, retour note par note, tutoriel */
+.beats { display: flex; gap: 10px; justify-content: center; }
+.beats span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: var(--muted); background: var(--card); border: 2px solid var(--line); transition: transform .08s; }
+.beats span.on { background: var(--accent); border-color: var(--accent-d); color: #fff; transform: scale(1.18); }
+.beats span[data-b="0"].on { background: var(--accent-d); }
+.rb { position: relative; }
+.rb.play { background: var(--accent-l); border-color: var(--accent); }
+.rb .when { font-style: normal; font-size: 12px; font-weight: 900; min-height: 14px; color: var(--muted); }
+.rb.right .when { color: var(--green-d); }
+.rb.wrong .when { color: var(--red); }
+.rbtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.rbtns[hidden] { display: none; }
+.hint.count { font-size: 28px; color: var(--accent-d); }
+.session { touch-action: manipulation; }
+.tap { -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.tuto { position: fixed; z-index: 30; left: 16px; right: 16px; top: calc(var(--sat, 0px) + 90px); max-width: 420px; margin: 0 auto; padding: 18px; box-shadow: 0 6px 0 var(--line), 0 0 0 100vmax color-mix(in srgb, var(--bg) 75%, transparent); text-align: left; animation: fadein .25s ease-out; }
+.tuto h3 { margin: 0 0 6px; }
+.tuto ol { margin: 0 0 8px; padding-left: 20px; line-height: 1.45; font-weight: 700; }
+.tuto .btn { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .beats span { transition: none; } .tuto { animation: none; } }
+.tap.small { width: 96px; height: 96px; font-size: 20px; display: block; margin: 8px auto; }
+
+/* Entraînement */
+.practicebtn { background: var(--accent); box-shadow: 0 4px 0 var(--accent-d); }
+.practicebtn span { animation: none; }
+.phead { display: flex; align-items: center; gap: 10px; padding-top: 10px; }
+.phead .title { margin: 0; }
+.practice .hero { margin: 4px 0; }
+.ptopic { padding: 0; overflow: hidden; }
+.ptopic .pgo { width: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left; background: none; border: 0; color: var(--ink); padding: 12px 14px; font: inherit; }
+.ptopic .pgo span { grid-row: span 2; font-size: 30px; }
+.ptopic .pgo small { color: var(--muted); font-weight: 700; }
+.ptopic.locked { background: var(--soft); }
+.ptopic.locked .pgo { color: var(--faint); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px; }
+.chip { font-size: 13px; font-weight: 800; border-radius: 10px; padding: 3px 8px; border: 2px solid var(--line); background: var(--soft); }
+.chip em { font-style: normal; color: var(--muted); font-weight: 700; }
+.chip.good { border-color: var(--green); background: var(--green-l); color: var(--ink); }
+.chip.bad { border-color: var(--red); background: var(--red-l); color: var(--ink); }
+.pstat { flex: 1; font-weight: 900; text-align: center; }
+.placebtns { display: flex; gap: 12px; justify-content: center; }
+.placebtns .btn { font-size: 24px; width: 80px; }
+.feedback.info { background: var(--accent-l); }
+.info.card { text-align: left; width: 100%; }
+.info.card h2 { margin: 0 0 6px; }
+.info.card p { margin: 0 0 10px; font-weight: 700; line-height: 1.45; }
+.work { display: block; font-weight: 700; font-size: 13px; color: var(--muted); margin-top: 2px; }

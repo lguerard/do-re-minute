@@ -57,11 +57,44 @@ export function tone(f: number, start: number, dur: number, vol = 0.25, type: Os
 
 /** Joue des notes l'une après l'autre. */
 export function playNotes(notes: string[], step = 0.6): void {
-  notes.forEach((n, i) => tone(freq(n), i * step, step * 0.9));
+  // « C4+E4+G4 » : notes jouées ensemble (accord)
+  notes.forEach((n, i) => n.split('+').forEach(q => tone(freq(q), i * step, n.includes('+') ? Math.max(step, 1.2) * 0.9 : step * 0.9, n.includes('+') ? 0.14 : 0.25)));
 }
 
-export function click(accent = false): void {
-  tone(accent ? 1500 : 1000, 0, 0.05, 0.3, 'square');
+/** Clic de métronome, éventuellement programmé `at` secondes plus tard (horloge audio précise). */
+export function click(accent = false, at = 0, vol = 0.3): void {
+  tone(accent ? 1500 : 1000, at, 0.05, vol, 'square');
+}
+
+/** Latence de sortie audio (ms) : grande sur Android et en Bluetooth. 0 si inconnue. */
+export function audioLatencyMs(): number {
+  const c = ac();
+  if (!c) return 0;
+  const out = (c as AudioContext & { outputLatency?: number }).outputLatency ?? 0;
+  return Math.round(((out || 0) + (c.baseLatency || 0)) * 1000);
+}
+
+/** Joue un rythme (durées en temps, négatif = silence) sur une note, à partir de `at` secondes. */
+export function playRhythm(pattern: number[], bpm: number, note = 'C5', at = 0): number {
+  const beat = 60 / bpm;
+  let t = at;
+  for (const d of pattern) {
+    if (d > 0) tone(freq(note), t, Math.max(0.08, Math.min(d * beat * 0.85, 1.2)), 0.3);
+    t += Math.abs(d) * beat;
+  }
+  return t;
+}
+
+/** Mélodie avec durées (en temps) ; « r » = silence. */
+export function playMelody(notes: string[], durations: number[], bpm = 100, at = 0): number {
+  const beat = 60 / bpm;
+  let t = at;
+  notes.forEach((n, i) => {
+    const d = Math.abs(durations[i] ?? 1);
+    if (n !== 'r') n.split('+').forEach(q => tone(freq(q), t, Math.max(0.1, d * beat * 0.9), n.includes('+') ? 0.14 : 0.25));
+    t += d * beat;
+  });
+  return t;
 }
 
 export function sfx(kind: 'ok' | 'ko' | 'win'): void {

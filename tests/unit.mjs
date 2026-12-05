@@ -183,3 +183,185 @@ test('rappel des anciennes versions (heure pile) repris en « HH:00 »', async (
   const fresh = await import('../src/store.ts?migration');
   assert.equal(fresh.load().reminderAt, '08:00');
 });
+
+// Rythme : notation des taps simulés (src/rhythm.ts)
+const rh = await import('../src/rhythm.ts');
+
+test('rythme : dates attendues, silences ignorés', () => {
+  assert.deepEqual(rh.expectedOnsets([1, 1, 2], 500), [0, 500, 1000]);
+  assert.deepEqual(rh.expectedOnsets([1, -1, 0.5, 0.5, 1], 600), [0, 1200, 1500, 1800]);
+});
+
+test('rythme : taps parfaits et taps légèrement décalés réussis', () => {
+  const beat = 750, exp = rh.expectedOnsets([1, 1, 1, 1], beat);
+  assert.equal(rh.scoreTaps(exp, exp, beat).ok, true);
+  const jitter = [40, -60, 120, -150];
+  const s = rh.scoreTaps(exp.map((e, i) => e + jitter[i]), exp, beat);
+  assert.equal(s.ok, true);
+  assert.equal(s.good, 4);
+  assert.deepEqual(s.hits.slice(0, 2), ['ok', 'ok']);
+});
+
+test('rythme : une note ratée sur 8 passe, trois non', () => {
+  const beat = 500, exp = rh.expectedOnsets([0.5, 0.5, 1, 0.5, 0.5, 1, 1, 1], beat);
+  const oneMiss = exp.filter((_, i) => i !== 3);
+  const s1 = rh.scoreTaps(oneMiss, exp, beat);
+  assert.equal(s1.ok, true);
+  assert.equal(s1.hits[3], 'miss');
+  const s3 = rh.scoreTaps(exp.filter((_, i) => i % 3 !== 0), exp, beat);
+  assert.equal(s3.ok, false);
+});
+
+test('rythme : taps en trop (silences) et taps tous décalés d\'un temps refusés', () => {
+  const beat = 600, pattern = [1, -1, 1, 1], exp = rh.expectedOnsets(pattern, beat);
+  const s = rh.scoreTaps([0, 600, 1200, 1800], exp, beat);
+  assert.equal(s.extra, 1);
+  assert.equal(s.ok, false);
+  assert.equal(rh.scoreTaps(exp.map(e => e + beat / 2), exp, beat).ok, false);
+  assert.equal(rh.scoreTaps([], exp, beat).ok, false);
+});
+
+test('rythme : double tap rapide sur une note compté en trop', () => {
+  const beat = 500, exp = rh.expectedOnsets([2, 2], beat);
+  const s = rh.scoreTaps([0, 30, 1000], exp, beat);
+  assert.equal(s.good, 2);
+  assert.equal(s.extra, 1);
+  assert.equal(s.ok, false);
+});
+
+test('rythme : latence Bluetooth compensée par le calibrage', () => {
+  const beat = 750, exp = rh.expectedOnsets([1, 1, 1, 1, 1, 1, 1, 1], beat);
+  const late = exp.map(e => e + 250);
+  assert.equal(rh.scoreTaps(late, exp, beat).ok, false);
+  const off = rh.calibrationOffset(late.map((t, i) => t - exp[i] + (i % 2 ? 10 : -10)));
+  assert.equal(off, 250);
+  assert.equal(rh.scoreTaps(late.map(t => t - off), exp, beat).ok, true);
+  assert.equal(rh.calibrationOffset([NaN, 5]), 0);
+});
+
+test('rythme : tolérance bornée par l\'écart entre doubles croches', () => {
+  const exp = rh.expectedOnsets([0.25, 0.25, 0.25, 0.25], 750);
+  assert.ok(rh.tolerance(exp, 750) < 187.5 / 2 + 1);
+  assert.equal(rh.allowedErrors(3), 0);
+  assert.equal(rh.allowedErrors(8), 1);
+  assert.equal(rh.allowedErrors(12), 2);
+});
+
+// Théorie et exercices générés (src/theory.ts, src/drill.ts)
+const th = await import('../src/theory.ts');
+const dr = await import('../src/drill.ts');
+
+test('théorie : intervalles bien orthographiés', () => {
+  assert.deepEqual(th.intervalNotes('C4', '3M'), ['C4', 'E4']);
+  assert.deepEqual(th.intervalNotes('D4', '3M'), ['D4', 'F#4']);
+  assert.deepEqual(th.intervalNotes('E4', '3m'), ['E4', 'G4']);
+  assert.deepEqual(th.intervalNotes('B3', '5J'), ['B3', 'F#4']);
+  assert.deepEqual(th.intervalNotes('B3', '5d'), ['B3', 'F4']);
+  assert.deepEqual(th.intervalNotes('F4', '4A'), ['F4', 'B4']);
+  assert.deepEqual(th.intervalNotes('A4', '8J'), ['A4', 'A5']);
+  assert.equal(th.intervalOf('E4', 'C5').code, '6m');
+  assert.equal(th.intervalOf('C4', 'G4').number, 5);
+});
+
+test('théorie : accords, renversements, armures, gammes', () => {
+  assert.deepEqual(th.chordNotes('C4', 'M'), ['C4', 'E4', 'G4']);
+  assert.deepEqual(th.chordNotes('D4', 'm'), ['D4', 'F4', 'A4']);
+  assert.deepEqual(th.chordNotes('B3', 'dim'), ['B3', 'D4', 'F4']);
+  assert.deepEqual(th.chordNotes('C4', 'aug'), ['C4', 'E4', 'G#4']);
+  assert.deepEqual(th.chordNotes('G4', '7'), ['G4', 'B4', 'D5', 'F5']);
+  assert.deepEqual(th.chordNotes('C4', 'M', 1), ['E4', 'G4', 'C5']);
+  assert.deepEqual(th.chordNotes('C4', 'M', 2), ['G4', 'C5', 'E5']);
+  assert.equal(th.keyName(0), 'Do majeur');
+  assert.equal(th.keyName(2), 'Ré majeur');
+  assert.equal(th.keyName(-3), 'Mi♭ majeur');
+  assert.equal(th.keyName(1, true), 'Mi mineur');
+  assert.equal(th.keyName(-1, true), 'Ré mineur');
+  assert.equal(th.keyName(3, true), 'Fa♯ mineur');
+  assert.deepEqual(th.scaleNotes('D4', 'major'), ['D4', 'E4', 'F#4', 'G4', 'A4', 'B4', 'C#5', 'D5']);
+  assert.deepEqual(th.scaleNotes('A4', 'harmonic'), ['A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G#5', 'A5']);
+  assert.deepEqual(th.naturalRange('A3', 'D4'), ['A3', 'B3', 'C4', 'D4']);
+});
+
+test('drill : séries valides, bonne réponse toujours présente', () => {
+  const rnd = dr.seeded(42);
+  const specs = [
+    { type: 'drill', kind: 'name', count: 30, clef: 'treble', range: ['C4', 'G5'] },
+    { type: 'drill', kind: 'tap', count: 30, clef: 'bass', range: ['E2', 'C4'] },
+    { type: 'drill', kind: 'place', count: 10, clef: 'treble', range: ['C4', 'G5'] },
+    { type: 'drill', kind: 'interval', count: 30, range: ['C4', 'C5'], quality: true, intervals: ['2m', '2M', '3m', '3M', '4J', '5J', '6m', '6M', '8J'] },
+    { type: 'drill', kind: 'ear-interval', count: 20, range: ['C4', 'G4'] },
+    { type: 'drill', kind: 'chord', count: 30, qualities: ['M', 'm', 'dim', 'aug'] },
+    { type: 'drill', kind: 'chord', count: 20, inversions: true, ask: 'inversion' },
+    { type: 'drill', kind: 'key', count: 20, keys: [0, 1, 2, -1, -2], minor: true },
+    { type: 'drill', kind: 'scale', count: 10, scales: ['major', 'minor', 'harmonic'] },
+  ];
+  for (const sp of specs) {
+    const list = dr.drillSeries(sp, rnd);
+    assert.equal(list.length, sp.count);
+    for (const ex of list) {
+      assert.ok(ex.skill, 'compétence suivie');
+      if (ex.type === 'qcm' || ex.type === 'ear') {
+        assert.ok(ex.answer >= 0 && ex.answer < ex.choices.length, ex.prompt);
+        assert.equal(new Set(ex.choices).size, ex.choices.length, 'choix distincts');
+      }
+      if (ex.type === 'tapnote') assert.ok(ex.notes[ex.answer]);
+    }
+    // jamais deux fois de suite la même question
+    for (let i = 1; i < list.length; i++) if (sp.kind !== 'scale' && sp.kind !== 'chord') assert.notEqual(list[i].skill, list[i - 1].skill);
+  }
+  // nom de note : la réponse correspond bien à la note affichée
+  for (const ex of dr.drillSeries(specs[0], rnd)) assert.equal(ex.choices[ex.answer], th.pitchName(ex.staff.notes[0]));
+  // intervalle : la réponse correspond aux deux notes
+  for (const ex of dr.drillSeries(specs[3], rnd)) {
+    const [a, b] = ex.staff.notes;
+    assert.equal(ex.choices[ex.answer], th.INTERVALS[th.intervalOf(a, b).code][2]);
+  }
+});
+
+test('drill : rythmes générés qui remplissent la mesure', () => {
+  const rnd = dr.seeded(7);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'rhythm', count: 20, beats: 4, bars: 2, cells: [[1], [2], [0.5, 0.5], [-1], [1.5, 0.5]] }, rnd)) {
+    assert.equal(ex.pattern.reduce((a, b) => a + Math.abs(b), 0), 8);
+    assert.ok(ex.pattern[0] > 0);
+  }
+});
+
+test('drill : la pondération ressort les points faibles', () => {
+  const rnd = dr.seeded(3);
+  const sp = { type: 'drill', kind: 'name', count: 400, clef: 'treble', notes: ['C4', 'E4', 'G4', 'B4'] };
+  const w = sk => (sk === 'note:treble:E4' ? 10 : 1);
+  const list = dr.drillSeries(sp, rnd, w);
+  const e4 = list.filter(x => x.skill === 'note:treble:E4').length;
+  assert.ok(e4 > 150, `E4 tiré ${e4} fois sur 400`);
+});
+
+test('store : statistiques par compétence et poids', () => {
+  const s = store.load();
+  store.recordSkill('note:treble:F5', false, 3000);
+  store.recordSkill('note:treble:F5', false, 3000);
+  for (let i = 0; i < 6; i++) store.recordSkill('note:treble:G4', true, 900);
+  assert.equal(s.skills['note:treble:G4'].ok, 6);
+  assert.ok(store.skillWeight('note:treble:F5') > store.skillWeight('note:treble:G4') * 4);
+  assert.equal(store.skillWeight('note:treble:A9'), 2);
+  assert.equal(store.weakest('note:treble:')[0][0], 'note:treble:F5');
+});
+
+test('leçons JSON : chaque série « drill » produit des exercices valides', async () => {
+  const fs = await import('node:fs');
+  const files = fs.readdirSync('lessons').filter(f => f.endsWith('.json'));
+  const rnd = dr.seeded(11);
+  let total = 0;
+  for (const f of files) {
+    const l = JSON.parse(fs.readFileSync('lessons/' + f, 'utf8'));
+    const list = dr.expandLesson(l, rnd);
+    total += list.length;
+    for (const ex of list) {
+      if (ex.type === 'qcm' || ex.type === 'ear') assert.ok(ex.answer >= 0 && ex.answer < ex.choices.length, `${l.id} : ${ex.prompt}`);
+      if (ex.type === 'tapnote') assert.ok(ex.answer >= 0 && ex.answer < ex.notes.length, `${l.id} : ${ex.prompt}`);
+      if (ex.type === 'rhythm') assert.ok(ex.pattern.length > 0);
+      if (ex.playDur) assert.equal(ex.playDur.length, ex.play.length, `${l.id} : durées du thème`);
+      if (ex.staff?.durations) assert.equal(ex.staff.durations.length, ex.staff.notes.length, `${l.id} : durées de la portée`);
+    }
+  }
+  assert.ok(total > 100);
+});

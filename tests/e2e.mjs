@@ -335,10 +335,10 @@ if (await page.$('[data-rm]')) fail('code invalide accepté');
 // lundi de la semaine en cours (heure locale du navigateur = celle de Node ici)
 const now = new Date(); const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, r: 6, d: '2026-11-20', w: 5000, k: ymd(mon) };
+const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 999999, s: 12, b: 7, l: 5, r: 6, d: '2026-11-20', w: 500000, k: ymd(mon) };
 const code = 'DRM1-' + Buffer.from(JSON.stringify(friend)).toString('base64url');
 // code d'une ancienne semaine : 0 XP dans la ligue, mais 1er depuis le début
-const old = { i: 'ami7', n: 'Vieux code', x: 999999, s: 1, b: 1, l: 1, r: 0, d: '2026-01-05', w: 9999, k: '2026-01-05' };
+const old = { i: 'ami7', n: 'Vieux code', x: 9999999, s: 1, b: 1, l: 1, r: 0, d: '2026-01-05', w: 9999, k: '2026-01-05' };
 const oldCode = 'DRM1-' + Buffer.from(JSON.stringify(old)).toString('base64url');
 await page.fill('#fcode', `Ajoute-moi sur Do Ré Minute 🎵 : ${code}`);
 await page.click('[data-act=add]');

@@ -1,0 +1,71 @@
+{
+ "id": "intervalles-lire",
+ "title": "Lire les intervalles",
+ "emoji": "📏",
+ "unit": "Écarts · Tons et intervalles",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Compter les notes",
+   "text": "Un intervalle, c'est l'écart entre deux notes. On compte les deux notes et toutes celles du milieu : Do-Mi = Do, Ré, Mi = 3 notes = une tierce. Sur la portée : ligne-ligne voisine = tierce, ligne-interligne voisin = seconde.",
+   "staff": {
+    "notes": [
+     "C4",
+     "E4"
+    ]
+   },
+   "play": [
+    "C4",
+    "E4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do-Sol : on compte Do, Ré, Mi, Fa, Sol. C'est une…",
+   "choices": [
+    "quarte",
+    "quinte",
+    "sixte"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do-Do aigu (8 notes), c'est…",
+   "choices": [
+    "une septième",
+    "une octave",
+    "une neuvième"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "qcm",
+   "prompt": "Deux notes sur deux lignes voisines forment…",
+   "choices": [
+    "une seconde",
+    "une tierce",
+    "une quarte"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 16,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J",
+    "6M",
+    "7M",
+    "8J"
+   ]
+  }
+ ]
+}

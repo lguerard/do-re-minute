@@ -2,6 +2,7 @@
 // Le JSON décrit la pédagogie (clé, notes, intervalles, accords…), ce module ne fait que tirer au sort.
 import type { Clef, DrillSpec, Exercise, Lesson } from './types';
 import { parseNote } from './audio.ts';
+import { staffSvg } from './staff.ts';
 import { CHORD_TYPES, INTERVALS, chordNotes, intervalNotes, keyName, naturalRange, pitchName, SCALES, scaleNotes } from './theory.ts';
 
 export type Rng = () => number;
@@ -139,27 +140,58 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       if (d.kind === 'ear-scale') return { type: 'ear', prompt: d.prompt ?? 'Quelle gamme entends-tu ?', play: notes, ...c, skill: `scale:${kind}`, gen: true };
       return { type: 'qcm', prompt: d.prompt ?? `Gamme de ${pitchName(tonic)} : laquelle ?`, staff: { clef, notes }, play: notes, ...c, skill: `scale:${kind}`, gen: true };
     }
-    case 'rhythm': {
-      const cells = d.cells ?? [[1], [1], [2], [0.5, 0.5]];
+    case 'rhythm':
+    case 'ear-rhythm': {
       const beats = d.beats ?? 4;
-      const total = beats * (d.bars ?? 1);
-      // assemble des cellules jusqu'à remplir la mesure ; commence par une note jouée
-      let pattern: number[] = [];
-      for (let k = 0; k < 30; k++) {
-        pattern = [];
-        let sum = 0;
-        while (sum < total - 1e-9) {
-          const fit = cells.filter(c => sum + c.reduce((a, b) => a + Math.abs(b), 0) <= total + 1e-9);
-          if (!fit.length) break;
-          const cell = pick(fit, rnd);
-          pattern.push(...cell);
-          sum += cell.reduce((a, b) => a + Math.abs(b), 0);
-        }
-        if (Math.abs(sum - total) < 1e-9 && pattern[0] > 0 && pattern.join() !== last) break;
+      const pattern = makePattern(d, rnd, last);
+      if (d.kind === 'rhythm') return { type: 'rhythm', prompt: d.prompt ?? 'Tape ce rythme', bpm: d.bpm ?? 80, pattern, beats, skill: 'rhythm:' + pattern.join(' '), gen: true };
+      // dictée de rythme : on entend un rythme, on choisit sa notation
+      const opts = [pattern.join()];
+      for (let k = 0; k < 40 && opts.length < Math.min(nc, 3); k++) { const p = makePattern(d, rnd).join(); if (!opts.includes(p)) opts.push(p); }
+      const choices = shuffle(opts, rnd);
+      const draw = (p: string) => { const ds = p.split(',').map(Number); return staffSvg(ds.map(x => (x < 0 ? 'r' : 'B4')), 'treble', { durations: ds, time: [beats, 4] }); };
+      return { type: 'ear', prompt: d.prompt ?? 'Quel rythme entends-tu ?', play: pattern.map(x => (x < 0 ? 'r' : 'C5')), playDur: pattern.map(Math.abs), bpm: d.bpm ?? 80, choices: choices.map(draw), answer: choices.indexOf(pattern.join()), skill: 'dictee:rythme', gen: true };
+    }
+    case 'ear-melody': {
+      // dictée : quelques notes conjointes ou petits sauts, intrus = une note changée
+      const notes = drillNotes(d);
+      const len = d.length ?? 4;
+      let i = Math.floor(rnd() * notes.length);
+      const mel: string[] = [];
+      for (let k = 0; k < len; k++) { mel.push(notes[i]); i = Math.max(0, Math.min(notes.length - 1, i + pick([-2, -1, 1, 1, 2, -1], rnd))); }
+      const opts = [mel.join()];
+      for (let k = 0; k < 40 && opts.length < Math.min(nc, 3); k++) {
+        const alt = [...mel];
+        const j = 1 + Math.floor(rnd() * (len - 1));
+        const ni = notes.indexOf(alt[j]) + pick([-2, -1, 1, 2], rnd);
+        if (ni < 0 || ni >= notes.length) continue;
+        alt[j] = notes[ni];
+        if (!opts.includes(alt.join())) opts.push(alt.join());
       }
-      return { type: 'rhythm', prompt: d.prompt ?? 'Tape ce rythme', bpm: d.bpm ?? 80, pattern, beats, skill: 'rhythm:' + pattern.join(' '), gen: true };
+      const choices = shuffle(opts, rnd);
+      return { type: 'ear', prompt: d.prompt ?? 'Quelle mélodie entends-tu ?', play: mel, choices: choices.map(o => staffSvg(o.split(','), clef)), answer: choices.indexOf(mel.join()), skill: 'dictee:melodie', gen: true };
     }
   }
+}
+
+/** Rythme aléatoire : des cellules assemblées jusqu'à remplir les mesures, en commençant par une note jouée. */
+function makePattern(d: DrillSpec, rnd: Rng, last?: string): number[] {
+  const cells = d.cells ?? [[1], [1], [2], [0.5, 0.5]];
+  const total = (d.beats ?? 4) * (d.bars ?? 1);
+  let pattern: number[] = [];
+  for (let k = 0; k < 30; k++) {
+    pattern = [];
+    let sum = 0;
+    while (sum < total - 1e-9) {
+      const fit = cells.filter(c => sum + c.reduce((a, b) => a + Math.abs(b), 0) <= total + 1e-9);
+      if (!fit.length) break;
+      const cell = pick(fit, rnd);
+      pattern.push(...cell);
+      sum += cell.reduce((a, b) => a + Math.abs(b), 0);
+    }
+    if (Math.abs(sum - total) < 1e-9 && pattern[0] > 0 && pattern.join() !== last) break;
+  }
+  return pattern;
 }
 
 /** Série de `count` exercices, en évitant les répétitions immédiates. */

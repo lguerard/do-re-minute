@@ -37,5 +37,10 @@
   { "id": "p-rythme", "title": "Rythmes", "emoji": "🥁", "prefix": "rhythm:", "unlockAfter": "rythme-croches",
     "drills": [
       { "type": "drill", "kind": "rhythm", "count": 1, "bpm": 76, "cells": [[1], [1], [2], [0.5, 0.5], [-1]] }
+    ] },
+  { "id": "p-dictee", "title": "Dictées (rythme et mélodie)", "emoji": "📝", "prefix": "dictee:", "unlockAfter": "dictee-rythme",
+    "drills": [
+      { "type": "drill", "kind": "ear-rhythm", "count": 1, "bpm": 80, "cells": [[1], [2], [0.5, 0.5], [-1], [1.5, 0.5]], "choices": 3 },
+      { "type": "drill", "kind": "ear-melody", "count": 1, "range": ["C4", "C5"], "length": 4, "choices": 3 }
     ] }
 ]

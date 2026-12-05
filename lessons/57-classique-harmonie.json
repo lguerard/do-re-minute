@@ -1,0 +1,491 @@
+{
+ "id": "classique-harmonie",
+ "title": "Accords des maîtres",
+ "emoji": "🎹",
+ "unit": "Classiques ★ · Grands thèmes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "L'harmonie des maîtres",
+   "text": "Le Prélude en do de Bach (Clavier bien tempéré, 1722) égrène des accords note après note (arpège). La « Sonate au clair de lune » de Beethoven (1801) aussi, en triolets.",
+   "staff": {
+    "notes": [
+     "C4",
+     "E4",
+     "G4",
+     "C5",
+     "E5",
+     "G4",
+     "C5",
+     "E5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5",
+    "E5",
+    "G4",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 100,
+   "work": "Bach · Prélude en do, BWV 846 (1722)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Bach, Prélude en do : quel accord est arpégé ?",
+   "choices": [
+    "Sol majeur",
+    "La mineur",
+    "Do majeur"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "C4",
+     "E4",
+     "G4",
+     "C5",
+     "E5",
+     "G4",
+     "C5",
+     "E5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5",
+    "E5",
+    "G4",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 100,
+   "work": "Bach · Prélude en do, BWV 846 (1722)",
+   "skill": "chord:M"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Beethoven, « Clair de lune » : ces trois notes forment un accord…",
+   "choices": [
+    "diminué",
+    "mineur (Do ♯ mineur)",
+    "majeur"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "G#3",
+     "C#4",
+     "E4",
+     "G#3",
+     "C#4",
+     "E4"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "play": [
+    "G#3",
+    "C#4",
+    "E4",
+    "G#3",
+    "C#4",
+    "E4"
+   ],
+   "playDur": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "bpm": 60,
+   "work": "Beethoven · Sonate « Clair de lune », op. 27 n° 2 (1801)",
+   "skill": "chord:m"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ode à la joie : de Mi à Sol (notes 1 et 4), quel intervalle ?",
+   "choices": [
+    "tierce",
+    "quarte",
+    "seconde"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "G4"
+    ]
+   },
+   "play": [
+    "E4",
+    "G4"
+   ],
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
+   "skill": "interval:3"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Ah ! vous dirai-je, maman » : de Do à Sol, quel intervalle ?",
+   "choices": [
+    "quinte",
+    "quarte",
+    "sixte"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "G4"
+    ]
+   },
+   "play": [
+    "C4",
+    "G4"
+   ],
+   "work": "Mozart · Variations sur « Ah ! vous dirai-je, maman », K. 265 (thème populaire)",
+   "skill": "interval:5"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Petite musique de nuit : Sol puis Ré grave, quel intervalle ?",
+   "choices": [
+    "quinte",
+    "quarte (descendante)",
+    "tierce"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "G4",
+     "D4"
+    ]
+   },
+   "play": [
+    "G4",
+    "D4"
+   ],
+   "work": "Mozart · Une petite musique de nuit, K. 525 (1787)",
+   "skill": "interval:4"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lettre à Élise : Mi et Ré ♯ sont à…",
+   "choices": [
+    "une tierce",
+    "un ton",
+    "un demi-ton"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "E5",
+     "D#5"
+    ]
+   },
+   "play": [
+    "E5",
+    "D#5"
+   ],
+   "work": "Beethoven · Lettre à Élise, WoO 59 (1810)",
+   "skill": "step:demi-ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Canon de Pachelbel : la basse Ré, La, Si, Fa ♯… soutient d'abord l'accord de…",
+   "choices": [
+    "Si mineur",
+    "Ré majeur",
+    "La majeur"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "D3",
+     "A2",
+     "B2",
+     "F#2",
+     "G2",
+     "D2",
+     "G2",
+     "A2"
+    ],
+    "durations": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clef": "bass",
+    "key": 2
+   },
+   "play": [
+    "D3",
+    "A2",
+    "B2",
+    "F#2",
+    "G2",
+    "D2",
+    "G2",
+    "A2"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "bpm": 100,
+   "work": "Pachelbel · Canon en ré, la basse (vers 1680)",
+   "skill": "work:canon"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Canon de Pachelbel, en Ré majeur : la basse Si porte un accord de…",
+   "choices": [
+    "Si diminué",
+    "Si mineur (VIe degré)",
+    "Si majeur"
+   ],
+   "answer": 1,
+   "play": [
+    "B2+D4+F#4+B4"
+   ],
+   "work": "Pachelbel · Canon en ré, la basse (vers 1680)",
+   "skill": "chord:m"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le Printemps (Vivaldi) commence sur Mi et monte à Sol ♯ : c'est une tierce…",
+   "choices": [
+    "majeure",
+    "mineure"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E5",
+     "G#5"
+    ]
+   },
+   "play": [
+    "E5",
+    "G#5"
+   ],
+   "work": "Vivaldi · Les Quatre Saisons, « Le Printemps » (1725)",
+   "skill": "interval:3M"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Toccata en ré mineur : La-Sol-La, puis la descente finit sur Do ♯-Ré. Do ♯ est la…",
+   "choices": [
+    "sensible de Ré mineur",
+    "tonique",
+    "dominante"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "A4",
+     "G4",
+     "A4",
+     "G4",
+     "F4",
+     "E4",
+     "D4",
+     "C#4"
+    ],
+    "durations": [
+     0.25,
+     0.25,
+     2,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     1
+    ],
+    "key": -1
+   },
+   "play": [
+    "A4",
+    "G4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C#4",
+    "D4"
+   ],
+   "playDur": [
+    0.25,
+    0.25,
+    2,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1,
+    2
+   ],
+   "bpm": 60,
+   "work": "Bach (attribuée) · Toccata et fugue en ré mineur, BWV 565",
+   "skill": "work:toccata"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Antre du roi de la montagne (ici en La mineur) : quelle note est altérée dans la 2e partie ?",
+   "choices": [
+    "Do ♯",
+    "Ré ♯",
+    "Fa ♯"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "C5",
+     "E5",
+     "D#5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     0.5
+    ]
+   },
+   "play": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "D#5",
+    "B4",
+    "D#5",
+    "D5",
+    "Bb4",
+    "D5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100,
+   "work": "Grieg · Peer Gynt, « Dans l'antre du roi de la montagne » (1875)",
+   "skill": "work:roi"
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute ce bout de « Clair de lune » : l'accord est…",
+   "play": [
+    "C#4+E4+G#4"
+   ],
+   "choices": [
+    "majeur",
+    "mineur"
+   ],
+   "answer": 1,
+   "work": "Beethoven · Sonate « Clair de lune », op. 27 n° 2 (1801)",
+   "skill": "chord:m"
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute ce bout du Prélude de Bach : l'accord est…",
+   "play": [
+    "C4+E4+G4"
+   ],
+   "choices": [
+    "mineur",
+    "majeur"
+   ],
+   "answer": 1,
+   "work": "Bach · Prélude en do, BWV 846 (1722)",
+   "skill": "chord:M"
+  }
+ ]
+}

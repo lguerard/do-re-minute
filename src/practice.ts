@@ -1,7 +1,7 @@
 // Entraînement illimité par notion (data/practice.json) : tirage pondéré vers les points faibles.
 import type { DrillSpec, Exercise } from './types';
 import practiceData from '../data/practice.json';
-import { drillOne } from './drill';
+import { drillNotes, drillOne } from './drill';
 import { load, skillAccuracy, skillWeight, weakest } from './store';
 import { LESSONS } from './lessons';
 import { mascot } from './mascot';
@@ -26,6 +26,9 @@ export function skillName(skill: string): string {
     if (kind === 'key') return keyName(Number(a.replace('m', '')), a.endsWith('m'));
     if (kind === 'scale') return `gamme ${SCALES[a]?.name ?? a}`;
     if (kind === 'rhythm') return `rythme ${a}`;
+    if (kind === 'dictee') return a === 'rythme' ? 'dictée de rythme' : 'dictée de mélodie';
+    if (kind === 'step') return a;
+    if (kind === 'work') return 'thème classique';
   } catch { /* nom brut */ }
   return skill;
 }
@@ -40,9 +43,19 @@ export function practiceNext(t: PracticeTopic, last?: string): Exercise {
   return drillOne(spec, Math.random, skill => skillWeight(skill), last);
 }
 
+const NOTE_KINDS = ['name', 'tap', 'place', 'ear-note'];
+
+/** Compétences suivies d'une notion : les notes de ses séries, ou toutes celles qui commencent par `prefix`. */
+export function topicSkills(t: PracticeTopic): ReturnType<typeof weakest> {
+  const all = weakest(t.prefix);
+  if (!t.drills.every(d => NOTE_KINDS.includes(d.kind))) return all;
+  const keys = new Set(t.drills.flatMap(d => drillNotes(d).map(n => `note:${d.clef ?? 'treble'}:${n}`)));
+  return all.filter(([k]) => keys.has(k));
+}
+
 /** Précision moyenne d'une notion et nombre de compétences vues. */
 export function topicStats(t: PracticeTopic): { acc: number; seen: number } {
-  const ks = weakest(t.prefix);
+  const ks = topicSkills(t);
   if (!ks.length) return { acc: 0, seen: 0 };
   return { acc: Math.round((ks.reduce((a, [, k]) => a + k.ok / k.n, 0) / ks.length) * 100), seen: ks.length };
 }
@@ -55,7 +68,7 @@ export function renderPractice(root: HTMLElement, go: Go): void {
     ${TOPICS.map(t => {
       const open = topicUnlocked(t);
       const st = topicStats(t);
-      const weak = weakest(t.prefix).slice(0, 6);
+      const weak = topicSkills(t).slice(0, 6);
       return `<div class="card ptopic${open ? '' : ' locked'}" data-topic="${t.id}">
         <button class="pgo" data-practice="${t.id}" ${open ? '' : 'disabled'}><span>${open ? t.emoji : '🔒'}</span><b>${t.title}</b>
         <small>${open ? (st.seen ? `Précision ${st.acc} % · ${st.seen} élément${st.seen > 1 ? 's' : ''} suivi${st.seen > 1 ? 's' : ''}` : 'Pas encore commencé') : `Termine « ${LESSONS.find(l => l.id === t.unlockAfter)?.title ?? '…'} »`}</small></button>

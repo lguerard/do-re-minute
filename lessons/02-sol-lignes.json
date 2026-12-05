@@ -7,6 +7,8 @@
     { "type": "tapnote", "prompt": "Touche la note Ré", "notes": ["D5", "B4", "E4"], "answer": 0 },
     { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["F5"] }, "choices": ["Mi", "Fa", "Sol"], "answer": 1 },
     { "type": "tapnote", "prompt": "Touche la note Mi", "notes": ["G4", "F5", "E4"], "answer": 2 },
-    { "type": "qcm", "prompt": "La ligne du bas de la portée, c'est quelle note ?", "staff": { "notes": ["E4"] }, "choices": ["Mi", "Fa", "Ré"], "answer": 0 }
+    { "type": "qcm", "prompt": "La ligne du bas de la portée, c'est quelle note ?", "staff": { "notes": ["E4"] }, "choices": ["Mi", "Fa", "Ré"], "answer": 0 },
+    {"type": "drill", "kind": "name", "count": 8, "clef": "treble", "notes": ["E4", "G4", "B4", "D5", "F5"], "choices": 3},
+    {"type": "drill", "kind": "tap", "count": 4, "clef": "treble", "notes": ["E4", "G4", "B4", "D5", "F5"]}
   ]
 }

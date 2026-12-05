@@ -130,6 +130,7 @@
         "3"
       ],
       "answer": 1
-    }
+    },
+    {"type": "drill", "kind": "ear-interval", "count": 6, "range": ["C4", "G4"], "intervals": ["2M", "5J", "8J"], "choices": 3}
   ]
 }

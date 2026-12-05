@@ -36,11 +36,13 @@ export interface Daily {
   rhythm: number;
   correct: number;
   xp: number;
+  /** questions répondues en Entraînement */
+  practiced: number;
   /** défi du jour réussi */
   won: boolean;
 }
 
-export const freshDaily = (day: string): Daily => ({ day, lessons: 0, perfect: 0, maxCombo: 0, rhythm: 0, correct: 0, xp: 0, won: false });
+export const freshDaily = (day: string): Daily => ({ day, lessons: 0, perfect: 0, maxCombo: 0, rhythm: 0, correct: 0, xp: 0, practiced: 0, won: false });
 
 /** Exercice à réviser (boîtes de Leitner). */
 export interface ReviewItem { lesson: string; idx: number; box: number; due: string }
@@ -101,6 +103,8 @@ export interface Save {
   skills: Record<string, SkillStat>;
   /** questions répondues en mode Entraînement */
   practiced: number;
+  /** mini-boss de fin d'unité battus */
+  bosses: number;
 }
 
 /** Suivi d'une compétence : essais, réussites, temps moyen (ms) des bonnes réponses, série en cours. */
@@ -112,7 +116,7 @@ const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
   id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, reminderAt: '', records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
-  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0, rhythmOffset: 0, rhythmTuto: false, skills: {}, practiced: 0,
+  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0, rhythmOffset: 0, rhythmTuto: false, skills: {}, practiced: 0, bosses: 0,
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -425,7 +429,7 @@ export function recordSkill(skill: string, ok: boolean, ms: number, practice = f
   } else k.run = 0;
   k.day = today(now);
   s.skills[skill] = k;
-  if (practice) s.practiced++;
+  if (practice) { s.practiced++; const d = daily(now); d.practiced = (d.practiced ?? 0) + 1; }
   save();
 }
 
@@ -463,3 +467,5 @@ export function completePractice(xp: number, now = new Date()): LessonResult {
   save();
   return { goalReached, levelUp: levelOf(s.xp).level > before, milestone };
 }
+
+export function recordBoss(): void { load().bosses++; save(); }

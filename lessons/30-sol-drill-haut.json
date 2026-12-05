@@ -1,0 +1,55 @@
+{
+ "id": "sol-drill-haut",
+ "title": "Sol : le haut de la portée",
+ "emoji": "⬆️",
+ "unit": "Solfège 4 · Lecture rapide",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Repère : Si, Ré, Fa",
+   "text": "Lignes du milieu vers le haut : Si (3e ligne), Ré (4e), Fa (5e ligne). Dans les interlignes : Do, Mi. Au-dessus de la portée : Sol.",
+   "staff": {
+    "notes": [
+     "B4",
+     "D5",
+     "F5"
+    ]
+   },
+   "play": [
+    "B4",
+    "D5",
+    "F5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 8,
+   "clef": "treble",
+   "range": [
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 6,
+   "clef": "treble",
+   "range": [
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 5,
+   "clef": "treble",
+   "range": [
+    "G4",
+    "G5"
+   ]
+  }
+ ]
+}

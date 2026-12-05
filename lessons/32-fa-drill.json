@@ -1,0 +1,60 @@
+{
+ "id": "fa-drill",
+ "title": "Fa : lecture rapide",
+ "emoji": "🐻",
+ "unit": "Solfège 4 · Lecture rapide",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Repère : la clé de fa",
+   "text": "Les deux points de la clé de fa encadrent la 4e ligne : c'est le Fa. Lignes de bas en haut : Sol, Si, Ré, Fa, La. Interlignes : La, Do, Mi, Sol.",
+   "staff": {
+    "clef": "bass",
+    "notes": [
+     "G2",
+     "B2",
+     "D3",
+     "F3",
+     "A3"
+    ]
+   },
+   "play": [
+    "G2",
+    "B2",
+    "D3",
+    "F3",
+    "A3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 10,
+   "clef": "bass",
+   "range": [
+    "E2",
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 6,
+   "clef": "bass",
+   "range": [
+    "E2",
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 6,
+   "clef": "bass",
+   "range": [
+    "E2",
+    "C4"
+   ]
+  }
+ ]
+}

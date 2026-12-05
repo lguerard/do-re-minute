@@ -1,0 +1,94 @@
+{
+ "id": "cycle-quintes",
+ "title": "Le cycle des quintes",
+ "emoji": "🎡",
+ "unit": "Tonalités · Armures et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "La grande roue",
+   "text": "Monte de quinte en quinte depuis Do : Do, Sol, Ré, La, Mi, Si… chaque pas ajoute un dièse. Descends de quinte en quinte : Do, Fa, Si ♭, Mi ♭… chaque pas ajoute un bémol.",
+   "staff": {
+    "notes": [
+     "C4",
+     "G4",
+     "D5"
+    ],
+    "durations": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une quinte au-dessus de Do majeur (0 altération) : Sol majeur a…",
+   "choices": [
+    "1 dièse",
+    "1 bémol",
+    "2 dièses"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une quinte au-dessus de Sol majeur, c'est…",
+   "choices": [
+    "La majeur",
+    "Fa majeur",
+    "Ré majeur (2 ♯)"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une quinte en dessous de Do majeur, c'est…",
+   "choices": [
+    "Fa majeur (1 ♭)",
+    "Sol majeur",
+    "Si ♭ majeur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de tonalités majeures différentes sur le cycle (avec les enharmonies) ?",
+   "choices": [
+    "12",
+    "7",
+    "24"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 16,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    -1,
+    -2,
+    -3,
+    -4
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 4,
+   "keys": [
+    0,
+    1,
+    2,
+    -1,
+    -2
+   ],
+   "minor": true
+  }
+ ]
+}

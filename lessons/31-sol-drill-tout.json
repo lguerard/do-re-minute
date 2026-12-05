@@ -1,0 +1,67 @@
+{
+ "id": "sol-drill-tout",
+ "title": "Sol : toute la portée",
+ "emoji": "🎯",
+ "unit": "Solfège 4 · Lecture rapide",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Astuce des lignes",
+   "text": "Les 5 lignes de la clé de sol, de bas en haut : Mi, Sol, Si, Ré, Fa. Les 4 interlignes : Fa, La, Do, Mi. Une note sur deux : ligne, interligne, ligne…",
+   "staff": {
+    "notes": [
+     "E4",
+     "F4",
+     "G4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "F5"
+    ]
+   },
+   "play": [
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 10,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 6,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 6,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A5"
+   ]
+  }
+ ]
+}

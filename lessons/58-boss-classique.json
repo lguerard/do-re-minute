@@ -1,0 +1,355 @@
+{
+ "id": "boss-classique",
+ "title": "Boss : le concert",
+ "emoji": "👾",
+ "unit": "Classiques ★ · Grands thèmes",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "r",
+    "G4",
+    "G4",
+    "G4",
+    "Eb4",
+    "r",
+    "F4",
+    "F4",
+    "F4",
+    "D4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 108,
+   "choices": [
+    "Marche turque (Mozart)",
+    "5e Symphonie (Beethoven)",
+    "Ode à la joie (Beethoven)"
+   ],
+   "answer": 1,
+   "work": "Beethoven · Symphonie n° 5 (1808)",
+   "skill": "work:cinquieme"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "D#5",
+    "B4",
+    "D#5",
+    "D5",
+    "Bb4",
+    "D5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100,
+   "choices": [
+    "Canon (Pachelbel)",
+    "Antre du roi de la montagne (Grieg)",
+    "Au matin (Grieg)"
+   ],
+   "answer": 1,
+   "work": "Grieg · Peer Gynt, « Dans l'antre du roi de la montagne » (1875)",
+   "skill": "work:roi"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "E5",
+    "D#5",
+    "E5",
+    "D#5",
+    "E5",
+    "B4",
+    "D5",
+    "C5",
+    "A4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5
+   ],
+   "bpm": 100,
+   "choices": [
+    "Habanera de Carmen (Bizet)",
+    "Lettre à Élise (Beethoven)",
+    "Toccata (Bach)"
+   ],
+   "answer": 1,
+   "work": "Beethoven · Lettre à Élise, WoO 59 (1810)",
+   "skill": "work:elise"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "E5",
+    "G#5",
+    "G#5",
+    "G#5",
+    "F#5",
+    "E5",
+    "B5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    3
+   ],
+   "bpm": 110,
+   "choices": [
+    "Le Printemps (Vivaldi)",
+    "Menuet en sol (Petzold)",
+    "Nouveau Monde (Dvořák)"
+   ],
+   "answer": 0,
+   "work": "Vivaldi · Les Quatre Saisons, « Le Printemps » (1725)",
+   "skill": "work:printemps"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "E4",
+    "E4",
+    "G4",
+    "E4",
+    "E4",
+    "G4",
+    "E4",
+    "G4",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "G4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    1,
+    1.5,
+    0.5,
+    1,
+    2
+   ],
+   "bpm": 100,
+   "choices": [
+    "Petite musique de nuit (Mozart)",
+    "Ah ! vous dirai-je, maman (Mozart)",
+    "Berceuse (Brahms)"
+   ],
+   "answer": 2,
+   "work": "Brahms · Berceuse, op. 49 n° 4 (1868)",
+   "skill": "work:berceuse"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Do Do Ré Mi",
+    "Mi Mi Fa Sol",
+    "Mi Mi Sol Fa"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "E4",
+     "E4",
+     "F4",
+     "G4",
+     "G4",
+     "F4",
+     "E4",
+     "D4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "E4",
+    "F4",
+    "G4",
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "E4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    0.5,
+    2
+   ],
+   "bpm": 110,
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
+   "skill": "work:joie"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Do Do Sol Sol",
+    "Do Do Sol La",
+    "Do Ré Mi Do"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "C4",
+     "G4",
+     "G4",
+     "A4",
+     "A4",
+     "G4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "C4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "G4",
+    "F4",
+    "F4",
+    "E4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 110,
+   "work": "Mozart · Variations sur « Ah ! vous dirai-je, maman », K. 265 (thème populaire)",
+   "skill": "work:maman"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "5e Symphonie : silence, ta-ta-ta, taaa",
+   "bpm": 100,
+   "beats": 2,
+   "pattern": [
+    -0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "work": "Beethoven · Symphonie n° 5 (1808)",
+   "skill": "work:cinquieme"
+  }
+ ]
+}

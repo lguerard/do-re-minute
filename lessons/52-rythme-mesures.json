@@ -1,0 +1,210 @@
+{
+ "id": "rythme-mesures",
+ "title": "Mesures, triolets, 6/8",
+ "emoji": "🎚️",
+ "unit": "Rythme 4 · Lecture rythmique",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le chiffrage",
+   "text": "Le chiffre du haut dit combien de temps dans la mesure, celui du bas quelle figure fait un temps (4 = noire). En 6/8, on compte 6 croches groupées par 3 : deux grands temps qui se balancent. Un triolet : 3 notes à la place de 2.",
+   "staff": {
+    "notes": [
+     "C5",
+     "D5",
+     "E5",
+     "C5",
+     "D5",
+     "E5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "time": [
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "En 3/4, il y a…",
+   "choices": [
+    "3 noires par mesure",
+    "3 blanches par mesure",
+    "4 noires"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "G4",
+     "G4"
+    ],
+    "durations": [
+     1,
+     1,
+     1
+    ],
+    "time": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "En 2/4, il y a…",
+   "choices": [
+    "4 croches… et rien d'autre",
+    "2 noires par mesure",
+    "2 blanches"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "qcm",
+   "prompt": "En 6/8, combien de croches par mesure ?",
+   "choices": [
+    "6",
+    "8",
+    "3"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E5",
+     "E5",
+     "E5",
+     "E5",
+     "E5",
+     "E5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "time": [
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "En 6/8, on sent…",
+   "choices": [
+    "2 grands temps",
+    "6 temps égaux et lourds",
+    "4 temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un triolet de croches (3 croches) dure…",
+   "choices": [
+    "1 temps",
+    "1 temps ½",
+    "2 temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "La valse est à…",
+   "choices": [
+    "3 temps",
+    "2 temps",
+    "4 temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le 4/4 s'écrit aussi…",
+   "choices": [
+    "C (« common time »)",
+    "2",
+    "◯"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans une syncope, le son commence…",
+   "choices": [
+    "sur un temps faible et se prolonge sur le temps fort",
+    "toujours sur le temps 1",
+    "pendant un silence"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un contretemps, c'est une note…",
+   "choices": [
+    "jouée entre les temps, avec un silence sur le temps",
+    "tenue très longtemps",
+    "jouée sur chaque temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 88,
+   "beats": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 88,
+   "beats": 2,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

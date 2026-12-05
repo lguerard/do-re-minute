@@ -109,7 +109,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -144,6 +144,8 @@ export interface DrillSpec {
   bpm?: number;
   beats?: number;
   bars?: number;
+  /** dictée de mélodie : nombre de notes */
+  length?: number;
 }
 
 export type Exercise = QcmExercise | EarExercise | TapNoteExercise | RhythmExercise | FretExercise | PlaceExercise | InfoExercise;
@@ -175,8 +177,8 @@ export interface Challenge {
   id: string;
   emoji: string;
   title: string;
-  /** compteur du jour : lessons, perfect, maxCombo, rhythm, correct, xp */
-  stat: 'lessons' | 'perfect' | 'maxCombo' | 'rhythm' | 'correct' | 'xp';
+  /** compteur du jour : lessons, perfect, maxCombo, rhythm, correct, xp, practiced */
+  stat: 'lessons' | 'perfect' | 'maxCombo' | 'rhythm' | 'correct' | 'xp' | 'practiced';
   goal: number;
 }
 

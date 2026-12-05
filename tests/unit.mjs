@@ -365,3 +365,19 @@ test('leçons JSON : chaque série « drill » produit des exercices valides', a
   }
   assert.ok(total > 100);
 });
+
+test('drill : dictées de rythme et de mélodie (choix en portées, réponse unique)', () => {
+  const rnd = dr.seeded(9);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-rhythm', count: 12, cells: [[1], [2], [0.5, 0.5], [-1]] }, rnd)) {
+    assert.equal(ex.type, 'ear');
+    assert.ok(ex.choices.every(c => c.includes('<svg')));
+    assert.equal(new Set(ex.choices).size, ex.choices.length);
+    assert.equal(ex.play.length, ex.playDur.length);
+    assert.equal(ex.playDur.reduce((a, b) => a + b, 0), 4);
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-melody', count: 12, range: ['C4', 'G4'], length: 4 }, rnd)) {
+    assert.equal(ex.play.length, 4);
+    assert.ok(ex.choices.length >= 2 && ex.answer >= 0);
+    assert.equal(new Set(ex.choices).size, ex.choices.length);
+  }
+});

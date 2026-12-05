@@ -1,0 +1,95 @@
+{
+ "id": "accords-dim-aug",
+ "title": "Diminués et augmentés",
+ "emoji": "🌶️",
+ "unit": "Accords · Harmonie",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Deux couleurs épicées",
+   "text": "Accord diminué : deux tierces mineures (Si-Ré-Fa), ça sonne tendu. Accord augmenté : deux tierces majeures (Do-Mi-Sol ♯), ça sonne étrange, comme un rêve.",
+   "staff": {
+    "notes": [
+     "B3+D4+F4",
+     "C4+E4+G#4"
+    ]
+   },
+   "play": [
+    "B3+D4+F4",
+    "C4+E4+G#4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si-Ré-Fa est un accord…",
+   "choices": [
+    "majeur",
+    "mineur",
+    "diminué"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "B3+D4+F4"
+    ]
+   },
+   "play": [
+    "B3+D4+F4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do-Mi-Sol ♯ est un accord…",
+   "choices": [
+    "augmenté",
+    "diminué",
+    "majeur"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4+E4+G#4"
+    ]
+   },
+   "play": [
+    "C4+E4+G#4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 14,
+   "qualities": [
+    "M",
+    "m",
+    "dim",
+    "aug"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 6,
+   "qualities": [
+    "M",
+    "m",
+    "dim",
+    "aug"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4"
+   ]
+  }
+ ]
+}

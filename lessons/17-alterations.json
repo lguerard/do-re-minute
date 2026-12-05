@@ -141,6 +141,7 @@
       "play": [
         "G#3"
       ]
-    }
+    },
+    {"type": "drill", "kind": "name", "count": 10, "clef": "treble", "notes": ["F#4", "Bb4", "C#5", "Eb4", "G#4", "Ab4", "D#5", "Db5", "F4", "B4"]}
   ]
 }

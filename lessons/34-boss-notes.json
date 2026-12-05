@@ -1,0 +1,49 @@
+{
+ "id": "boss-notes",
+ "title": "Boss : le grand lecteur",
+ "emoji": "👾",
+ "unit": "Solfège 4 · Lecture rapide",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 8,
+   "clef": "treble",
+   "range": [
+    "A3",
+    "C6"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 7,
+   "clef": "bass",
+   "range": [
+    "C2",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 5,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 5,
+   "clef": "bass",
+   "range": [
+    "E2",
+    "C4"
+   ]
+  }
+ ]
+}

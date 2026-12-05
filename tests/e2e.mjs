@@ -135,6 +135,36 @@ for (const lesson of lessons) {
   console.log('✔ leçon', lesson.id);
 }
 await page.screenshot({ path: 'test-results/home-done.png' });
+
+// Entraînement illimité : 22 questions sur les notes en clé de sol, bilan, statistiques par note
+await page.click('[data-act=practice]');
+await page.waitForSelector('.practice [data-practice="p-sol"]:not([disabled])');
+await page.screenshot({ path: 'test-results/practice.png' });
+await page.click('[data-practice="p-sol"]');
+for (let i = 0; i < 22; i++) {
+  const ex = await answerCurrent({ id: 'entrainement' });
+  if (ex.gen !== true || !ex.skill?.startsWith('note:treble:')) fail('entraînement : exercice inattendu ' + JSON.stringify(ex));
+}
+// une erreur volontaire : la question revient bientôt
+await page.waitForSelector('.ex[data-ex]');
+const wrong = JSON.parse(await page.getAttribute('.ex', 'data-ex'));
+if (wrong.type === 'qcm') await page.click(`.choice:not([data-idx="${wrong.answer}"])`);
+else if (wrong.type === 'tapnote') await page.click(`.hit:not([data-idx="${wrong.answer}"])`, { force: true });
+else { await page.click('[data-act=up]'); await page.click('[data-act=check]'); }
+await page.waitForSelector('.feedback [data-act=next]');
+if (!(await page.textContent('[data-pstat]')).includes('/ 23')) fail('compteur d\'entraînement');
+await page.click('[data-act=next]');
+await page.click('[data-act=stop]');
+await page.waitForSelector('.end h1');
+if (!(await page.textContent('.end')).includes('Entraînement terminé')) fail('bilan d\'entraînement absent');
+await page.screenshot({ path: 'test-results/practice-end.png' });
+await page.click('[data-act=home]');
+await page.waitForSelector('.practice .chips .chip');
+const prac = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')));
+if (prac.practiced < 22 || Object.keys(prac.skills).filter(k => k.startsWith('note:treble:')).length < 5) fail('statistiques par note non enregistrées');
+await page.click('[data-act=back]');
+await page.waitForSelector('.home .node');
+console.log('✔ entraînement');
 const xp = await page.textContent('.stats-bar .pill:nth-child(2)');
 console.log('XP :', xp.trim());
 if (!(await page.textContent('.goal')).includes('atteint')) fail('objectif du jour non atteint');
@@ -251,6 +281,21 @@ await page.fill('#remat', '07:45');
 await page.dispatchEvent('#remat', 'change');
 await page.waitForFunction(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).reminderAt === '07:45');
 console.log('✔ rappel quotidien');
+// Calibrage du rythme : taps simulés 120 ms après chaque clic → décalage ≈ 120 ms
+await page.click('[data-act=calib]');
+await page.waitForSelector('[data-act=caltap][data-start]:not([disabled])');
+{
+  const start = Number(await page.getAttribute('[data-act=caltap]', 'data-start'));
+  for (let i = 0; i < 8; i++) {
+    await page.waitForTimeout(Math.max(0, start + i * (60000 / 90) + 120 - Date.now()));
+    await page.dispatchEvent('[data-act=caltap]', 'pointerdown');
+  }
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).rhythmOffset !== 0, null, { timeout: 8000 });
+  const off = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).rhythmOffset);
+  if (off < 70 || off > 200) fail('calibrage inattendu : ' + off);
+  await page.click('[data-act=calreset]');
+  console.log('✔ calibrage du rythme (' + off + ' ms)');
+}
 // Apparence : thème sombre, puis couleur de l'appli achetée en boutique
 await page.click('[data-theme-set=dark]');
 if (await page.getAttribute('html', 'data-theme') !== 'dark') fail('thème sombre non appliqué');
@@ -269,7 +314,7 @@ console.log('✔ apparence');
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100', 'guitare-3', 'oreille-2', 'rythme-3', 'solfege-3', 'guitare-4', 'coffre-1']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100', 'guitare-3', 'oreille-2', 'rythme-3', 'solfege-3', 'guitare-4', 'coffre-1', 'solfege-4', 'intervalles', 'tonalites', 'harmonie', 'rythme-4', 'classique', 'dictees', 'boss-1']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');

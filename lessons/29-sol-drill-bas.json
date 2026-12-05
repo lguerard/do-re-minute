@@ -1,0 +1,55 @@
+{
+ "id": "sol-drill-bas",
+ "title": "Sol : le bas de la portée",
+ "emoji": "⬇️",
+ "unit": "Solfège 4 · Lecture rapide",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Repère : Do, Mi, Sol",
+   "text": "Le Do central a sa petite ligne sous la portée. Mi est sur la 1re ligne, Sol sur la 2e (là où s'enroule la clé de sol). Entre les deux : Ré, Fa, La.",
+   "staff": {
+    "notes": [
+     "C4",
+     "E4",
+     "G4"
+    ]
+   },
+   "play": [
+    "C4",
+    "E4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 8,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 6,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 5,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "id": "tons-demitons",
+ "title": "Tons et demi-tons",
+ "emoji": "🪜",
+ "unit": "Écarts · Tons et intervalles",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le plus petit écart",
+   "text": "Un demi-ton, c'est la plus petite distance entre deux notes (deux touches voisines du piano). Deux demi-tons font un ton. Entre les notes naturelles, il n'y a que deux demi-tons : Mi-Fa et Si-Do. Tous les autres écarts voisins sont des tons.",
+   "staff": {
+    "notes": [
+     "E4",
+     "F4",
+     "B4",
+     "C5"
+    ]
+   },
+   "play": [
+    "E4",
+    "F4",
+    "B4",
+    "C5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Entre Mi et Fa, il y a…",
+   "choices": [
+    "un ton",
+    "un demi-ton",
+    "deux tons"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "qcm",
+   "prompt": "Entre Si et Do, il y a…",
+   "choices": [
+    "un demi-ton",
+    "un ton",
+    "un ton et demi"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un dièse ♯ monte la note de…",
+   "choices": [
+    "un ton",
+    "un demi-ton",
+    "une octave"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un bémol ♭ descend la note de…",
+   "choices": [
+    "un demi-ton",
+    "un ton",
+    "deux tons"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de demi-tons dans un ton ?",
+   "choices": [
+    "3",
+    "1",
+    "2"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "E4",
+     "F4"
+    ]
+   },
+   "play": [
+    "E4",
+    "F4"
+   ],
+   "skill": "step:demi-ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "B4",
+     "C5"
+    ]
+   },
+   "play": [
+    "B4",
+    "C5"
+   ],
+   "skill": "step:demi-ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "D4"
+    ]
+   },
+   "play": [
+    "C4",
+    "D4"
+   ],
+   "skill": "step:ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "F4",
+     "G4"
+    ]
+   },
+   "play": [
+    "F4",
+    "G4"
+   ],
+   "skill": "step:ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "A4",
+     "B4"
+    ]
+   },
+   "play": [
+    "A4",
+    "B4"
+   ],
+   "skill": "step:ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "E5",
+     "F5"
+    ]
+   },
+   "play": [
+    "E5",
+    "F5"
+   ],
+   "skill": "step:demi-ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "A4"
+    ]
+   },
+   "play": [
+    "G4",
+    "A4"
+   ],
+   "skill": "step:ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "D4",
+     "E4"
+    ]
+   },
+   "play": [
+    "D4",
+    "E4"
+   ],
+   "skill": "step:ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "F4",
+     "F#4"
+    ]
+   },
+   "play": [
+    "F4",
+    "F#4"
+   ],
+   "skill": "step:demi-ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "B3",
+     "C4"
+    ]
+   },
+   "play": [
+    "B3",
+    "C4"
+   ],
+   "skill": "step:demi-ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C5",
+     "D5"
+    ]
+   },
+   "play": [
+    "C5",
+    "D5"
+   ],
+   "skill": "step:ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ton ou demi-ton ?",
+   "choices": [
+    "ton",
+    "demi-ton"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "Bb4",
+     "C5"
+    ]
+   },
+   "play": [
+    "Bb4",
+    "C5"
+   ],
+   "skill": "step:ton"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do ♯ et Ré ♭ sonnent…",
+   "choices": [
+    "pareil (même touche)",
+    "très différemment"
+   ],
+   "answer": 0
+  }
+ ]
+}

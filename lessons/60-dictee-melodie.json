@@ -1,0 +1,49 @@
+{
+ "id": "dictee-melodie",
+ "title": "Dictée de mélodies",
+ "emoji": "🎶",
+ "unit": "Oreille 3 · Dictées",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Monte ou descend ?",
+   "text": "Écoute la petite mélodie : chaque note monte, descend ou reste ? Compare avec les portées proposées : une seule note change d'une portée à l'autre.",
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "D4"
+    ]
+   },
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 8,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "length": 3,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 10,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "length": 4,
+   "choices": 3
+  }
+ ]
+}

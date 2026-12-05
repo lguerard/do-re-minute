@@ -7,6 +7,8 @@
     { "type": "tapnote", "prompt": "Touche la note La", "notes": ["A4", "F4", "C5"], "answer": 0 },
     { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["E5"] }, "choices": ["Ré", "Mi", "Fa"], "answer": 1 },
     { "type": "tapnote", "prompt": "Touche la note Fa", "notes": ["E5", "C5", "F4"], "answer": 2 },
-    { "type": "qcm", "prompt": "Les interlignes de bas en haut épellent…", "choices": ["F-A-C-E (Fa La Do Mi)", "D-F-A-C", "E-G-B-D"], "answer": 0 }
+    { "type": "qcm", "prompt": "Les interlignes de bas en haut épellent…", "choices": ["F-A-C-E (Fa La Do Mi)", "D-F-A-C", "E-G-B-D"], "answer": 0 },
+    {"type": "drill", "kind": "name", "count": 8, "clef": "treble", "notes": ["F4", "A4", "C5", "E5"], "choices": 3},
+    {"type": "drill", "kind": "tap", "count": 4, "clef": "treble", "notes": ["F4", "A4", "C5", "E5"]}
   ]
 }

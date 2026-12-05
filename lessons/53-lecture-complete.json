@@ -1,0 +1,189 @@
+{
+ "id": "lecture-complete",
+ "title": "Nuances, tempo et signes",
+ "emoji": "🎭",
+ "unit": "Rythme 4 · Lecture rythmique",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Jouer avec expression",
+   "text": "p (piano) = doux, f (forte) = fort, mf = moyennement fort. < crescendo = de plus en plus fort. Tempo : Adagio = lent, Moderato = modéré, Allegro = rapide, Presto = très rapide. Le point d'orgue 𝄐 : on tient la note aussi longtemps qu'on veut."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« p » sous la portée veut dire…",
+   "choices": [
+    "doux (piano)",
+    "fort",
+    "pause"
+   ],
+   "answer": 0,
+   "skill": "sign:p"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« f » veut dire…",
+   "choices": [
+    "fort (forte)",
+    "fin",
+    "faux"
+   ],
+   "answer": 0,
+   "skill": "sign:f"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« pp » veut dire…",
+   "choices": [
+    "très doux (pianissimo)",
+    "très fort",
+    "deux pianos"
+   ],
+   "answer": 0,
+   "skill": "sign:pp"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« mf » veut dire…",
+   "choices": [
+    "moyennement fort",
+    "mi-forte… en Fa",
+    "molto forte"
+   ],
+   "answer": 0,
+   "skill": "sign:mf"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Crescendo (<) : le son devient…",
+   "choices": [
+    "de plus en plus doux",
+    "plus rapide",
+    "de plus en plus fort"
+   ],
+   "answer": 2,
+   "skill": "sign:cresc"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Decrescendo (>) : le son devient…",
+   "choices": [
+    "de plus en plus doux",
+    "de plus en plus fort",
+    "plus lent"
+   ],
+   "answer": 0,
+   "skill": "sign:decresc"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Allegro, c'est…",
+   "choices": [
+    "rapide et joyeux",
+    "lent",
+    "très lent"
+   ],
+   "answer": 0,
+   "skill": "sign:allegro"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Adagio, c'est…",
+   "choices": [
+    "lent",
+    "rapide",
+    "très rapide"
+   ],
+   "answer": 0,
+   "skill": "sign:adagio"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Presto, c'est…",
+   "choices": [
+    "très rapide",
+    "très doux",
+    "modéré"
+   ],
+   "answer": 0,
+   "skill": "sign:presto"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le point d'orgue 𝄐 au-dessus d'une note :",
+   "choices": [
+    "on la joue plus fort",
+    "on la saute",
+    "on la tient plus longtemps"
+   ],
+   "answer": 2,
+   "skill": "sign:fermata"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un point au-dessus ou au-dessous de la tête de note (staccato) :",
+   "choices": [
+    "note courte, détachée",
+    "note tenue",
+    "note plus grave"
+   ],
+   "answer": 0,
+   "skill": "sign:staccato"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Legato (notes reliées par une courbe) :",
+   "choices": [
+    "notes répétées",
+    "notes liées, sans couper le son",
+    "notes très courtes"
+   ],
+   "answer": 1,
+   "skill": "sign:legato"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le signe de reprise ‖: … :‖ veut dire…",
+   "choices": [
+    "on rejoue le passage",
+    "on s'arrête",
+    "on joue plus vite"
+   ],
+   "answer": 0,
+   "skill": "sign:reprise"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ritardando (rit.) :",
+   "choices": [
+    "on joue plus fort",
+    "on ralentit",
+    "on accélère"
+   ],
+   "answer": 1,
+   "skill": "sign:rit"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Accelerando (accel.) :",
+   "choices": [
+    "on ralentit",
+    "on joue plus doux",
+    "on accélère"
+   ],
+   "answer": 2,
+   "skill": "sign:accel"
+  },
+  {
+   "type": "qcm",
+   "prompt": "BPM = 60, c'est…",
+   "choices": [
+    "1 temps par seconde",
+    "60 temps par seconde",
+    "60 mesures par minute"
+   ],
+   "answer": 0,
+   "skill": "sign:bpm"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ import { audioLatencyMs, click, comboSfx, freq, frName, playMelody, playNotes, p
 import { expectedOnsets, scoreTaps } from './rhythm';
 import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
-import { STREAK_REWARDS, setRhythmTuto, boostActive, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo, recordSkill, completePractice } from './store';
+import { STREAK_REWARDS, setRhythmTuto, boostActive, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo, recordSkill, completePractice, recordBoss } from './store';
 import { checkBadges } from './achievements';
 import { buzz, syncReminders } from './native';
 import { setBack } from './nav';
@@ -123,7 +123,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
           : '';
         const strum = ex.type === 'qcm' && ex.strum && ex.fretboard ? ex.fretboard : undefined;
         const speaker = play || tab || strum ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
-        shell(`<h2>${ex.prompt}</h2>${speaker}${visual}<div class="choices">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
+        shell(`<h2>${ex.prompt}</h2>${speaker}${visual}<div class="choices${ex.choices[0]?.includes('<svg') ? ' visual' : ''}">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
         const playIt = () => { if (play) playEx(play, ex.playDur, ex.bpm, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); else if (strum) pluck(chordMidis(strum), 0.05); };
         env.root.querySelector('[data-act=play]')?.addEventListener('click', playIt);
         if (ex.type === 'ear') playIt();
@@ -133,7 +133,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
           env.root.querySelectorAll<HTMLButtonElement>('.choice').forEach(x => (x.disabled = true));
           b.classList.add(idx === ex.answer ? 'right' : 'wrong');
           env.root.querySelector(`.choice[data-idx="${ex.answer}"]`)!.classList.add('right');
-          answered(ex, idx === ex.answer, 'Bravo !', `Réponse : ${ex.choices[ex.answer]}`);
+          const visualChoice = ex.choices[ex.answer].includes('<svg');
+          answered(ex, idx === ex.answer, 'Bravo !', visualChoice ? 'La bonne réponse est en vert : réécoute avec 🔊' : `Réponse : ${ex.choices[ex.answer]}`);
         }));
         break;
       }
@@ -184,10 +185,11 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         env.root.querySelector('[data-act=down]')!.addEventListener('click', () => { unlockAudio(); move(-1); });
         env.root.querySelector('[data-act=check]')!.addEventListener('click', () => {
           env.root.querySelectorAll<HTMLButtonElement>('.placebtns button, [data-act=check]').forEach(b => (b.disabled = true));
-          const ok = range[pos] === ex.answer;
-          box.innerHTML = ok ? staffSvg([range[pos]], clef) : staffSvg([range[pos], ex.answer], clef);
+          // même nom de note (Ré grave ou Ré aigu) : c'est juste
+          const ok = pitchName(range[pos]) === pitchName(ex.answer);
+          box.innerHTML = ok ? staffSvg([range[pos]], clef) : staffSvg([range[pos], ...range.filter(n => pitchName(n) === pitchName(ex.answer))], clef);
           box.querySelector('.n[data-n="0"]')?.classList.add(ok ? 'right' : 'wrong');
-          box.querySelector('.n[data-n="1"]')?.classList.add('right');
+          box.querySelectorAll('.n:not([data-n="0"])').forEach(n => n.classList.add('right'));
           answered(ex, ok, 'Bien placé !', `Le ${pitchName(ex.answer)} est ici (en vert)`);
         });
         break;
@@ -345,6 +347,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const boosted = boostActive();
     const xp = (okCount * XP_PER_OK + (perfect ? 10 : 0)) * (boosted ? 2 : 1);
     const res = env.review ? completeReview(xp) : completeLesson(lesson.id, xp, perfect);
+    if (lesson.boss) recordBoss();
     // déjà joué aujourd'hui : pas de rappel ce soir
     void syncReminders();
     const ch = checkChallenge();
@@ -377,6 +380,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const xp = Math.min(60, ok * 2) * (boostActive() ? 2 : 1);
     const res = completePractice(xp);
     void syncReminders();
+    const ch = checkChallenge();
+    if (ch?.goalReached) res.goalReached = true;
     const badges = checkBadges();
     sfx('win');
     const avg = ok ? Math.round(seen.filter(x => x.ok).reduce((a, x) => a + x.ms, 0) / ok / 100) / 10 : 0;
@@ -386,7 +391,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const weak = [...by.entries()].filter(([, b]) => b.ok < b.n || b.ms / b.n > 4000).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).slice(0, 5);
     env.root.innerHTML = `<section class="end">${mascot('happy', 120)}<h1>Entraînement terminé !</h1>
       <div class="stats"><div><b>${ok}/${n}</b><span>justes ✅</span></div><div><b>${n ? Math.round((ok / n) * 100) : 0}%</b><span>précision 🎯</span></div><div><b>${avg} s</b><span>par réponse ⏱️</span></div></div>
-      <ul class="rewards"><li>✨ +${xp} XP</li>${res.goalReached ? '<li>🎯 Objectif du jour atteint !</li>' : ''}${badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`).join('')}
+      <ul class="rewards"><li>✨ +${xp} XP</li>${ch ? `<li class="newbadge">${ch.c.emoji} Défi du jour réussi : +${CHALLENGE_XP} XP</li>` : ''}${res.goalReached ? '<li>🎯 Objectif du jour atteint !</li>' : ''}${badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`).join('')}
       ${weak.length ? `<li>🧐 À retravailler : ${weak.map(([k]) => `<b>${practice!.skillName(k)}</b>`).join(', ')}</li>` : n >= 5 ? '<li>💎 Aucun point faible dans cette séance !</li>' : ''}</ul>
       <button class="btn" data-act="home">Continuer</button></section>`;
     env.root.querySelector('[data-act=home]')!.addEventListener('click', env.onExit);

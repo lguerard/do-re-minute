@@ -1,0 +1,54 @@
+{
+ "id": "boss-harmonie",
+ "title": "Boss : le maestro",
+ "emoji": "👾",
+ "unit": "Accords · Harmonie",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 8,
+   "qualities": [
+    "M",
+    "m",
+    "dim",
+    "aug"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 6,
+   "qualities": [
+    "M",
+    "m"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 6,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    -1,
+    -2,
+    -3
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 5,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "inversions": true,
+   "ask": "inversion"
+  }
+ ]
+}

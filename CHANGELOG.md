@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.9.0
+- 🐛 Vraie clé de sol : glyphes SMuFL de la police Bravura (SIL OFL 1.1), spirale autour de la ligne du Sol ; clés de fa et d'ut, têtes, hampes, crochets, silences, points, armures et chiffrages dessinés proprement
+- 🐛 Rythme réparé : bouton « 🔊 Écouter le rythme », métronome audible et visuel pendant toute la mesure, clics calés sur l'horloge audio, latence Android/Bluetooth compensée, calibrage dans Progrès, notation tolérante (≈ 1 erreur sur 5), retour note par note (✓, tôt, tard, ✗), tutoriel au premier exercice, plus de zoom sur le bouton TAP
+- ✨ Exercices générés en JSON (`drill`) : séries variées de notes, intervalles, accords, armures, gammes, rythmes ; leçons existantes enrichies (15 à 20 exercices)
+- ✨ Nouveaux exercices : placer une note (▲▼), fiches d'explication, trouver la fausse note, compléter la mesure, deviner l'œuvre
+- ✨ Entraînement illimité 🏋️ par notion (8 notions), précision et temps de réponse par note, tirage qui insiste sur les points faibles, bilan de séance
+- ✨ 30 nouvelles leçons : Solfège 4 (lecture rapide, boss), Tons et intervalles, Armures et gammes (cycle des quintes, relatives), Accords (triades, renversements, 7e, degrés, cadences), Rythme 4 (figures, mesures, nuances et signes), Classiques ★ (15 thèmes du domaine public)
+- 🏅 9 badges (unités, entraînement, boss), défi du jour « Entraînement », 3 articles de boutique (perruque de Mozart, baguette, violon)
+- ✅ Tests : taps simulés (latence, taps en trop, double tap), théorie musicale, séries générées, entraînement et calibrage dans le parcours e2e
+
 ## v0.8.0
 - ✨ Thème clair, sombre ou automatique (comme le téléphone), dans Progrès → Apparence ; barre d'état assortie
 - ✨ Couleur de l'appli au choix (boutons, chemin, onglet actif) : Vert, Océan, Lavande, Mandarine, Framboise, Lagon, Indigo, Or, et **Material You** (couleurs du téléphone, Android 12+, plugin natif `DynamicColor`)

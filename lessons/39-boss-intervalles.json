@@ -1,0 +1,62 @@
+{
+ "id": "boss-intervalles",
+ "title": "Boss : la règle magique",
+ "emoji": "👾",
+ "unit": "Écarts · Tons et intervalles",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 10,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J",
+    "6M",
+    "7M",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 8,
+   "range": [
+    "C4",
+    "B4"
+   ],
+   "quality": true,
+   "intervals": [
+    "2m",
+    "2M",
+    "3m",
+    "3M",
+    "4J",
+    "5J",
+    "6m",
+    "6M"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 6,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "5J",
+    "8J"
+   ]
+  }
+ ]
+}

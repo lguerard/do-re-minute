@@ -123,6 +123,7 @@
         "Mineur 😢"
       ],
       "answer": 0
-    }
+    },
+    {"type": "drill", "kind": "ear-chord", "count": 6, "qualities": ["M", "m"], "roots": ["C4", "D4", "F4", "G4"]}
   ]
 }

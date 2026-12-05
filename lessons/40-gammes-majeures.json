@@ -1,0 +1,201 @@
+{
+ "id": "gammes-majeures",
+ "title": "La gamme majeure",
+ "emoji": "🪜",
+ "unit": "Tonalités · Armures et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "La recette",
+   "text": "Une gamme majeure, ce sont 8 notes qui montent avec les écarts : ton, ton, demi-ton, ton, ton, ton, demi-ton. Sur Do, pas besoin d'altération : Do Ré Mi Fa Sol La Si Do.",
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "F4",
+     "G4",
+     "A4",
+     "B4",
+     "C5"
+    ]
+   },
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans la gamme majeure, où sont les demi-tons ?",
+   "choices": [
+    "entre 1-2 et 5-6",
+    "il n'y en a pas",
+    "entre les notes 3-4 et 7-8"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "qcm",
+   "prompt": "Gamme de Sol majeur : quelle note doit être altérée ?",
+   "choices": [
+    "Fa ♯",
+    "Si ♭",
+    "Do ♯"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "F#5",
+     "G5"
+    ]
+   },
+   "play": [
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Gamme de Fa majeur : quelle note doit être altérée ?",
+   "choices": [
+    "Mi ♭",
+    "Si ♭",
+    "Fa ♯"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "F4",
+     "G4",
+     "A4",
+     "Bb4",
+     "C5",
+     "D5",
+     "E5",
+     "F5"
+    ]
+   },
+   "play": [
+    "F4",
+    "G4",
+    "A4",
+    "Bb4",
+    "C5",
+    "D5",
+    "E5",
+    "F5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Gamme de Ré majeur : combien de dièses ?",
+   "choices": [
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "D4",
+     "E4",
+     "F#4",
+     "G4",
+     "A4",
+     "B4",
+     "C#5",
+     "D5"
+    ]
+   },
+   "play": [
+    "D4",
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le 1er degré d'une gamme s'appelle…",
+   "choices": [
+    "la dominante",
+    "la sensible",
+    "la tonique"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le 5e degré (Sol en Do majeur) s'appelle…",
+   "choices": [
+    "la sous-dominante",
+    "la dominante",
+    "la médiante"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le 7e degré, un demi-ton sous la tonique, s'appelle…",
+   "choices": [
+    "la sus-tonique",
+    "la sensible",
+    "la tonique"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 6,
+   "scales": [
+    "major",
+    "minor"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 6,
+   "scales": [
+    "major",
+    "minor"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "D4",
+    "F4"
+   ]
+  }
+ ]
+}

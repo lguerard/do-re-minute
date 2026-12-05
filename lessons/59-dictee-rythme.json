@@ -1,0 +1,96 @@
+{
+ "id": "dictee-rythme",
+ "title": "Dictée de rythmes",
+ "emoji": "📝",
+ "unit": "Oreille 3 · Dictées",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Écoute, puis choisis",
+   "text": "Le synthé joue un rythme d'une mesure. Compte les temps dans ta tête (1, 2, 3, 4) et repère les notes longues, les croches et les silences. Réécoute autant que tu veux avec 🔊.",
+   "staff": {
+    "notes": [
+     "B4",
+     "B4",
+     "B4",
+     "B4",
+     "B4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 80
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 8,
+   "bpm": 80,
+   "cells": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 8,
+   "bpm": 80,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  }
+ ]
+}

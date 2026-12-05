@@ -418,3 +418,11 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .info.card h2 { margin: 0 0 6px; }
 .info.card p { margin: 0 0 10px; font-weight: 700; line-height: 1.45; }
 .work { display: block; font-weight: 700; font-size: 13px; color: var(--muted); margin-top: 2px; }
+/* Mini-boss de fin d'unité : pastille plus grande, couleur violette */
+.node.boss .ico { width: 84px; height: 84px; font-size: 38px; background: var(--purple); box-shadow: 0 6px 0 var(--purple-d); }
+.node.boss.done .ico { background: var(--yellow); box-shadow: 0 6px 0 var(--yellow-d); }
+.node.boss.locked .ico { background: var(--line); box-shadow: 0 6px 0 var(--line-d); }
+.node.boss .lbl { color: var(--purple-d); }
+/* Dictées : les choix sont des portées */
+.choices.visual .choice { padding: 6px; }
+.choices.visual .choice .staff { border: 0; padding: 0; max-width: none; pointer-events: none; }

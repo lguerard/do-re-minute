@@ -1,7 +1,7 @@
 // Portée SVG dessinée avec les glyphes SMuFL de Bravura (src/glyphs.ts) : clés, têtes, hampes, crochets, silences.
 import type { Clef } from './types';
-import { parseNote } from './audio';
-import { GLYPHS, type GlyphName } from './glyphs';
+import { parseNote } from './audio.ts';
+import { GLYPHS, type GlyphName } from './glyphs.ts';
 
 const LETTER_IDX: Record<string, number> = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
 const step = (n: string) => { const p = parseNote(n); return LETTER_IDX[p.letter] + 7 * p.octave; };

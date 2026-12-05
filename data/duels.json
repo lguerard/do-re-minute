@@ -47,6 +47,50 @@
     "unlockAfter": "fa-interlignes"
   },
   {
+    "id": "ledger-duel",
+    "title": "Duel lignes supplémentaires",
+    "emoji": "🪜",
+    "clef": "treble",
+    "notes": [
+      "G3",
+      "A3",
+      "B3",
+      "C4",
+      "D4",
+      "G5",
+      "A5",
+      "B5",
+      "C6"
+    ],
+    "count": 10,
+    "seconds": 40,
+    "unlockAfter": "ledger-drill"
+  },
+  {
+    "id": "eclair-duel",
+    "title": "Duel éclair : 15 notes",
+    "emoji": "🚀",
+    "clef": "treble",
+    "notes": [
+      "C4",
+      "D4",
+      "E4",
+      "F4",
+      "G4",
+      "A4",
+      "B4",
+      "C5",
+      "D5",
+      "E5",
+      "F5",
+      "G5",
+      "A5"
+    ],
+    "count": 15,
+    "seconds": 35,
+    "unlockAfter": "sol-drill-tout"
+  },
+  {
     "id": "manche-duel",
     "title": "Duel sur le manche",
     "emoji": "🎸",

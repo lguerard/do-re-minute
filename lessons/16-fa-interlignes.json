@@ -158,6 +158,8 @@
       "play": [
         "F3"
       ]
-    }
+    },
+    {"type": "drill", "kind": "name", "count": 8, "clef": "bass", "notes": ["A2", "C3", "E3", "G3"], "choices": 3},
+    {"type": "drill", "kind": "place", "count": 4, "clef": "bass", "range": ["G2", "A3"]}
   ]
 }

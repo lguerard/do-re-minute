@@ -34,5 +34,15 @@
   { "id": "eclair", "emoji": "⚡", "title": "Éclair", "desc": "Lis 8 notes dans un duel de vitesse", "stat": "duelBest", "min": 8 },
   { "id": "revision-1", "emoji": "🧠", "title": "Mémoire de poisson ? Non !", "desc": "Termine une révision", "stat": "reviews", "min": 1 },
   { "id": "revision-10", "emoji": "🐘", "title": "Mémoire d'éléphant", "desc": "Termine 10 révisions", "stat": "reviews", "min": 10 },
-  { "id": "niveau-5", "emoji": "👑", "title": "Clé de sol", "desc": "Atteins le niveau 5", "stat": "level", "min": 5 }
+  { "id": "niveau-5", "emoji": "👑", "title": "Clé de sol", "desc": "Atteins le niveau 5", "stat": "level", "min": 5 },
+  { "id": "solfege-4", "emoji": "👾", "title": "Lecteur éclair", "desc": "Termine l'unité Solfège 4 (lecture rapide, boss compris)", "stat": "unit:Solfège 4", "min": 1 },
+  { "id": "intervalles", "emoji": "📏", "title": "Règle magique", "desc": "Termine l'unité Tons et intervalles", "stat": "unit:Écarts", "min": 1 },
+  { "id": "tonalites", "emoji": "🗝️", "title": "Maître des clés", "desc": "Termine l'unité Armures et gammes", "stat": "unit:Tonalités", "min": 1 },
+  { "id": "harmonie", "emoji": "🎹", "title": "Harmoniste", "desc": "Termine l'unité Accords et harmonie", "stat": "unit:Accords", "min": 1 },
+  { "id": "rythme-4", "emoji": "🎚️", "title": "Lecteur de rythmes", "desc": "Termine l'unité Rythme 4 (figures, mesures, nuances)", "stat": "unit:Rythme 4", "min": 1 },
+  { "id": "dictees", "emoji": "📝", "title": "Oreille de scribe", "desc": "Termine l'unité Dictées (rythmes et mélodies)", "stat": "unit:Oreille 3", "min": 1 },
+  { "id": "classique", "emoji": "🎻", "title": "Mélomane classique", "desc": "Termine l'unité Classiques (Beethoven, Mozart, Grieg…)", "stat": "unit:Classiques", "min": 1 },
+  { "id": "entrainement-50", "emoji": "🏋️", "title": "Sportif·ve du solfège", "desc": "Réponds à 50 questions en Entraînement", "stat": "practiced", "min": 50 },
+  { "id": "entrainement-500", "emoji": "🦾", "title": "Lecture fluide", "desc": "Réponds à 500 questions en Entraînement", "stat": "practiced", "min": 500 },
+  { "id": "boss-1", "emoji": "👾", "title": "Chasseur·se de boss", "desc": "Bats un mini-boss de fin d'unité", "stat": "boss", "min": 1 }
 ]

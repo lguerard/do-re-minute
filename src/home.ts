@@ -34,7 +34,7 @@ export function renderHome(root: HTMLElement, go: Go): void {
     lastUnit = l.unit;
     const state = doneIds.has(l.id) ? 'done' : i === firstOpen ? 'current' : i < firstOpen ? 'open' : 'locked';
     const locked = state === 'locked';
-    return `${unit}<button class="node ${state}" style="--off:${Math.sin(i * 1.3) * 34}px" data-lesson="${l.id}" ${locked ? 'disabled' : ''} aria-label="${l.title}">
+    return `${unit}<button class="node ${state}${l.boss ? ' boss' : ''}" style="--off:${Math.sin(i * 1.3) * 34}px" data-lesson="${l.id}" ${locked ? 'disabled' : ''} aria-label="${l.title}">
       <span class="ico">${locked ? '🔒' : l.emoji}</span><span class="lbl">${l.title}</span>${state === 'done' ? '<span class="check">✓</span>' : ''}</button>`;
   }).join('');
   root.innerHTML = `

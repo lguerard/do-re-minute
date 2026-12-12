@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.12.1
+- 💄 Quête d'équipe : compteur et bouton « Récupérer » sur leur propre ligne
+
 ## v0.12.0
 - ✨ Styles : unité « Rap et musiques du monde » 🌍 (flow en doubles croches, beat sur une ligne, sample — Rapper's Delight ; clave 3-2 à taper, cadence andalouse du flamenco, bossa nova, 3 contre 2, boss de la tournée mondiale), badge Globe-trotteur·se, djembé en boutique
 

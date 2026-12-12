@@ -75,6 +75,10 @@ export interface RhythmExercise extends Common {
   pattern: number[];
   /** temps par mesure (décompte) : 4 par défaut, 3 pour une valse */
   beats?: number;
+  /** durée d'un temps en noires (1 par défaut ; 0.5 : on compte les croches, ex. 6/8 à 6 temps) */
+  pulse?: number;
+  /** chiffrage affiché (ex. [6, 8]) */
+  meter?: [number, number];
   /** guitare : accord gratté à chaque note (un nom par élément de pattern, voir data/chords.json) */
   chords?: string[];
 }
@@ -96,6 +100,10 @@ export interface PlaceExercise extends Common {
   answer: string;
   /** plage autorisée [grave, aigu] (notes naturelles) */
   range?: [string, string];
+  /** notes fixes affichées avant la note à placer (ex. la 1re note d'un intervalle à construire) */
+  given?: string[];
+  /** l'octave compte (sinon tout Ré convient) */
+  exact?: boolean;
 }
 
 /** Petite explication (non notée) : un texte court, un exemple sur la portée, un son. */
@@ -109,7 +117,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -146,6 +154,13 @@ export interface DrillSpec {
   bars?: number;
   /** dictée de mélodie : nombre de notes */
   length?: number;
+  /** armure de la portée (name : bécarres et altérations de l'armure à lire en contexte) */
+  key?: number;
+  /** build-interval : construire l'intervalle en dessous */
+  down?: boolean;
+  /** rythme : durée d'un temps en noires et chiffrage affiché (6/8 : pulse 0.5, beats 6) */
+  pulse?: number;
+  meter?: [number, number];
 }
 
 export type Exercise = QcmExercise | EarExercise | TapNoteExercise | RhythmExercise | FretExercise | PlaceExercise | InfoExercise;

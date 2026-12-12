@@ -381,3 +381,76 @@ test('drill : dictées de rythme et de mélodie (choix en portées, réponse uni
     assert.equal(new Set(ex.choices).size, ex.choices.length);
   }
 });
+
+test('théorie : degrés naturels et enharmonies', () => {
+  assert.equal(th.natStep('D4', 2), 'F4');
+  assert.equal(th.natStep('B4', 1), 'C5');
+  assert.equal(th.natStep('C4', -1), 'B3');
+  assert.equal(th.natStep('G4', 7), 'G5');
+  assert.equal(th.enharmonic('C#4'), 'Db4');
+  assert.equal(th.enharmonic('Bb3'), 'A#3');
+  assert.equal(th.enharmonic('E4'), 'Fb4');
+  assert.equal(th.enharmonic('B#3'), 'C4');
+  assert.equal(th.enharmonic('Cb5'), 'B4');
+});
+
+test('drill : construire un intervalle (au-dessus, en dessous, octave)', () => {
+  const rnd = dr.seeded(5);
+  for (const down of [false, true]) {
+    const list = dr.drillSeries({ type: 'drill', kind: 'build-interval', count: 40, range: ['C4', 'G4'], intervals: ['2M', '3M', '4J', '5J', '6M', '8J'], down }, rnd);
+    for (const ex of list) {
+      assert.equal(ex.type, 'place');
+      assert.ok(ex.exact && ex.given.length === 1);
+      const [lo, hi] = down ? [ex.answer, ex.given[0]] : [ex.given[0], ex.answer];
+      const n = th.intervalOf(lo, hi).number;
+      const word = n === 8 ? 'octave' : th.NUMBER_NAMES[n - 1];
+      assert.ok(ex.prompt.includes(word), `${ex.prompt} → ${ex.answer}`);
+      const r = th.naturalRange(ex.range[0], ex.range[1]);
+      assert.ok(r.includes(ex.answer) && !r.includes(ex.given[0]), 'réponse dans la plage, pas la note donnée');
+    }
+  }
+});
+
+test('drill : octaves, gamme à corriger, enharmonies, armure + bécarre', () => {
+  const rnd = dr.seeded(8);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'octave', count: 30, range: ['C4', 'C6'] }, rnd)) {
+    const t = ex.notes[ex.answer];
+    const twin = ex.notes.find(n => n !== t && th.pitchName(n) === th.pitchName(t));
+    assert.ok(twin, 'deux notes de même nom');
+    const higher = th.intervalOf(twin, t).semis > 0;
+    assert.equal(ex.prompt.includes('aigu'), higher, ex.prompt);
+    assert.equal(ex.notes.filter(n => th.pitchName(n) === th.pitchName(t)).length, 2);
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'scale-fix', count: 40, scales: ['major', 'harmonic'], roots: ['C4', 'G4', 'D4', 'F4', 'A4'] }, rnd)) {
+    const kind = ex.prompt.includes('harmonique') ? 'harmonic' : 'major';
+    const tonic = ex.notes[0];
+    const good = th.scaleNotes(tonic, kind);
+    const diff = ex.notes.map((n, i) => (n !== good[i] ? i : -1)).filter(i => i >= 0);
+    assert.deepEqual(diff, [ex.answer], ex.prompt);
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'enharmonic', count: 20, notes: ['C#4', 'Db4', 'F#4', 'Gb4', 'A#4', 'Bb4', 'E4', 'B4'] }, rnd)) {
+    const [n] = ex.staff.notes;
+    const e = th.enharmonic(n);
+    assert.equal(ex.staff.notes.length, 1, 'la réponse n\'est pas affichée');
+    assert.equal(ex.choices[ex.answer], th.pitchName(e));
+    assert.equal(new Set(ex.choices).size, ex.choices.length);
+    // un seul choix sonne comme la note
+    const audio = ex.choices.filter(c => c === th.pitchName(e));
+    assert.equal(audio.length, 1, `${n} ${ex.choices}`);
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'name', count: 20, key: 1, notes: ['F4', 'F#4', 'G4', 'C5'] }, rnd)) {
+    assert.equal(ex.staff.key, 1);
+    assert.equal(ex.choices[ex.answer], th.pitchName(ex.staff.notes[0]));
+  }
+});
+
+test('drill : rythmes en 6/8 (pulsation croche) et triolets', () => {
+  const rnd = dr.seeded(4);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'rhythm', count: 20, beats: 6, pulse: 0.5, meter: [6, 8], bars: 1, cells: [[1.5], [1, 0.5], [0.5, 0.5, 0.5]] }, rnd)) {
+    assert.ok(Math.abs(ex.pattern.reduce((a, b) => a + Math.abs(b), 0) - 3) < 1e-6);
+    assert.deepEqual([ex.pulse, ex.meter], [0.5, [6, 8]]);
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'rhythm', count: 20, beats: 2, cells: [[1], [0.3333, 0.3333, 0.3334], [0.5, 0.5]] }, rnd)) {
+    assert.ok(Math.abs(ex.pattern.reduce((a, b) => a + Math.abs(b), 0) - 2) < 1e-3);
+  }
+});

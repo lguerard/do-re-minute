@@ -171,25 +171,34 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       case 'place': {
         const clef = ex.clef ?? 'treble';
         const range = naturalRange(...(ex.range ?? (clef === 'bass' ? ['E2', 'C4'] : ['C4', 'A5'])) as [string, string]);
+        // notes données (1re note d'un intervalle à construire) puis la note mobile
+        const given = ex.given ?? [];
+        const mi = given.length;
+        const same = (n: string) => (ex.exact ? n === ex.answer : pitchName(n) === pitchName(ex.answer));
         // départ au milieu de la plage, jamais sur la réponse
         let pos = Math.floor(range.length / 2);
-        if (range[pos] === ex.answer) pos = Math.max(0, pos - 2);
-        shell(`<h2>${ex.prompt}</h2><div data-place>${staffSvg([range[pos]], clef)}</div>
+        if (same(range[pos])) pos = Math.max(0, pos - 2);
+        shell(`<h2>${ex.prompt}</h2><div data-place>${staffSvg([...given, range[pos]], clef)}</div>
           <div class="placebtns"><button class="btn ghost" data-act="down" aria-label="Descendre">▼</button><button class="btn ghost" data-act="up" aria-label="Monter">▲</button></div>
           <button class="btn" data-act="check">Valider</button>`);
         const box = env.root.querySelector<HTMLElement>('[data-place]')!;
-        const draw = () => { box.innerHTML = staffSvg([range[pos]], clef); box.dataset.note = range[pos]; };
+        const draw = () => {
+          box.innerHTML = staffSvg([...given, range[pos]], clef);
+          box.dataset.note = range[pos];
+          if (mi) box.querySelectorAll('.n').forEach((n, i) => i < mi && n.classList.add('given'));
+        };
         draw();
-        const move = (d: number) => { pos = Math.max(0, Math.min(range.length - 1, pos + d)); draw(); playNotes([range[pos]], 0.3); };
+        const move = (d: number) => { pos = Math.max(0, Math.min(range.length - 1, pos + d)); draw(); playNotes([...given, range[pos]], 0.3); };
         env.root.querySelector('[data-act=up]')!.addEventListener('click', () => { unlockAudio(); move(1); });
         env.root.querySelector('[data-act=down]')!.addEventListener('click', () => { unlockAudio(); move(-1); });
         env.root.querySelector('[data-act=check]')!.addEventListener('click', () => {
           env.root.querySelectorAll<HTMLButtonElement>('.placebtns button, [data-act=check]').forEach(b => (b.disabled = true));
-          // même nom de note (Ré grave ou Ré aigu) : c'est juste
-          const ok = pitchName(range[pos]) === pitchName(ex.answer);
-          box.innerHTML = ok ? staffSvg([range[pos]], clef) : staffSvg([range[pos], ...range.filter(n => pitchName(n) === pitchName(ex.answer))], clef);
-          box.querySelector('.n[data-n="0"]')?.classList.add(ok ? 'right' : 'wrong');
-          box.querySelectorAll('.n:not([data-n="0"])').forEach(n => n.classList.add('right'));
+          // sans « exact » : même nom de note (Ré grave ou Ré aigu), c'est juste
+          const ok = same(range[pos]);
+          const good = ex.exact ? [ex.answer] : range.filter(n => pitchName(n) === pitchName(ex.answer));
+          box.innerHTML = staffSvg([...given, range[pos], ...(ok ? [] : good)], clef);
+          box.querySelectorAll('.n').forEach((n, i) => n.classList.add(i < mi ? 'given' : i === mi ? (ok ? 'right' : 'wrong') : 'right'));
+          if (mi) playNotes([...given, ok ? range[pos] : ex.answer], 0.4);
           answered(ex, ok, 'Bien placé !', `Le ${pitchName(ex.answer)} est ici (en vert)`);
         });
         break;
@@ -219,12 +228,15 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   };
 
   const renderRhythm = (ex: Extract<Exercise, { type: 'rhythm' }>) => {
-    const beat = 60000 / ex.bpm;
+    // temps compté (clic) : une noire par défaut, une croche en 6/8 (pulse 0.5) ; `beat` = durée d'une noire
+    const pq = ex.pulse ?? 1;
+    const pms = 60000 / ex.bpm;
+    const beat = pms / pq;
     const count = ex.beats ?? 4;
     const chordOf = (i: number) => (d => d && CHORDS[d] ? d : '')(ex.chords?.[i]);
     const blocks = ex.pattern.map((d, i) => `<span class="rb${d < 0 ? ' rest' : ''}" data-i="${i}" title="${durName(d)}" style="flex:${Math.abs(d)}">${d > 0 && chordOf(i) ? `<em class="chord">${chordOf(i)}</em>` : ''}<b>${symbol(d)}</b>${Math.abs(d) >= 0.5 ? `<small>${durName(d)}</small>` : ''}<i class="when"></i></span>`).join('');
     const totalBeats = ex.pattern.reduce((a, b) => a + Math.abs(b), 0);
-    const nBeats = Math.ceil(totalBeats - 1e-6);
+    const nBeats = Math.ceil(totalBeats / pq - 1e-3);
     const beatDots = Array.from({ length: count }, (_, i) => `<span data-b="${i}">${i + 1}</span>`).join('');
     const tuto = load().rhythmTuto ? '' : `<div class="tuto card" role="dialog" aria-label="Comment ça marche">
         <h3>🥁 Comment ça marche ?</h3>
@@ -233,7 +245,9 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         <li>… puis <b>tape</b> chaque note sur le gros bouton, en suivant les clics qui continuent.</li></ol>
         <p class="hint">Pas besoin d'être parfait : si presque toutes les notes tombent dans le temps, c'est gagné. Rythme décalé ? Calibre-le dans Progrès.</p>
         <button class="btn" data-act="tuto">C'est parti !</button></div>`;
-    shell(`<h2>${ex.prompt}</h2>${count !== 4 ? `<span class="meter">${count}/4</span>` : ''}<div class="rhythm">${blocks}</div>
+    // chiffrage dans le titre : la page tient sur un écran de téléphone
+    const meter = ex.meter ? `${ex.meter[0]}/${ex.meter[1]}` : count !== 4 ? `${count}/4` : '';
+    shell(`<h2>${ex.prompt}${meter ? ` <span class="meter">${meter}</span>` : ''}</h2><div class="rhythm">${blocks}</div>
       <div class="beats" aria-hidden="true">${beatDots}</div>
       <div class="dancer" aria-hidden="true">${mascot('happy', 56)}</div>
       <p class="hint" id="rh">Écoute le modèle, puis ${ex.chords ? 'gratte' : 'tape'} en rythme ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
@@ -271,11 +285,11 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       unlockAudio();
       busy = true; listenBtn.disabled = goBtn.disabled = true;
       // un temps de clic, puis le rythme avec le métronome en fond
-      const startS = LEAD + beat / 1000;
+      const startS = LEAD + pms / 1000;
       click(true, LEAD, 0.2);
-      for (let j = 0; j < nBeats; j++) click(j % count === 0, startS + (j * beat) / 1000, 0.1);
-      playRhythm(ex.pattern, ex.bpm, 'C5', startS);
-      for (let j = 0; j <= nBeats; j++) later((LEAD * 1000) + j * beat, () => pulse(j));
+      for (let j = 0; j < nBeats; j++) click(j % count === 0, startS + (j * pms) / 1000, 0.1);
+      playRhythm(ex.pattern, ex.bpm * pq, 'C5', startS);
+      for (let j = 0; j <= nBeats; j++) later((LEAD * 1000) + j * pms, () => pulse(j));
       lightNotes(startS * 1000);
       later(startS * 1000 + totalBeats * beat + 200, () => { busy = false; listenBtn.disabled = goBtn.disabled = false; dots.forEach(d => d.classList.remove('on')); });
     });
@@ -287,17 +301,17 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       env.root.querySelector('.rbtns')!.setAttribute('hidden', '');
       running = true;
       // décompte puis métronome pendant toute la mesure (horloge audio)
-      for (let i = 0; i < count; i++) click(i === 0, LEAD + (i * beat) / 1000, 0.3);
-      for (let j = 0; j < nBeats; j++) click(j % count === 0, LEAD + ((count + j) * beat) / 1000, 0.14);
-      t0 = performance.now() + LEAD * 1000 + count * beat;
+      for (let i = 0; i < count; i++) click(i === 0, LEAD + (i * pms) / 1000, 0.3);
+      for (let j = 0; j < nBeats; j++) click(j % count === 0, LEAD + ((count + j) * pms) / 1000, 0.14);
+      t0 = performance.now() + LEAD * 1000 + count * pms;
       tapBtn.dataset.start = String(Date.now() + (t0 - performance.now()));
-      for (let i = 0; i < count + nBeats; i++) later(LEAD * 1000 + i * beat, () => {
+      for (let i = 0; i < count + nBeats; i++) later(LEAD * 1000 + i * pms, () => {
         pulse(i);
         hint.textContent = i < count ? `${i + 1}…` : i === count ? 'Tape !' : hint.textContent;
         hint.classList.toggle('count', i < count);
       });
-      later(LEAD * 1000 + (count - 1) * beat, () => { tapBtn.disabled = false; tapBtn.focus(); });
-      later(LEAD * 1000 + count * beat + totalBeats * beat + beat * 0.8, evaluate);
+      later(LEAD * 1000 + (count - 1) * pms, () => { tapBtn.disabled = false; tapBtn.focus(); });
+      later(LEAD * 1000 + count * pms + totalBeats * beat + Math.max(beat, pms) * 0.8, evaluate);
     });
     const onTap = () => {
       if (!running || tapBtn.disabled) return;
@@ -403,10 +417,13 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
 const DUR_NAMES: Record<string, string> = { '4': 'ronde', '3': 'blanche pointée', '2': 'blanche', '1.5': 'noire pointée', '1': 'noire', '0.75': 'croche pointée', '0.5': 'croche', '0.25': 'double' };
 const REST_NAMES: Record<string, string> = { '4': 'pause', '2': 'demi-pause', '1': 'soupir', '0.5': 'demi-soupir' };
 
-function durName(d: number): string { return (d < 0 ? REST_NAMES : DUR_NAMES)[String(Math.abs(d))] ?? `${Math.abs(d)} temps`; }
+function durName(d: number): string {
+  if (Math.abs(Math.abs(d) - 1 / 3) < 0.01) return d < 0 ? 'soupir de triolet' : 'triolet';
+  return (d < 0 ? REST_NAMES : DUR_NAMES)[String(Math.abs(d))] ?? `${Math.abs(d)} temps`; }
 
 function symbol(d: number): string {
   if (d < 0) return Math.abs(d) >= 2 ? '▬' : Math.abs(d) >= 1 ? '𝄽' : '𝄾';
+  if (Math.abs(d - 1 / 3) < 0.01) return '♪³';
   const dotted = d === 1.5 || d === 3 || d === 0.75 ? '.' : '';
   return (d >= 1 ? '♩' : d >= 0.5 ? '♪' : '♬') + dotted;
 }

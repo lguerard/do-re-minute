@@ -8,7 +8,7 @@ import { mascot } from './mascot';
 import { startSession } from './session';
 import { setBack, type Go } from './nav';
 import { unlockAudio } from './audio';
-import { CHORD_TYPES, INTERVALS, keyName, pitchName, SCALES } from './theory';
+import { CHORD_TYPES, enharmonic, INTERVALS, keyName, NUMBER_NAMES, pitchName, SCALES } from './theory';
 
 export interface PracticeTopic { id: string; title: string; emoji: string; prefix: string; unlockAfter?: string; drills: DrillSpec[] }
 
@@ -29,6 +29,10 @@ export function skillName(skill: string): string {
     if (kind === 'dictee') return a === 'rythme' ? 'dictée de rythme' : 'dictée de mélodie';
     if (kind === 'step') return a;
     if (kind === 'work') return 'thème classique';
+    if (kind === 'build') return `construire une ${a[0] === '8' ? 'octave' : NUMBER_NAMES[Number(a[0]) - 1]} ${a[1] === 'v' ? 'descendante' : 'ascendante'}`;
+    if (kind === 'octave') return `octave de ${pitchName(a)}`;
+    if (kind === 'scalefix') return `corriger une gamme ${SCALES[a]?.name ?? a}`;
+    if (kind === 'enh') return `${pitchName(a)} = ${pitchName(enharmonic(a) ?? a)}`;
   } catch { /* nom brut */ }
   return skill;
 }
@@ -45,9 +49,10 @@ export function practiceNext(t: PracticeTopic, last?: string): Exercise {
 
 const NOTE_KINDS = ['name', 'tap', 'place', 'ear-note'];
 
-/** Compétences suivies d'une notion : les notes de ses séries, ou toutes celles qui commencent par `prefix`. */
+/** Compétences suivies d'une notion : les notes de ses séries, ou toutes celles qui commencent par un des préfixes de `prefix`. */
 export function topicSkills(t: PracticeTopic): ReturnType<typeof weakest> {
-  const all = weakest(t.prefix);
+  // plusieurs préfixes possibles : « octave:|build:8 »
+  const all = t.prefix.split('|').flatMap(p => weakest(p)).sort((a, b) => skillWeight(b[0]) - skillWeight(a[0]));
   if (!t.drills.every(d => NOTE_KINDS.includes(d.kind))) return all;
   const keys = new Set(t.drills.flatMap(d => drillNotes(d).map(n => `note:${d.clef ?? 'treble'}:${n}`)));
   return all.filter(([k]) => keys.has(k));

@@ -102,3 +102,23 @@ export function naturalRange(low: string, high: string): string[] {
   for (; li <= hi; li++) out.push(LETTERS[li % 7] + Math.floor(li / 7));
   return out;
 }
+
+/** Note naturelle située `k` degrés plus haut (k > 0) ou plus bas (k < 0) : Ré4 + 2 = Fa4. */
+export function natStep(n: string, k: number): string {
+  const p = parseNote(n);
+  const li = LETTERS.indexOf(p.letter) + 7 * p.octave + k;
+  return LETTERS[((li % 7) + 7) % 7] + Math.floor(li / 7);
+}
+
+/** Autre nom de la même note (enharmonie) avec au plus une altération : Do♯ ↔ Ré♭, Mi ↔ Fa♭. */
+export function enharmonic(n: string): string | null {
+  const p = parseNote(n);
+  for (const k of [1, -1]) {
+    const li = LETTERS.indexOf(p.letter) + k;
+    const letter = LETTERS[((li % 7) + 7) % 7];
+    const octave = p.octave + Math.floor(li / 7);
+    const alter = midi(n) - (12 * (octave + 1) + NAT[letter]);
+    if (Math.abs(alter) <= 1) return noteStr(letter, alter, octave);
+  }
+  return null;
+}

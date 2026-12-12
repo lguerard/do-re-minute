@@ -1,9 +1,9 @@
 // Exercices générés : une ligne « drill » en JSON produit une série variée d'exercices.
 // Le JSON décrit la pédagogie (clé, notes, intervalles, accords…), ce module ne fait que tirer au sort.
 import type { Clef, DrillSpec, Exercise, Lesson } from './types';
-import { parseNote } from './audio.ts';
+import { midi, parseNote } from './audio.ts';
 import { staffSvg } from './staff.ts';
-import { CHORD_TYPES, INTERVALS, chordNotes, intervalNotes, keyName, naturalRange, pitchName, SCALES, scaleNotes } from './theory.ts';
+import { CHORD_TYPES, enharmonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
 
 export type Rng = () => number;
 
@@ -59,7 +59,8 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const names = [...new Set(notes.map(pitchName))];
       if (d.kind === 'name') {
         const c = choicesOf(name, names.length >= nc ? names : ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'], nc, rnd);
-        return { type: 'qcm', prompt: d.prompt ?? 'Quelle est cette note ?', staff: { clef, notes: [n] }, ...c, skill: sk(n), gen: true };
+        // avec une armure : l'altération vient de l'armure, un bécarre l'annule
+        return { type: 'qcm', prompt: d.prompt ?? 'Quelle est cette note ?', staff: { clef, notes: [n], key: d.key }, ...c, skill: sk(n), gen: true };
       }
       if (d.kind === 'place') {
         return { type: 'place', prompt: d.prompt ?? `Place le ${name}`, clef, answer: n, range: [notes[0], notes[notes.length - 1]], skill: sk(n), gen: true };
@@ -140,17 +141,75 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       if (d.kind === 'ear-scale') return { type: 'ear', prompt: d.prompt ?? 'Quelle gamme entends-tu ?', play: notes, ...c, skill: `scale:${kind}`, gen: true };
       return { type: 'qcm', prompt: d.prompt ?? `Gamme de ${pitchName(tonic)} : laquelle ?`, staff: { clef, notes }, play: notes, ...c, skill: `scale:${kind}`, gen: true };
     }
+    case 'build-interval': {
+      // construire : une note est donnée, on place la 2e (notes naturelles, intervalle par son nombre)
+      const codes = d.intervals ?? ['2M', '3M', '4J', '5J', '6M', '7M', '8J'];
+      const dir = d.down ? -1 : 1;
+      const code = avoid(codes, c => `build:${c[0]}${d.down ? 'v' : '^'}`);
+      const st = INTERVALS[code][0];
+      const low = pick(drillNotes(d), rnd);
+      const target = natStep(low, dir * st);
+      const prompt = d.prompt ?? (st === 7
+        ? `Place le ${pitchName(low)} une octave plus ${d.down ? 'bas' : 'haut'}`
+        : `Place une ${NUMBER_NAMES[st]} ${d.down ? 'en dessous' : 'au-dessus'} de ${pitchName(low)}`);
+      const ends = [natStep(low, dir), natStep(low, dir * 9)];
+      const range: [string, string] = d.down ? [ends[1], ends[0]] : [ends[0], ends[1]];
+      return { type: 'place', prompt, clef, given: [low], answer: target, exact: true, range, skill: `build:${code[0]}${d.down ? 'v' : '^'}`, gen: true };
+    }
+    case 'octave': {
+      // deux notes de même nom à l'octave parmi des intrus : toucher la plus aiguë ou la plus grave
+      const notes = drillNotes(d);
+      const lows = notes.filter(n => notes.includes(natStep(n, 7)));
+      const low = avoid(lows, n => `octave:${n}`);
+      const high = natStep(low, 7);
+      const wantHigh = rnd() < 0.5;
+      const others = shuffle(notes.filter(x => pitchName(x) !== pitchName(low)), rnd);
+      const set: string[] = [low, high];
+      for (const o of others) { if (set.length >= Math.min(nc, 4)) break; if (!set.some(s => pitchName(s) === pitchName(o))) set.push(o); }
+      const shown = shuffle(set, rnd);
+      const answer = shown.indexOf(wantHigh ? high : low);
+      return { type: 'tapnote', prompt: d.prompt ?? `Touche le ${pitchName(low)} le plus ${wantHigh ? 'aigu' : 'grave'}`, clef, notes: shown, answer, skill: `octave:${low}`, gen: true };
+    }
+    case 'scale-fix': {
+      // une gamme avec une note fausse (altération oubliée ou en trop) : la toucher
+      const kinds = d.scales ?? ['major'];
+      const kind = avoid(kinds, k => `scalefix:${k}`);
+      const tonic = pick(d.roots ?? ['C4', 'G4', 'D4', 'F4'], rnd);
+      const notes = scaleNotes(tonic, kind);
+      const j = 1 + Math.floor(rnd() * 6);
+      const p = parseNote(notes[j]);
+      const alt = p.alter !== 0 ? 0 : rnd() < 0.5 ? 1 : -1;
+      const shown = [...notes];
+      shown[j] = noteStr(p.letter, alt, p.octave);
+      return { type: 'tapnote', prompt: d.prompt ?? `Gamme ${SCALES[kind].name} de ${pitchName(tonic)} : touche la fausse note`, clef, notes: shown, answer: j, skill: `scalefix:${kind}`, gen: true };
+    }
+    case 'enharmonic': {
+      // même son, autre nom : Do♯ = Ré♭
+      const pool = drillNotes(d).filter(n => enharmonic(n));
+      const n = avoid(pool, x => `enh:${x}`);
+      const e = enharmonic(n)!;
+      const pn = parseNote(n);
+      const letters = 'CDEFGAB';
+      const near: string[] = [];
+      for (const k of [-1, 0, 1]) for (const a of [-1, 0, 1]) {
+        const li = letters.indexOf(pn.letter) + k;
+        const cand = noteStr(letters[((li % 7) + 7) % 7], a, pn.octave + Math.floor(li / 7));
+        if (midi(cand) !== midi(n)) near.push(pitchName(cand));
+      }
+      const c = choicesOf(pitchName(e), near, nc, rnd);
+      return { type: 'qcm', prompt: d.prompt ?? `${pitchName(n)} s'appelle aussi…`, staff: { clef, notes: [n] }, play: [n], ...c, skill: `enh:${n}`, gen: true };
+    }
     case 'rhythm':
     case 'ear-rhythm': {
       const beats = d.beats ?? 4;
       const pattern = makePattern(d, rnd, last);
-      if (d.kind === 'rhythm') return { type: 'rhythm', prompt: d.prompt ?? 'Tape ce rythme', bpm: d.bpm ?? 80, pattern, beats, skill: 'rhythm:' + pattern.join(' '), gen: true };
+      if (d.kind === 'rhythm') return { type: 'rhythm', prompt: d.prompt ?? 'Tape ce rythme', bpm: d.bpm ?? 80, pattern, beats, pulse: d.pulse, meter: d.meter, skill: 'rhythm:' + pattern.join(' '), gen: true };
       // dictée de rythme : on entend un rythme, on choisit sa notation
       const opts = [pattern.join()];
       for (let k = 0; k < 40 && opts.length < Math.min(nc, 3); k++) { const p = makePattern(d, rnd).join(); if (!opts.includes(p)) opts.push(p); }
       const choices = shuffle(opts, rnd);
-      const draw = (p: string) => { const ds = p.split(',').map(Number); return staffSvg(ds.map(x => (x < 0 ? 'r' : 'B4')), 'treble', { durations: ds, time: [beats, 4] }); };
-      return { type: 'ear', prompt: d.prompt ?? 'Quel rythme entends-tu ?', play: pattern.map(x => (x < 0 ? 'r' : 'C5')), playDur: pattern.map(Math.abs), bpm: d.bpm ?? 80, choices: choices.map(draw), answer: choices.indexOf(pattern.join()), skill: 'dictee:rythme', gen: true };
+      const draw = (p: string) => { const ds = p.split(',').map(Number); return staffSvg(ds.map(x => (x < 0 ? 'r' : 'B4')), 'treble', { durations: ds, time: d.meter ?? [beats, 4] }); };
+      return { type: 'ear', prompt: d.prompt ?? 'Quel rythme entends-tu ?', play: pattern.map(x => (x < 0 ? 'r' : 'C5')), playDur: pattern.map(Math.abs), bpm: (d.bpm ?? 80) * (d.pulse ?? 1), choices: choices.map(draw), answer: choices.indexOf(pattern.join()), skill: 'dictee:rythme', gen: true };
     }
     case 'ear-melody': {
       // dictée : quelques notes conjointes ou petits sauts, intrus = une note changée
@@ -177,19 +236,20 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
 /** Rythme aléatoire : des cellules assemblées jusqu'à remplir les mesures, en commençant par une note jouée. */
 function makePattern(d: DrillSpec, rnd: Rng, last?: string): number[] {
   const cells = d.cells ?? [[1], [1], [2], [0.5, 0.5]];
-  const total = (d.beats ?? 4) * (d.bars ?? 1);
+  const total = (d.beats ?? 4) * (d.pulse ?? 1) * (d.bars ?? 1);
+  const eps = 1e-3; // triolets : 0.3333
   let pattern: number[] = [];
   for (let k = 0; k < 30; k++) {
     pattern = [];
     let sum = 0;
-    while (sum < total - 1e-9) {
-      const fit = cells.filter(c => sum + c.reduce((a, b) => a + Math.abs(b), 0) <= total + 1e-9);
+    while (sum < total - eps) {
+      const fit = cells.filter(c => sum + c.reduce((a, b) => a + Math.abs(b), 0) <= total + eps);
       if (!fit.length) break;
       const cell = pick(fit, rnd);
       pattern.push(...cell);
       sum += cell.reduce((a, b) => a + Math.abs(b), 0);
     }
-    if (Math.abs(sum - total) < 1e-9 && pattern[0] > 0 && pattern.join() !== last) break;
+    if (Math.abs(sum - total) < eps && pattern[0] > 0 && pattern.join() !== last) break;
   }
   return pattern;
 }
@@ -215,7 +275,23 @@ export function expandLesson(lesson: Lesson, rnd: Rng = Math.random): Exercise[]
     else fixed.push(ex);
   }
   // les exercices écrits à la main (explications, exemples) d'abord, puis la pratique générée
-  return [...fixed, ...(lesson.mix === false ? gen : shuffle(gen, rnd))];
+  return [...fixed, ...(lesson.mix === false ? gen : spread(shuffle(gen, rnd)))];
+}
+
+/** Forme d'un exercice (QCM de notes, toucher, placer, oreille…) : pour varier les formes au fil de la leçon. */
+export const formOf = (ex: Exercise): string => `${ex.type}:${(ex.skill ?? '').split(':')[0]}`;
+
+/** Réordonne pour éviter plus de 3 exercices de la même forme d'affilée (quand c'est possible). */
+export function spread(list: Exercise[], max = 3): Exercise[] {
+  const rest = [...list];
+  const out: Exercise[] = [];
+  while (rest.length) {
+    const tail = out.slice(-max).map(formOf);
+    const stuck = tail.length === max && tail.every(f => f === tail[0]);
+    const i = stuck ? rest.findIndex(e => formOf(e) !== tail[0]) : 0;
+    out.push(...rest.splice(i < 0 ? 0 : i, 1));
+  }
+  return out;
 }
 
 /** Générateur pseudo-aléatoire reproductible (tests). */

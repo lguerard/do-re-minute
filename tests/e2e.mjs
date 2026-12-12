@@ -63,6 +63,7 @@ async function answerCurrent(lesson) {
   else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
   else if (ex.type === 'place') {
     if (!fs.existsSync('test-results/place.png')) await page.screenshot({ path: 'test-results/place.png' });
+    if (ex.given && !fs.existsSync('test-results/build-interval.png')) await page.screenshot({ path: 'test-results/build-interval.png' });
     const order = n => 'CDEFGAB'.indexOf(n[0]) + 7 * Number(n.slice(-1));
     for (let k = 0; k < 30; k++) {
       const cur = await page.getAttribute('[data-place]', 'data-note');
@@ -77,7 +78,9 @@ async function answerCurrent(lesson) {
   }
   else if (ex.type === 'rhythm') {
     if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
-    const beat = 60000 / ex.bpm;
+    // durée d'une noire (en 6/8, le tempo compte les croches : pulse 0.5)
+    const beat = 60000 / ex.bpm / (ex.pulse ?? 1);
+    if (ex.meter && !fs.existsSync('test-results/rhythm-68.png')) await page.screenshot({ path: 'test-results/rhythm-68.png' });
     // 1er exercice de rythme : tutoriel, puis écoute du modèle
     if (await page.$('[data-act=tuto]')) {
       await page.screenshot({ path: 'test-results/rhythm-tuto.png' });

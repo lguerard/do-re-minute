@@ -426,3 +426,8 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 /* Dictées : les choix sont des portées */
 .choices.visual .choice { padding: 6px; }
 .choices.visual .choice .staff { border: 0; padding: 0; max-width: none; pointer-events: none; }
+/* notes colorées (juste, faux, donnée) : aussi sur la portée claire du thème sombre */
+.staff .n.right .head, :root[data-theme=dark] .staff .n.right .head { fill: var(--green-d); }
+.staff .n.wrong .head, :root[data-theme=dark] .staff .n.wrong .head { fill: var(--red); }
+.staff .n.given .head, :root[data-theme=dark] .staff .n.given .head, :root[data-theme=dark] .staff .n.given .acc { fill: var(--blue-d); }
+.staff .n.given .stem, :root[data-theme=dark] .staff .n.given .stem { stroke: var(--blue-d); }

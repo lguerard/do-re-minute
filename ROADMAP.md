@@ -88,7 +88,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Mode « série parfaite » ⚡ par notion (la 1re erreur arrête, paliers, record, badges) (v0.10.0)
   - [x] Chrono qui accélère ⏱️ par notion (9 s → 3 s par question), carte de chaleur des notes sur la portée (v0.10.0)
 
-### Répétitions par notion (v0.10.0, `node scripts/repetitions.mjs`)
+### Répétitions par notion (v0.11.0, `node scripts/repetitions.mjs`)
 
 | Notion | Leçons | Exercices |
 |---|---|---|
@@ -97,17 +97,20 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 | Notes clé d'ut | 3 | 31 |
 | Altérations, armures en contexte | 9 | 48 |
 | Octaves | 6 | 28 |
-| Tons, demi-tons, intervalles | 14 | 138 |
-| Construire des intervalles | 6 | 38 |
-| Armures et tonalités | 8 | 73 |
-| Gammes | 9 | 66 |
-| Accords et renversements | 13 | 132 |
-| Degrés, cadences, accompagnement | 4 | 30 |
-| Rythmes à taper | 17 | 83 |
-| Dictées (rythme, mélodie, notes) | 20 | 99 |
-| Œuvres classiques | 7 | 87 |
-| Autres (théorie écrite, guitare, signes…) | – | 338 |
-+ Entraînement illimité (14 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
+| Tons, demi-tons, intervalles | 20 | 169 |
+| Construire des intervalles | 7 | 54 |
+| Armures et tonalités | 10 | 80 |
+| Gammes et modes | 20 | 149 |
+| Accords, renversements, power chords | 26 | 195 |
+| Degrés, cadences, accompagnement | 9 | 41 |
+| Rythmes à taper | 33 | 162 |
+| Dictées (rythme, mélodie, notes) | 31 | 140 |
+| Œuvres classiques et époques | 8 | 99 |
+| Signes (nuances, articulations, reprises) | 2 | 24 |
+| Chiffrages et notes en lettres | 12 | 61 |
+| Grilles d'accords (pop, blues, jazz…) | 15 | 75 |
+| Autres (théorie écrite, guitare, signes…) | – | 429 |
++ Entraînement illimité (18 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
 
 ## Styles de musique (priorité 5)
 

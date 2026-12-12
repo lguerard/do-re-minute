@@ -23,7 +23,7 @@
 - [ ] 14. Synchro en ligne optionnelle des amis (nécessite un serveur : à décider)
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
 - [x] Bouton retour Android
-- [ ] Release signée : créer la clé et les 4 secrets `ANDROID_KEYSTORE_*` (voir README), puis pousser les tags v0.2.0 à v0.12.0 (refusés depuis les séances automatiques : à créer via « APK Android » → Run workflow sur main)
+- [ ] Release signée : créer la clé et les 4 secrets `ANDROID_KEYSTORE_*` (voir README), puis pousser les tags v0.2.0 à v0.12.3 (refusés depuis les séances automatiques : à créer via « APK Android » → Run workflow sur main)
 - [x] Icône et écran de démarrage Android aux couleurs de la croche
 - [x] Contenu sous la barre d'état Android corrigé, nouveau look (v0.7.0)
 - [x] Rappel quotidien à l'heure choisie, vraies notifications Android (v0.7.0)

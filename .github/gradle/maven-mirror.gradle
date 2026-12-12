@@ -1,0 +1,15 @@
+// Script d'init Gradle pour la CI : Maven Central renvoie parfois 429 (Too Many Requests) aux runners GitHub.
+// Toutes les dépôts Maven Central (projet, plugins Capacitor, buildscript) passent par le miroir officiel de Google.
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def redirect = { RepositoryHandler repos ->
+    repos.withType(MavenArtifactRepository).configureEach { repo ->
+        if (repo.url.toString().startsWith('https://repo.maven.apache.org/maven2')) repo.url = MIRROR
+    }
+}
+beforeSettings { settings ->
+    redirect(settings.pluginManagement.repositories)
+}
+allprojects {
+    redirect(buildscript.repositories)
+    redirect(repositories)
+}

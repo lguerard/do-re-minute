@@ -73,7 +73,8 @@ jobs:
       # Capacitor 8 exige JDK 21
       - uses: actions/setup-java@v5
         if: env.BUILD_APK == 'true'
-        with: { distribution: temurin, java-version: 21 }
+        # cache Gradle : moins de téléchargements (Maven Central limite les runners : erreurs 429)
+        with: { distribution: temurin, java-version: 21, cache: gradle }
       # Paquets explicites : le défaut de l'action (« tools ») n'existe plus
       - uses: android-actions/setup-android@v3
         if: env.BUILD_APK == 'true'
@@ -121,7 +122,14 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          if [ "$APK_KIND" = release ]; then ./gradlew assembleRelease; else ./gradlew assembleDebug; fi
+          TASK=$([ "$APK_KIND" = release ] && echo assembleRelease || echo assembleDebug)
+          # Maven Central via le miroir de Google (script d'init) ; jusqu'à 3 essais si un dépôt renvoie une erreur passagère
+          for i in 1 2 3; do
+            ./gradlew --init-script "$GITHUB_WORKSPACE/.github/gradle/maven-mirror.gradle" "$TASK" && exit 0
+            echo "::warning::Échec de Gradle (essai $i/3), nouvel essai dans $((i * 60)) s"
+            sleep $((i * 60))
+          done
+          exit 1
       - name: Renommer l'APK
         if: env.BUILD_APK == 'true'
         run: |

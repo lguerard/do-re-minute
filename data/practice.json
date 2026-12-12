@@ -83,5 +83,11 @@
       { "type": "drill", "kind": "ear-progression", "count": 1, "roots": ["C4", "G4", "A4"], "sevenths": true, "progressions": [["I", "I", "I", "I"], ["IV", "IV", "I", "I"], ["V", "IV", "I", "V"]], "prompt": "Quelle ligne de la grille blues entends-tu ?" },
       { "type": "drill", "kind": "scale", "count": 1, "scales": ["minorpent", "blues", "minor"], "roots": ["A4", "E4", "D4"] },
       { "type": "drill", "kind": "scale-fix", "count": 1, "scales": ["minorpent", "blues"], "roots": ["A4", "E4", "D4"] }
+    ] },
+  { "id": "p-rockpop", "title": "Rock et pop : accords et grilles", "emoji": "🤘", "prefix": "chord:5|symbol:5|grille:", "unlockAfter": "rock-power",
+    "drills": [
+      { "type": "drill", "kind": "ear-chord", "count": 1, "qualities": ["5", "M", "m"], "roots": ["E3", "A3", "D4"] },
+      { "type": "drill", "kind": "chord", "count": 1, "ask": "symbol", "qualities": ["5", "M", "m"], "roots": ["E3", "A3", "D3", "G3"], "clef": "bass" },
+      { "type": "drill", "kind": "ear-progression", "count": 1, "roots": ["C4", "G4", "D4"], "progressions": [["I", "V", "VI", "IV"], ["I", "VI", "IV", "V"], ["VI", "IV", "I", "V"], ["I", "IV", "V", "I"]] }
     ] }
 ]

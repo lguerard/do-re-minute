@@ -54,6 +54,8 @@ export const CHORD_TYPES: Record<string, { name: string; parts: [number, number]
   '7': { name: 'de septième (dominante)', parts: [[0, 0], [2, 4], [4, 7], [6, 10]] },
   M7: { name: 'majeur 7', parts: [[0, 0], [2, 4], [4, 7], [6, 11]] },
   m7: { name: 'mineur 7', parts: [[0, 0], [2, 3], [4, 7], [6, 10]] },
+  // rock : fondamentale + quinte (+ octave), ni majeur ni mineur
+  '5': { name: 'power chord (quinte)', parts: [[0, 0], [4, 7], [7, 12]] },
 };
 
 export function chordNotes(root: string, quality: string, inversion = 0): string[] {
@@ -159,7 +161,7 @@ export function letterName(n: string): string {
   return p.letter + (p.alter > 0 ? '♯'.repeat(p.alter) : p.alter < 0 ? '♭'.repeat(-p.alter) : '');
 }
 
-const SYMBOL_SUFFIX: Record<string, string> = { M: '', m: 'm', dim: 'dim', aug: '+', '7': '7', M7: 'maj7', m7: 'm7' };
+const SYMBOL_SUFFIX: Record<string, string> = { M: '', m: 'm', dim: 'dim', aug: '+', '7': '7', M7: 'maj7', m7: 'm7', '5': '5' };
 
 /** Chiffrage anglo-saxon d'un accord : (« A3 », « m ») → « Am », (« G4 », « 7 ») → « G7 ». */
 export function chordSymbol(root: string, quality: string): string {

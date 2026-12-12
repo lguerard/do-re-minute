@@ -1,0 +1,115 @@
+{
+ "id": "boss-pop",
+ "title": "Boss : le hit-parade",
+ "emoji": "👾",
+ "unit": "Styles ★ · La pop",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 6,
+   "roots": [
+    "C4",
+    "G4",
+    "D4",
+    "A4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "VI",
+     "IV",
+     "V"
+    ],
+    [
+     "VI",
+     "IV",
+     "I",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 4,
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V",
+    "VI"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "A4",
+    "F4",
+    "D4",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tonality",
+   "count": 3,
+   "keys": [
+    0,
+    1,
+    2,
+    -1
+   ],
+   "minor": true
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 100,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     0.5,
+     1,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

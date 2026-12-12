@@ -54,5 +54,7 @@
   { "id": "serie-10", "emoji": "⚡", "title": "Sans trembler", "desc": "Fais une série parfaite de 10 en Entraînement", "stat": "series", "min": 10 },
   { "id": "serie-30", "emoji": "🌩️", "title": "Infaillible", "desc": "Fais une série parfaite de 30 en Entraînement", "stat": "series", "min": 30 },
   { "id": "lecture", "emoji": "🧭", "title": "Chef de pupitre", "desc": "Termine l'unité Lecture (tonalité, accompagnement, lecture rythmique)", "stat": "unit:Lecture ★", "min": 1 },
-  { "id": "blues", "emoji": "🎷", "title": "Blues dans l'âme", "desc": "Termine l'unité Le blues (grille, gamme blues, shuffle, boss)", "stat": "unit:Styles ★ · Le blues", "min": 1 }
+  { "id": "blues", "emoji": "🎷", "title": "Blues dans l'âme", "desc": "Termine l'unité Le blues (grille, gamme blues, shuffle, boss)", "stat": "unit:Styles ★ · Le blues", "min": 1 },
+  { "id": "rock", "emoji": "🤘", "title": "Rockeur·se", "desc": "Termine l'unité Le rock (power chords, backbeat, riffs, boss)", "stat": "unit:Styles ★ · Le rock", "min": 1 },
+  { "id": "pop", "emoji": "🎤", "title": "Star de la pop", "desc": "Termine l'unité La pop (grilles à 4 accords, analyses, boss)", "stat": "unit:Styles ★ · La pop", "min": 1 }
 ]

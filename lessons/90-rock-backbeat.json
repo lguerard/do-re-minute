@@ -1,0 +1,153 @@
+{
+ "id": "rock-backbeat",
+ "title": "Le backbeat",
+ "emoji": "🥁",
+ "unit": "Styles ★ · Le rock",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Boum… TCHAK !",
+   "text": "Dans le rock, la grosse caisse joue sur les temps 1 et 3, la caisse claire frappe fort sur les temps 2 et 4 : c'est le backbeat. Le charleston (hi-hat) joue souvent des croches régulières.",
+   "play": [
+    "C3",
+    "C5",
+    "C3",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le backbeat, ce sont les temps…",
+   "choices": [
+    "2 et 4",
+    "1 et 3",
+    "1 seulement"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quel instrument marque le backbeat ?",
+   "choices": [
+    "la caisse claire",
+    "la grosse caisse",
+    "la cymbale crash"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape la caisse claire : temps 2 et 4",
+   "pattern": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "bpm": 96,
+   "beats": 4
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape la grosse caisse : temps 1 et 3",
+   "pattern": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "bpm": 96,
+   "beats": 4
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le charleston : des croches régulières",
+   "pattern": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 84,
+   "beats": 4
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 4,
+   "bpm": 88,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ],
+   "prompt": "Lis la partie de batterie et tape-la"
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 4,
+   "bpm": 96,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 96,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     2
+    ]
+   ],
+   "choices": 3
+  }
+ ]
+}

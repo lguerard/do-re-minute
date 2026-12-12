@@ -1,0 +1,130 @@
+{
+ "id": "boss-rock",
+ "title": "Boss : le concert rock",
+ "emoji": "👾",
+ "unit": "Styles ★ · Le rock",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 5,
+   "qualities": [
+    "5",
+    "M",
+    "m"
+   ],
+   "roots": [
+    "E3",
+    "A3",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "5",
+    "M",
+    "m"
+   ],
+   "roots": [
+    "E3",
+    "A3",
+    "D3",
+    "G3"
+   ],
+   "clef": "bass"
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 4,
+   "bpm": 92,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "minorpent",
+    "major",
+    "blues"
+   ],
+   "roots": [
+    "E4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "E4",
+    "A4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "VI",
+     "IV",
+     "V"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 96,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     2
+    ]
+   ],
+   "choices": 3
+  }
+ ]
+}

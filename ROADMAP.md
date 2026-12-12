@@ -112,8 +112,8 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 ## Styles de musique (priorité 5)
 
 - [x] Blues : grille de 12 mesures (I-IV-V en 7e), pentatonique mineure et gamme blues, shuffle, morceaux analysés (Johnny B. Goode, Hound Dog, The Thrill Is Gone, Sweet Home Chicago), boss (v0.10.0)
-- [ ] Rock : power chords, riffs originaux, backbeat, analyses (tonalité, grille, tempo)
-- [ ] Pop : I-V-vi-IV, couplet/refrain, analyses
+- [x] Rock : power chords, backbeat (batterie sur une ligne), riffs originaux, analyses (Smoke on the Water, You Really Got Me, Back in Black, Seven Nation Army), boss (v0.11.0)
+- [x] Pop : I-V-VI-IV et variantes à l'oreille, couplet/refrain/pont, analyses (Let It Be, With or Without You, Stand by Me, Billie Jean, Shape of You, Don't Stop Believin', Someone Like You), boss (v0.11.0)
 - [ ] Metal : power chords, double pédale, modes (phrygien, éolien)
 - [ ] Jazz : II-V-I, swing, accords de 7e, blue notes
 - [ ] Reggae, funk, électro, musique de film

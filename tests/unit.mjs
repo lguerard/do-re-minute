@@ -637,3 +637,11 @@ test('drill : gamme blues à corriger sans ambiguïté, grille blues en 7e', () 
     assert.ok(ex.play.every(ch => ch.split('+').length === 5));
   }
 });
+
+test('théorie : power chords', () => {
+  assert.deepEqual(th.chordNotes('E3', '5'), ['E3', 'B3', 'E4']);
+  assert.deepEqual(th.chordNotes('A3', '5'), ['A3', 'E4', 'A4']);
+  assert.equal(th.chordSymbol('E3', '5'), 'E5');
+  const rnd = dr.seeded(47);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-chord', count: 10, qualities: ['5', 'M', 'm'], roots: ['E3', 'A3', 'D4'] }, rnd)) assert.ok(ex.answer >= 0);
+});

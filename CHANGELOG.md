@@ -1,6 +1,7 @@
 # Changelog
 
 ## v0.11.0
+- ✨ Quête d'équipe 🤝 dans l'onglet Amis : toute la bande (codes de la semaine) vise 300 XP par musicien, 15 ♪ à récupérer une fois par semaine
 - ✨ Styles : unité « Le rock » 🤘 (power chords à lire et à reconnaître, backbeat et batterie sur une ligne, riffs originaux à lire et taper, analyses : Smoke on the Water, You Really Got Me, Back in Black, Seven Nation Army, boss)
 - ✨ Styles : unité « La pop » 🎤 (I-V-VI-IV et variantes à l'oreille, accompagnement, couplet/refrain/pont, tempo, analyses : Let It Be, With or Without You, Stand by Me, Billie Jean, Shape of You, Don't Stop Believin', Someone Like You, boss)
 - ✨ Styles : unité « Le jazz » 🎺 (accords de 7e des degrés Cmaj7, Dm7, G7…, II-V-I à l'oreille, swing, ride et walking bass, rythmes à 5 temps, analyses : Take Five, So What, Autumn Leaves, boss)

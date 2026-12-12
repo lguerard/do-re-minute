@@ -128,5 +128,5 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Sons de récompense différents selon le combo
 - [x] Coffre de la semaine (paliers d'XP → ♪ croches)
 - [x] Paliers de série récompensés
-- [ ] Quêtes entre amis (objectif commun de la semaine)
+- [x] Quête d'équipe entre amis : objectif commun de la semaine (300 XP par musicien), 15 ♪ à la clé (v0.11.0)
 - [x] Mascotte animée qui danse au rythme pendant les exercices de rythme

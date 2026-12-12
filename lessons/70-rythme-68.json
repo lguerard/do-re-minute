@@ -1,0 +1,210 @@
+{
+ "id": "rythme-68",
+ "title": "Le balancement du 6/8",
+ "emoji": "⛵",
+ "unit": "Rythme 5 · 6/8 et triolets",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Compter en 6/8",
+   "text": "En 6/8, on compte 6 croches : UN-deux-trois QUATRE-cinq-six. Deux grands temps, chacun vaut une noire pointée (3 croches). Le métronome clique les croches, plus fort sur le 1.",
+   "staff": {
+    "notes": [
+     "C5",
+     "C5",
+     "C5",
+     "C5",
+     "C5",
+     "C5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "time": [
+     6,
+     8
+    ]
+   },
+   "play": [
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 60
+  },
+  {
+   "type": "qcm",
+   "prompt": "En 6/8, une noire pointée vaut…",
+   "choices": [
+    "3 croches",
+    "2 croches",
+    "6 croches"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "G4"
+    ],
+    "durations": [
+     1.5,
+     1.5
+    ],
+    "time": [
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de grands temps en 6/8 ?",
+   "choices": [
+    "2",
+    "6",
+    "3"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Noire + croche en 6/8, ça fait…",
+   "choices": [
+    "un grand temps (3 croches)",
+    "une mesure entière",
+    "2 croches"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "G4",
+     "G4",
+     "G4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     1,
+     0.5
+    ],
+    "time": [
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 5,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 5,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     1
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     -0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

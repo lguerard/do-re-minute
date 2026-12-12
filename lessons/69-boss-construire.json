@@ -1,0 +1,90 @@
+{
+ "id": "boss-construire",
+ "title": "Boss : le bâtisseur",
+ "emoji": "👾",
+ "unit": "Construire ★ · Intervalles et gammes",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 6,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J",
+    "6M",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 4,
+   "range": [
+    "C5",
+    "G5"
+   ],
+   "intervals": [
+    "3M",
+    "4J",
+    "5J"
+   ],
+   "down": true
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 5,
+   "scales": [
+    "major",
+    "harmonic"
+   ],
+   "roots": [
+    "G4",
+    "D4",
+    "F4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "enharmonic",
+   "count": 4,
+   "notes": [
+    "C#4",
+    "Db4",
+    "F#4",
+    "Gb4",
+    "Bb4",
+    "A#4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "key": 1,
+   "notes": [
+    "F4",
+    "F#4",
+    "F#5",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "octave",
+   "count": 2,
+   "range": [
+    "C4",
+    "C6"
+   ]
+  }
+ ]
+}

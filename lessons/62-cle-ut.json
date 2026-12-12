@@ -1,0 +1,89 @@
+{
+ "id": "cle-ut",
+ "title": "La clé d'ut",
+ "emoji": "🎻",
+ "unit": "Clés ★ · Octaves et clé d'ut",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "La clé de l'alto",
+   "text": "La clé d'ut 3e ligne pointe le Do central sur la ligne du milieu. C'est la clé de l'alto (le violon un peu plus grand). Lignes de bas en haut : Fa, La, Do, Mi, Sol.",
+   "staff": {
+    "clef": "alto",
+    "notes": [
+     "F3",
+     "A3",
+     "C4",
+     "E4",
+     "G4"
+    ]
+   },
+   "play": [
+    "F3",
+    "A3",
+    "C4",
+    "E4",
+    "G4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "En clé d'ut 3e ligne, la ligne du milieu est…",
+   "choices": [
+    "Do",
+    "Sol",
+    "Fa"
+   ],
+   "answer": 0,
+   "staff": {
+    "clef": "alto",
+    "notes": [
+     "C4"
+    ]
+   },
+   "play": [
+    "C4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quel instrument lit la clé d'ut 3e ligne ?",
+   "choices": [
+    "l'alto",
+    "la flûte",
+    "la batterie"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 8,
+   "clef": "alto",
+   "range": [
+    "F3",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 5,
+   "clef": "alto",
+   "range": [
+    "F3",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 4,
+   "clef": "alto",
+   "range": [
+    "E3",
+    "A4"
+   ]
+  }
+ ]
+}

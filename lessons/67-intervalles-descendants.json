@@ -1,0 +1,102 @@
+{
+ "id": "intervalles-descendants",
+ "title": "Intervalles en descendant",
+ "emoji": "⬇️",
+ "unit": "Construire ★ · Intervalles et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Compter en descendant",
+   "text": "Une tierce en dessous de Sol : Sol (1), Fa (2), Mi (3). On compte toujours les deux notes. Les intervalles altérés : augmenté = un demi-ton de plus que majeur ou juste, diminué = un demi-ton de moins que mineur ou juste.",
+   "staff": {
+    "notes": [
+     "G4",
+     "E4"
+    ]
+   },
+   "play": [
+    "G4",
+    "E4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une tierce en dessous de La, c'est…",
+   "choices": [
+    "Fa",
+    "Do",
+    "Sol"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do-Fa♯ (quarte avec un demi-ton de plus), c'est une quarte…",
+   "choices": [
+    "augmentée",
+    "diminuée",
+    "juste"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "F#4"
+    ]
+   },
+   "play": [
+    "C4",
+    "F#4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 8,
+   "range": [
+    "C5",
+    "G5"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J",
+    "6M"
+   ],
+   "down": true
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 6,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "4J",
+    "4A",
+    "5J",
+    "5d",
+    "5A"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "4J",
+    "4A",
+    "5J"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "octaves",
+ "title": "Les octaves",
+ "emoji": "🪜",
+ "unit": "Clés ★ · Octaves et clé d'ut",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Même nom, autre étage",
+   "text": "Après Si, on recommence à Do : huit notes plus haut, c'est la même note, en plus aigu. Cet écart s'appelle une octave. Le Do du milieu du piano, c'est le Do central (Do4 en notation internationale).",
+   "staff": {
+    "notes": [
+     "C4",
+     "C5"
+    ]
+   },
+   "play": [
+    "C4",
+    "C5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do, Ré, Mi, Fa, Sol, La, Si… et après ?",
+   "choices": [
+    "Do (une octave plus haut)",
+    "La",
+    "Ré"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ces deux notes portent…",
+   "choices": [
+    "le même nom (Sol)",
+    "deux noms différents",
+    "le nom de la clé"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "G5"
+    ]
+   },
+   "play": [
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une octave plus haut, le son est…",
+   "choices": [
+    "plus aigu, mais « pareil »",
+    "plus grave",
+    "une autre note"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "octave",
+   "count": 8,
+   "range": [
+    "C4",
+    "C6"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 5,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 4,
+   "range": [
+    "C5",
+    "G5"
+   ],
+   "intervals": [
+    "8J"
+   ],
+   "down": true
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "range": [
+    "C4",
+    "C6"
+   ]
+  }
+ ]
+}

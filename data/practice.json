@@ -42,5 +42,29 @@
     "drills": [
       { "type": "drill", "kind": "ear-rhythm", "count": 1, "bpm": 80, "cells": [[1], [2], [0.5, 0.5], [-1], [1.5, 0.5]], "choices": 3 },
       { "type": "drill", "kind": "ear-melody", "count": 1, "range": ["C4", "C5"], "length": 4, "choices": 3 }
+    ] },
+  { "id": "p-octave", "title": "Octaves et clé d'ut", "emoji": "🪜", "prefix": "octave:|build:8|note:alto:", "unlockAfter": "octaves",
+    "drills": [
+      { "type": "drill", "kind": "octave", "count": 1, "range": ["C4", "C6"] },
+      { "type": "drill", "kind": "build-interval", "count": 1, "range": ["C4", "G4"], "intervals": ["8J"] },
+      { "type": "drill", "kind": "name", "count": 1, "clef": "alto", "range": ["E3", "A4"] },
+      { "type": "drill", "kind": "tap", "count": 1, "clef": "alto", "range": ["E3", "A4"] }
+    ] },
+  { "id": "p-contexte", "title": "Armure, bécarres, enharmonies", "emoji": "♮", "prefix": "enh:|note:treble:F|note:treble:B", "unlockAfter": "becarre-contexte",
+    "drills": [
+      { "type": "drill", "kind": "name", "count": 1, "key": 1, "notes": ["F4", "F#4", "F5", "F#5", "G4", "C5"] },
+      { "type": "drill", "kind": "name", "count": 1, "key": -1, "notes": ["B4", "Bb4", "Bb3", "A4", "E4"] },
+      { "type": "drill", "kind": "enharmonic", "count": 1, "notes": ["C#4", "Db4", "D#4", "Eb4", "F#4", "Gb4", "G#4", "Ab4", "A#4", "Bb4", "E#4", "Cb5"] }
+    ] },
+  { "id": "p-construire", "title": "Construire intervalles et gammes", "emoji": "🧱", "prefix": "build:|scalefix:", "unlockAfter": "construire-intervalles",
+    "drills": [
+      { "type": "drill", "kind": "build-interval", "count": 1, "range": ["C4", "A4"], "intervals": ["2M", "3M", "4J", "5J", "6M", "7M", "8J"] },
+      { "type": "drill", "kind": "build-interval", "count": 1, "range": ["C5", "G5"], "intervals": ["2M", "3M", "4J", "5J", "6M"], "down": true },
+      { "type": "drill", "kind": "scale-fix", "count": 1, "scales": ["major", "harmonic"], "roots": ["C4", "G4", "D4", "F4", "A4", "E4"] }
+    ] },
+  { "id": "p-ternaire", "title": "6/8 et triolets", "emoji": "⛵", "prefix": "rhythm:", "unlockAfter": "rythme-68",
+    "drills": [
+      { "type": "drill", "kind": "rhythm", "count": 1, "bpm": 120, "beats": 6, "pulse": 0.5, "meter": [6, 8], "cells": [[1.5], [1, 0.5], [0.5, 0.5, 0.5], [0.5, 1]] },
+      { "type": "drill", "kind": "rhythm", "count": 1, "bpm": 66, "beats": 2, "bars": 2, "cells": [[1], [0.3333, 0.3333, 0.3334], [0.5, 0.5]] }
     ] }
 ]

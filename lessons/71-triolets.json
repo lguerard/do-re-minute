@@ -1,0 +1,126 @@
+{
+ "id": "triolets",
+ "title": "Les triolets",
+ "emoji": "🎠",
+ "unit": "Rythme 5 · 6/8 et triolets",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Trois pour deux",
+   "text": "Un triolet, ce sont 3 croches jouées dans le temps de 2 : un temps partagé en trois parts égales. Dis « tri-o-let » sur chaque temps !",
+   "play": [
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5"
+   ],
+   "playDur": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 70
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un triolet de croches dure…",
+   "choices": [
+    "1 temps",
+    "1 temps ½",
+    "3 temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans un temps, on joue…",
+   "choices": [
+    "2 croches ou 3 croches en triolet",
+    "4 croches en triolet",
+    "5 croches"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Tri-o-let » se dit…",
+   "choices": [
+    "sur un seul temps",
+    "sur trois temps",
+    "pendant un silence"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 5,
+   "bpm": 66,
+   "beats": 2,
+   "bars": 2,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 66,
+   "beats": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 60,
+   "beats": 4,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ]
+   ]
+  }
+ ]
+}

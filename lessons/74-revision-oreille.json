@@ -1,0 +1,106 @@
+{
+ "id": "revision-oreille",
+ "title": "Révision : l'oreille",
+ "emoji": "👂",
+ "unit": "Révision ★ · Tout mélangé",
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 4,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 4,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "major",
+    "minor"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 80,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "length": 4,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 80,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

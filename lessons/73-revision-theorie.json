@@ -1,0 +1,98 @@
+{
+ "id": "revision-theorie",
+ "title": "Révision : la théorie",
+ "emoji": "🧩",
+ "unit": "Révision ★ · Tout mélangé",
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "2m",
+    "2M",
+    "3m",
+    "3M",
+    "4J",
+    "5J",
+    "6M",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "3M",
+    "4J",
+    "5J",
+    "6M"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 4,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    -1,
+    -2,
+    -3
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "qualities": [
+    "M",
+    "m",
+    "dim",
+    "aug"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 3,
+   "scales": [
+    "major"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "enharmonic",
+   "count": 2,
+   "notes": [
+    "C#4",
+    "Db4",
+    "F#4",
+    "Gb4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "key": -1,
+   "notes": [
+    "B4",
+    "Bb4",
+    "A4"
+   ]
+  }
+ ]
+}

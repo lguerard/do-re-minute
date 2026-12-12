@@ -1,0 +1,120 @@
+{
+ "id": "becarre-contexte",
+ "title": "Armure et bécarre",
+ "emoji": "♮",
+ "unit": "Altérations ★ · En contexte",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "L'armure compte partout",
+   "text": "Un dièse à l'armure s'applique à toutes les notes de ce nom, à toutes les octaves. Un bécarre ♮ l'annule, jusqu'à la fin de la mesure.",
+   "staff": {
+    "notes": [
+     "F4",
+     "F#4"
+    ],
+    "key": 1,
+    "durations": [
+     2,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "F4",
+    "F#4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Armure : un dièse sur Fa. La note sans signe sur la ligne du Fa est…",
+   "choices": [
+    "Fa♯",
+    "Fa",
+    "Fa♭"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "F#5"
+    ],
+    "key": 1
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un bécarre agit…",
+   "choices": [
+    "jusqu'à la fin de la mesure",
+    "sur une seule note",
+    "jusqu'à la fin du morceau"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Armure : un bémol sur Si. Ce Si avec un bécarre est…",
+   "choices": [
+    "Si",
+    "Si♭",
+    "Si♯"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "B4"
+    ],
+    "key": -1
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 8,
+   "key": 1,
+   "notes": [
+    "F4",
+    "F#4",
+    "F5",
+    "F#5",
+    "G4",
+    "E4",
+    "C5",
+    "D5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 7,
+   "key": -1,
+   "notes": [
+    "B4",
+    "Bb4",
+    "Bb3",
+    "A4",
+    "C5",
+    "F4",
+    "E4"
+   ],
+   "clef": "treble"
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 5,
+   "key": 2,
+   "notes": [
+    "F#4",
+    "F4",
+    "C#5",
+    "C5",
+    "D4",
+    "A4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "revision-notes",
+ "title": "Révision : toutes les notes",
+ "emoji": "🔁",
+ "unit": "Révision ★ · Tout mélangé",
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "clef": "treble",
+   "range": [
+    "A3",
+    "C6"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "clef": "bass",
+   "range": [
+    "C2",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "clef": "alto",
+   "range": [
+    "E3",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 3,
+   "clef": "bass",
+   "range": [
+    "E2",
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "octave",
+   "count": 2,
+   "range": [
+    "C4",
+    "C6"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "notes": [
+    "C#4",
+    "Eb4",
+    "F#4",
+    "Ab4",
+    "Bb4",
+    "C#5"
+   ]
+  }
+ ]
+}

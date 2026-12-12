@@ -1,0 +1,464 @@
+{
+ "id": "concert-rythme",
+ "title": "Nouveaux thèmes : rythme et oreille",
+ "emoji": "💃",
+ "unit": "Concert ★★ · Haydn, Mozart, Satie…",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le Galop infernal",
+   "text": "Le « french cancan » d'Offenbach galope à 2 temps : une blanche, puis des croches qui dévalent et des noires qui frappent.",
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "F4",
+     "E4",
+     "D4",
+     "G4",
+     "G4",
+     "G4",
+     "A4",
+     "E4",
+     "F4",
+     "D4",
+     "D4"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "D4",
+    "F4",
+    "E4",
+    "D4",
+    "G4",
+    "G4",
+    "G4",
+    "A4",
+    "E4",
+    "F4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 132
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le Galop infernal est à…",
+   "choices": [
+    "2 temps",
+    "3 temps",
+    "6/8"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "F4",
+     "E4",
+     "D4",
+     "G4",
+     "G4",
+     "G4",
+     "A4",
+     "E4",
+     "F4",
+     "D4",
+     "D4"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "D4",
+    "F4",
+    "E4",
+    "D4",
+    "G4",
+    "G4",
+    "G4",
+    "A4",
+    "E4",
+    "F4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 132,
+   "work": "Offenbach · Orphée aux Enfers, Galop infernal (1858)",
+   "skill": "work:cancan"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Il commence par une…",
+   "choices": [
+    "blanche (2 temps)",
+    "croche",
+    "noire pointée"
+   ],
+   "answer": 0,
+   "work": "Offenbach · Orphée aux Enfers, Galop infernal (1858)",
+   "skill": "work:cancan"
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai thème avec 🔊, puis touche la fausse note",
+   "notes": [
+    "C4",
+    "D4",
+    "A4",
+    "E4",
+    "D4",
+    "G4",
+    "G4"
+   ],
+   "answer": 2,
+   "play": [
+    "C4",
+    "D4",
+    "F4",
+    "E4",
+    "D4",
+    "G4",
+    "G4",
+    "G4",
+    "A4",
+    "E4",
+    "F4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 132,
+   "work": "Offenbach · Orphée aux Enfers, Galop infernal (1858)",
+   "skill": "work:cancan"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "C4",
+    "D4",
+    "F4",
+    "E4",
+    "D4",
+    "G4",
+    "G4",
+    "G4",
+    "A4",
+    "E4",
+    "F4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 132,
+   "choices": [
+    "Marche nuptiale (Wagner)",
+    "La Surprise (Haydn)",
+    "French cancan (Offenbach)"
+   ],
+   "answer": 2,
+   "work": "Offenbach · Orphée aux Enfers, Galop infernal (1858)",
+   "skill": "work:cancan"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme du thème",
+   "bpm": 88,
+   "pattern": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "beats": 2,
+   "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
+   "skill": "work:haydn"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme du thème",
+   "bpm": 100,
+   "pattern": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "beats": 2,
+   "work": "Offenbach · Orphée aux Enfers, Galop infernal (1858)",
+   "skill": "work:cancan"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme du thème",
+   "bpm": 100,
+   "pattern": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "beats": 2,
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme de la Gymnopédie",
+   "bpm": 72,
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "beats": 3,
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie"
+  },
+  {
+   "type": "qcm",
+   "prompt": "La Gymnopédie se compte…",
+   "choices": [
+    "à 3 temps",
+    "à 2 temps",
+    "à 4 temps"
+   ],
+   "answer": 0,
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "r",
+    "F#5",
+    "A5",
+    "G5",
+    "F#5",
+    "C#5",
+    "B4",
+    "C#5",
+    "D5",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "bpm": 72,
+   "choices": [
+    "Marche nuptiale (Wagner)",
+    "Gymnopédie (Satie)",
+    "French cancan (Offenbach)"
+   ],
+   "answer": 1,
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Bb5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "choices": [
+    "Gymnopédie (Satie)",
+    "Symphonie n° 40 (Mozart)",
+    "French cancan (Offenbach)"
+   ],
+   "answer": 1,
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "length": 4,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "bpm": 96,
+   "beats": 2,
+   "bars": 2,
+   "cells": [
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1
+    ]
+   ]
+  }
+ ]
+}

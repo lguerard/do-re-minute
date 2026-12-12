@@ -20,7 +20,7 @@
   {
    "type": "drill",
    "kind": "ear-interval",
-   "count": 18,
+   "count": 12,
    "range": [
     "C4",
     "G4"
@@ -33,6 +33,36 @@
     "8J"
    ],
    "choices": 4
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "4J",
+    "5J",
+    "8J"
+   ]
   }
  ]
 }

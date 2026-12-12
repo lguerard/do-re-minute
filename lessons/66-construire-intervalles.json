@@ -1,0 +1,90 @@
+{
+ "id": "construire-intervalles",
+ "title": "Construire un intervalle",
+ "emoji": "🧱",
+ "unit": "Construire ★ · Intervalles et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Compter en montant",
+   "text": "Pour placer une tierce au-dessus de Ré : on compte Ré (1), Mi (2), Fa (3). Sur la portée : ligne → ligne voisine pour une tierce, ligne → interligne voisin pour une seconde.",
+   "staff": {
+    "notes": [
+     "D4",
+     "F4"
+    ]
+   },
+   "play": [
+    "D4",
+    "F4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une quinte au-dessus de Do, c'est…",
+   "choices": [
+    "Sol",
+    "Fa",
+    "La"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une quarte au-dessus de Mi, c'est…",
+   "choices": [
+    "La",
+    "Sol",
+    "Si"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 8,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 6,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "6M",
+    "7M",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J",
+    "6M",
+    "7M",
+    "8J"
+   ]
+  }
+ ]
+}

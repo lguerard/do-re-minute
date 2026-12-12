@@ -27,13 +27,14 @@ export function skillName(skill: string): string {
     if (kind === 'key') return keyName(Number(a.replace('m', '')), a.endsWith('m'));
     if (kind === 'scale') return `gamme ${SCALES[a]?.name ?? a}`;
     if (kind === 'rhythm') return `rythme ${a}`;
-    if (kind === 'dictee') return a === 'rythme' ? 'dictée de rythme' : a === 'note' ? `dictée : ${pitchName(b)}` : 'dictée de mélodie';
+    if (kind === 'dictee') return a === 'rythme' ? 'dictée de rythme' : a === 'note' ? `dictée : ${pitchName(b)}` : a === 'suite' ? 'dictée note après note' : 'dictée de mélodie';
     if (kind === 'step') return a;
     if (kind === 'work') return 'thème classique';
     if (kind === 'build') return `construire une ${a.length === 3 ? INTERVALS[a.slice(0, 2)]?.[2] : a[0] === '8' ? 'octave' : NUMBER_NAMES[Number(a[0]) - 1]} ${a.endsWith('v') ? 'descendante' : 'ascendante'}`;
     if (kind === 'buildscale') return `construire une gamme ${SCALES[a]?.name ?? a}`;
     if (kind === 'tonality') return keyName(Number(a.replace('m', '')), a.endsWith('m'));
     if (kind === 'harmo') return `accord du degré ${a}`;
+    if (kind === 'grille') return `grille ${a}`;
     if (kind === 'sign') return `signe ${a}`;
     if (kind === 'letter') return `${a} en lettre`;
     if (kind === 'symbol') return `chiffrage ${CHORD_TYPES[a]?.name ?? a}`;

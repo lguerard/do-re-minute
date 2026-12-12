@@ -64,6 +64,16 @@
     "C5"
    ],
    "ref": "C4"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-dictation",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "length": 4
   }
  ]
 }

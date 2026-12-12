@@ -167,6 +167,28 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const c = choicesOf(signs[k], Object.values(signs), nc, rnd);
       return { type: 'qcm', prompt: d.prompt ?? 'Que demande ce signe ?', staff: { clef, notes, durations: [1, 1, 1, 1], time: [4, 4], marks, repeat: k === 'repeat' }, ...c, skill: `sign:${k}`, gen: true };
     }
+    case 'ear-dictation': {
+      // dictée de mélodie, note après note : les premières notes sont écrites, on place la suivante
+      const notes = drillNotes(d);
+      const len = d.length ?? 4;
+      let i = Math.floor(rnd() * notes.length);
+      const mel: string[] = [];
+      for (let k = 0; k < len; k++) { mel.push(notes[i]); i = Math.max(0, Math.min(notes.length - 1, i + pick([-2, -1, 1, 1, 2, -1], rnd))); }
+      const k = 1 + Math.floor(rnd() * (len - 1));
+      return { type: 'place', prompt: d.prompt ?? `Écoute la mélodie : place la ${k + 1}e note`, clef, given: mel.slice(0, k), answer: mel[k], exact: true, range: [notes[0], notes[notes.length - 1]], play: mel, skill: 'dictee:suite', gen: true };
+    }
+    case 'ear-progression': {
+      // grille d'accords à l'oreille : I – V – VI – IV, I – IV – V – I…
+      const tonic = pick(d.roots ?? ['C4'], rnd);
+      const progs = d.progressions ?? [['I', 'IV', 'V', 'I'], ['I', 'V', 'VI', 'IV'], ['I', 'VI', 'IV', 'V']];
+      const prog = avoid(progs, p => `grille:${p.join('-')}`);
+      const sym = (deg: string) => { const ch = degreeChord(tonic, deg); return chordSymbol(ch.notes[0], ch.quality); };
+      const label = (p: string[]) => p.map(sym).join(' – ');
+      // accords serrés autour du Do4 : basse (fondamentale grave) + accord
+      const voiced = (deg: string) => { const ch = degreeChord(tonic, deg).notes; const b = parseNote(ch[0]); return [noteStr(b.letter, b.alter, b.octave - 1), ...ch].join('+'); };
+      const c = choicesOf(label(prog), progs.map(label), Math.min(nc, progs.length), rnd);
+      return { type: 'ear', prompt: d.prompt ?? `Quelle grille entends-tu (en ${pitchName(tonic)} majeur) ?`, play: prog.map(voiced), playDur: prog.map(() => 2), bpm: 100, ...c, skill: `grille:${prog.join('-')}`, gen: true };
+    }
     case 'ear-place': {
       // dictée : on entend la note de référence puis une note, on place celle-ci sur la portée
       const ref = d.ref ?? 'C4';

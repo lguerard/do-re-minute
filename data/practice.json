@@ -42,7 +42,8 @@
     "drills": [
       { "type": "drill", "kind": "ear-rhythm", "count": 1, "bpm": 80, "cells": [[1], [2], [0.5, 0.5], [-1], [1.5, 0.5]], "choices": 3 },
       { "type": "drill", "kind": "ear-melody", "count": 1, "range": ["C4", "C5"], "length": 4, "choices": 3 },
-      { "type": "drill", "kind": "ear-place", "count": 1, "range": ["C4", "C5"], "ref": "C4" }
+      { "type": "drill", "kind": "ear-place", "count": 1, "range": ["C4", "C5"], "ref": "C4" },
+      { "type": "drill", "kind": "ear-dictation", "count": 1, "range": ["C4", "A4"], "length": 4 }
     ] },
   { "id": "p-octave", "title": "Octaves et clé d'ut", "emoji": "🪜", "prefix": "octave:|build:8|note:alto:", "unlockAfter": "octaves",
     "drills": [
@@ -70,9 +71,11 @@
       { "type": "drill", "kind": "rhythm", "count": 1, "bpm": 120, "beats": 6, "pulse": 0.5, "meter": [6, 8], "cells": [[1.5], [1, 0.5], [0.5, 0.5, 0.5], [0.5, 1]] },
       { "type": "drill", "kind": "rhythm", "count": 1, "bpm": 66, "beats": 2, "bars": 2, "cells": [[1], [0.3333, 0.3333, 0.3334], [0.5, 0.5]] }
     ] },
-  { "id": "p-lecture", "title": "Tonalité et accompagnement", "emoji": "🧭", "prefix": "tonality:|harmo:", "unlockAfter": "tonalite-melodie",
+  { "id": "p-lecture", "title": "Tonalité, accords, grilles", "emoji": "🧭", "prefix": "tonality:|harmo:|grille:|symbol:", "unlockAfter": "tonalite-melodie",
     "drills": [
       { "type": "drill", "kind": "tonality", "count": 1, "keys": [0, 1, -1, 2], "minor": true },
-      { "type": "drill", "kind": "harmonize", "count": 1, "roots": ["C4", "G4", "F4"], "degrees": ["I", "IV", "V"] }
+      { "type": "drill", "kind": "harmonize", "count": 1, "roots": ["C4", "G4", "F4"], "degrees": ["I", "IV", "V"] },
+      { "type": "drill", "kind": "ear-progression", "count": 1, "roots": ["C4", "G4"] },
+      { "type": "drill", "kind": "chord", "count": 1, "ask": "symbol", "qualities": ["M", "m", "7"], "roots": ["C4", "D4", "F4", "G4", "A4"] }
     ] }
 ]

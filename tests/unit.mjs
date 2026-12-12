@@ -599,3 +599,19 @@ test('drill : signes dessinés (nuances, articulations, reprises)', async () => 
     assert.ok(svg.includes('<svg') && !svg.includes('NaN'));
   }
 });
+
+test('drill : dictée note après note et grilles d\'accords à l\'oreille', () => {
+  const rnd = dr.seeded(41);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-dictation', count: 20, range: ['C4', 'C5'], length: 5 }, rnd)) {
+    assert.equal(ex.type, 'place');
+    assert.deepEqual([...ex.given, ex.answer], ex.play.slice(0, ex.given.length + 1));
+    assert.ok(ex.prompt.includes(`${ex.given.length + 1}e note`));
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-progression', count: 20, roots: ['C4', 'G4'] }, rnd)) {
+    assert.equal(ex.play.length, 4);
+    const right = ex.choices[ex.answer].split(' – ');
+    // chaque accord joué : sa basse porte la lettre du chiffrage
+    ex.play.forEach((ch, i) => assert.equal(th.letterName(ch.split('+')[0]), right[i].replace(/m$/, '')));
+    assert.equal(new Set(ex.choices).size, ex.choices.length);
+  }
+});

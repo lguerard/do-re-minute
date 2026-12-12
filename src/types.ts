@@ -130,7 +130,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale' | 'sign';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale' | 'sign' | 'ear-dictation' | 'ear-progression';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -173,6 +173,8 @@ export interface DrillSpec {
   key?: number;
   /** harmonize : degrés proposés (I, IV, V…) */
   degrees?: string[];
+  /** ear-progression : grilles proposées (suites de degrés) */
+  progressions?: string[][];
   /** sign : signe dessiné → sens (ex. { "stacc": "piqué, très court" }) */
   signs?: Record<string, string>;
   /** build-interval : construire l'intervalle en dessous */

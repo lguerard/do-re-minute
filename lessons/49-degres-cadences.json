@@ -235,6 +235,34 @@
     "F4",
     "G4"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "VI",
+     "IV",
+     "V"
+    ]
+   ]
   }
  ]
 }

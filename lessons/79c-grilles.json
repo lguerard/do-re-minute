@@ -1,0 +1,110 @@
+{
+ "id": "grilles",
+ "title": "Les grilles d'accords",
+ "emoji": "🎛️",
+ "unit": "Lecture ★ · Tonalité, harmonie, rythme",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Une grille, des chansons",
+   "text": "La grille, c'est la suite d'accords d'un morceau. I – IV – V – I (C – F – G – C en Do) est la plus classique. I – V – VI – IV (C – G – Am – F) accompagne énormément de chansons pop. Écoute la basse : elle suit les fondamentales.",
+   "play": [
+    "C3+C4+E4+G4",
+    "G2+G4+B4+D5",
+    "A2+A4+C5+E5",
+    "F2+F4+A4+C5"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Do majeur, l'accord du Ve degré (V) est…",
+   "choices": [
+    "G (Sol)",
+    "F (Fa)",
+    "Am (La mineur)"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "C – G – Am – F, en degrés, c'est…",
+   "choices": [
+    "I – V – VI – IV",
+    "I – IV – V – I",
+    "I – VI – IV – V"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 6,
+   "roots": [
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "G4",
+    "F4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4",
+    "A4",
+    "D4",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V",
+    "VI"
+   ]
+  }
+ ]
+}

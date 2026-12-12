@@ -25,7 +25,7 @@ export interface SessionEnv {
 }
 
 /** Portée d'un exercice (durées, chiffrage, armure). */
-const staffOf = (st: StaffSpec, clickable = false) => staffSvg(st.notes, st.clef, { durations: st.durations, time: st.time, key: st.key, clickable });
+const staffOf = (st: StaffSpec, clickable = false) => staffSvg(st.notes, st.clef, { durations: st.durations, time: st.time, key: st.key, marks: st.marks, repeat: st.repeat, clickable });
 
 /** Joue les notes d'un exercice : mélodie avec durées si elles sont données. */
 function playEx(play: string[], dur?: number[], bpm?: number, step = 0.6): void {

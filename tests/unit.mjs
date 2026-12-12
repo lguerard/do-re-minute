@@ -585,3 +585,17 @@ test('drill : construire un intervalle qualifié et une gamme degré par degré'
     assert.ok(ex.prompt.includes(`${ex.given.length + 1}e note`));
   }
 });
+
+test('drill : signes dessinés (nuances, articulations, reprises)', async () => {
+  const { staffSvg } = await import('../src/staff.ts');
+  const rnd = dr.seeded(37);
+  const signs = { p: 'doux', mf: 'moyennement fort', stacc: 'piqué', fermata: 'tenir', repeat: 'rejouer' };
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'sign', count: 20, range: ['E4', 'D5'], signs }, rnd)) {
+    const k = ex.skill.split(':')[1];
+    assert.equal(ex.choices[ex.answer], signs[k]);
+    assert.equal(ex.staff.repeat, k === 'repeat');
+    if (k !== 'repeat') assert.ok(ex.staff.marks.includes(k));
+    const svg = staffSvg(ex.staff.notes, 'treble', { durations: ex.staff.durations, time: ex.staff.time, marks: ex.staff.marks, repeat: ex.staff.repeat });
+    assert.ok(svg.includes('<svg') && !svg.includes('NaN'));
+  }
+});

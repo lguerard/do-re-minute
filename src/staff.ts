@@ -52,6 +52,20 @@ export interface StaffOpts {
   time?: [number, number];
   /** armure : nombre de dièses (> 0) ou de bémols (< 0) */
   key?: number;
+  /** signes par note : nuances (pp, p, mp, mf, f, ff) sous la portée, stacc, accent, tenuto, fermata */
+  marks?: (string | null)[];
+  /** barres de reprise au début et à la fin */
+  repeat?: boolean;
+}
+
+const DYN: Record<string, GlyphName> = { p: 'dynamicPiano', m: 'dynamicMezzo', f: 'dynamicForte' };
+const ARTIC: Record<string, GlyphName> = { stacc: 'articStaccatoAbove', accent: 'articAccentAbove', tenuto: 'articTenutoAbove' };
+
+/** Nuance (« mf ») écrite avec les lettres Bravura, centrée en x (ou commençant en x). */
+function dynamic(mark: string, x: number, y: number, left = false): string {
+  const ws = [...mark].map(c => GLYPHS[DYN[c]].w * K * 0.92);
+  let cx = left ? x : x - ws.reduce((a, b) => a + b, 0) / 2;
+  return [...mark].map((c, i) => { const g = glyph(DYN[c], cx, y, 'head'); cx += ws[i]; return g; }).join('');
 }
 
 /** Portée SVG. Si `clickable`, chaque note reçoit un data-idx et la classe .hit. */
@@ -70,6 +84,10 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     x += 9;
   });
   if (key) x += 4;
+  if (opts.repeat) {
+    head += glyph('repeatLeft', x, BOTTOM_Y, 'clef');
+    x += GLYPHS.repeatLeft.w * K + 6;
+  }
   if (opts.time) {
     const [num, den] = opts.time;
     head += glyph(`timeSig${num}` as GlyphName, x - 1, BOTTOM_Y - 3 * SP, 'acc') + glyph(`timeSig${den}` as GlyphName, x - 1, BOTTOM_Y - SP, 'acc');
@@ -100,7 +118,8 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
   } else if (notes.length === 1 && !durs) xs[0] = (left + width - 8) / 2;
   const lines = [0, 1, 2, 3, 4].map(i => `<line x1="8" x2="${width - 8}" y1="${BOTTOM_Y - i * SP}" y2="${BOTTOM_Y - i * SP}" class="sl"/>`).join('');
   const barSvg = bars.map(bx => `<line x1="${bx}" x2="${bx}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/>`).join('')
-    + (measure ? `<line x1="${width - 12}" x2="${width - 12}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/><line x1="${width - 8.5}" x2="${width - 8.5}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar end"/>` : '');
+    + (opts.repeat ? glyph('repeatRight', width - 8 - GLYPHS.repeatRight.w * K, BOTTOM_Y, 'clef')
+      : measure ? `<line x1="${width - 12}" x2="${width - 12}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/><line x1="${width - 8.5}" x2="${width - 8.5}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar end"/>` : '');
   const middle = BOTTOM_Y - 2 * SP;
   const isTriplet = (d: number) => Math.abs(d - 1 / 3) < 0.01;
   let tripletRun = 0;
@@ -205,7 +224,14 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     // « 3 » au-dessus de la 2e note de chaque groupe de triolet
     let tri = '';
     if (isTriplet(d) && !bm) { tripletRun++; if (tripletRun % 3 === 2) tri = `<text x="${x}" y="${Math.min(y, middle) - 40}" class="tri">3</text>`; } else tripletRun = 0;
-    return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${tri}${hit(y)}</g>`;
+    // signes : articulation côté tête (à l'opposé de la hampe), point d'orgue au-dessus, nuance sous la portée
+    let mk = '';
+    const m = opts.marks?.[i];
+    if (m && ARTIC[m]) { const g = ARTIC[m]; mk = glyph(g, x - GLYPHS[g].w * K / 2, up || d >= 4 ? y + 12 + (m === 'accent' ? 3 : 0) : y - 9, 'head'); }
+    else if (m === 'fermata') mk = glyph('fermataAbove', x - GLYPHS.fermataAbove.w * K / 2, Math.min(y - 8, BOTTOM_Y - 4 * SP - 5), 'head');
+    // nuance : décalée à droite de la hampe quand elle descend
+    else if (m && /^[mpf]+$/.test(m)) mk = up || d >= 4 ? dynamic(m, x, Math.max(BOTTOM_Y + 21, y + 16)) : dynamic(m, x - 2, BOTTOM_Y + 21, true);
+    return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${tri}${mk}${hit(y)}</g>`;
   }).join('');
   return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}${beamSvg}</svg>`;
 }

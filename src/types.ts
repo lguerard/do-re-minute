@@ -10,6 +10,10 @@ export interface StaffSpec {
   time?: [number, number];
   /** armure : dièses (> 0) ou bémols (< 0) */
   key?: number;
+  /** signes par note : nuances (p, mp, mf, f, ff, pp) dessous, stacc, accent, tenuto, fermata dessus */
+  marks?: (string | null)[];
+  /** barres de reprise au début et à la fin */
+  repeat?: boolean;
 }
 
 /** Champs communs : compétence suivie (statistiques, entraînement) et exercice généré. */
@@ -126,7 +130,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale' | 'sign';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -169,6 +173,8 @@ export interface DrillSpec {
   key?: number;
   /** harmonize : degrés proposés (I, IV, V…) */
   degrees?: string[];
+  /** sign : signe dessiné → sens (ex. { "stacc": "piqué, très court" }) */
+  signs?: Record<string, string>;
   /** build-interval : construire l'intervalle en dessous */
   down?: boolean;
   /** rythme : durée d'un temps en noires et chiffrage affiché (6/8 : pulse 0.5, beats 6) */

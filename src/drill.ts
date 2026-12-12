@@ -155,6 +155,18 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       if (d.kind === 'ear-scale') return { type: 'ear', prompt: d.prompt ?? 'Quelle gamme entends-tu ?', play: notes, ...c, skill: `scale:${kind}`, gen: true };
       return { type: 'qcm', prompt: d.prompt ?? `Gamme de ${pitchName(tonic)} : laquelle ?`, staff: { clef, notes }, play: notes, ...c, skill: `scale:${kind}`, gen: true };
     }
+    case 'sign': {
+      // un signe dessiné sur une mesure (nuance, articulation, point d'orgue, reprise) : que demande-t-il ?
+      const signs = d.signs ?? {};
+      const k = avoid(Object.keys(signs), x => `sign:${x}`);
+      const pool = drillNotes(d);
+      let i = Math.floor(rnd() * pool.length);
+      const notes = [0, 1, 2, 3].map(() => { const n = pool[i]; i = Math.max(0, Math.min(pool.length - 1, i + pick([-1, 1, 2, -2], rnd))); return n; });
+      const dyn = /^[mpf]+$/.test(k);
+      const marks = notes.map((_, j) => (k === 'repeat' ? null : dyn ? (j === 0 ? k : null) : k === 'fermata' ? (j === 3 ? k : null) : j === 1 || j === 2 ? k : null));
+      const c = choicesOf(signs[k], Object.values(signs), nc, rnd);
+      return { type: 'qcm', prompt: d.prompt ?? 'Que demande ce signe ?', staff: { clef, notes, durations: [1, 1, 1, 1], time: [4, 4], marks, repeat: k === 'repeat' }, ...c, skill: `sign:${k}`, gen: true };
+    }
     case 'ear-place': {
       // dictée : on entend la note de référence puis une note, on place celle-ci sur la portée
       const ref = d.ref ?? 'C4';

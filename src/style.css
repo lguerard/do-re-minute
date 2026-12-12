@@ -435,3 +435,17 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .psudden { margin-top: 10px; width: 100%; }
 .staff .tri { font: 800 11px Nunito, sans-serif; fill: var(--ink); text-anchor: middle; }
 :root[data-theme=dark] .staff .tri { fill: #3c3c3c; }
+.readr { width: 100%; display: flex; justify-content: center; }
+.staff .n.play .head, :root[data-theme=dark] .staff .n.play .head { fill: var(--blue-d); }
+.heat { margin-top: 10px; }
+.heat .staff { max-width: none; padding: 4px; }
+.heat .staff .n.h-good .head, :root[data-theme=dark] .heat .staff .n.h-good .head { fill: var(--green-d); }
+.heat .staff .n.h-mid .head, :root[data-theme=dark] .heat .staff .n.h-mid .head { fill: var(--orange); }
+.heat .staff .n.h-bad .head, :root[data-theme=dark] .heat .staff .n.h-bad .head { fill: var(--red); }
+.heat .staff .n.h-new .head, :root[data-theme=dark] .heat .staff .n.h-new .head { fill: var(--faint); }
+.pmodes { display: flex; gap: 8px; margin-top: 10px; }
+.pmodes .psudden { margin-top: 0; flex: 1; padding-left: 6px; padding-right: 6px; }
+.qtimer { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 4px 0 0; }
+.qtimer i { display: block; height: 100%; width: 100%; background: var(--orange); border-radius: 4px; }
+.staff .beam { fill: var(--ink); }
+:root[data-theme=dark] .staff .beam { fill: #3c3c3c; }

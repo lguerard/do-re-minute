@@ -104,6 +104,45 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
   const middle = BOTTOM_Y - 2 * SP;
   const isTriplet = (d: number) => Math.abs(d - 1 / 3) < 0.01;
   let tripletRun = 0;
+  // ligatures : croches et doubles croches d'un même temps (noire pointée en 6/8) reliées par une barre
+  const beamed: ({ up: boolean; tip: number } | undefined)[] = [];
+  let beamSvg = '';
+  if (durs) {
+    const unit = opts.time?.[1] === 8 ? 1.5 : 1;
+    const groups: number[][] = [];
+    let pos = 0, cur: number[] = [], win = -1;
+    notes.forEach((n, i) => {
+      const d = Math.abs(durs[i] ?? 1);
+      const w = Math.floor(pos / unit + 1e-6);
+      const can = n !== 'r' && !n.includes('+') && d < 1 - 1e-6 && (unit === 1.5 ? d <= 1 + 1e-6 : true);
+      if (!can || w !== win) { if (cur.length > 1) groups.push(cur); cur = []; }
+      if (can) { cur.push(i); win = w; }
+      pos += d;
+    });
+    if (cur.length > 1) groups.push(cur);
+    for (const g of groups) {
+      const ys = g.map(i => noteY(notes[i], clef));
+      const up = ys.reduce((a, b) => a + b, 0) / ys.length > middle;
+      const tip = up ? Math.min(...ys) - 32 : Math.max(...ys) + 32;
+      g.forEach(i => (beamed[i] = { up, tip }));
+      const sx = (i: number) => (up ? xs[i] - HEAD_W / 2 + HEAD_W - 0.6 : xs[i] - HEAD_W / 2 + 0.6);
+      const x1 = sx(g[0]), x2 = sx(g[g.length - 1]);
+      const bar = (a: number, b: number, k: number) => { const y = up ? tip + k * 7 : tip - k * 7 - 4; return `<rect x="${a.toFixed(1)}" y="${y.toFixed(1)}" width="${(b - a).toFixed(1)}" height="4.2" class="beam"/>`; };
+      beamSvg += bar(x1, x2 + 0.9, 0);
+      // 2e barre pour les doubles croches (bout de barre si la double est seule)
+      g.forEach((i, k) => {
+        if (Math.abs(durs[i]) >= 0.3) return;
+        const prev = g[k - 1], next = g[k + 1];
+        const pd = prev !== undefined && Math.abs(durs[prev]) < 0.3, nd = next !== undefined && Math.abs(durs[next]) < 0.3;
+        if (nd) beamSvg += bar(sx(i), sx(next!) + 0.9, 1);
+        else if (!pd) beamSvg += k === 0 ? bar(sx(i), sx(i) + 8, 1) : bar(sx(i) - 8, sx(i) + 0.9, 1);
+      });
+      if (g.every(i => isTriplet(Math.abs(durs[i])))) {
+        const mx = (xs[g[0]] + xs[g[g.length - 1]]) / 2;
+        beamSvg += `<text x="${mx.toFixed(1)}" y="${(up ? tip - 4 : tip + 14).toFixed(1)}" class="tri">3</text>`;
+      }
+    }
+  }
   const body = notes.map((n, i) => {
     const x = xs[i];
     const d = durs ? Math.abs(durs[i] ?? 1) : 1;
@@ -147,25 +186,26 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     const accName: GlyphName | null = p.alter === ka ? null : p.alter > 0 ? 'accidentalSharp' : p.alter < 0 ? 'accidentalFlat' : 'accidentalNatural';
     const acc = accName ? glyph(accName, x - hw / 2 - 3 - GLYPHS[accName].w * K, y, 'acc') : '';
     // hampe en haut à droite sous la 3e ligne, en bas à gauche à partir de la 3e ligne (Si en clé de sol)
-    const up = y > middle;
+    const bm = beamed[i];
+    const up = bm ? bm.up : y > middle;
     let stem = '';
     if (d < 4) {
       // une hampe atteint au moins la ligne du milieu pour les notes très hautes ou très basses
       const len = Math.max(35, Math.abs(y - middle));
       const sx = up ? hx + HEAD_W - 0.6 : hx + 0.6;
-      const tip = up ? y - len : y + len;
+      const tip = bm ? bm.tip : up ? y - len : y + len;
       stem = `<line x1="${sx}" x2="${sx}" y1="${up ? y - 1.5 : y + 1.5}" y2="${tip}" class="stem"/>`;
       // triolet de croches (⅓ de temps) : crochet de croche, « 3 » au-dessus
       const flag: GlyphName | null = d < 0.3 ? (up ? 'flag16thUp' : 'flag16thDown') : d < 1 ? (up ? 'flag8thUp' : 'flag8thDown') : null;
-      if (flag) stem += glyph(flag, sx - 0.6, tip, 'head');
+      if (flag && !bm) stem += glyph(flag, sx - 0.6, tip, 'head');
     }
     // point : dans l'interligne au-dessus si la note est sur une ligne
     const onLine = Math.round((BOTTOM_Y - y) / (SP / 2)) % 2 === 0;
     const dot = [3, 1.5, 0.75].includes(d) ? glyph('augmentationDot', x + hw / 2 + 3, onLine ? y - SP / 2 : y, 'head') : '';
     // « 3 » au-dessus de la 2e note de chaque groupe de triolet
     let tri = '';
-    if (isTriplet(d)) { tripletRun++; if (tripletRun % 3 === 2) tri = `<text x="${x}" y="${Math.min(y, middle) - 40}" class="tri">3</text>`; } else tripletRun = 0;
+    if (isTriplet(d) && !bm) { tripletRun++; if (tripletRun % 3 === 2) tri = `<text x="${x}" y="${Math.min(y, middle) - 40}" class="tri">3</text>`; } else tripletRun = 0;
     return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${tri}${hit(y)}</g>`;
   }).join('');
-  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}</svg>`;
+  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}${beamSvg}</svg>`;
 }

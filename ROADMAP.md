@@ -23,7 +23,7 @@
 - [ ] 14. Synchro en ligne optionnelle des amis (nécessite un serveur : à décider)
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
 - [x] Bouton retour Android
-- [ ] Release signée : créer la clé et les 4 secrets `ANDROID_KEYSTORE_*` (voir README), puis pousser les tags v0.2.0 à v0.8.0 (refusés depuis les séances automatiques : à créer via « APK Android » → Run workflow sur main)
+- [ ] Release signée : créer la clé et les 4 secrets `ANDROID_KEYSTORE_*` (voir README), puis pousser les tags v0.2.0 à v0.10.0 (refusés depuis les séances automatiques : à créer via « APK Android » → Run workflow sur main)
 - [x] Icône et écran de démarrage Android aux couleurs de la croche
 - [x] Contenu sous la barre d'état Android corrigé, nouveau look (v0.7.0)
 - [x] Rappel quotidien à l'heure choisie, vraies notifications Android (v0.7.0)
@@ -37,38 +37,47 @@
 
 Principe : explication très courte (fiche « info »), un exemple, puis **beaucoup** de pratique (séries « drill » générées, 15 à 25 exercices par leçon), un mini-boss 👾 en fin d'unité, et l'Entraînement illimité 🏋️ qui ressort les points faibles (précision et temps de réponse par note).
 
+- [x] Variété : jamais plus de 3 exercices de la même forme d'affilée (séries mélangées et intercalées entre les exercices écrits), 15 à 25 exercices par leçon de solfège (v0.10.0)
+- [x] Révisions mêlées ★ : toutes les notes, la théorie, l'oreille (v0.10.0)
 - [x] Moteur : séries générées en JSON (`drill`), placer une note (▲▼), fiches d'explication, accords sur la portée, Entraînement par notion avec stats par note, mini-boss (v0.9.0)
 - **Notes**
   - [x] Clé de sol (lignes, interlignes, bas/haut de portée, toute la portée), clé de fa, Do central, lignes supplémentaires, boss
-  - [ ] Clé d'ut (bonus : le moteur sait déjà la dessiner, `clef: "alto"`)
-  - [ ] Octaves (numéros d'octave, même note à l'octave), lecture rapide chronométrée par série (duels par unité)
+  - [x] Clé d'ut 3e ligne (lire, toucher, placer), trois clés mélangées (v0.10.0)
+  - [x] Octaves : toucher le plus aigu / le plus grave, placer à l'octave (v0.10.0)
+  - [ ] Duels chronométrés par unité (clé d'ut, intervalles, armures)
 - **Altérations**
   - [x] Dièse, bémol, bécarre (affichés), tons et demi-tons, armures à dièses et à bémols, ordre des dièses et des bémols
-  - [ ] Bécarre à lire en contexte (armure + bécarre), enharmonies en série générée
+  - [x] Bécarre et armure en contexte (lire et toucher), enharmonies en série générée (v0.10.0)
 - **Écarts**
   - [x] Tons et demi-tons, intervalles 2de à octave (lire), qualité (majeur, mineur, juste, augmenté), à l'oreille, boss
-  - [ ] Construire un intervalle (placer la 2e note), intervalles descendants, diminués en série
+  - [x] Construire un intervalle (placer la 2e note), en montant et en descendant, augmentés et diminués en série (v0.10.0)
 - **Gammes et tonalités**
   - [x] Gamme majeure, degrés (tonique, dominante, sensible), mineures naturelle/harmonique/mélodique, relatives, cycle des quintes
-  - [ ] Construire une gamme (placer les notes), reconnaître la tonalité d'une mélodie
+  - [x] Gamme à corriger (trouver la note fausse), majeures et mineures (v0.10.0)
+  - [ ] Reconnaître la tonalité d'une mélodie, placer les notes d'une gamme une à une
 - **Accords**
   - [x] Triades M/m/dim/aug, renversements, accords de 7e, degrés I-IV-V, cadences (parfaite, plagale, demi), boss
   - [ ] Accords dans une mélodie (choisir l'accompagnement mesure par mesure), chiffrages
 - **Rythme**
   - [x] Figures et silences, points, liaisons, mesures 2/4, 3/4, 4/4, 6/8 (théorie), triolets, syncopes, contretemps (théorie + rythmes à taper)
-  - [ ] Rythmes à taper en 6/8 et en triolets (exercice de rythme à pulsation croche pointée), lecture rythmique sur portée à une ligne
+  - [x] Rythmes à taper en 6/8 (métronome à la croche) et en triolets, dictées en 6/8 et en triolets (v0.10.0)
+  - [ ] Lecture rythmique sur portée à une ligne, croches ligaturées
 - **Lecture complète**
   - [x] Nuances, tempo, signes (reprises, point d'orgue, staccato, legato, rit., accel.)
   - [ ] Lire notes + rythme ensemble (taper le rythme d'une mélodie affichée, chanter/jouer), signes dessinés sur la portée
 - **Oreille**
   - [x] Intervalles, accords M/m/dim/aug, gammes, cadences
-  - [ ] Dictée de courtes mélodies (placer les notes entendues) et de rythmes (choisir le rythme entendu)
+  - [x] Dictées de rythmes et de mélodies (choisir la portée entendue)
+  - [ ] Dictée en plaçant les notes entendues une à une
 - **Classiques ★ (domaine public)**
   - [x] 15 thèmes transcrits (Beethoven, Mozart, Bach, Petzold, Brahms, Dvořák, Grieg, Pachelbel, Vivaldi, Bizet, Rossini) : lire, deviner l'œuvre, fausse note, taper le rythme, compléter la mesure, accords (Prélude de Bach, Clair de lune), boss
-  - [ ] Plus d'œuvres (Haendel, Tchaïkovski, Schubert, Saint-Saëns, Offenbach, Satie, Debussy) après vérification des transcriptions
+  - [x] Unité Concert ★★ : Haydn (La Surprise), Mozart (Symphonie n° 40), Offenbach (Galop infernal), Satie (Gymnopédie n° 1), Wagner (chœur nuptial) (v0.10.0)
+  - [ ] Plus d'œuvres (Haendel, Tchaïkovski, Schubert, Saint-Saëns, Debussy) après vérification des transcriptions
 - **Entraînement**
   - [x] Notions : clé de sol, clé de fa, lignes supplémentaires, altérations, intervalles, accords, armures, rythmes
-  - [ ] Mode « série sans faute » et chrono par notion, carte de chaleur de toute la portée
+  - [x] Notions : octaves et clé d'ut, armure/bécarres/enharmonies, construire intervalles et gammes, 6/8 et triolets (v0.10.0)
+  - [x] Mode « série parfaite » ⚡ par notion (la 1re erreur arrête, paliers, record, badges) (v0.10.0)
+  - [ ] Chrono qui accélère par notion, carte de chaleur de toute la portée
 
 ## Idées fun
 

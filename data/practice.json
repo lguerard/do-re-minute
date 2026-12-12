@@ -11,7 +11,7 @@
       { "type": "drill", "kind": "tap", "count": 1, "clef": "bass", "range": ["E2", "C4"] },
       { "type": "drill", "kind": "place", "count": 1, "clef": "bass", "range": ["E2", "C4"] }
     ] },
-  { "id": "p-ledger", "title": "Lignes supplémentaires", "emoji": "🪜", "prefix": "note:", "unlockAfter": "sol-ledgers",
+  { "id": "p-ledger", "title": "Lignes supplémentaires", "emoji": "🪜", "prefix": "note:", "unlockAfter": "sol-mix",
     "drills": [
       { "type": "drill", "kind": "name", "count": 1, "clef": "treble", "notes": ["F3", "G3", "A3", "B3", "C4", "D4", "G5", "A5", "B5", "C6", "D6"] },
       { "type": "drill", "kind": "name", "count": 1, "clef": "bass", "notes": ["A1", "B1", "C2", "D2", "E2", "B3", "C4", "D4", "E4", "F4"] }

@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.10.0
+- ✨ Nouvelles formes d'exercices générés : construire un intervalle (placer la 2e note, en montant ou en descendant), octaves (toucher le plus aigu / le plus grave), gamme à corriger (trouver la fausse note), enharmonies (Do♯ = Ré♭), notes à lire avec une armure et des bécarres (lire et toucher)
+- ✨ Rythme : 6/8 avec métronome à la croche et chiffrage affiché, triolets (à taper, à reconnaître, « 3 » dessiné sur la portée)
+- ✨ 16 nouvelles leçons : Clés ★ (octaves, clé d'ut, trois clés), Altérations ★ (armure et bécarre, enharmonies), Construire ★ (intervalles montants et descendants, augmentés et diminués, gammes à corriger, boss), Rythme 5 (6/8, triolets), Révision ★ (notes, théorie, oreille mélangées), Concert ★★ (Haydn, Mozart, Offenbach, Satie, Wagner)
+- ✨ Plus de pratique et plus de variété : 40 leçons enrichies (tons et demi-tons, armures, cycle des quintes, renversements, 7e, cadences, rythmes 1 à 4, oreille, classiques…), jamais plus de 3 exercices de la même forme d'affilée
+- ✨ Entraînement : 4 nouvelles notions, mode « série parfaite » ⚡ (la 1re erreur arrête, paliers 10/20/30, record par notion)
+- 🏅 8 badges (nouvelles unités, séries parfaites de 10 et 30), 2 articles de boutique (clé d'or, bateau du 6/8)
+- 🐛 Notes en vert/rouge bien visibles sur la portée claire du thème sombre ; notion « Lignes supplémentaires » débloquée au bon moment
+- ✅ Tests : nouvelles formes, enharmonies, 6/8 et triolets, variété des leçons, notions d'entraînement, série parfaite (e2e)
+
 ## v0.9.0
 - 🐛 Vraie clé de sol : glyphes SMuFL de la police Bravura (SIL OFL 1.1), spirale autour de la ligne du Sol ; clés de fa et d'ut, têtes, hampes, crochets, silences, points, armures et chiffrages dessinés proprement
 - 🐛 Rythme réparé : bouton « 🔊 Écouter le rythme », métronome audible et visuel pendant toute la mesure, clics calés sur l'horloge audio, latence Android/Bluetooth compensée, calibrage dans Progrès, notation tolérante (≈ 1 erreur sur 5), retour note par note (✓, tôt, tard, ✗), tutoriel au premier exercice, plus de zoom sur le bouton TAP

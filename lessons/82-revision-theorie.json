@@ -93,6 +93,30 @@
     "Bb4",
     "A4"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tonality",
+   "count": 2,
+   "keys": [
+    0,
+    1,
+    -1
+   ]
   }
  ]
 }

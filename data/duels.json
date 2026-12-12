@@ -91,6 +91,48 @@
     "unlockAfter": "sol-drill-tout"
   },
   {
+    "id": "ut-duel",
+    "title": "Duel clé d'ut",
+    "emoji": "🎻",
+    "clef": "alto",
+    "notes": [
+      "E3",
+      "F3",
+      "G3",
+      "A3",
+      "B3",
+      "C4",
+      "D4",
+      "E4",
+      "F4",
+      "G4",
+      "A4"
+    ],
+    "count": 10,
+    "seconds": 35,
+    "unlockAfter": "cle-ut"
+  },
+  {
+    "id": "fa-ledger-duel",
+    "title": "Duel des graves",
+    "emoji": "🐋",
+    "clef": "bass",
+    "notes": [
+      "A1",
+      "B1",
+      "C2",
+      "D2",
+      "E2",
+      "B3",
+      "C4",
+      "D4",
+      "E4"
+    ],
+    "count": 10,
+    "seconds": 40,
+    "unlockAfter": "fa-drill"
+  },
+  {
     "id": "manche-duel",
     "title": "Duel sur le manche",
     "emoji": "🎸",

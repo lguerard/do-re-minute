@@ -101,6 +101,16 @@
      0.5
     ]
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-place",
+   "count": 2,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "ref": "C4"
   }
  ]
 }

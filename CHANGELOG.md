@@ -1,6 +1,7 @@
 # Changelog
 
 ## v0.10.0
+- ✨ Premier style : unité « Le blues » 🎷 (grille de 12 mesures en accords de 7e à l'oreille, pentatonique mineure et gamme blues, shuffle à taper, analyse de morceaux célèbres : Chuck Berry, Elvis Presley, B.B. King, Robert Johnson, riff original de boogie, boss), notion d'entraînement, badge, saxophone en boutique
 - ✨ Nouvelles formes d'exercices générés : construire un intervalle (placer la 2e note, en montant ou en descendant), octaves (toucher le plus aigu / le plus grave), gamme à corriger (trouver la fausse note), enharmonies (Do♯ = Ré♭), notes à lire avec une armure et des bécarres (lire et toucher)
 - ✨ Rythme : 6/8 avec métronome à la croche et chiffrage affiché, triolets (à taper, à reconnaître, « 3 » dessiné sur la portée)
 - ✨ 24 nouvelles leçons : Clés ★ (octaves, clé d'ut, trois clés), Altérations ★ (armure et bécarre, enharmonies), Construire ★ (intervalles montants et descendants, au demi-ton près, augmentés et diminués, gammes à corriger et pas à pas, boss), Rythme 5 (6/8, triolets), Révision ★ (notes, théorie, oreille mélangées), Lecture ★ (tonalité, accompagnement, lecture rythmique, chiffrages, grilles), Concert ★★ (Haydn, Mozart, Offenbach, Satie, Wagner)

@@ -109,6 +109,15 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 | Autres (théorie écrite, guitare, signes…) | – | 338 |
 + Entraînement illimité (14 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
 
+## Styles de musique (priorité 5)
+
+- [x] Blues : grille de 12 mesures (I-IV-V en 7e), pentatonique mineure et gamme blues, shuffle, morceaux analysés (Johnny B. Goode, Hound Dog, The Thrill Is Gone, Sweet Home Chicago), boss (v0.10.0)
+- [ ] Rock : power chords, riffs originaux, backbeat, analyses (tonalité, grille, tempo)
+- [ ] Pop : I-V-vi-IV, couplet/refrain, analyses
+- [ ] Metal : power chords, double pédale, modes (phrygien, éolien)
+- [ ] Jazz : II-V-I, swing, accords de 7e, blue notes
+- [ ] Reggae, funk, électro, musique de film
+
 ## Idées fun
 
 - [x] La croche met ses lunettes de soleil dès 7 jours de série 😎 (autres chapeaux : voir item 11)

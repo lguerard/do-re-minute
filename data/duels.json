@@ -133,6 +133,54 @@
     "unlockAfter": "fa-drill"
   },
   {
+    "id": "intervalles-duel",
+    "title": "Duel des intervalles",
+    "emoji": "📏",
+    "kind": "interval",
+    "clef": "treble",
+    "notes": [
+      "C4",
+      "D4",
+      "E4",
+      "F4",
+      "G4",
+      "A4"
+    ],
+    "intervals": [
+      "2M",
+      "3M",
+      "4J",
+      "5J",
+      "6M",
+      "7M",
+      "8J"
+    ],
+    "count": 10,
+    "seconds": 45,
+    "unlockAfter": "intervalles-lire"
+  },
+  {
+    "id": "armures-duel",
+    "title": "Duel des armures",
+    "emoji": "🗝️",
+    "kind": "key",
+    "clef": "treble",
+    "keys": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      -1,
+      -2,
+      -3,
+      -4
+    ],
+    "count": 8,
+    "seconds": 40,
+    "unlockAfter": "cycle-quintes"
+  },
+  {
     "id": "manche-duel",
     "title": "Duel sur le manche",
     "emoji": "🎸",

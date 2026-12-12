@@ -322,7 +322,7 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
         const notes = drillNotes(d);
         let i = Math.floor(rnd() * notes.length);
         const mel = pattern.map(x => { if (x < 0) return 'r'; const n = notes[i]; i = Math.max(0, Math.min(notes.length - 1, i + pick([-1, 1, 1, -1, 2, -2, 0], rnd))); return n; });
-        return { type: 'rhythm', prompt: d.prompt ?? 'Lis la mesure et tape son rythme', bpm: d.bpm ?? 80, pattern, beats, pulse: d.pulse, meter: d.meter, notes: mel, clef, skill: 'rhythm:' + pattern.join(' '), gen: true };
+        return { type: 'rhythm', prompt: d.prompt ?? 'Lis la mesure et tape son rythme', bpm: d.bpm ?? 80, pattern, beats, pulse: d.pulse, meter: d.meter, notes: mel, clef, oneLine: d.oneLine, skill: 'rhythm:' + pattern.join(' '), gen: true };
       }
       // dictée de rythme : on entend un rythme, on choisit sa notation
       const opts = [pattern.join()];

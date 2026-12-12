@@ -56,6 +56,8 @@ export interface StaffOpts {
   marks?: (string | null)[];
   /** barres de reprise au début et à la fin */
   repeat?: boolean;
+  /** portée à une ligne (rythme seul, clé de percussion) : les notes sont posées sur la ligne */
+  oneLine?: boolean;
 }
 
 const DYN: Record<string, GlyphName> = { p: 'dynamicPiano', m: 'dynamicMezzo', f: 'dynamicForte' };
@@ -73,9 +75,11 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
   const opts: StaffOpts = typeof o === 'boolean' ? { clickable: o } : o;
   const key = opts.key ?? 0;
   const durs = opts.durations;
-  const clefGlyph: GlyphName = clef === 'treble' ? 'gClef' : clef === 'bass' ? 'fClef' : 'cClef';
+  const clefGlyph: GlyphName = opts.oneLine ? 'unpitchedPercussionClef1' : clef === 'treble' ? 'gClef' : clef === 'bass' ? 'fClef' : 'cClef';
+  // une ligne : toutes les notes sur la ligne du milieu (Si4 en clé de sol)
+  if (opts.oneLine) { notes = notes.map(n => (n === 'r' ? n : 'B4')); clef = 'treble'; }
   // la clé de sol s'enroule autour de la ligne du Sol, la clé de fa encadre la ligne du Fa, la clé d'ut est centrée sur le Do
-  const clefY = clef === 'treble' ? noteY('G4', clef) : clef === 'bass' ? noteY('F3', clef) : noteY('C4', clef);
+  const clefY = opts.oneLine ? noteY('B4', clef) : clef === 'treble' ? noteY('G4', clef) : clef === 'bass' ? noteY('F3', clef) : noteY('C4', clef);
   let x = 12;
   let head = glyph(clefGlyph, x, clefY, 'clef');
   x += GLYPHS[clefGlyph].w * K + 8;
@@ -116,10 +120,11 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     notes.forEach((_, i) => (xs[i] = left + i * gap));
     width = 300;
   } else if (notes.length === 1 && !durs) xs[0] = (left + width - 8) / 2;
-  const lines = [0, 1, 2, 3, 4].map(i => `<line x1="8" x2="${width - 8}" y1="${BOTTOM_Y - i * SP}" y2="${BOTTOM_Y - i * SP}" class="sl"/>`).join('');
-  const barSvg = bars.map(bx => `<line x1="${bx}" x2="${bx}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/>`).join('')
+  const lines = (opts.oneLine ? [2] : [0, 1, 2, 3, 4]).map(i => `<line x1="8" x2="${width - 8}" y1="${BOTTOM_Y - i * SP}" y2="${BOTTOM_Y - i * SP}" class="sl"/>`).join('');
+  const [bt, bb] = opts.oneLine ? [BOTTOM_Y - 3 * SP, BOTTOM_Y - SP] : [BOTTOM_Y - 4 * SP, BOTTOM_Y];
+  const barSvg = bars.map(bx => `<line x1="${bx}" x2="${bx}" y1="${bt}" y2="${bb}" class="bar"/>`).join('')
     + (opts.repeat ? glyph('repeatRight', width - 8 - GLYPHS.repeatRight.w * K, BOTTOM_Y, 'clef')
-      : measure ? `<line x1="${width - 12}" x2="${width - 12}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/><line x1="${width - 8.5}" x2="${width - 8.5}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar end"/>` : '');
+      : measure ? `<line x1="${width - 12}" x2="${width - 12}" y1="${bt}" y2="${bb}" class="bar"/><line x1="${width - 8.5}" x2="${width - 8.5}" y1="${bt}" y2="${bb}" class="bar end"/>` : '');
   const middle = BOTTOM_Y - 2 * SP;
   const isTriplet = (d: number) => Math.abs(d - 1 / 3) < 0.01;
   let tripletRun = 0;

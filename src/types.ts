@@ -87,6 +87,8 @@ export interface RhythmExercise extends Common {
   meter?: [number, number];
   /** lecture rythmique : mélodie dessinée sur la portée (une note ou « r » par élément de pattern) */
   notes?: string[];
+  /** portée à une ligne (rythme seul) */
+  oneLine?: boolean;
   clef?: Clef;
   /** guitare : accord gratté à chaque note (un nom par élément de pattern, voir data/chords.json) */
   chords?: string[];
@@ -177,6 +179,8 @@ export interface DrillSpec {
   progressions?: string[][];
   /** sign : signe dessiné → sens (ex. { "stacc": "piqué, très court" }) */
   signs?: Record<string, string>;
+  /** read-rhythm : portée à une ligne (percussions) */
+  oneLine?: boolean;
   /** build-interval : construire l'intervalle en dessous */
   down?: boolean;
   /** rythme : durée d'un temps en noires et chiffrage affiché (6/8 : pulse 0.5, beats 6) */
@@ -228,6 +232,10 @@ export interface Duel {
   notes?: string[];
   /** duel sur le manche : positions possibles (notes naturelles) */
   positions?: FretPos[];
+  /** duel de théorie : nommer des intervalles (codes « 3M »…, 1re note tirée dans `notes`) ou des armures */
+  kind?: 'interval' | 'key';
+  intervals?: string[];
+  keys?: number[];
   count: number;
   seconds: number;
   /** id de la leçon à terminer pour débloquer le duel */

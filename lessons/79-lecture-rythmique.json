@@ -111,6 +111,33 @@
     "E4",
     "E5"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "bpm": 80,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ],
+   "prompt": "Lis le rythme sur une ligne (comme à la batterie) et tape-le"
   }
  ]
 }

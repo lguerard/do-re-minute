@@ -269,6 +269,29 @@
     ]
    ],
    "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "bpm": 76,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ]
+   ],
+   "prompt": "Lis le rythme sur une ligne et tape-le"
   }
  ]
 }

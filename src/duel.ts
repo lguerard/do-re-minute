@@ -6,6 +6,7 @@ import { FR_NAMES, parseNote, playNotes, pluck, sfx, unlockAudio } from './audio
 import { fretboardSvg, posLetter, posMidi } from './guitar';
 import type { FretPos } from './types';
 import { mascot } from './mascot';
+import { INTERVALS, intervalNotes, keyName } from './theory';
 import { addXp, load, recordDuel } from './store';
 import { checkBadges } from './achievements';
 import { buzz } from './native';
@@ -23,7 +24,14 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
   const t0 = performance.now();
   const ms = duel.seconds * 1000;
   // une « question » : une note sur la portée ou une position sur le manche
-  const pool: (string | FretPos)[] = duel.positions ?? duel.notes ?? [];
+  // duel de théorie : questions « code|note » (intervalle) ou « k » (armure)
+  const ivLabel = (c: string) => INTERVALS[c][2].split(' ')[0];
+  const pool: (string | FretPos)[] = duel.kind === 'interval' ? (duel.intervals ?? []).flatMap(c => (duel.notes ?? []).map(n => `${c}|${n}`))
+    : duel.kind === 'key' ? (duel.keys ?? []).map(String)
+    : duel.positions ?? duel.notes ?? [];
+  const answers = duel.kind === 'interval' ? [...new Set((duel.intervals ?? []).map(ivLabel))]
+    : duel.kind === 'key' ? (duel.keys ?? []).map(k => keyName(k))
+    : null;
   let cur: string | FretPos = '';
   let note = '';
   let raf = 0;
@@ -38,19 +46,32 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
   root.innerHTML = `<section class="session duel">
     <header class="topbar"><button class="x" aria-label="Quitter" data-act="quit">✕</button>
       <div class="bar timer"><i style="width:100%"></i></div><div class="hearts" data-score>⚡ 0/${duel.count}</div></header>
-    <main class="ex">${rival ? `<p class="rival">⚔️ À battre : <b>${esc(rival.name)}</b> · ${rival.score} notes</p>` : ''}<h2>Quelle est cette note ?</h2><div data-staff></div>
-      <div class="choices letters">${LETTERS.map(l => `<button class="choice" data-l="${l}">${FR_NAMES[l]}</button>`).join('')}</div></main>
+    <main class="ex">${rival ? `<p class="rival">⚔️ À battre : <b>${esc(rival.name)}</b> · ${rival.score} notes</p>` : ''}<h2>${duel.kind === 'interval' ? 'Quel est cet intervalle ?' : duel.kind === 'key' ? 'Quelle tonalité majeure ?' : 'Quelle est cette note ?'}</h2><div data-staff></div>
+      <div class="choices letters${answers ? ' words' : ''}">${answers ? answers.map(a => `<button class="choice" data-l="${a}">${a}</button>`).join('') : LETTERS.map(l => `<button class="choice" data-l="${l}">${FR_NAMES[l]}</button>`).join('')}</div></main>
   </section>`;
   const staffEl = root.querySelector<HTMLElement>('[data-staff]')!;
   const bar = root.querySelector<HTMLElement>('.timer i')!;
   const scoreEl = root.querySelector<HTMLElement>('[data-score]')!;
+  let shown: string[] = [];
   const show = () => {
     cur = pick();
-    note = typeof cur === 'string' ? parseNote(cur).letter : posLetter(cur);
+    if (duel.kind === 'interval' && typeof cur === 'string') {
+      const [code, low] = cur.split('|');
+      shown = intervalNotes(low, code);
+      note = ivLabel(code);
+      staffEl.innerHTML = staffSvg(shown, duel.clef);
+    } else if (duel.kind === 'key' && typeof cur === 'string') {
+      shown = [];
+      note = keyName(Number(cur));
+      staffEl.innerHTML = staffSvg([], duel.clef, { key: Number(cur) });
+    } else {
+      shown = typeof cur === 'string' ? [cur] : [];
+      note = typeof cur === 'string' ? parseNote(cur).letter : posLetter(cur);
+      staffEl.innerHTML = typeof cur === 'string' ? staffSvg([cur], duel.clef) : fretboardSvg([cur]);
+    }
     staffEl.dataset.note = note;
-    staffEl.innerHTML = typeof cur === 'string' ? staffSvg([cur], duel.clef) : fretboardSvg([cur]);
   };
-  const sound = () => { if (typeof cur === 'string') playNotes([cur], 0.25); else pluck([posMidi(cur)]); };
+  const sound = () => { if (typeof cur !== 'string') pluck([posMidi(cur)]); else if (shown.length) playNotes(shown, 0.25); };
   const stop = () => { ended = true; cancelAnimationFrame(raf); };
   root.querySelector('[data-act=quit]')!.addEventListener('click', () => { stop(); onExit(); });
   setBack(() => { stop(); onExit(); return true; });
@@ -84,7 +105,7 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
     const acc = asked ? Math.round((score / asked) * 100) : 0;
     root.innerHTML = `<section class="end">${mascot(score > 0 ? 'happy' : 'sad', 130)}
       <h1>${score >= duel.count ? 'Sans-faute chrono !' : 'Temps écoulé !'}</h1>
-      <div class="stats"><div><b>${score}</b><span>notes ⚡</span></div><div><b>${secs.toFixed(1)} s</b><span>temps ⏱️</span></div><div><b>${acc}%</b><span>précision 🎯</span></div></div>
+      <div class="stats"><div><b>${score}</b><span>${duel.kind ? 'réponses' : 'notes'} ⚡</span></div><div><b>${secs.toFixed(1)} s</b><span>temps ⏱️</span></div><div><b>${acc}%</b><span>précision 🎯</span></div></div>
       <ul class="rewards">${rival ? `<li class="newbadge">${score > rival.score ? `🎉 Tu as battu ${esc(rival.name)} !` : score === rival.score ? `🤝 Égalité avec ${esc(rival.name)} !` : `😅 ${esc(rival.name)} garde l'avantage (${rival.score})`}</li>` : ''}<li>${isRecord ? `🏆 Nouveau record ! (avant : ${best})` : `Record à battre : ${best}`}</li>
       ${xp ? `<li>+${xp} XP ✨</li>` : ''}${badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`).join('')}</ul>
       <div class="row"><button class="btn ghost" data-act="again">Rejouer</button><button class="btn" data-act="home">Continuer</button></div></section>`;

@@ -284,7 +284,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     // chiffrage dans le titre : la page tient sur un écran de téléphone
     const meter = ex.meter ? `${ex.meter[0]}/${ex.meter[1]}` : count !== 4 ? `${count}/4` : '';
     // lecture rythmique : la mesure est écrite sur la portée (à la place des cases)
-    const read = ex.notes ? staffSvg(ex.notes, ex.clef ?? 'treble', { durations: ex.pattern.map(Math.abs), time: ex.meter ?? [count, 4] }) : '';
+    const read = ex.notes ? staffSvg(ex.notes, ex.clef ?? 'treble', { durations: ex.pattern.map(Math.abs), time: ex.meter ?? [count, 4], oneLine: ex.oneLine }) : '';
     shell(`<h2>${ex.prompt}${meter && !read ? ` <span class="meter">${meter}</span>` : ''}</h2>${read ? `<div class="readr">${read}</div>` : `<div class="rhythm">${blocks}</div>`}
       <div class="beats" aria-hidden="true">${beatDots}</div>
       <div class="dancer" aria-hidden="true">${mascot('happy', 56)}</div>
@@ -327,7 +327,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       const startS = LEAD + pms / 1000;
       click(true, LEAD, 0.2);
       for (let j = 0; j < nBeats; j++) click(j % count === 0, startS + (j * pms) / 1000, 0.1);
-      if (ex.notes) playMelody(ex.notes, ex.pattern.map(Math.abs), ex.bpm * pq, startS);
+      if (ex.notes && !ex.oneLine) playMelody(ex.notes, ex.pattern.map(Math.abs), ex.bpm * pq, startS);
       else playRhythm(ex.pattern, ex.bpm * pq, 'C5', startS);
       for (let j = 0; j <= nBeats; j++) later((LEAD * 1000) + j * pms, () => pulse(j));
       lightNotes(startS * 1000);

@@ -239,6 +239,8 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .duelbtn:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
 .choices.letters { grid-template-columns: repeat(4, 1fr); }
 .choices.letters .choice { padding: 12px 4px; font-size: 18px; transition: background .15s; }
+.choices.letters.words { grid-template-columns: repeat(3, 1fr); }
+.choices.letters.words .choice { font-size: 14px; padding: 12px 2px; }
 .timer i { transition: none; background: var(--blue); }
 .timer i.hurry { background: var(--red); }
 .end .row { justify-content: center; }

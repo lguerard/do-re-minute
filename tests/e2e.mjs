@@ -226,7 +226,9 @@ for (const d of duels) {
     const n = await page.getAttribute('[data-staff]', 'data-note');
     if (i === 0 && d.positions) await page.screenshot({ path: 'test-results/duel-manche.png' });
     if (i === 0 && d === duel) await page.screenshot({ path: 'test-results/duel.png' });
-    await page.click(`[data-l="${n[0]}"]`);
+    // duel de théorie : la réponse est un mot (« tierce », « Ré majeur »), sinon une lettre
+    await page.click(d.kind ? `[data-l="${n}"]` : `[data-l="${n[0]}"]`);
+    if (i === 0 && d.kind && !fs.existsSync(`test-results/duel-${d.kind}.png`)) await page.screenshot({ path: `test-results/duel-${d.kind}.png` });
     if (i < d.count - 1) await page.waitForFunction(k => document.querySelector('[data-score]')?.textContent.includes(`${k}/`), i + 1);
   }
   await page.waitForSelector('.end h1');

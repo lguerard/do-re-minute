@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.11.0
+- ✨ Styles : unité « Le rock » 🤘 (power chords à lire et à reconnaître, backbeat et batterie sur une ligne, riffs originaux à lire et taper, analyses : Smoke on the Water, You Really Got Me, Back in Black, Seven Nation Army, boss)
+- ✨ Styles : unité « La pop » 🎤 (I-V-VI-IV et variantes à l'oreille, accompagnement, couplet/refrain/pont, tempo, analyses : Let It Be, With or Without You, Stand by Me, Billie Jean, Shape of You, Don't Stop Believin', Someone Like You, boss)
+- ✨ Power chords (E5, A5…) dans la théorie, notion d'entraînement « Rock et pop », 2 badges, guitare électrique et micro en boutique
+
 ## v0.10.0
 - ✨ Premier style : unité « Le blues » 🎷 (grille de 12 mesures en accords de 7e à l'oreille, pentatonique mineure et gamme blues, shuffle à taper, analyse de morceaux célèbres : Chuck Berry, Elvis Presley, B.B. King, Robert Johnson, riff original de boogie, boss), notion d'entraînement, badge, saxophone en boutique
 - ✨ Nouvelles formes d'exercices générés : construire un intervalle (placer la 2e note, en montant ou en descendant), octaves (toucher le plus aigu / le plus grave), gamme à corriger (trouver la fausse note), enharmonies (Do♯ = Ré♭), notes à lire avec une armure et des bécarres (lire et toucher)

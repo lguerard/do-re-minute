@@ -10,6 +10,7 @@
 - ✨ Entraînement : 5 nouvelles notions, mode « série parfaite » ⚡ (la 1re erreur arrête, paliers 10/20/30, record par notion), chrono qui accélère ⏱️ (9 s → 3 s par question), carte de chaleur des notes sur la portée
 - ✨ 2 duels : clé d'ut, « des graves » (clé de fa et lignes supplémentaires)
 - 🏅 9 badges (nouvelles unités, séries parfaites de 10 et 30), 2 articles de boutique (clé d'or, bateau du 6/8)
+- 💄 Portée : croches et doubles croches ligaturées par temps (par noire pointée en 6/8), triolets avec leur « 3 »
 - 🐛 Notes en vert/rouge bien visibles sur la portée claire du thème sombre ; notion « Lignes supplémentaires » débloquée au bon moment
 - ✅ Tests : nouvelles formes, enharmonies, 6/8 et triolets, variété des leçons, notions d'entraînement, série parfaite (e2e)
 

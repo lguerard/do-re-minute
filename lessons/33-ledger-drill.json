@@ -1,0 +1,77 @@
+{
+ "id": "ledger-drill",
+ "title": "Lignes supplémentaires",
+ "emoji": "🪜",
+ "unit": "Solfège 4 · Lecture rapide",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Au-delà de la portée",
+   "text": "Quand la note sort de la portée, on ajoute de petites lignes. En clé de sol : La (1 ligne au-dessus), Do (2 lignes). En dessous : Do central (1 ligne), La (2 lignes). Compte les lignes une à une : ligne, interligne, ligne…",
+   "staff": {
+    "notes": [
+     "A3",
+     "C4",
+     "A5",
+     "C6"
+    ]
+   },
+   "play": [
+    "A3",
+    "C4",
+    "A5",
+    "C6"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 8,
+   "clef": "treble",
+   "notes": [
+    "F3",
+    "G3",
+    "A3",
+    "B3",
+    "C4",
+    "D4",
+    "G5",
+    "A5",
+    "B5",
+    "C6"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 6,
+   "clef": "bass",
+   "notes": [
+    "B1",
+    "C2",
+    "D2",
+    "E2",
+    "B3",
+    "C4",
+    "D4",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 6,
+   "clef": "treble",
+   "notes": [
+    "A3",
+    "B3",
+    "C4",
+    "D4",
+    "G5",
+    "A5",
+    "B5",
+    "C6"
+   ]
+  }
+ ]
+}

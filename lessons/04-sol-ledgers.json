@@ -7,6 +7,8 @@
     { "type": "tapnote", "prompt": "Touche la note Si", "notes": ["B4", "C5", "A4"], "answer": 0 },
     { "type": "tapnote", "prompt": "Touche la note Do", "notes": ["D4", "C4", "E4"], "answer": 1 },
     { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["A5"] }, "choices": ["Sol", "La", "Si"], "answer": 1 },
-    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["D5"] }, "choices": ["Ré", "Mi", "Do"], "answer": 0 }
+    { "type": "qcm", "prompt": "Quelle est cette note ?", "staff": { "notes": ["D5"] }, "choices": ["Ré", "Mi", "Do"], "answer": 0 },
+    {"type": "drill", "kind": "name", "count": 8, "clef": "treble", "range": ["C4", "G5"]},
+    {"type": "drill", "kind": "place", "count": 4, "clef": "treble", "range": ["C4", "G5"]}
   ]
 }

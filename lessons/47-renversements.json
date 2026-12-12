@@ -1,0 +1,88 @@
+{
+ "id": "renversements",
+ "title": "Les renversements",
+ "emoji": "🔄",
+ "unit": "Accords · Harmonie",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "On fait tourner l'accord",
+   "text": "Si la fondamentale passe en haut, l'accord est « renversé ». Do-Mi-Sol (état fondamental) → Mi-Sol-Do (1er renversement) → Sol-Do-Mi (2e renversement). C'est toujours un accord de Do !",
+   "staff": {
+    "notes": [
+     "C4+E4+G4",
+     "E4+G4+C5",
+     "G4+C5+E5"
+    ]
+   },
+   "play": [
+    "C4+E4+G4",
+    "E4+G4+C5",
+    "G4+C5+E5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mi-Sol-Do, c'est un accord de…",
+   "choices": [
+    "Mi",
+    "Sol",
+    "Do"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "E4+G4+C5"
+    ]
+   },
+   "play": [
+    "E4+G4+C5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quand la quinte est en bas, c'est…",
+   "choices": [
+    "le 1er renversement",
+    "le 2e renversement",
+    "l'état fondamental"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 10,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4"
+   ],
+   "inversions": true,
+   "ask": "inversion"
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 8,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "inversions": true,
+   "ask": "root"
+  }
+ ]
+}

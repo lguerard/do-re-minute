@@ -4,5 +4,6 @@
   { "id": "combo-5", "emoji": "🔥", "title": "Enchaîne 5 bonnes réponses", "stat": "maxCombo", "goal": 5 },
   { "id": "rythme-3", "emoji": "🥁", "title": "Réussis 3 exercices de rythme", "stat": "rhythm", "goal": 3 },
   { "id": "bonnes-15", "emoji": "🎯", "title": "Donne 15 bonnes réponses", "stat": "correct", "goal": 15 },
-  { "id": "xp-50", "emoji": "✨", "title": "Gagne 50 XP aujourd'hui", "stat": "xp", "goal": 50 }
+  { "id": "xp-50", "emoji": "✨", "title": "Gagne 50 XP aujourd'hui", "stat": "xp", "goal": 50 },
+  { "id": "entrainement-20", "emoji": "🏋️", "title": "Réponds à 20 questions en Entraînement", "stat": "practiced", "goal": 20 }
 ]

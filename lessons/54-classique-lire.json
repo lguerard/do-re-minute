@@ -1,0 +1,985 @@
+{
+ "id": "classique-lire",
+ "title": "Lire les grands thèmes",
+ "emoji": "🎻",
+ "unit": "Classiques ★ · Grands thèmes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Les grands compositeurs",
+   "text": "Beethoven, Mozart, Bach, Grieg, Dvořák… Leurs mélodies sont libres de droits : on peut les lire, les jouer et les chanter ! Ici, chaque thème est simplifié (quelques mesures, parfois transposé).",
+   "staff": {
+    "notes": [
+     "E4",
+     "E4",
+     "F4",
+     "G4",
+     "G4",
+     "F4",
+     "E4",
+     "D4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "E4",
+    "F4",
+    "G4",
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "E4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    0.5,
+    2
+   ],
+   "bpm": 110,
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Mi Mi Sol Fa",
+    "Do Do Ré Mi",
+    "Mi Mi Fa Sol"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "E4",
+     "E4",
+     "F4",
+     "G4",
+     "G4",
+     "F4",
+     "E4",
+     "D4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "E4",
+    "F4",
+    "G4",
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "E4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    0.5,
+    2
+   ],
+   "bpm": 110,
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
+   "skill": "work:joie"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Do Do Sol La",
+    "Do Do Sol Sol",
+    "Do Ré Mi Do"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "C4",
+     "C4",
+     "G4",
+     "G4",
+     "A4",
+     "A4",
+     "G4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "C4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "G4",
+    "F4",
+    "F4",
+    "E4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 110,
+   "work": "Mozart · Variations sur « Ah ! vous dirai-je, maman », K. 265 (thème populaire)",
+   "skill": "work:maman"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Mi Sol La",
+    "Do Mi Mi",
+    "Mi Sol Sol"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "E4",
+     "G4",
+     "G4",
+     "E4",
+     "D4",
+     "C4"
+    ],
+    "durations": [
+     1.5,
+     0.5,
+     2,
+     1.5,
+     0.5,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "G4",
+    "G4",
+    "E4",
+    "D4",
+    "C4",
+    "D4",
+    "E4",
+    "G4",
+    "E4",
+    "D4"
+   ],
+   "playDur": [
+    1.5,
+    0.5,
+    2,
+    1.5,
+    0.5,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "bpm": 70,
+   "work": "Dvořák · Symphonie « Du Nouveau Monde », Largo (1893)",
+   "skill": "work:nouveaumonde"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Ré Sol Sol La Si",
+    "Si Sol La Si Do",
+    "Ré Sol La Si Do"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "D5",
+     "G4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "G4",
+     "G4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     3,
+     4
+    ],
+    "key": 1
+   },
+   "play": [
+    "D5",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "G4",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "work": "Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)",
+   "skill": "work:menuet"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Sol Fa Mi Ré",
+    "Sol Mi Ré Mi",
+    "Sol Mi Ré Do"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "G5",
+     "E5",
+     "D5",
+     "C5",
+     "D5",
+     "E5",
+     "G5",
+     "E5"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     1,
+     0.5
+    ]
+   },
+   "play": [
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5",
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 90,
+   "work": "Grieg · Peer Gynt, « Au matin » (1875)",
+   "skill": "work:aumatin"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Mi Mi Sol",
+    "Mi Mi Fa",
+    "Mi Sol Sol"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "E4",
+     "G4",
+     "E4",
+     "E4",
+     "G4",
+     "E4",
+     "G4"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     2,
+     0.5,
+     0.5,
+     2,
+     0.5,
+     0.5
+    ]
+   },
+   "play": [
+    "E4",
+    "E4",
+    "G4",
+    "E4",
+    "E4",
+    "G4",
+    "E4",
+    "G4",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "G4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    1,
+    1.5,
+    0.5,
+    1,
+    2
+   ],
+   "bpm": 100,
+   "work": "Brahms · Berceuse, op. 49 n° 4 (1868)",
+   "skill": "work:berceuse"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Sol Ré Sol",
+    "Ré Sol Ré",
+    "Sol Ré Si"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "r",
+     "D4",
+     "G4",
+     "r",
+     "D4",
+     "G4",
+     "D4",
+     "G4",
+     "B4",
+     "D5"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "key": 1
+   },
+   "play": [
+    "G4",
+    "r",
+    "D4",
+    "G4",
+    "r",
+    "D4",
+    "G4",
+    "D4",
+    "G4",
+    "B4",
+    "D5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 120,
+   "work": "Mozart · Une petite musique de nuit, K. 525 (1787)",
+   "skill": "work:nachtmusik"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Lis le début de ce thème. Il commence par…",
+   "choices": [
+    "Mi Ré Mi Ré",
+    "Mi Ré♯ Mi Ré♯",
+    "Mi Fa Mi Fa"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "E5",
+     "D#5",
+     "E5",
+     "D#5",
+     "E5",
+     "B4",
+     "D5",
+     "C5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "play": [
+    "E5",
+    "D#5",
+    "E5",
+    "D#5",
+    "E5",
+    "B4",
+    "D5",
+    "C5",
+    "A4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5
+   ],
+   "bpm": 100,
+   "work": "Beethoven · Lettre à Élise, WoO 59 (1810)",
+   "skill": "work:elise"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quelle est la note la plus aiguë de ce thème ?",
+   "choices": [
+    "Si",
+    "Sol",
+    "Ré"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "G4",
+     "r",
+     "D4",
+     "G4",
+     "r",
+     "D4",
+     "G4",
+     "D4",
+     "G4",
+     "B4",
+     "D5"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "key": 1
+   },
+   "play": [
+    "G4",
+    "r",
+    "D4",
+    "G4",
+    "r",
+    "D4",
+    "G4",
+    "D4",
+    "G4",
+    "B4",
+    "D5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 120,
+   "work": "Mozart · Une petite musique de nuit, K. 525 (1787)",
+   "skill": "work:nachtmusik"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ce thème est en clé de fa. Quelle est sa première note ?",
+   "choices": [
+    "La",
+    "Ré",
+    "Si"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "D3",
+     "A2",
+     "B2",
+     "F#2",
+     "G2",
+     "D2",
+     "G2",
+     "A2"
+    ],
+    "durations": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "clef": "bass",
+    "key": 2
+   },
+   "play": [
+    "D3",
+    "A2",
+    "B2",
+    "F#2",
+    "G2",
+    "D2",
+    "G2",
+    "A2"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "bpm": 100,
+   "work": "Pachelbel · Canon en ré, la basse (vers 1680)",
+   "skill": "work:canon"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Les deux premières notes forment une…",
+   "choices": [
+    "octave",
+    "tierce montante",
+    "quarte descendante"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "D3",
+     "A2"
+    ],
+    "clef": "bass",
+    "key": 2
+   },
+   "play": [
+    "D3",
+    "A2"
+   ],
+   "work": "Pachelbel · Canon en ré, la basse (vers 1680)",
+   "skill": "work:canon"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le thème descend en demi-tons (chromatique). Après Ré, Do ♯, Do, vient…",
+   "choices": [
+    "Si ♭",
+    "Si",
+    "La"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "D5",
+     "C#5",
+     "C5"
+    ],
+    "key": -1
+   },
+   "play": [
+    "D5",
+    "C#5",
+    "C5",
+    "B4",
+    "Bb4",
+    "A4"
+   ],
+   "playDur": [
+    1.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 72,
+   "work": "Bizet · Carmen, Habanera (1875)",
+   "skill": "work:habanera"
+  },
+  {
+   "type": "qcm",
+   "prompt": "L'armure de ce thème (Vivaldi, en Mi majeur) contient…",
+   "choices": [
+    "2 dièses",
+    "1 bémol",
+    "4 dièses"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "E5",
+     "G#5",
+     "G#5",
+     "G#5",
+     "F#5",
+     "E5",
+     "B5"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     0.5,
+     0.5,
+     3
+    ],
+    "key": 4
+   },
+   "play": [
+    "E5",
+    "G#5",
+    "G#5",
+    "G#5",
+    "F#5",
+    "E5",
+    "B5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    3
+   ],
+   "bpm": 110,
+   "work": "Vivaldi · Les Quatre Saisons, « Le Printemps » (1725)",
+   "skill": "work:printemps"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans ce thème, quelle note est altérée ?",
+   "choices": [
+    "Sol ♯",
+    "Si ♭",
+    "Fa ♯"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "B4",
+     "A4",
+     "G#4",
+     "A4",
+     "C5",
+     "D5",
+     "C5",
+     "B4",
+     "C5",
+     "E5"
+    ],
+    "durations": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     1,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "B4",
+    "A4",
+    "G#4",
+    "A4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1
+   ],
+   "bpm": 88,
+   "work": "Mozart · Marche turque, sonate K. 331 (1783)",
+   "skill": "work:turque"
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Touche le Ré ♯",
+   "notes": [
+    "E5",
+    "D#5",
+    "E5",
+    "B4",
+    "D5"
+   ],
+   "answer": 1,
+   "play": [
+    "E5",
+    "D#5",
+    "E5",
+    "D#5",
+    "E5",
+    "B4",
+    "D5",
+    "C5",
+    "A4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5
+   ],
+   "bpm": 100,
+   "work": "Beethoven · Lettre à Élise, WoO 59 (1810)",
+   "skill": "work:elise"
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Touche la note la plus grave du thème",
+   "notes": [
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "answer": 3,
+   "play": [
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5",
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 90,
+   "work": "Grieg · Peer Gynt, « Au matin » (1875)",
+   "skill": "work:aumatin"
+  }
+ ]
+}

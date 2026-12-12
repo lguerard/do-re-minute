@@ -18,7 +18,7 @@
 - [x] 13. Guitare 3 : changer d'accord en rythme (grattage), petites chansons
 - [x] 13b. Oreille 2 (majeur/mineur, gammes) et Rythme 3 (doubles croches, syncopes)
 - [x] 15. Solfège 3 : premières mélodies sur la portée
-- [ ] 15b. Solfège 4 : lire en rythme (notes + durées sur la portée)
+- [x] 15b. Portée avec vraies figures (durées, silences, chiffrage, armure) — utilisée par les thèmes classiques (v0.9.0)
 - [x] 16. Guitare 4 : accords A, E, Dm, barrés faciles (F, Bm), arpèges
 - [ ] 14. Synchro en ligne optionnelle des amis (nécessite un serveur : à décider)
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
@@ -28,7 +28,47 @@
 - [x] Contenu sous la barre d'état Android corrigé, nouveau look (v0.7.0)
 - [x] Rappel quotidien à l'heure choisie, vraies notifications Android (v0.7.0)
 - [x] Thème clair/sombre/auto, couleur de l'appli et Material You, boutique agrandie (v0.8.0)
+- [x] Vraie clé de sol (glyphes SMuFL Bravura), clés de fa et d'ut, figures, armures (v0.9.0)
+- [x] Rythme réparé : modèle à écouter, métronome pendant toute la mesure, latence compensée + calibrage, notation tolérante, tutoriel (v0.9.0)
+- [ ] Rythme : vérifier sur téléphone (latence réelle Android/Bluetooth, calibrage)
 - [ ] Rappel : vérifier sur téléphone (Android 13+ : autorisation des notifications, Android 14+ : « Alarmes et rappels »)
+
+## Cours complet de solfège (programme)
+
+Principe : explication très courte (fiche « info »), un exemple, puis **beaucoup** de pratique (séries « drill » générées, 15 à 25 exercices par leçon), un mini-boss 👾 en fin d'unité, et l'Entraînement illimité 🏋️ qui ressort les points faibles (précision et temps de réponse par note).
+
+- [x] Moteur : séries générées en JSON (`drill`), placer une note (▲▼), fiches d'explication, accords sur la portée, Entraînement par notion avec stats par note, mini-boss (v0.9.0)
+- **Notes**
+  - [x] Clé de sol (lignes, interlignes, bas/haut de portée, toute la portée), clé de fa, Do central, lignes supplémentaires, boss
+  - [ ] Clé d'ut (bonus : le moteur sait déjà la dessiner, `clef: "alto"`)
+  - [ ] Octaves (numéros d'octave, même note à l'octave), lecture rapide chronométrée par série (duels par unité)
+- **Altérations**
+  - [x] Dièse, bémol, bécarre (affichés), tons et demi-tons, armures à dièses et à bémols, ordre des dièses et des bémols
+  - [ ] Bécarre à lire en contexte (armure + bécarre), enharmonies en série générée
+- **Écarts**
+  - [x] Tons et demi-tons, intervalles 2de à octave (lire), qualité (majeur, mineur, juste, augmenté), à l'oreille, boss
+  - [ ] Construire un intervalle (placer la 2e note), intervalles descendants, diminués en série
+- **Gammes et tonalités**
+  - [x] Gamme majeure, degrés (tonique, dominante, sensible), mineures naturelle/harmonique/mélodique, relatives, cycle des quintes
+  - [ ] Construire une gamme (placer les notes), reconnaître la tonalité d'une mélodie
+- **Accords**
+  - [x] Triades M/m/dim/aug, renversements, accords de 7e, degrés I-IV-V, cadences (parfaite, plagale, demi), boss
+  - [ ] Accords dans une mélodie (choisir l'accompagnement mesure par mesure), chiffrages
+- **Rythme**
+  - [x] Figures et silences, points, liaisons, mesures 2/4, 3/4, 4/4, 6/8 (théorie), triolets, syncopes, contretemps (théorie + rythmes à taper)
+  - [ ] Rythmes à taper en 6/8 et en triolets (exercice de rythme à pulsation croche pointée), lecture rythmique sur portée à une ligne
+- **Lecture complète**
+  - [x] Nuances, tempo, signes (reprises, point d'orgue, staccato, legato, rit., accel.)
+  - [ ] Lire notes + rythme ensemble (taper le rythme d'une mélodie affichée, chanter/jouer), signes dessinés sur la portée
+- **Oreille**
+  - [x] Intervalles, accords M/m/dim/aug, gammes, cadences
+  - [ ] Dictée de courtes mélodies (placer les notes entendues) et de rythmes (choisir le rythme entendu)
+- **Classiques ★ (domaine public)**
+  - [x] 15 thèmes transcrits (Beethoven, Mozart, Bach, Petzold, Brahms, Dvořák, Grieg, Pachelbel, Vivaldi, Bizet, Rossini) : lire, deviner l'œuvre, fausse note, taper le rythme, compléter la mesure, accords (Prélude de Bach, Clair de lune), boss
+  - [ ] Plus d'œuvres (Haendel, Tchaïkovski, Schubert, Saint-Saëns, Offenbach, Satie, Debussy) après vérification des transcriptions
+- **Entraînement**
+  - [x] Notions : clé de sol, clé de fa, lignes supplémentaires, altérations, intervalles, accords, armures, rythmes
+  - [ ] Mode « série sans faute » et chrono par notion, carte de chaleur de toute la portée
 
 ## Idées fun
 

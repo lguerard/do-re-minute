@@ -1,0 +1,67 @@
+{
+ "id": "accords-7",
+ "title": "Accords de septième",
+ "emoji": "7️⃣",
+ "unit": "Accords · Harmonie",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Une tierce de plus",
+   "text": "Ajoute une tierce au-dessus de l'accord : on obtient un accord de 7e (4 sons). Sur le 5e degré (Sol-Si-Ré-Fa en Do majeur), c'est la « 7e de dominante » : elle donne envie de revenir sur Do.",
+   "staff": {
+    "notes": [
+     "G4+B4+D5+F5",
+     "C4+E4+G4"
+    ]
+   },
+   "play": [
+    "G4+B4+D5+F5",
+    "C4+E4+G4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Sol-Si-Ré-Fa est un accord de…",
+   "choices": [
+    "7e de dominante",
+    "7e majeure",
+    "sixte"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4+B4+D5+F5"
+    ]
+   },
+   "play": [
+    "G4+B4+D5+F5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de sons dans un accord de 7e ?",
+   "choices": [
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 12,
+   "qualities": [
+    "7",
+    "M7",
+    "m7"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4"
+   ]
+  }
+ ]
+}

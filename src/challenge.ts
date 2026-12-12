@@ -15,7 +15,7 @@ export function challengeOf(now = new Date()): Challenge {
 export function challengeProgress(now = new Date()): { c: Challenge; value: number; won: boolean } {
   const c = challengeOf(now);
   const d = daily(now);
-  return { c, value: Math.min(d[c.stat], c.goal), won: d.won };
+  return { c, value: Math.min(d[c.stat] ?? 0, c.goal), won: d.won };
 }
 
 /** Si le défi vient d'être réussi : bonus d'XP et renvoie le défi (et si l'objectif du jour est atteint grâce au bonus). */

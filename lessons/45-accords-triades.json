@@ -1,0 +1,100 @@
+{
+ "id": "accords-triades",
+ "title": "Les accords de 3 sons",
+ "emoji": "🎹",
+ "unit": "Accords · Harmonie",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Empiler des tierces",
+   "text": "Un accord de 3 sons (une triade) empile deux tierces : fondamentale, tierce, quinte. Sur la portée, les trois notes sont toutes sur des lignes ou toutes dans des interlignes. Accord majeur = tierce majeure + tierce mineure (Do-Mi-Sol). Mineur = l'inverse (La-Do-Mi).",
+   "staff": {
+    "notes": [
+     "C4+E4+G4",
+     "A4+C5+E5"
+    ]
+   },
+   "play": [
+    "C4+E4+G4",
+    "A4+C5+E5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do-Mi-Sol est un accord…",
+   "choices": [
+    "majeur",
+    "mineur"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4+E4+G4"
+    ]
+   },
+   "play": [
+    "C4+E4+G4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ré-Fa-La est un accord…",
+   "choices": [
+    "majeur",
+    "mineur"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "D4+F4+A4"
+    ]
+   },
+   "play": [
+    "D4+F4+A4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "La note du bas d'un accord à l'état fondamental s'appelle…",
+   "choices": [
+    "la fondamentale",
+    "la quinte",
+    "la tierce"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 12,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 8,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4",
+    "A3"
+   ]
+  }
+ ]
+}

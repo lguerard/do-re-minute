@@ -1,0 +1,248 @@
+{
+ "id": "rythme-figures",
+ "title": "Figures et silences",
+ "emoji": "📐",
+ "unit": "Rythme 4 · Lecture rythmique",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Qui vaut combien ?",
+   "text": "Ronde = 4 temps, blanche = 2, noire = 1, croche = ½, double croche = ¼. Chaque figure a son silence : pause, demi-pause, soupir, demi-soupir, quart de soupir. Un point ajoute la moitié de la valeur.",
+   "staff": {
+    "notes": [
+     "C5",
+     "C5",
+     "C5",
+     "C5",
+     "C5"
+    ],
+    "durations": [
+     4,
+     2,
+     1,
+     0.5,
+     0.25
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de croches dans une blanche ?",
+   "choices": [
+    "4",
+    "8",
+    "2"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de doubles croches dans une noire ?",
+   "choices": [
+    "2",
+    "4",
+    "8"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une blanche pointée dure…",
+   "choices": [
+    "3 temps",
+    "2 temps ½",
+    "4 temps"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4"
+    ],
+    "durations": [
+     3
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une noire pointée dure…",
+   "choices": [
+    "1 temps ½",
+    "2 temps",
+    "1 temps ¼"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4"
+    ],
+    "durations": [
+     1.5
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ce silence dure…",
+   "choices": [
+    "1 temps (soupir)",
+    "2 temps",
+    "½ temps"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "r"
+    ],
+    "durations": [
+     1
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ce silence dure…",
+   "choices": [
+    "2 temps (demi-pause)",
+    "4 temps (pause)",
+    "1 temps"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "r"
+    ],
+    "durations": [
+     2
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ce silence pend sous la 4e ligne : c'est…",
+   "choices": [
+    "une pause (4 temps)",
+    "une demi-pause (2 temps)"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "r"
+    ],
+    "durations": [
+     4
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une blanche liée à une noire dure…",
+   "choices": [
+    "3 temps",
+    "2 temps",
+    "1 temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mesure en 4/4 : blanche + noire + … ? pour compléter",
+   "choices": [
+    "une noire",
+    "une blanche",
+    "une croche"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "G4"
+    ],
+    "durations": [
+     2,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mesure en 3/4 : noire + noire + … ?",
+   "choices": [
+    "une ronde",
+    "une noire",
+    "une blanche"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "C5",
+     "A4"
+    ],
+    "durations": [
+     1,
+     1
+    ],
+    "time": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mesure en 4/4 : noire pointée + croche + … ?",
+   "choices": [
+    "une blanche",
+    "une noire",
+    "une ronde"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "A4"
+    ],
+    "durations": [
+     1.5,
+     0.5
+    ],
+    "time": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 5,
+   "bpm": 76,
+   "cells": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

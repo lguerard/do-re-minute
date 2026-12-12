@@ -1,0 +1,454 @@
+{
+ "id": "classique-rythme",
+ "title": "Le rythme des grands thèmes",
+ "emoji": "🥁",
+ "unit": "Classiques ★ · Grands thèmes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le rythme des chefs-d'œuvre",
+   "text": "Le rythme seul suffit souvent à reconnaître un thème. Écoute avec 🔊, puis tape ! Exemple : « ta-ta-ta-taaa » de la 5e Symphonie de Beethoven.",
+   "staff": {
+    "notes": [
+     "r",
+     "G4",
+     "G4",
+     "G4",
+     "Eb4"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     2
+    ],
+    "time": [
+     2,
+     4
+    ],
+    "key": -3
+   },
+   "play": [
+    "r",
+    "G4",
+    "G4",
+    "G4",
+    "Eb4",
+    "r",
+    "F4",
+    "F4",
+    "F4",
+    "D4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 108,
+   "work": "Beethoven · Symphonie n° 5 (1808)"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "5e Symphonie : silence, ta-ta-ta, taaa",
+   "bpm": 96,
+   "beats": 2,
+   "pattern": [
+    -0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "work": "Beethoven · Symphonie n° 5 (1808)",
+   "skill": "work:cinquieme"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Ode à la joie : les 2 premières mesures",
+   "bpm": 96,
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
+   "skill": "work:joie"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Ode à la joie : la fin de la phrase",
+   "bpm": 96,
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    0.5,
+    2
+   ],
+   "beats": 4,
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
+   "skill": "work:joie"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Petite musique de nuit : la 1re mesure",
+   "bpm": 96,
+   "pattern": [
+    1,
+    -0.5,
+    0.5,
+    1,
+    -0.5,
+    0.5
+   ],
+   "work": "Mozart · Une petite musique de nuit, K. 525 (1787)",
+   "skill": "work:nachtmusik"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Nouveau Monde : une mesure lente",
+   "bpm": 80,
+   "pattern": [
+    1.5,
+    0.5,
+    2
+   ],
+   "work": "Dvořák · Symphonie « Du Nouveau Monde », Largo (1893)",
+   "skill": "work:nouveaumonde"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Menuet en sol : une mesure à 3 temps",
+   "bpm": 96,
+   "beats": 3,
+   "pattern": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "work": "Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)",
+   "skill": "work:menuet"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Guillaume Tell (Rossini, 1829) : le galop",
+   "bpm": 72,
+   "pattern": [
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "work": "Rossini · Guillaume Tell, ouverture (1829)",
+   "skill": "work:tell"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Complète la mesure de l'Ode à la joie (4/4) : noire pointée, croche, puis…",
+   "choices": [
+    "une noire",
+    "une ronde",
+    "une blanche"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "E4",
+     "D4"
+    ],
+    "durations": [
+     1.5,
+     0.5
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    1.5,
+    0.5,
+    2
+   ],
+   "bpm": 110,
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
+   "skill": "work:joie"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Complète le Menuet (3/4) : noire, 4 croches, puis…",
+   "choices": [
+    "une noire",
+    "une blanche",
+    "rien, la mesure est pleine"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "D5",
+     "G4",
+     "A4",
+     "B4",
+     "C5"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "time": [
+     3,
+     4
+    ],
+    "key": 1
+   },
+   "play": [
+    "D5",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "G4",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "work": "Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)",
+   "skill": "work:menuet"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Ah ! vous dirai-je, maman » (4/4) : 6 noires, puis pour finir la 2e mesure…",
+   "choices": [
+    "une blanche",
+    "une croche",
+    "une noire"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "C4",
+     "G4",
+     "G4",
+     "A4",
+     "A4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "C4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "G4",
+    "F4",
+    "F4",
+    "E4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 110,
+   "work": "Mozart · Variations sur « Ah ! vous dirai-je, maman », K. 265 (thème populaire)",
+   "skill": "work:maman"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de temps dure la note finale (Eb, une blanche) de « ta-ta-ta-taaa » ?",
+   "choices": [
+    "1 temps",
+    "2 temps",
+    "½ temps"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "r",
+     "G4",
+     "G4",
+     "G4",
+     "Eb4"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     2
+    ],
+    "time": [
+     2,
+     4
+    ],
+    "key": -3
+   },
+   "play": [
+    "r",
+    "G4",
+    "G4",
+    "G4",
+    "Eb4",
+    "r",
+    "F4",
+    "F4",
+    "F4",
+    "D4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 108,
+   "work": "Beethoven · Symphonie n° 5 (1808)",
+   "skill": "work:cinquieme"
+  },
+  {
+   "type": "qcm",
+   "prompt": "La Marche turque commence par 4 doubles croches. Elles durent ensemble…",
+   "choices": [
+    "1 temps",
+    "2 temps",
+    "½ temps"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "B4",
+     "A4",
+     "G#4",
+     "A4",
+     "C5",
+     "D5",
+     "C5",
+     "B4",
+     "C5",
+     "E5"
+    ],
+    "durations": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     1,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "B4",
+    "A4",
+    "G#4",
+    "A4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1
+   ],
+   "bpm": 88,
+   "work": "Mozart · Marche turque, sonate K. 331 (1783)",
+   "skill": "work:turque"
+  }
+ ]
+}

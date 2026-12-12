@@ -8,7 +8,7 @@ Appli Android (Capacitor) et web, **un seul code**. Interface en français, mobi
 
 ## But
 
-Faire pratiquer un peu de musique chaque jour : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
+Un cours complet de solfège (notes, altérations, intervalles, gammes et armures, accords, rythme, lecture, oreille, grands thèmes classiques) avec énormément de pratique : séries d'exercices générées, Entraînement illimité ciblé sur les points faibles 🏋️, mini-boss de fin d'unité 👾. Pour rester motivé : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
 
 ## Prérequis
 
@@ -27,8 +27,8 @@ npm ci
 npm run dev          # serveur de dev Vite
 npm run build        # vérification TypeScript + build dans dist/
 npx cap sync android # copie dist/ dans le projet Android
-npm run test:unit    # logique de progression (série, gels, révision, boutique), Node 22.18+
-npm run test:e2e     # Playwright : leçons, duel, coffre, QR code (caméra simulée), progrès, badges, amis (après npm run build)
+npm run test:unit    # progression, notation des rythmes (taps simulés), théorie, séries générées, Node 22.18+
+npm run test:e2e     # Playwright : toutes les leçons, entraînement, calibrage, duel, coffre, QR code (caméra simulée), progrès, badges, amis (après npm run build)
 ```
 
 Le test e2e utilise Chromium ; indique son chemin avec `CHROMIUM_PATH` si besoin.
@@ -41,8 +41,13 @@ data/badges.json   badges : statistique suivie + seuil
 data/challenges.json  défis du jour (un tiré chaque jour)
 data/duels.json    duels de vitesse (notes, nombre, chrono, déblocage)
 data/shop.json     boutique : gel de série, chapeaux, couleurs
+data/practice.json notions de l'Entraînement (séries « drill » et déblocage)
 data/chords.json   formes d'accords de guitare (grattage en rythme : champ « chords » des exercices de rythme)
-src/types.ts       types des leçons et exercices (qcm, ear, tapnote, rhythm, fret)
+src/types.ts       types des leçons et exercices (qcm, ear, tapnote, rhythm, fret, place, info, drill)
+src/drill.ts       séries générées : une ligne « drill » du JSON devient 5 à 25 exercices tirés au sort
+src/theory.ts      théorie : intervalles, accords, renversements, armures, gammes (orthographe exacte)
+src/rhythm.ts      notation des rythmes (tolérance, taps en trop, calibrage de latence)
+src/practice.ts    Entraînement illimité : tirage pondéré par les erreurs et la lenteur, stats par note
 src/lessons.ts     charge tous les JSON de lessons/ (import.meta.glob)
 src/session.ts     moteur de séance : file d'exercices, cœurs, XP, écran de fin
 src/router.ts      onglets Leçons / Progrès / Badges / Amis
@@ -55,7 +60,8 @@ src/challenge.ts   défi du jour
 src/duel.ts        duel de vitesse
 src/native.ts      Capacitor : Haptics, rappels quotidiens (notifications locales), bouton retour
 src/reminders.ts   planification des rappels (heure choisie, 14 jours d'avance, jour déjà joué sauté)
-src/staff.ts       génère la portée SVG (clé de sol / fa, lignes supplémentaires)
+src/staff.ts       portée SVG : clés de sol, fa, ut, figures, silences, armures, chiffrages, accords
+src/glyphs.ts      glyphes SMuFL de la police Bravura (SIL Open Font License 1.1, assets/LICENSE-Bravura.txt)
 src/guitar.ts      manche de guitare (diagrammes d'accords, cases à toucher) et tablature SVG
 src/shop.ts        boutique (♪ croches : bonus, tenues, couleurs) ; src/mascot.ts dessine la tenue choisie
 src/theme.ts       thème clair/sombre/auto, couleur de l'appli, Material You (plugin natif android/…/DynamicColorPlugin.java)
@@ -67,7 +73,7 @@ android/           projet Capacitor versionné
 .github/workflows  ci.yml (build + e2e), android.yml (APK), pages.yml (web)
 ```
 
-Une leçon est un fichier JSON `{ id, title, emoji, unit, exercises: [...] }`. Les erreurs sont rejouées en fin de séance, puis reviennent dans la « Révision du jour » (1, 3, 7 puis 14 jours plus tard). Ajouter une leçon = ajouter un fichier dans `lessons/`.
+Une leçon est un fichier JSON `{ id, title, emoji, unit, exercises: [...] }`. Un exercice `{ "type": "drill", "kind": "name", "count": 10, "clef": "bass", "range": ["E2", "C4"] }` produit 10 questions variées (formes : `name`, `tap`, `place`, `ear-note`, `interval`, `ear-interval`, `chord`, `ear-chord`, `key`, `scale`, `ear-scale`, `rhythm`) ; la pédagogie reste dans le JSON. Les thèmes classiques (`work`) sont des œuvres du domaine public transcrites et simplifiées pour l'appli. Les erreurs sont rejouées en fin de séance, puis reviennent dans la « Révision du jour » (1, 3, 7 puis 14 jours plus tard). Ajouter une leçon = ajouter un fichier dans `lessons/`.
 
 ## Amis sans serveur
 

@@ -1,0 +1,120 @@
+{
+ "id": "intervalles-qualite",
+ "title": "Majeur, mineur, juste",
+ "emoji": "🔬",
+ "unit": "Écarts · Tons et intervalles",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "La couleur des intervalles",
+   "text": "Même nombre de notes, mais pas le même nombre de demi-tons ! Tierce majeure = 4 demi-tons (Do-Mi), tierce mineure = 3 (Ré-Fa). Quarte, quinte et octave sont « justes ». Une quarte augmentée (Fa-Si, 3 tons) s'appelle aussi le triton.",
+   "staff": {
+    "notes": [
+     "C4",
+     "E4",
+     "D4",
+     "F4"
+    ]
+   },
+   "play": [
+    "C4+E4",
+    "D4+F4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de demi-tons dans une tierce majeure ?",
+   "choices": [
+    "4",
+    "5",
+    "3"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de demi-tons dans une quinte juste ?",
+   "choices": [
+    "6",
+    "7",
+    "5"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mi-Sol est une tierce…",
+   "choices": [
+    "majeure",
+    "mineure"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "E4",
+     "G4"
+    ]
+   },
+   "play": [
+    "E4",
+    "G4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Fa-Si (3 tons) est une…",
+   "choices": [
+    "quinte juste",
+    "quarte juste",
+    "quarte augmentée"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "F4",
+     "B4"
+    ]
+   },
+   "play": [
+    "F4",
+    "B4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 14,
+   "range": [
+    "C4",
+    "B4"
+   ],
+   "quality": true,
+   "intervals": [
+    "2m",
+    "2M",
+    "3m",
+    "3M",
+    "4J",
+    "5J",
+    "6m",
+    "6M",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 6,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "quality": true,
+   "intervals": [
+    "3m",
+    "3M"
+   ],
+   "prompt": "Tierce majeure (joyeuse) ou mineure (triste) ?"
+  }
+ ]
+}

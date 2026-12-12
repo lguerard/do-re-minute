@@ -36,6 +36,7 @@ const executablePath = process.env.CHROMIUM_PATH || undefined;
 const browser = await chromium.launch({ executablePath, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${path.resolve('test-results/qr.y4m')}`] });
 // animations coupées (prefers-reduced-motion) : clics stables et chemin « mouvement réduit » vérifié
 const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
+await page.addInitScript(() => { window.__DRM_TEST__ = true; });
 const errors = [];
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push(String(e)));
@@ -49,43 +50,75 @@ if (!(await page.textContent('.title')).includes('Do Ré Minute')) fail('titre a
 fs.mkdirSync('test-results', { recursive: true });
 await page.screenshot({ path: 'test-results/home.png' });
 
+/** Répond juste à l'exercice affiché (lu dans data-ex, exposé en mode test). */
+async function answerCurrent(lesson) {
+  await page.waitForSelector('.ex[data-ex]');
+  const ex = JSON.parse(await page.getAttribute('.ex', 'data-ex'));
+  if (ex.type === 'info') {
+    if (!fs.existsSync('test-results/info.png')) await page.screenshot({ path: 'test-results/info.png' });
+    await page.click('[data-act=next]');
+    return ex;
+  }
+  if (ex.type === 'qcm' || ex.type === 'ear') await page.click(`.choice[data-idx="${ex.answer}"]`);
+  else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
+  else if (ex.type === 'place') {
+    if (!fs.existsSync('test-results/place.png')) await page.screenshot({ path: 'test-results/place.png' });
+    const order = n => 'CDEFGAB'.indexOf(n[0]) + 7 * Number(n.slice(-1));
+    for (let k = 0; k < 30; k++) {
+      const cur = await page.getAttribute('[data-place]', 'data-note');
+      if (cur === ex.answer) break;
+      await page.click(order(cur) < order(ex.answer) ? '[data-act=up]' : '[data-act=down]');
+    }
+    await page.click('[data-act=check]');
+  }
+  else if (ex.type === 'fret') {
+    if (!fs.existsSync('test-results/fret.png')) await page.screenshot({ path: 'test-results/fret.png' });
+    await page.click(`.fhit[data-s="${ex.answer.string}"][data-f="${ex.answer.fret}"]`, { force: true });
+  }
+  else if (ex.type === 'rhythm') {
+    if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
+    const beat = 60000 / ex.bpm;
+    // 1er exercice de rythme : tutoriel, puis écoute du modèle
+    if (await page.$('[data-act=tuto]')) {
+      await page.screenshot({ path: 'test-results/rhythm-tuto.png' });
+      await page.click('[data-act=tuto]');
+      await page.click('[data-act=listen]');
+      await page.waitForSelector('[data-act=go]:not([disabled])', { timeout: 15000 });
+    }
+    await page.click('[data-act=go]');
+    // horloge absolue : chaque tap est calé sur la date annoncée par l'appli, sans dérive cumulée
+    await page.waitForSelector('[data-act=tap][data-start]');
+    const start = Number(await page.getAttribute('[data-act=tap]', 'data-start'));
+    let at = 0;
+    for (const d of ex.pattern) {
+      if (d > 0) {
+        await page.waitForTimeout(Math.max(0, start + at * beat - Date.now()));
+        await page.dispatchEvent('[data-act=tap]', 'pointerdown');
+      }
+      at += Math.abs(d);
+    }
+  }
+  if (ex.strum && !fs.existsSync('test-results/chord.png')) await page.screenshot({ path: 'test-results/chord.png' });
+  if (ex.staff?.clef === 'bass' && !fs.existsSync('test-results/bass.png')) await page.screenshot({ path: 'test-results/bass.png' });
+  if (ex.type === 'rhythm' && ex.pattern.some(d => d < 0) && !fs.existsSync('test-results/rests.png')) await page.screenshot({ path: 'test-results/rests.png' });
+  if (ex.tab && !fs.existsSync('test-results/tab.png')) await page.screenshot({ path: 'test-results/tab.png' });
+  if (ex.work && !fs.existsSync('test-results/classique.png')) await page.screenshot({ path: 'test-results/classique.png' });
+  if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
+  await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
+  const good = await page.$('.feedback.good');
+  if (!good) fail(`réponse refusée dans ${lesson.id} : ${ex.prompt}`);
+  if (ex.type === 'rhythm' && !fs.existsSync('test-results/rhythm-result.png')) await page.screenshot({ path: 'test-results/rhythm-result.png' });
+  await page.click('[data-act=next]');
+  return ex;
+}
+
 async function playLesson(lesson, first = false) {
   await page.click(`[data-lesson="${lesson.id}"]`);
-  const queue = [...lesson.exercises];
   let guard = 0;
-  while (queue.length && guard++ < 40) {
-    const ex = queue.shift();
-    await page.waitForSelector('.ex');
-    if (ex.type === 'qcm' || ex.type === 'ear') await page.click(`.choice[data-idx="${ex.answer}"]`);
-    else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
-    else if (ex.type === 'fret') {
-      if (!fs.existsSync('test-results/fret.png')) await page.screenshot({ path: 'test-results/fret.png' });
-      await page.click(`.fhit[data-s="${ex.answer.string}"][data-f="${ex.answer.fret}"]`, { force: true });
-    }
-    else if (ex.type === 'rhythm') {
-      if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
-      const beat = 60000 / ex.bpm;
-      await page.click('[data-act=go]');
-      // horloge absolue : chaque tap est calé sur sa date prévue, sans dérive cumulée
-      const start = Date.now() + (ex.beats ?? 4) * beat;
-      let at = 0;
-      for (const d of ex.pattern) {
-        if (d > 0) {
-          await page.waitForTimeout(Math.max(0, start + at * beat - Date.now()));
-          await page.dispatchEvent('[data-act=tap]', 'pointerdown');
-        }
-        at += Math.abs(d);
-      }
-    }
-    if (ex.strum && !fs.existsSync('test-results/chord.png')) await page.screenshot({ path: 'test-results/chord.png' });
-    if (ex.staff?.clef === 'bass' && !fs.existsSync('test-results/bass.png')) await page.screenshot({ path: 'test-results/bass.png' });
-    if (ex.type === 'rhythm' && ex.pattern.some(d => d < 0) && !fs.existsSync('test-results/rests.png')) await page.screenshot({ path: 'test-results/rests.png' });
-    if (ex.tab && !fs.existsSync('test-results/tab.png')) await page.screenshot({ path: 'test-results/tab.png' });
-    if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
-    await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
-    const good = await page.$('.feedback.good');
-    if (!good) fail(`réponse refusée dans ${lesson.id} : ${ex.prompt}`);
-    await page.click('[data-act=next]');
+  while (guard++ < 80) {
+    await page.waitForSelector('.ex[data-ex], .end h1');
+    if (await page.$('.end h1')) break;
+    await answerCurrent(lesson);
   }
   await page.waitForSelector('.end h1');
   if (!(await page.textContent('.end h1')).includes('terminée')) fail('fin de séance inattendue : ' + lesson.id);
@@ -102,6 +135,36 @@ for (const lesson of lessons) {
   console.log('✔ leçon', lesson.id);
 }
 await page.screenshot({ path: 'test-results/home-done.png' });
+
+// Entraînement illimité : 22 questions sur les notes en clé de sol, bilan, statistiques par note
+await page.click('[data-act=practice]');
+await page.waitForSelector('.practice [data-practice="p-sol"]:not([disabled])');
+await page.screenshot({ path: 'test-results/practice.png' });
+await page.click('[data-practice="p-sol"]');
+for (let i = 0; i < 22; i++) {
+  const ex = await answerCurrent({ id: 'entrainement' });
+  if (ex.gen !== true || !ex.skill?.startsWith('note:treble:')) fail('entraînement : exercice inattendu ' + JSON.stringify(ex));
+}
+// une erreur volontaire : la question revient bientôt
+await page.waitForSelector('.ex[data-ex]');
+const wrong = JSON.parse(await page.getAttribute('.ex', 'data-ex'));
+if (wrong.type === 'qcm') await page.click(`.choice:not([data-idx="${wrong.answer}"])`);
+else if (wrong.type === 'tapnote') await page.click(`.hit:not([data-idx="${wrong.answer}"])`, { force: true });
+else { await page.click('[data-act=up]'); await page.click('[data-act=check]'); }
+await page.waitForSelector('.feedback [data-act=next]');
+if (!(await page.textContent('[data-pstat]')).includes('/ 23')) fail('compteur d\'entraînement');
+await page.click('[data-act=next]');
+await page.click('[data-act=stop]');
+await page.waitForSelector('.end h1');
+if (!(await page.textContent('.end')).includes('Entraînement terminé')) fail('bilan d\'entraînement absent');
+await page.screenshot({ path: 'test-results/practice-end.png' });
+await page.click('[data-act=home]');
+await page.waitForSelector('.practice .chips .chip');
+const prac = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')));
+if (prac.practiced < 22 || Object.keys(prac.skills).filter(k => k.startsWith('note:treble:')).length < 5) fail('statistiques par note non enregistrées');
+await page.click('[data-act=back]');
+await page.waitForSelector('.home .node');
+console.log('✔ entraînement');
 const xp = await page.textContent('.stats-bar .pill:nth-child(2)');
 console.log('XP :', xp.trim());
 if (!(await page.textContent('.goal')).includes('atteint')) fail('objectif du jour non atteint');
@@ -218,6 +281,21 @@ await page.fill('#remat', '07:45');
 await page.dispatchEvent('#remat', 'change');
 await page.waitForFunction(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).reminderAt === '07:45');
 console.log('✔ rappel quotidien');
+// Calibrage du rythme : taps simulés 120 ms après chaque clic → décalage ≈ 120 ms
+await page.click('[data-act=calib]');
+await page.waitForSelector('[data-act=caltap][data-start]:not([disabled])');
+{
+  const start = Number(await page.getAttribute('[data-act=caltap]', 'data-start'));
+  for (let i = 0; i < 8; i++) {
+    await page.waitForTimeout(Math.max(0, start + i * (60000 / 90) + 120 - Date.now()));
+    await page.dispatchEvent('[data-act=caltap]', 'pointerdown');
+  }
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).rhythmOffset !== 0, null, { timeout: 8000 });
+  const off = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')).rhythmOffset);
+  if (off < 70 || off > 200) fail('calibrage inattendu : ' + off);
+  await page.click('[data-act=calreset]');
+  console.log('✔ calibrage du rythme (' + off + ' ms)');
+}
 // Apparence : thème sombre, puis couleur de l'appli achetée en boutique
 await page.click('[data-theme-set=dark]');
 if (await page.getAttribute('html', 'data-theme') !== 'dark') fail('thème sombre non appliqué');
@@ -236,7 +314,7 @@ console.log('✔ apparence');
 // Badges
 await page.click('[data-tab=badges]');
 await page.waitForSelector('.badges');
-for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100', 'guitare-3', 'oreille-2', 'rythme-3', 'solfege-3', 'guitare-4', 'coffre-1']) {
+for (const id of ['revision-1', 'eclair', 'defi-1', 'premiere-note', 'sans-faute', 'solfege-1', 'rythme-1', 'oreille-1', 'guitare-1', 'guitare-2', 'solfege-2', 'alterations', 'rythme-2', 'objectif-1', 'xp-100', 'guitare-3', 'oreille-2', 'rythme-3', 'solfege-3', 'guitare-4', 'coffre-1', 'solfege-4', 'intervalles', 'tonalites', 'harmonie', 'rythme-4', 'classique', 'dictees', 'boss-1']) {
   if (!(await page.$(`.badge.on[data-badge="${id}"]`))) fail('badge non débloqué : ' + id);
 }
 if (await page.$('.badge.on[data-badge="ami-1"]')) fail('badge ami débloqué trop tôt');
@@ -257,10 +335,10 @@ if (await page.$('[data-rm]')) fail('code invalide accepté');
 // lundi de la semaine en cours (heure locale du navigateur = celle de Node ici)
 const now = new Date(); const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 99999, s: 12, b: 7, l: 5, r: 6, d: '2026-11-20', w: 5000, k: ymd(mon) };
+const friend = { i: 'ami42', n: 'Mélodie 🎻', x: 999999, s: 12, b: 7, l: 5, r: 6, d: '2026-11-20', w: 500000, k: ymd(mon) };
 const code = 'DRM1-' + Buffer.from(JSON.stringify(friend)).toString('base64url');
 // code d'une ancienne semaine : 0 XP dans la ligue, mais 1er depuis le début
-const old = { i: 'ami7', n: 'Vieux code', x: 999999, s: 1, b: 1, l: 1, r: 0, d: '2026-01-05', w: 9999, k: '2026-01-05' };
+const old = { i: 'ami7', n: 'Vieux code', x: 9999999, s: 1, b: 1, l: 1, r: 0, d: '2026-01-05', w: 9999, k: '2026-01-05' };
 const oldCode = 'DRM1-' + Buffer.from(JSON.stringify(old)).toString('base64url');
 await page.fill('#fcode', `Ajoute-moi sur Do Ré Minute 🎵 : ${code}`);
 await page.click('[data-act=add]');

@@ -1,0 +1,78 @@
+{
+ "id": "armures-bemols",
+ "title": "Armures à bémols",
+ "emoji": "🔑",
+ "unit": "Tonalités · Armures et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Les bémols",
+   "text": "Ordre des bémols : Si, Mi, La, Ré, Sol, Do, Fa (l'ordre des dièses à l'envers !). Astuce : la tonique majeure est l'avant-dernier bémol. Un seul bémol (Si ♭) : Fa majeur.",
+   "staff": {
+    "notes": [],
+    "key": -3
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ordre des bémols ?",
+   "choices": [
+    "Fa Do Sol Ré La Mi Si",
+    "La Ré Sol Do Fa Si Mi",
+    "Si Mi La Ré Sol Do Fa"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un bémol (Si ♭) à l'armure : quelle tonalité majeure ?",
+   "choices": [
+    "Do majeur",
+    "Fa majeur",
+    "Si ♭ majeur"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [],
+    "key": -1
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si ♭, Mi ♭ : l'avant-dernier bémol donne…",
+   "choices": [
+    "Si ♭ majeur",
+    "Mi ♭ majeur",
+    "Fa majeur"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [],
+    "key": -2
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de bémols en Mi ♭ majeur ?",
+   "choices": [
+    "4",
+    "2",
+    "3"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 14,
+   "keys": [
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5
+   ]
+  }
+ ]
+}

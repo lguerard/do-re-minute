@@ -1,0 +1,94 @@
+{
+ "id": "armures-dieses",
+ "title": "Armures à dièses",
+ "emoji": "🗝️",
+ "unit": "Tonalités · Armures et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "L'armure",
+   "text": "Au lieu d'écrire les dièses devant chaque note, on les place une fois pour toutes après la clé : c'est l'armure. Ils arrivent toujours dans le même ordre : Fa, Do, Sol, Ré, La, Mi, Si. Astuce : la tonique majeure est un demi-ton au-dessus du dernier dièse.",
+   "staff": {
+    "notes": [],
+    "key": 3
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ordre des dièses ?",
+   "choices": [
+    "Fa Do Sol Ré La Mi Si",
+    "Si Mi La Ré Sol Do Fa",
+    "Do Ré Mi Fa Sol La Si"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le 1er dièse de l'armure est toujours…",
+   "choices": [
+    "Fa ♯",
+    "Do ♯",
+    "Si ♯"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dernier dièse Fa ♯ → la tonalité majeure est…",
+   "choices": [
+    "Sol majeur",
+    "Fa majeur",
+    "Mi majeur"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [],
+    "key": 1
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dernier dièse Do ♯ → la tonalité majeure est…",
+   "choices": [
+    "La majeur",
+    "Ré majeur",
+    "Do majeur"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [],
+    "key": 2
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Avec l'armure de Sol majeur, ce Fa se joue…",
+   "choices": [
+    "Fa ♯",
+    "Fa naturel"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "F#5"
+    ],
+    "key": 1
+   },
+   "skill": "key:read"
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 14,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ]
+}

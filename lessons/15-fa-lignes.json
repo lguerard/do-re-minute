@@ -127,6 +127,8 @@
         "D3"
       ],
       "answer": 0
-    }
+    },
+    {"type": "drill", "kind": "name", "count": 8, "clef": "bass", "notes": ["G2", "B2", "D3", "F3", "A3"], "choices": 3},
+    {"type": "drill", "kind": "tap", "count": 4, "clef": "bass", "notes": ["G2", "B2", "D3", "F3", "A3"]}
   ]
 }

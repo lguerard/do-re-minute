@@ -6,6 +6,7 @@
     { "type": "rhythm", "prompt": "4 noires : tap, tap, tap, tap", "bpm": 80, "pattern": [1, 1, 1, 1] },
     { "type": "rhythm", "prompt": "Noire, noire, blanche", "bpm": 80, "pattern": [1, 1, 2] },
     { "type": "rhythm", "prompt": "Blanche, noire, noire", "bpm": 80, "pattern": [2, 1, 1] },
-    { "type": "rhythm", "prompt": "Deux blanches", "bpm": 80, "pattern": [2, 2] }
+    { "type": "rhythm", "prompt": "Deux blanches", "bpm": 80, "pattern": [2, 2] },
+    {"type": "drill", "kind": "rhythm", "count": 4, "bpm": 80, "cells": [[1], [1], [2]]}
   ]
 }

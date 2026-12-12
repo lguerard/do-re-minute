@@ -1,0 +1,207 @@
+{
+ "id": "degres-cadences",
+ "title": "Degrés et cadences",
+ "emoji": "🏁",
+ "unit": "Accords · Harmonie",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "I, IV, V : les trois piliers",
+   "text": "On numérote les accords de la gamme en chiffres romains. En Do majeur : I = Do, IV = Fa, V = Sol. Une cadence est une fin de phrase : V → I (cadence parfaite) sonne comme un point final, I → V (demi-cadence) comme une virgule.",
+   "staff": {
+    "notes": [
+     "C4+E4+G4",
+     "F4+A4+C5",
+     "G4+B4+D5",
+     "C4+E4+G4"
+    ]
+   },
+   "play": [
+    "C4+E4+G4",
+    "F4+A4+C5",
+    "G4+B4+D5",
+    "C4+E4+G4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Do majeur, l'accord du Ve degré est…",
+   "choices": [
+    "Sol majeur",
+    "Fa majeur",
+    "La mineur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Do majeur, l'accord du IVe degré est…",
+   "choices": [
+    "Sol majeur",
+    "Mi mineur",
+    "Fa majeur"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Sol majeur, l'accord du Ve degré est…",
+   "choices": [
+    "Ré majeur",
+    "Do majeur",
+    "La majeur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Fa majeur, l'accord du Ve degré est…",
+   "choices": [
+    "Do majeur",
+    "Si ♭ majeur",
+    "Sol majeur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Do majeur, le IIe degré donne un accord…",
+   "choices": [
+    "mineur (Ré-Fa-La)",
+    "majeur",
+    "diminué"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Do majeur, le VIIe degré donne un accord…",
+   "choices": [
+    "diminué (Si-Ré-Fa)",
+    "majeur",
+    "mineur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "V → I, c'est une cadence…",
+   "choices": [
+    "parfaite",
+    "plagale",
+    "rompue"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "IV → I (« Amen »), c'est une cadence…",
+   "choices": [
+    "parfaite",
+    "demi-cadence",
+    "plagale"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : ça se termine…",
+   "choices": [
+    "comme un point (V → I)",
+    "comme une virgule (I → V)"
+   ],
+   "answer": 0,
+   "play": [
+    "G3+B3+D4",
+    "C4+E4+G4"
+   ],
+   "skill": "cadence:parfaite"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : ça se termine…",
+   "choices": [
+    "comme un point (V → I)",
+    "comme une virgule (I → V)"
+   ],
+   "answer": 1,
+   "play": [
+    "C4+E4+G4",
+    "G3+B3+D4"
+   ],
+   "skill": "cadence:demi"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : ça se termine…",
+   "choices": [
+    "comme un point (V → I)",
+    "comme une virgule (I → V)"
+   ],
+   "answer": 0,
+   "play": [
+    "F4+A4+C5",
+    "G4+B4+D5",
+    "C4+E4+G4"
+   ],
+   "skill": "cadence:parfaite"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : ça se termine…",
+   "choices": [
+    "comme un point (V → I)",
+    "comme une virgule (I → V)"
+   ],
+   "answer": 1,
+   "play": [
+    "F4+A4+C5",
+    "C4+E4+G4",
+    "G3+B3+D4"
+   ],
+   "skill": "cadence:demi"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quel accord de Do majeur contient la note Si ?",
+   "choices": [
+    "Sol (V)",
+    "Fa (IV)",
+    "Do (I)"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quel accord de Do majeur contient la note La ?",
+   "choices": [
+    "Sol (V)",
+    "Do (I)",
+    "Fa (IV)"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mélodie Do-Mi-Sol : quel accord l'accompagne ?",
+   "choices": [
+    "Do (I)",
+    "Fa (IV)",
+    "Sol (V)"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C5",
+     "E5",
+     "G5"
+    ]
+   },
+   "play": [
+    "C5",
+    "E5",
+    "G5"
+   ]
+  }
+ ]
+}

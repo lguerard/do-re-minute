@@ -1,0 +1,38 @@
+{
+ "id": "intervalles-oreille",
+ "title": "Intervalles à l'oreille",
+ "emoji": "👂",
+ "unit": "Écarts · Tons et intervalles",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Des chansons pour retenir",
+   "text": "Quarte : le début de « La Marseillaise » (« Al-lons en-fants »). Quinte : « Ah ! vous dirai-je, maman » (Do-Do-Sol). Octave : la même note, en plus aigu. Tierce : le « cou-cou » du coucou.",
+   "play": [
+    "C4",
+    "F4",
+    "C4",
+    "G4",
+    "C4",
+    "C5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 18,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "4J",
+    "5J",
+    "8J"
+   ],
+   "choices": 4
+  }
+ ]
+}

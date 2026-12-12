@@ -1,0 +1,163 @@
+{
+ "id": "tonalites-relatives",
+ "title": "Mineures et relatives",
+ "emoji": "🌗",
+ "unit": "Tonalités · Armures et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Même armure, autre couleur",
+   "text": "Chaque tonalité majeure a une « relative mineure » avec la même armure : sa tonique est une tierce mineure plus bas (le 6e degré). Do majeur ↔ La mineur, Sol majeur ↔ Mi mineur. La gamme mineure naturelle de La : La Si Do Ré Mi Fa Sol La.",
+   "staff": {
+    "notes": [
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "F5",
+     "G5",
+     "A5"
+    ]
+   },
+   "play": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G5",
+    "A5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "La relative mineure de Do majeur est…",
+   "choices": [
+    "La mineur",
+    "Mi mineur",
+    "Ré mineur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "La relative mineure de Fa majeur est…",
+   "choices": [
+    "Ré mineur",
+    "La mineur",
+    "Do mineur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mineure harmonique : on hausse d'un demi-ton…",
+   "choices": [
+    "le 7e degré",
+    "le 3e degré",
+    "le 5e degré"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "F5",
+     "G#5",
+     "A5"
+    ]
+   },
+   "play": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "G#5",
+    "A5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mineure mélodique (en montant) : on hausse…",
+   "choices": [
+    "rien",
+    "les 6e et 7e degrés",
+    "le 2e degré"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "F#5",
+     "G#5",
+     "A5"
+    ]
+   },
+   "play": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5",
+    "G#5",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 8,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    -1,
+    -2,
+    -3
+   ],
+   "minor": true
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 5,
+   "scales": [
+    "minor",
+    "harmonic",
+    "melodic"
+   ],
+   "roots": [
+    "A4",
+    "D4",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 4,
+   "scales": [
+    "major",
+    "harmonic"
+   ],
+   "roots": [
+    "C4",
+    "A3",
+    "D4"
+   ]
+  }
+ ]
+}

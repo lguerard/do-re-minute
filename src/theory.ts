@@ -54,6 +54,7 @@ export const CHORD_TYPES: Record<string, { name: string; parts: [number, number]
   '7': { name: 'de septième (dominante)', parts: [[0, 0], [2, 4], [4, 7], [6, 10]] },
   M7: { name: 'majeur 7', parts: [[0, 0], [2, 4], [4, 7], [6, 11]] },
   m7: { name: 'mineur 7', parts: [[0, 0], [2, 3], [4, 7], [6, 10]] },
+  m7b5: { name: 'demi-diminué (m7♭5)', parts: [[0, 0], [2, 3], [4, 6], [6, 10]] },
   // rock : fondamentale + quinte (+ octave), ni majeur ni mineur
   '5': { name: 'power chord (quinte)', parts: [[0, 0], [4, 7], [7, 12]] },
 };
@@ -161,9 +162,19 @@ export function letterName(n: string): string {
   return p.letter + (p.alter > 0 ? '♯'.repeat(p.alter) : p.alter < 0 ? '♭'.repeat(-p.alter) : '');
 }
 
-const SYMBOL_SUFFIX: Record<string, string> = { M: '', m: 'm', dim: 'dim', aug: '+', '7': '7', M7: 'maj7', m7: 'm7', '5': '5' };
+const SYMBOL_SUFFIX: Record<string, string> = { M: '', m: 'm', dim: 'dim', aug: '+', '7': '7', M7: 'maj7', m7: 'm7', '5': '5', m7b5: 'm7♭5' };
 
 /** Chiffrage anglo-saxon d'un accord : (« A3 », « m ») → « Am », (« G4 », « 7 ») → « G7 ». */
 export function chordSymbol(root: string, quality: string): string {
   return letterName(root) + SYMBOL_SUFFIX[quality];
+}
+
+/** Accord de 4 sons (7e) sur un degré de la gamme majeure : Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, Bm7♭5. */
+export function degreeSeventh(tonic: string, degree: string): { notes: string[]; quality: string } {
+  const i = DEGREES.indexOf(degree);
+  const sc = [...scaleNotes(tonic, 'major').slice(0, 7), ...scaleNotes(above(tonic, 7, 12), 'major').slice(0, 7)];
+  const notes = [sc[i], sc[i + 2], sc[i + 4], sc[i + 6]];
+  const iv = notes.map(n => midi(n) - midi(notes[0]));
+  const quality = Object.keys(CHORD_TYPES).find(q => CHORD_TYPES[q].parts.length === 4 && CHORD_TYPES[q].parts.every(([, se], k) => se === iv[k]))!;
+  return { notes, quality };
 }

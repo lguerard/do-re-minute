@@ -89,5 +89,11 @@
       { "type": "drill", "kind": "ear-chord", "count": 1, "qualities": ["5", "M", "m"], "roots": ["E3", "A3", "D4"] },
       { "type": "drill", "kind": "chord", "count": 1, "ask": "symbol", "qualities": ["5", "M", "m"], "roots": ["E3", "A3", "D3", "G3"], "clef": "bass" },
       { "type": "drill", "kind": "ear-progression", "count": 1, "roots": ["C4", "G4", "D4"], "progressions": [["I", "V", "VI", "IV"], ["I", "VI", "IV", "V"], ["VI", "IV", "I", "V"], ["I", "IV", "V", "I"]] }
+    ] },
+  { "id": "p-jazz", "title": "Jazz : accords de 7e, II-V-I", "emoji": "🎺", "prefix": "chord:M7|chord:m7|chord:7|symbol:M7|symbol:m7|symbol:7|grille:II", "unlockAfter": "jazz-accords",
+    "drills": [
+      { "type": "drill", "kind": "ear-chord", "count": 1, "qualities": ["M7", "m7", "7"], "roots": ["C4", "D4", "G4"] },
+      { "type": "drill", "kind": "chord", "count": 1, "ask": "symbol", "qualities": ["M7", "m7", "7"], "roots": ["C4", "D4", "F4", "G4", "A4"] },
+      { "type": "drill", "kind": "ear-progression", "count": 1, "jazz": true, "roots": ["C4", "F4"], "progressions": [["II", "V", "I"], ["I", "VI", "II", "V"], ["I", "IV", "V", "I"]], "bpm": 90 }
     ] }
 ]

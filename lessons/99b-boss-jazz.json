@@ -1,0 +1,126 @@
+{
+ "id": "boss-jazz",
+ "title": "Boss : la jam session",
+ "emoji": "👾",
+ "unit": "Styles ★ · Le jazz",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 5,
+   "jazz": true,
+   "roots": [
+    "C4",
+    "F4",
+    "Bb3"
+   ],
+   "progressions": [
+    [
+     "II",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "VI",
+     "II",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "M7",
+    "m7",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 4,
+   "qualities": [
+    "M7",
+    "m7",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 100,
+   "cells": [
+    [
+     0.6667,
+     0.3333
+    ],
+    [
+     1
+    ],
+    [
+     -1
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 3,
+   "qualities": [
+    "M7",
+    "m7",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 2,
+   "bpm": 100,
+   "cells": [
+    [
+     0.6667,
+     0.3333
+    ],
+    [
+     1
+    ],
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ]
+   ],
+   "choices": 3
+  }
+ ]
+}

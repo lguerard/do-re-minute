@@ -21,6 +21,7 @@
   {"id": "saxo", "kind": "hat", "emoji": "🎷", "title": "Saxophone", "desc": "Pour les fans de blues", "price": 50},
   {"id": "guitare-rock", "kind": "hat", "emoji": "🎸", "title": "Guitare électrique", "desc": "Pour les rockeur·ses", "price": 55},
   {"id": "micro", "kind": "hat", "emoji": "🎤", "title": "Micro de star", "desc": "Pour les fans de pop", "price": 50},
+  {"id": "trompette", "kind": "hat", "emoji": "🎺", "title": "Trompette", "desc": "Pour les jazzmen et jazzwomen", "price": 50},
   {"id": "bleu", "kind": "color", "emoji": "🔵", "title": "Croche bleue", "color": "#3ab0ff", "price": 25},
   {"id": "verte", "kind": "color", "emoji": "🟢", "title": "Croche verte", "color": "#3ddc84", "price": 25},
   {"id": "violette", "kind": "color", "emoji": "🟣", "title": "Croche violette", "color": "#9b5de5", "price": 25},

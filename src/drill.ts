@@ -3,7 +3,7 @@
 import type { Clef, DrillSpec, Exercise, Lesson } from './types';
 import { midi, parseNote } from './audio.ts';
 import { staffSvg } from './staff.ts';
-import { above, chordSymbol, letterName, CHORD_TYPES, degreeChord, enharmonic, keyOfTonic, keyTonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
+import { above, chordSymbol, letterName, CHORD_TYPES, degreeChord, degreeSeventh, enharmonic, keyOfTonic, keyTonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
 
 export type Rng = () => number;
 
@@ -183,17 +183,18 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const progs = d.progressions ?? [['I', 'IV', 'V', 'I'], ['I', 'V', 'VI', 'IV'], ['I', 'VI', 'IV', 'V']];
       const prog = avoid(progs, p => `grille:${p.join('-')}`);
       // blues : accords de 7e de dominante (C7, F7, G7)
-      const sym = (deg: string) => { const ch = degreeChord(tonic, deg); return d.sevenths ? chordSymbol(ch.notes[0], '7') : chordSymbol(ch.notes[0], ch.quality); };
+      // jazz : accords de 4 sons de la gamme (Dm7, G7, Cmaj7)
+      const sym = (deg: string) => { if (d.jazz) { const j = degreeSeventh(tonic, deg); return chordSymbol(j.notes[0], j.quality); } const ch = degreeChord(tonic, deg); return d.sevenths ? chordSymbol(ch.notes[0], '7') : chordSymbol(ch.notes[0], ch.quality); };
       const label = (p: string[]) => p.map(sym).join(' – ');
       // accords serrés autour du Do4 : basse (fondamentale grave) + accord
       const voiced = (deg: string) => {
         const root = degreeChord(tonic, deg).notes[0];
-        const ch = d.sevenths ? chordNotes(root, '7') : degreeChord(tonic, deg).notes;
+        const ch = d.jazz ? degreeSeventh(tonic, deg).notes : d.sevenths ? chordNotes(root, '7') : degreeChord(tonic, deg).notes;
         const b = parseNote(ch[0]);
         return [noteStr(b.letter, b.alter, b.octave - 1), ...ch].join('+');
       };
       const c = choicesOf(label(prog), progs.map(label), Math.min(nc, progs.length), rnd);
-      return { type: 'ear', prompt: d.prompt ?? `Quelle grille entends-tu (en ${pitchName(tonic)} majeur) ?`, play: prog.map(voiced), playDur: prog.map(() => 2), bpm: 100, ...c, skill: `grille:${prog.join('-')}`, gen: true };
+      return { type: 'ear', prompt: d.prompt ?? `Quelle grille entends-tu (en ${pitchName(tonic)} majeur) ?`, play: prog.map(voiced), playDur: prog.map(() => 2), bpm: d.bpm ?? 100, ...c, skill: `grille:${prog.join('-')}`, gen: true };
     }
     case 'ear-place': {
       // dictée : on entend la note de référence puis une note, on place celle-ci sur la portée

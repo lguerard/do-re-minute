@@ -1,0 +1,166 @@
+{
+ "id": "jazz-morceaux",
+ "title": "Écouter les standards",
+ "emoji": "📀",
+ "unit": "Styles ★ · Le jazz",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Des standards",
+   "text": "Un « standard » est un morceau que tous les jazzmen connaissent et réinventent. On joue le thème, puis chacun improvise sur la grille, avant de rejouer le thème.",
+   "play": [
+    "D3+D4+F4+A4+C5",
+    "G2+G4+B4+D5+F5",
+    "C3+C4+E4+G4+B4",
+    "A2+A4+C5+E5+G5"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Take Five » (Dave Brubeck Quartet, 1959) est célèbre pour sa mesure…",
+   "choices": [
+    "à 5 temps (5/4)",
+    "à 3 temps",
+    "à 4 temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« So What » (Miles Davis, 1959, album Kind of Blue) est un morceau…",
+   "choices": [
+    "modal, sur le mode de Ré dorien",
+    "sur un blues de 12 mesures",
+    "en 6/8"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Autumn Leaves » (Les Feuilles mortes, Kosma, 1945) enchaîne surtout des…",
+   "choices": [
+    "II – V – I",
+    "power chords",
+    "accords de quinte augmentée"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans un morceau de jazz, après le thème vient…",
+   "choices": [
+    "l'improvisation sur la grille",
+    "un silence de 12 mesures",
+    "la fin du morceau"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le mode de Ré dorien, ce sont les notes de…",
+   "choices": [
+    "Do majeur, en partant de Ré",
+    "Ré majeur",
+    "Ré mineur harmonique"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "D4",
+     "E4",
+     "F4",
+     "G4",
+     "A4",
+     "B4",
+     "C5",
+     "D5"
+    ]
+   },
+   "play": [
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 120,
+   "beats": 5,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     2
+    ]
+   ],
+   "prompt": "Tape ce rythme à 5 temps"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 4,
+   "jazz": true,
+   "roots": [
+    "C4",
+    "F4"
+   ],
+   "progressions": [
+    [
+     "II",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "VI",
+     "II",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M7",
+    "m7",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "G4"
+   ]
+  }
+ ]
+}

@@ -645,3 +645,14 @@ test('théorie : power chords', () => {
   const rnd = dr.seeded(47);
   for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-chord', count: 10, qualities: ['5', 'M', 'm'], roots: ['E3', 'A3', 'D4'] }, rnd)) assert.ok(ex.answer >= 0);
 });
+
+test('théorie : accords de 7e des degrés (jazz)', () => {
+  const q = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].map(d => th.degreeSeventh('C4', d)).map(c => th.chordSymbol(c.notes[0], c.quality));
+  assert.deepEqual(q, ['Cmaj7', 'Dm7', 'Em7', 'Fmaj7', 'G7', 'Am7', 'Bm7♭5']);
+  assert.deepEqual(th.degreeSeventh('F4', 'II').notes, ['G4', 'Bb4', 'D5', 'F5']);
+  const rnd = dr.seeded(53);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-progression', count: 10, jazz: true, roots: ['C4', 'F4'], progressions: [['II', 'V', 'I'], ['I', 'VI', 'II', 'V']] }, rnd)) {
+    assert.ok(ex.play.every(ch => ch.split('+').length === 5));
+    assert.ok(/7/.test(ex.choices[ex.answer]));
+  }
+});

@@ -115,7 +115,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Rock : power chords, backbeat (batterie sur une ligne), riffs originaux, analyses (Smoke on the Water, You Really Got Me, Back in Black, Seven Nation Army), boss (v0.11.0)
 - [x] Pop : I-V-VI-IV et variantes à l'oreille, couplet/refrain/pont, analyses (Let It Be, With or Without You, Stand by Me, Billie Jean, Shape of You, Don't Stop Believin', Someone Like You), boss (v0.11.0)
 - [ ] Metal : power chords, double pédale, modes (phrygien, éolien)
-- [ ] Jazz : II-V-I, swing, accords de 7e, blue notes
+- [x] Jazz : accords de 7e des degrés, II-V-I à l'oreille, swing et ride, walking bass, 5/4, analyses (Take Five, So What, Autumn Leaves), boss (v0.11.0)
 - [ ] Reggae, funk, électro, musique de film
 
 ## Idées fun

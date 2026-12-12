@@ -178,6 +178,8 @@ export interface DrillSpec {
   /** ear-progression : grilles proposées (suites de degrés) ; sevenths : accords de 7e (blues) */
   progressions?: string[][];
   sevenths?: boolean;
+  /** ear-progression : accords de 4 sons de la gamme (Dm7 – G7 – Cmaj7) */
+  jazz?: boolean;
   /** sign : signe dessiné → sens (ex. { "stacc": "piqué, très court" }) */
   signs?: Record<string, string>;
   /** read-rhythm : portée à une ligne (percussions) */

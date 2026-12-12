@@ -46,7 +46,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Clé d'ut 3e ligne (lire, toucher, placer), trois clés mélangées (v0.10.0)
   - [x] Octaves : toucher le plus aigu / le plus grave, placer à l'octave (v0.10.0)
   - [x] Duels clé d'ut et « des graves » (clé de fa, lignes supplémentaires) (v0.10.0)
-  - [ ] Duels d'intervalles et d'armures
+  - [x] Duels d'intervalles et d'armures (v0.10.0)
 - **Altérations**
   - [x] Dièse, bémol, bécarre (affichés), tons et demi-tons, armures à dièses et à bémols, ordre des dièses et des bémols
   - [x] Bécarre et armure en contexte (lire et toucher), enharmonies en série générée (v0.10.0)
@@ -62,13 +62,13 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Triades M/m/dim/aug, renversements, accords de 7e, degrés I-IV-V, cadences (parfaite, plagale, demi), boss
   - [x] Accompagner une mélodie : quel accord (I, IV, V, VI) va avec la mesure (v0.10.0)
   - [x] Chiffrages d'accords (C, Am, G7…) et notes en lettres (v0.10.0)
-  - [ ] Grilles de plusieurs mesures
+  - [x] Grilles d'accords de 4 mesures à l'oreille (I-IV-V-I, I-V-VI-IV, I-VI-IV-V) (v0.10.0)
 - **Rythme**
   - [x] Figures et silences, points, liaisons, mesures 2/4, 3/4, 4/4, 6/8 (théorie), triolets, syncopes, contretemps (théorie + rythmes à taper)
   - [x] Rythmes à taper en 6/8 (métronome à la croche) et en triolets, dictées en 6/8 et en triolets (v0.10.0)
   - [x] Lecture rythmique : la mesure écrite sur la portée, notes colorées juste/faux (v0.10.0)
   - [x] Croches et doubles croches ligaturées (v0.10.0)
-  - [ ] Portée à une ligne (percussions)
+  - [x] Portée à une ligne (clé de percussion) pour la lecture rythmique (v0.10.0)
 - **Lecture complète**
   - [x] Nuances, tempo, signes (reprises, point d'orgue, staccato, legato, rit., accel.)
   - [x] Lire notes + rythme ensemble : taper le rythme d'une mélodie écrite (v0.10.0)
@@ -77,7 +77,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Intervalles, accords M/m/dim/aug, gammes, cadences
   - [x] Dictées de rythmes et de mélodies (choisir la portée entendue)
   - [x] Dictée de notes à placer sur la portée (après le Do de référence) (v0.10.0)
-  - [ ] Dictée de mélodies entières note par note
+  - [x] Dictée de mélodies note après note (les premières notes écrites, placer la suivante) (v0.10.0)
 - **Classiques ★ (domaine public)**
   - [x] 15 thèmes transcrits (Beethoven, Mozart, Bach, Petzold, Brahms, Dvořák, Grieg, Pachelbel, Vivaldi, Bizet, Rossini) : lire, deviner l'œuvre, fausse note, taper le rythme, compléter la mesure, accords (Prélude de Bach, Clair de lune), boss
   - [x] Unité Concert ★★ : Haydn (La Surprise), Mozart (Symphonie n° 40), Offenbach (Galop infernal), Satie (Gymnopédie n° 1), Wagner (chœur nuptial) (v0.10.0)

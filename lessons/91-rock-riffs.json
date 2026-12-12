@@ -1,0 +1,266 @@
+{
+ "id": "rock-riffs",
+ "title": "Riffs et morceaux",
+ "emoji": "🎸",
+ "unit": "Styles ★ · Le rock",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le riff",
+   "text": "Un riff est une courte phrase répétée qui porte tout le morceau, souvent tirée de la pentatonique mineure. Celui-ci a été écrit pour l'appli, en Mi mineur.",
+   "staff": {
+    "clef": "bass",
+    "notes": [
+     "E2",
+     "E2",
+     "G2",
+     "E2",
+     "A2",
+     "G2",
+     "E2",
+     "D2"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E2",
+    "E2",
+    "G2",
+    "E2",
+    "A2",
+    "G2",
+    "E2",
+    "D2"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ce riff (écrit pour l'appli) utilise quelle gamme ?",
+   "choices": [
+    "pentatonique mineure de Mi",
+    "gamme majeure de Do",
+    "gamme chromatique"
+   ],
+   "answer": 0,
+   "staff": {
+    "clef": "bass",
+    "notes": [
+     "E2",
+     "E2",
+     "G2",
+     "E2",
+     "A2",
+     "G2",
+     "E2",
+     "D2"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E2",
+    "E2",
+    "G2",
+    "E2",
+    "A2",
+    "G2",
+    "E2",
+    "D2"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Lis ce riff (écrit pour l'appli) et tape son rythme",
+   "pattern": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    -0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 96,
+   "beats": 4,
+   "notes": [
+    "A2",
+    "A2",
+    "C3",
+    "D3",
+    "r",
+    "C3",
+    "A2",
+    "G2"
+   ],
+   "clef": "bass"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Smoke on the Water » (Deep Purple, 1972) : son célèbre riff est joué en…",
+   "choices": [
+    "quartes/quintes parallèles (power chords), en sol mineur",
+    "accords de 7e jazz",
+    "arpèges de harpe"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« You Really Got Me » (The Kinks, 1964) : le riff alterne deux power chords à…",
+   "choices": [
+    "un ton d'écart (Fa et Sol)",
+    "une octave",
+    "un triton"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Back in Black » (AC/DC, 1980) : le riff enchaîne les accords…",
+   "choices": [
+    "E, D et A",
+    "C, G et Am",
+    "F, B♭ et C"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Seven Nation Army » (The White Stripes, 2003) est en…",
+   "choices": [
+    "Mi mineur, avec un riff joué en boucle",
+    "Do majeur à 3 temps",
+    "Fa majeur en 6/8"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le rock garde presque toujours la mesure…",
+   "choices": [
+    "à 4 temps (4/4)",
+    "à 3 temps",
+    "à 7 temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "minorpent",
+    "major",
+    "blues"
+   ],
+   "roots": [
+    "E4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "5",
+    "M",
+    "m"
+   ],
+   "roots": [
+    "E3",
+    "A3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "bpm": 92,
+   "range": [
+    "E2",
+    "D3"
+   ],
+   "clef": "bass",
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ]
+   ],
+   "prompt": "Lis le riff et tape son rythme"
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "bpm": 100,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ]
+   ]
+  }
+ ]
+}

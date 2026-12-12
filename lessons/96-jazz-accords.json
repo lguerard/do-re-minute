@@ -1,0 +1,123 @@
+{
+ "id": "jazz-accords",
+ "title": "Les accords de 7e du jazz",
+ "emoji": "🎺",
+ "unit": "Styles ★ · Le jazz",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Quatre sons par accord",
+   "text": "En jazz, on empile une tierce de plus sur chaque accord. Dans la gamme de Do : Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, Bm7♭5. maj7 = 7e majeure (rêveur), m7 = accord mineur + 7e mineure (doux), 7 = accord majeur + 7e mineure (tendu, il veut avancer).",
+   "staff": {
+    "notes": [
+     "C4+E4+G4+B4",
+     "D4+F4+A4+C5",
+     "G4+B4+D5+F5"
+    ]
+   },
+   "play": [
+    "C4+E4+G4+B4",
+    "D4+F4+A4+C5",
+    "G4+B4+D5+F5"
+   ],
+   "playDur": [
+    2,
+    2,
+    2
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "qcm",
+   "prompt": "Cmaj7 contient…",
+   "choices": [
+    "Do, Mi, Sol, Si",
+    "Do, Mi, Sol, Si♭",
+    "Do, Mi♭, Sol, Si♭"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans la gamme de Do, l'accord de 7e du Ve degré est…",
+   "choices": [
+    "G7",
+    "Gmaj7",
+    "Gm7"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dm7, c'est…",
+   "choices": [
+    "Ré mineur + 7e mineure (Do)",
+    "Ré majeur + Do♯",
+    "Ré diminué"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 5,
+   "qualities": [
+    "M7",
+    "m7",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "M7",
+    "m7",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 4,
+   "qualities": [
+    "M7",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4"
+   ],
+   "prompt": "maj7 (rêveur) ou 7 (tendu) ?"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "M7"
+   ],
+   "roots": [
+    "C4",
+    "F4"
+   ]
+  }
+ ]
+}

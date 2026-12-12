@@ -1,0 +1,151 @@
+{
+ "id": "metal-sons",
+ "title": "Metal : modes et tritons",
+ "emoji": "🔥",
+ "unit": "Styles ★ · Le metal",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le son sombre du metal",
+   "text": "Le metal aime les modes sombres : le mode phrygien (Mi, Fa, Sol… avec un demi-ton juste après la tonique) et le mode éolien (= mineur naturel). Et le triton (quarte augmentée, 3 tons), longtemps surnommé « l'intervalle du diable ».",
+   "staff": {
+    "notes": [
+     "E4",
+     "F4",
+     "G4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5"
+    ]
+   },
+   "play": [
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le mode phrygien de Mi commence par…",
+   "choices": [
+    "Mi – Fa (un demi-ton)",
+    "Mi – Fa♯ (un ton)",
+    "Mi – Sol"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le triton, c'est…",
+   "choices": [
+    "une quarte augmentée (3 tons)",
+    "une octave",
+    "une tierce majeure"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "F#4"
+    ]
+   },
+   "play": [
+    "C4",
+    "F#4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Black Sabbath » (Black Sabbath, 1970) bâtit son riff sur…",
+   "choices": [
+    "le triton (Sol – Do♯)",
+    "une gamme majeure joyeuse",
+    "un accord de 7e majeure"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Enter Sandman » (Metallica, 1991) est en…",
+   "choices": [
+    "Mi mineur",
+    "Do majeur",
+    "Si♭ majeur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 5,
+   "scales": [
+    "phrygian",
+    "minor",
+    "major"
+   ],
+   "roots": [
+    "E4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 4,
+   "scales": [
+    "phrygian",
+    "major"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "4J",
+    "4A",
+    "5J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "4A",
+    "5J",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "5",
+    "m"
+   ],
+   "roots": [
+    "E3",
+    "A3"
+   ]
+  }
+ ]
+}

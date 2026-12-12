@@ -1,0 +1,173 @@
+{
+ "id": "reggae",
+ "title": "Reggae : le contretemps",
+ "emoji": "🇯🇲",
+ "unit": "Styles ★ · Reggae et funk",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le skank",
+   "text": "Dans le reggae, la guitare et le clavier frappent l'accord sur les contretemps (« et » de chaque temps) : c'est le skank. Dans le « one drop », la batterie tombe sur le 3e temps et laisse le 1er vide. Tempo calme : souvent 60 à 90 BPM.",
+   "play": [
+    "r",
+    "C4+E4+G4",
+    "r",
+    "C4+E4+G4",
+    "r",
+    "C4+E4+G4",
+    "r",
+    "C4+E4+G4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 76
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le skank reggae tombe…",
+   "choices": [
+    "sur les contretemps (entre les temps)",
+    "sur chaque temps",
+    "seulement sur le 1"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans le « one drop », le temps fort de la batterie est…",
+   "choices": [
+    "le 3e temps",
+    "le 1er temps",
+    "le 2e temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« No Woman, No Cry » (Bob Marley, 1974) tourne sur C – G – Am – F, soit…",
+   "choices": [
+    "I – V – VI – IV",
+    "I – IV – V – I",
+    "II – V – I"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Three Little Birds » (Bob Marley, 1977) n'utilise que 3 accords : A, D et E, soit…",
+   "choices": [
+    "I, IV et V en La",
+    "I, II et III",
+    "VI, IV et V"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le skank : sur les contretemps",
+   "pattern": [
+    -0.5,
+    0.5,
+    -0.5,
+    0.5,
+    -0.5,
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "bpm": 76,
+   "beats": 4
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le « one drop » : seulement sur le 3",
+   "pattern": [
+    -2,
+    1,
+    -1
+   ],
+   "bpm": 76,
+   "beats": 4
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 4,
+   "bpm": 76,
+   "cells": [
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 4,
+   "roots": [
+    "C4",
+    "G4",
+    "A4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "IV",
+     "I",
+     "V"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 76,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  }
+ ]
+}

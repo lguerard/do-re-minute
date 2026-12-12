@@ -1,0 +1,145 @@
+{
+ "id": "pop-grilles",
+ "title": "Les 4 accords de la pop",
+ "emoji": "🎤",
+ "unit": "Styles ★ · La pop",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "I – V – VI – IV",
+   "text": "Des milliers de chansons pop tournent sur 4 accords : I – V – VI – IV (en Do : C – G – Am – F). On les retrouve aussi dans un autre ordre : VI – IV – I – V, ou I – VI – IV – V (la grille des années 50).",
+   "play": [
+    "C3+C4+E4+G4",
+    "G2+G4+B4+D5",
+    "A2+A4+C5+E5",
+    "F2+F4+A4+C5"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Do majeur, I – V – VI – IV donne…",
+   "choices": [
+    "C – G – Am – F",
+    "C – F – G – C",
+    "Am – Dm – E – Am"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le VIe degré de Do majeur est un accord…",
+   "choices": [
+    "mineur (Am)",
+    "majeur (A)",
+    "diminué"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Let It Be » (The Beatles, 1970) tourne sur…",
+   "choices": [
+    "C – G – Am – F (I – V – VI – IV)",
+    "un blues de 12 mesures",
+    "une valse en mineur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« With or Without You » (U2, 1987) : D – A – Bm – G, ce sont les degrés…",
+   "choices": [
+    "I – V – VI – IV en Ré",
+    "I – IV – V – I en Ré",
+    "II – V – I en Do"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Stand by Me » (Ben E. King, 1961) : A – F♯m – D – E, c'est la grille…",
+   "choices": [
+    "I – VI – IV – V (années 50)",
+    "I – V – VI – IV",
+    "du blues"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 6,
+   "roots": [
+    "C4",
+    "G4",
+    "D4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "VI",
+     "IV",
+     "V"
+    ],
+    [
+     "VI",
+     "IV",
+     "I",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 4,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V",
+    "VI"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "A4",
+    "F4",
+    "D4",
+    "E4"
+   ]
+  }
+ ]
+}

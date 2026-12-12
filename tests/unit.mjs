@@ -637,3 +637,54 @@ test('drill : gamme blues à corriger sans ambiguïté, grille blues en 7e', () 
     assert.ok(ex.play.every(ch => ch.split('+').length === 5));
   }
 });
+
+test('théorie : power chords', () => {
+  assert.deepEqual(th.chordNotes('E3', '5'), ['E3', 'B3', 'E4']);
+  assert.deepEqual(th.chordNotes('A3', '5'), ['A3', 'E4', 'A4']);
+  assert.equal(th.chordSymbol('E3', '5'), 'E5');
+  const rnd = dr.seeded(47);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-chord', count: 10, qualities: ['5', 'M', 'm'], roots: ['E3', 'A3', 'D4'] }, rnd)) assert.ok(ex.answer >= 0);
+});
+
+test('théorie : accords de 7e des degrés (jazz)', () => {
+  const q = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].map(d => th.degreeSeventh('C4', d)).map(c => th.chordSymbol(c.notes[0], c.quality));
+  assert.deepEqual(q, ['Cmaj7', 'Dm7', 'Em7', 'Fmaj7', 'G7', 'Am7', 'Bm7♭5']);
+  assert.deepEqual(th.degreeSeventh('F4', 'II').notes, ['G4', 'Bb4', 'D5', 'F5']);
+  const rnd = dr.seeded(53);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-progression', count: 10, jazz: true, roots: ['C4', 'F4'], progressions: [['II', 'V', 'I'], ['I', 'VI', 'II', 'V']] }, rnd)) {
+    assert.ok(ex.play.every(ch => ch.split('+').length === 5));
+    assert.ok(/7/.test(ex.choices[ex.answer]));
+  }
+});
+
+test('théorie : modes', () => {
+  assert.deepEqual(th.scaleNotes('D4', 'dorian'), ['D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5']);
+  assert.deepEqual(th.scaleNotes('E4', 'phrygian'), ['E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5']);
+  assert.deepEqual(th.scaleNotes('F4', 'lydian'), ['F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5']);
+  assert.deepEqual(th.scaleNotes('G4', 'mixolydian'), ['G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G5']);
+  assert.deepEqual(th.scaleNotes('A4', 'phrygian'), ['A4', 'Bb4', 'C5', 'D5', 'E5', 'F5', 'G5', 'A5']);
+});
+
+test('quête d\'équipe : XP de la bande cette semaine, récompense une fois', () => {
+  const s = store.load();
+  const now = new Date('2026-12-09T12:00:00');
+  const wk = store.weekStart(now);
+  s.friends = [{ id: 'a', name: 'A', xp: 0, streak: 0, badges: 0, lessons: 0, weekXp: 500, week: wk }, { id: 'b', name: 'B', xp: 0, streak: 0, badges: 0, lessons: 0, weekXp: 900, week: '2026-11-30' }];
+  s.history = { '2026-12-08': 50 };
+  let q = store.questProgress(now);
+  assert.deepEqual([q.team, q.goal, q.members, q.done], [550, 600, 2, false]);
+  assert.equal(store.claimQuest(now), 0);
+  s.history['2026-12-09'] = 60;
+  q = store.questProgress(now);
+  assert.ok(q.done);
+  const coins = s.coins;
+  assert.equal(store.claimQuest(now), store.QUEST_COINS);
+  assert.equal(s.coins, coins + store.QUEST_COINS);
+  assert.equal(store.claimQuest(now), 0);
+  s.friends = [];
+});
+
+test('théorie : gamme par tons', () => {
+  assert.deepEqual(th.scaleNotes('C4', 'wholetone'), ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4', 'C5']);
+  assert.deepEqual(th.scaleNotes('D4', 'wholetone'), ['D4', 'E4', 'F#4', 'G#4', 'A#4', 'B#4', 'D5']);
+});

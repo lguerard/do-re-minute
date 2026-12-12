@@ -1,0 +1,137 @@
+{
+ "id": "film",
+ "title": "Musique de film : les intervalles",
+ "emoji": "🎬",
+ "unit": "Styles ★ · Électro et film",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Des intervalles qui racontent",
+   "text": "Les compositeurs de film utilisent des intervalles comme des personnages. Deux notes à un demi-ton qui se rapprochent : le danger (Les Dents de la mer, John Williams, 1975). Une quinte qui s'élance : l'héroïsme (Star Wars, 1977). Un leitmotiv revient chaque fois qu'un personnage apparaît.",
+   "staff": {
+    "notes": [
+     "E3",
+     "F3"
+    ],
+    "clef": "bass"
+   },
+   "play": [
+    "E2",
+    "F2",
+    "E2",
+    "F2"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le thème des « Dents de la mer » (John Williams, 1975) repose sur…",
+   "choices": [
+    "deux notes à un demi-ton (seconde mineure)",
+    "une octave",
+    "un accord majeur arpégé"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le thème principal de « Star Wars » (1977) s'élance par…",
+   "choices": [
+    "un saut de quinte juste",
+    "une seconde mineure",
+    "une note répétée"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un leitmotiv, c'est…",
+   "choices": [
+    "un thème associé à un personnage ou une idée",
+    "un instrument",
+    "un tempo"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Pour faire peur, les cordes de « Psychose » (Bernard Herrmann, 1960) jouent…",
+   "choices": [
+    "des sons stridents et dissonants",
+    "une berceuse",
+    "une marche militaire"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une musique en mode lydien (avec une quarte augmentée) sonne souvent…",
+   "choices": [
+    "magique, féérique",
+    "triste et lourde",
+    "comme un blues"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 5,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "2m",
+    "5J",
+    "4J",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "2m",
+    "5J",
+    "4J",
+    "4A",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "lydian",
+    "major",
+    "minor"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m",
+    "dim",
+    "aug"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "metal-rythmes",
+ "title": "Metal : galop et double pédale",
+ "emoji": "🥁",
+ "unit": "Styles ★ · Le metal",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Vite et précis",
+   "text": "Le galop (croche + deux doubles croches : ta-taka) fait cavaler les riffs. La double pédale enchaîne des doubles croches régulières à la grosse caisse. « Master of Puppets » (Metallica, 1986) file à plus de 200 BPM !",
+   "play": [
+    "E3",
+    "E3",
+    "E3",
+    "E3",
+    "E3",
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "playDur": [
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le galop, c'est…",
+   "choices": [
+    "une croche puis deux doubles croches",
+    "trois noires",
+    "une blanche pointée"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "La double pédale joue surtout des…",
+   "choices": [
+    "doubles croches régulières",
+    "rondes",
+    "silences"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Painkiller » (Judas Priest, 1990) s'ouvre sur…",
+   "choices": [
+    "un solo de batterie à la double pédale",
+    "un quatuor à cordes",
+    "un piano seul"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le galop",
+   "pattern": [
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25
+   ],
+   "bpm": 72,
+   "beats": 4
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 4,
+   "bpm": 70,
+   "cells": [
+    [
+     0.5,
+     0.25,
+     0.25
+    ],
+    [
+     1
+    ],
+    [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 4,
+   "bpm": 72,
+   "cells": [
+    [
+     0.5,
+     0.25,
+     0.25
+    ],
+    [
+     1
+    ],
+    [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "bpm": 70,
+   "oneLine": true,
+   "cells": [
+    [
+     0.5,
+     0.25,
+     0.25
+    ],
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "prompt": "Lis la partie de batterie et tape-la"
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 3,
+   "ask": "symbol",
+   "qualities": [
+    "5"
+   ],
+   "roots": [
+    "E3",
+    "A3",
+    "D3",
+    "G3",
+    "F3"
+   ],
+   "clef": "bass"
+  }
+ ]
+}

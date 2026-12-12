@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.12.0
+- ✨ Styles : unité « Rap et musiques du monde » 🌍 (flow en doubles croches, beat sur une ligne, sample — Rapper's Delight ; clave 3-2 à taper, cadence andalouse du flamenco, bossa nova, 3 contre 2, boss de la tournée mondiale), badge Globe-trotteur·se, djembé en boutique
+
+## v0.11.0
+- ✨ Quête d'équipe 🤝 dans l'onglet Amis : toute la bande (codes de la semaine) vise 300 XP par musicien, 15 ♪ à récupérer une fois par semaine
+- ✨ Styles : unité « Le rock » 🤘 (power chords à lire et à reconnaître, backbeat et batterie sur une ligne, riffs originaux à lire et taper, analyses : Smoke on the Water, You Really Got Me, Back in Black, Seven Nation Army, boss)
+- ✨ Styles : unité « La pop » 🎤 (I-V-VI-IV et variantes à l'oreille, accompagnement, couplet/refrain/pont, tempo, analyses : Let It Be, With or Without You, Stand by Me, Billie Jean, Shape of You, Don't Stop Believin', Someone Like You, boss)
+- ✨ Styles : unité « Le jazz » 🎺 (accords de 7e des degrés Cmaj7, Dm7, G7…, II-V-I à l'oreille, swing, ride et walking bass, rythmes à 5 temps, analyses : Take Five, So What, Autumn Leaves, boss)
+- ✨ Styles : unités « Le metal » 🔥 (modes phrygien et éolien, triton, galop, double pédale, analyses : Black Sabbath, Enter Sandman, Master of Puppets, Painkiller), « Reggae et funk » 🕺 (skank, one drop, on the one, syncopes, analyses : No Woman No Cry, Three Little Birds, Superstition), « Électro et film » 🎬 (four on the floor, tempos par style, One More Time, intervalles et leitmotivs : Les Dents de la mer, Star Wars, Psychose, boss du festival)
+- ✨ Styles : unité « Le classique par époques » 🏛️ (baroque, classique, romantique à reconnaître à l'oreille sur les thèmes de l'appli, Debussy et la gamme par tons)
+- ✨ Modes dorien, phrygien, lydien, mixolydien et gamme par tons dans la théorie ; notion d'entraînement « Styles »
+- ✨ Power chords (E5, A5…) et accords demi-diminués dans la théorie, notion d'entraînement « Jazz », notion d'entraînement « Rock et pop », 6 badges, guitare électrique, micro, trompette, casque de DJ et clap de cinéma en boutique
+
 ## v0.10.0
 - ✨ Premier style : unité « Le blues » 🎷 (grille de 12 mesures en accords de 7e à l'oreille, pentatonique mineure et gamme blues, shuffle à taper, analyse de morceaux célèbres : Chuck Berry, Elvis Presley, B.B. King, Robert Johnson, riff original de boogie, boss), notion d'entraînement, badge, saxophone en boutique
 - ✨ Nouvelles formes d'exercices générés : construire un intervalle (placer la 2e note, en montant ou en descendant), octaves (toucher le plus aigu / le plus grave), gamme à corriger (trouver la fausse note), enharmonies (Do♯ = Ré♭), notes à lire avec une armure et des bécarres (lire et toucher)

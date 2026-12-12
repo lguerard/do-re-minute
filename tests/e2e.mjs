@@ -403,6 +403,13 @@ await page.click('[data-rm="ami7"]');
 await page.waitForSelector('[data-friend="ami7"]', { state: 'detached' });
 if (!(await page.textContent('.board li.me')).includes('Testeur')) fail('pseudo absent du classement');
 await page.screenshot({ path: 'test-results/friends.png' });
+// quête d'équipe : affichée avec des amis ; récompense récupérable une seule fois
+if (!(await page.$('[data-quest]'))) fail('quête d\'équipe absente');
+if (await page.$('[data-act=quest]')) {
+  await page.click('[data-act=quest]');
+  await page.waitForSelector('[data-quest]');
+  if (!(await page.textContent('[data-quest]')).includes('Récompense récupérée')) fail('quête d\'équipe : récompense non récupérée');
+}
 await page.click('[data-cmp="ami42"]');
 await page.waitForSelector('[data-compare]');
 if (!(await page.textContent('[data-compare]')).includes('Mélodie')) fail('comparaison : nom absent');

@@ -1,5 +1,5 @@
 // Écran « Amis » : pseudo, code ami à partager, ajout d'amis et classement.
-import { load, removeFriend, setName, upsertFriend, currentStreak, weekStart, weekXp } from './store';
+import { load, removeFriend, setName, upsertFriend, currentStreak, weekStart, weekXp, questProgress, claimQuest, QUEST_COINS } from './store';
 import { bindTabs, esc, setBack, tabbar, toast, type Go } from './nav';
 import { qrSvg, scanQr } from './qr';
 import { myCode, parseCode } from './friendcode';
@@ -68,6 +68,13 @@ export function renderFriends(root: HTMLElement, go: Go): void {
       <div class="row"><input id="fcode" placeholder="Colle son code DRM1-…"><button class="btn small" data-act="add">Ajouter</button><button class="btn small ghost" data-act="scan" aria-label="Scanner un QR code">📷</button></div>
       <small class="hint">Pas de serveur : pour voir ses derniers progrès, demande-lui un nouveau code et colle-le ici.</small>
     </div>
+    ${(q => s.friends.length ? `<div class="card quest" data-quest>
+      <h2>Quête d'équipe 🤝</h2>
+      <p class="hint">Ensemble, gagnez ${q.goal} XP cette semaine (${q.members} musicien${q.members > 1 ? 's' : ''} avec un code de cette semaine) : ${QUEST_COINS} ♪ pour toi !</p>
+      <div class="gbar"><i style="width:${Math.min(100, Math.round((q.team / q.goal) * 100))}%"></i></div>
+      <small>${Math.min(q.team, q.goal)}/${q.goal} XP</small>
+      ${q.claimed ? '<p class="hint">✅ Récompense récupérée : rendez-vous lundi pour une nouvelle quête !</p>' : q.done && q.members > 1 ? `<button class="btn" data-act="quest">Récupérer ${QUEST_COINS} ♪</button>` : q.members < 2 ? '<p class="hint">Échangez vos codes de cette semaine pour lancer la quête.</p>' : ''}
+    </div>` : '')(questProgress())}
     <div class="card">
       <h2>${weekly ? 'Ligue de la semaine 🏆' : 'Classement ✨'}</h2>
       <div class="board-tabs" role="group" aria-label="Type de classement"><button data-board="week" aria-pressed="${weekly}">Cette semaine</button><button data-board="all" aria-pressed="${!weekly}">Depuis le début</button></div>
@@ -85,6 +92,7 @@ export function renderFriends(root: HTMLElement, go: Go): void {
     ${(c => (c ? compareCard(me, c, wk) : ''))(s.friends.find(f => f.id === compareId))}
   </section>${tabbar('friends')}`;
   bindTabs(root, go);
+  root.querySelector('[data-act=quest]')?.addEventListener('click', () => { const c = claimQuest(); if (c) toast(`Quête réussie ! +${c} ♪ 🎉`); renderFriends(root, go); });
   root.querySelectorAll<HTMLButtonElement>('[data-cmp]').forEach(b => b.addEventListener('click', () => {
     compareId = b.dataset.cmp!;
     renderFriends(root, go);

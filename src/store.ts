@@ -107,6 +107,8 @@ export interface Save {
   bosses: number;
   /** « série parfaite » de l'Entraînement : record de bonnes réponses d'affilée par notion */
   series: Record<string, number>;
+  /** quête d'équipe de la semaine déjà récompensée (lundi de la semaine) */
+  questWeek: string;
 }
 
 /** Suivi d'une compétence : essais, réussites, temps moyen (ms) des bonnes réponses, série en cours. */
@@ -118,7 +120,7 @@ const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
   id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, reminderAt: '', records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
-  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0, rhythmOffset: 0, rhythmTuto: false, skills: {}, practiced: 0, bosses: 0, series: {},
+  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0, rhythmOffset: 0, rhythmTuto: false, skills: {}, practiced: 0, bosses: 0, series: {}, questWeek: '',
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -480,3 +482,25 @@ export function completePractice(xp: number, now = new Date()): LessonResult {
 }
 
 export function recordBoss(): void { load().bosses++; save(); }
+
+/** Quête d'équipe : XP de la semaine de toute la bande (codes amis de cette semaine), objectif selon la taille de l'équipe. */
+export const QUEST_COINS = 15;
+export function questProgress(now = new Date(), s: Save = load()): { team: number; goal: number; members: number; done: boolean; claimed: boolean } {
+  const wk = weekStart(now);
+  const mates = s.friends.filter(f => f.week === wk);
+  const team = weekXp(now, s) + mates.reduce((a, f) => a + (f.weekXp ?? 0), 0);
+  const members = 1 + mates.length;
+  const goal = 300 * members;
+  return { team, goal, members, done: team >= goal, claimed: s.questWeek === wk };
+}
+
+/** Récupère la récompense de la quête d'équipe (une fois par semaine) ; renvoie les ♪ gagnées. */
+export function claimQuest(now = new Date()): number {
+  const s = load();
+  const q = questProgress(now, s);
+  if (!q.done || q.claimed || q.members < 2) return 0;
+  s.questWeek = weekStart(now);
+  s.coins += QUEST_COINS;
+  save();
+  return QUEST_COINS;
+}

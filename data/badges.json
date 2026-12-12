@@ -54,5 +54,13 @@
   { "id": "serie-10", "emoji": "⚡", "title": "Sans trembler", "desc": "Fais une série parfaite de 10 en Entraînement", "stat": "series", "min": 10 },
   { "id": "serie-30", "emoji": "🌩️", "title": "Infaillible", "desc": "Fais une série parfaite de 30 en Entraînement", "stat": "series", "min": 30 },
   { "id": "lecture", "emoji": "🧭", "title": "Chef de pupitre", "desc": "Termine l'unité Lecture (tonalité, accompagnement, lecture rythmique)", "stat": "unit:Lecture ★", "min": 1 },
-  { "id": "blues", "emoji": "🎷", "title": "Blues dans l'âme", "desc": "Termine l'unité Le blues (grille, gamme blues, shuffle, boss)", "stat": "unit:Styles ★ · Le blues", "min": 1 }
+  { "id": "blues", "emoji": "🎷", "title": "Blues dans l'âme", "desc": "Termine l'unité Le blues (grille, gamme blues, shuffle, boss)", "stat": "unit:Styles ★ · Le blues", "min": 1 },
+  { "id": "rock", "emoji": "🤘", "title": "Rockeur·se", "desc": "Termine l'unité Le rock (power chords, backbeat, riffs, boss)", "stat": "unit:Styles ★ · Le rock", "min": 1 },
+  { "id": "pop", "emoji": "🎤", "title": "Star de la pop", "desc": "Termine l'unité La pop (grilles à 4 accords, analyses, boss)", "stat": "unit:Styles ★ · La pop", "min": 1 },
+  { "id": "jazz", "emoji": "🎺", "title": "Jazzman·woman", "desc": "Termine l'unité Le jazz (accords de 7e, II-V-I, swing, boss)", "stat": "unit:Styles ★ · Le jazz", "min": 1 },
+  { "id": "metal", "emoji": "🔥", "title": "Métalleux·se", "desc": "Termine l'unité Le metal (modes, triton, galop, double pédale)", "stat": "unit:Styles ★ · Le metal", "min": 1 },
+  { "id": "groove", "emoji": "🕺", "title": "Roi·reine du groove", "desc": "Termine l'unité Reggae et funk", "stat": "unit:Styles ★ · Reggae", "min": 1 },
+  { "id": "festival", "emoji": "🎬", "title": "Tête d'affiche", "desc": "Termine l'unité Électro et film, boss du festival compris", "stat": "unit:Styles ★ · Électro", "min": 1 },
+  { "id": "epoques", "emoji": "🏛️", "title": "Voyageur·se du temps", "desc": "Termine l'unité Le classique par époques (baroque, classique, romantique, impressionnisme)", "stat": "unit:Styles ★ · Le classique", "min": 1 },
+  { "id": "monde", "emoji": "🌍", "title": "Globe-trotteur·se", "desc": "Termine l'unité Rap et musiques du monde (flow, clave, flamenco, bossa nova)", "stat": "unit:Styles ★ · Rap", "min": 1 }
 ]

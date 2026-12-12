@@ -10,12 +10,15 @@ const NOTIONS = [
   ['Tons, demi-tons, intervalles', s => s.startsWith('interval:') || s.startsWith('step')],
   ['Construire des intervalles', s => s.startsWith('build:') && !s.startsWith('build:8')],
   ['Armures et tonalités', s => s.startsWith('key:') || s.startsWith('tonality:')],
-  ['Gammes', s => s.startsWith('scale:') || s.startsWith('scalefix:')],
-  ['Accords et renversements', s => s.startsWith('chord:')],
+  ['Gammes et modes', s => s.startsWith('scale:') || s.startsWith('scalefix:') || s.startsWith('buildscale:')],
+  ['Accords, renversements, power chords', s => s.startsWith('chord:')],
   ['Degrés, cadences, accompagnement', s => s.startsWith('harmo:') || s.startsWith('cadence')],
   ['Rythmes à taper', s => s.startsWith('rhythm:')],
   ['Dictées (rythme, mélodie, notes)', s => s.startsWith('dictee:')],
-  ['Œuvres classiques', s => s.startsWith('work:')],
+  ['Œuvres classiques et époques', s => s.startsWith('work:') || s.startsWith('era:')],
+  ['Signes (nuances, articulations, reprises)', s => s.startsWith('sign:')],
+  ['Chiffrages et notes en lettres', s => s.startsWith('symbol:') || s.startsWith('letter:')],
+  ["Grilles d'accords (pop, blues, jazz…)", s => s.startsWith('grille:')],
 ];
 const count = Object.fromEntries(NOTIONS.map(([n]) => [n, { ex: 0, lessons: new Set() }]));
 let other = 0;

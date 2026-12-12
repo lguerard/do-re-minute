@@ -8,7 +8,7 @@ Appli Android (Capacitor) et web, **un seul code**. Interface en français, mobi
 
 ## But
 
-Un cours complet de solfège (notes, altérations, intervalles, gammes et armures, accords, rythme, lecture, oreille, grands thèmes classiques) avec énormément de pratique : séries d'exercices générées, Entraînement illimité ciblé sur les points faibles 🏋️ « série parfaite » ⚡ et chrono ⏱️ (records par notion), carte de chaleur des notes, mini-boss de fin d'unité 👾. Pour rester motivé : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
+Un cours complet de solfège (notes, altérations, intervalles, gammes et armures, accords, rythme, lecture, oreille, grands thèmes classiques, puis les styles : blues, rock, pop) avec énormément de pratique : séries d'exercices générées, Entraînement illimité ciblé sur les points faibles 🏋️ « série parfaite » ⚡ et chrono ⏱️ (records par notion), carte de chaleur des notes, mini-boss de fin d'unité 👾. Pour rester motivé : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
 
 ## Prérequis
 

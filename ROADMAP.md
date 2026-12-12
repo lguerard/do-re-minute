@@ -88,7 +88,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Mode « série parfaite » ⚡ par notion (la 1re erreur arrête, paliers, record, badges) (v0.10.0)
   - [x] Chrono qui accélère ⏱️ par notion (9 s → 3 s par question), carte de chaleur des notes sur la portée (v0.10.0)
 
-### Répétitions par notion (v0.10.0, `node scripts/repetitions.mjs`)
+### Répétitions par notion (v0.11.0, `node scripts/repetitions.mjs`)
 
 | Notion | Leçons | Exercices |
 |---|---|---|
@@ -97,26 +97,32 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 | Notes clé d'ut | 3 | 31 |
 | Altérations, armures en contexte | 9 | 48 |
 | Octaves | 6 | 28 |
-| Tons, demi-tons, intervalles | 14 | 138 |
-| Construire des intervalles | 6 | 38 |
-| Armures et tonalités | 8 | 73 |
-| Gammes | 9 | 66 |
-| Accords et renversements | 13 | 132 |
-| Degrés, cadences, accompagnement | 4 | 30 |
-| Rythmes à taper | 17 | 83 |
-| Dictées (rythme, mélodie, notes) | 20 | 99 |
-| Œuvres classiques | 7 | 87 |
-| Autres (théorie écrite, guitare, signes…) | – | 338 |
-+ Entraînement illimité (14 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
+| Tons, demi-tons, intervalles | 20 | 169 |
+| Construire des intervalles | 7 | 54 |
+| Armures et tonalités | 10 | 80 |
+| Gammes et modes | 20 | 149 |
+| Accords, renversements, power chords | 26 | 195 |
+| Degrés, cadences, accompagnement | 9 | 41 |
+| Rythmes à taper | 33 | 162 |
+| Dictées (rythme, mélodie, notes) | 31 | 140 |
+| Œuvres classiques et époques | 8 | 99 |
+| Signes (nuances, articulations, reprises) | 2 | 24 |
+| Chiffrages et notes en lettres | 12 | 61 |
+| Grilles d'accords (pop, blues, jazz…) | 15 | 75 |
+| Autres (théorie écrite, guitare, signes…) | – | 429 |
++ Entraînement illimité (18 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
 
 ## Styles de musique (priorité 5)
 
 - [x] Blues : grille de 12 mesures (I-IV-V en 7e), pentatonique mineure et gamme blues, shuffle, morceaux analysés (Johnny B. Goode, Hound Dog, The Thrill Is Gone, Sweet Home Chicago), boss (v0.10.0)
-- [ ] Rock : power chords, riffs originaux, backbeat, analyses (tonalité, grille, tempo)
-- [ ] Pop : I-V-vi-IV, couplet/refrain, analyses
-- [ ] Metal : power chords, double pédale, modes (phrygien, éolien)
-- [ ] Jazz : II-V-I, swing, accords de 7e, blue notes
-- [ ] Reggae, funk, électro, musique de film
+- [x] Rock : power chords, backbeat (batterie sur une ligne), riffs originaux, analyses (Smoke on the Water, You Really Got Me, Back in Black, Seven Nation Army), boss (v0.11.0)
+- [x] Pop : I-V-VI-IV et variantes à l'oreille, couplet/refrain/pont, analyses (Let It Be, With or Without You, Stand by Me, Billie Jean, Shape of You, Don't Stop Believin', Someone Like You), boss (v0.11.0)
+- [x] Metal : modes phrygien/éolien, triton, galop, double pédale, analyses (Black Sabbath, Enter Sandman, Master of Puppets, Painkiller) (v0.11.0)
+- [x] Jazz : accords de 7e des degrés, II-V-I à l'oreille, swing et ride, walking bass, 5/4, analyses (Take Five, So What, Autumn Leaves), boss (v0.11.0)
+- [x] Reggae (skank, one drop, No Woman No Cry, Three Little Birds), funk (on the one, syncopes, Superstition), électro (four on the floor, tempos par style, One More Time), musique de film (intervalles et leitmotivs : Les Dents de la mer, Star Wars, Psychose), boss du festival (v0.11.0)
+- [x] Classique par époques : baroque, classique, romantique à l'oreille, impressionnisme et gamme par tons (v0.11.0)
+- [x] Rap (flow, beat, sample) et musiques du monde (clave 3-2, flamenco, bossa nova, polyrythmies) (v0.12.0)
+- [ ] Suite : chanson française, comédie musicale, musique électronique avancée (synthèse), musique traditionnelle française
 
 ## Idées fun
 
@@ -127,5 +133,5 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Sons de récompense différents selon le combo
 - [x] Coffre de la semaine (paliers d'XP → ♪ croches)
 - [x] Paliers de série récompensés
-- [ ] Quêtes entre amis (objectif commun de la semaine)
+- [x] Quête d'équipe entre amis : objectif commun de la semaine (300 XP par musicien), 15 ♪ à la clé (v0.11.0)
 - [x] Mascotte animée qui danse au rythme pendant les exercices de rythme

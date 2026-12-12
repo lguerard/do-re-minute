@@ -1,0 +1,164 @@
+{
+ "id": "rap",
+ "title": "Rap : le flow",
+ "emoji": "🎙️",
+ "unit": "Styles ★ · Rap et musiques du monde",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Des mots en rythme",
+   "text": "Le rap pose des mots sur un beat : grosse caisse et caisse claire (souvent sur 2 et 4), et un « sample » (un extrait d'un autre disque) qui tourne en boucle. Le flow, c'est la façon de placer les syllabes : en croches, en doubles croches, en syncopes. Tempo fréquent : 85 à 100 BPM.",
+   "play": [
+    "C3",
+    "C5",
+    "C3",
+    "C3",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un « sample », c'est…",
+   "choices": [
+    "un extrait d'un autre enregistrement réutilisé en boucle",
+    "un instrument à vent",
+    "un silence"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Rapper's Delight » (The Sugarhill Gang, 1979) tourne sur…",
+   "choices": [
+    "une boucle tirée de « Good Times » (Chic)",
+    "une grille de blues",
+    "un quatuor à cordes"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le flow, c'est…",
+   "choices": [
+    "la manière de placer les syllabes sur le rythme",
+    "le volume de la musique",
+    "le nom du DJ"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans une mesure à 4 temps en doubles croches, on peut placer…",
+   "choices": [
+    "16 syllabes",
+    "4 syllabes",
+    "32 syllabes"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape un flow en doubles croches",
+   "pattern": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    1
+   ],
+   "bpm": 80,
+   "beats": 4
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 5,
+   "bpm": 84,
+   "cells": [
+    [
+     0.25,
+     0.25,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ],
+    [
+     1
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 4,
+   "bpm": 88,
+   "cells": [
+    [
+     0.25,
+     0.25,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ],
+    [
+     1
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "bpm": 88,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "prompt": "Lis le beat et tape-le"
+  }
+ ]
+}

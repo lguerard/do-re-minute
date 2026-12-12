@@ -1,0 +1,124 @@
+{
+ "id": "rock-power",
+ "title": "Power chords",
+ "emoji": "🤘",
+ "unit": "Styles ★ · Le rock",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Deux notes qui claquent",
+   "text": "Le power chord (E5, A5…) n'a que la fondamentale et la quinte, souvent doublée à l'octave : ni majeur ni mineur. Avec la distorsion, il sonne énorme et reste net. C'est la base du rock et du metal.",
+   "staff": {
+    "clef": "bass",
+    "notes": [
+     "E2+B2+E3"
+    ]
+   },
+   "play": [
+    "E2+B2+E3",
+    "A2+E3+A3",
+    "D3+A3+D4"
+   ],
+   "playDur": [
+    1,
+    1,
+    2
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un power chord contient…",
+   "choices": [
+    "la fondamentale et la quinte",
+    "la tierce et la septième",
+    "trois notes conjointes"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "E5 se joue avec les notes…",
+   "choices": [
+    "Mi et Si",
+    "Mi et Sol♯",
+    "Mi et Sol"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Pourquoi dit-on qu'un power chord n'est ni majeur ni mineur ?",
+   "choices": [
+    "Il n'a pas de tierce",
+    "Il a deux tierces",
+    "Il est joué trop fort"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 5,
+   "ask": "symbol",
+   "qualities": [
+    "5",
+    "M",
+    "m"
+   ],
+   "roots": [
+    "E3",
+    "A3",
+    "D3",
+    "G3"
+   ],
+   "clef": "bass"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 5,
+   "qualities": [
+    "5",
+    "M",
+    "m"
+   ],
+   "roots": [
+    "E3",
+    "A3",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 3,
+   "range": [
+    "E3",
+    "A3"
+   ],
+   "intervals": [
+    "4J",
+    "5J",
+    "8J"
+   ],
+   "clef": "bass"
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 3,
+   "qualities": [
+    "5",
+    "M",
+    "m"
+   ],
+   "roots": [
+    "E3",
+    "A3",
+    "D3"
+   ],
+   "clef": "bass"
+  }
+ ]
+}

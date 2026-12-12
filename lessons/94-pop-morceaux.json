@@ -1,0 +1,162 @@
+{
+ "id": "pop-morceaux",
+ "title": "Analyser un tube",
+ "emoji": "📀",
+ "unit": "Styles ★ · La pop",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Couplet, refrain, pont",
+   "text": "Une chanson pop alterne couplets (l'histoire), refrains (le moment qu'on chante tous) et parfois un pont (un passage différent avant le dernier refrain). Tempo fréquent : entre 90 et 130 battements par minute, mesure à 4 temps.",
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "A4",
+    "G4",
+    "E4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "qcm",
+   "prompt": "La partie qu'on chante tous en chœur, c'est…",
+   "choices": [
+    "le refrain",
+    "le couplet",
+    "le pont"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Billie Jean » (Michael Jackson, 1982) est en…",
+   "choices": [
+    "Fa♯ mineur, autour de 117 BPM",
+    "Do majeur, 60 BPM",
+    "Si♭ majeur, 200 BPM"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Shape of You » (Ed Sheeran, 2017) est en…",
+   "choices": [
+    "Do♯ mineur, autour de 96 BPM",
+    "Sol majeur, 140 BPM",
+    "La mineur en 3/4"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Don't Stop Believin' » (Journey, 1981) : E – B – C♯m – A, c'est…",
+   "choices": [
+    "I – V – VI – IV en Mi",
+    "I – IV – V – I en Mi",
+    "un blues"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Someone Like You » (Adele, 2011) : A – E – F♯m – D, c'est…",
+   "choices": [
+    "I – V – VI – IV en La",
+    "VI – IV – I – V en Do",
+    "I – II – III – IV"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "120 BPM, c'est…",
+   "choices": [
+    "2 temps par seconde",
+    "120 temps par seconde",
+    "1 temps toutes les 2 secondes"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "tonality",
+   "count": 4,
+   "keys": [
+    0,
+    1,
+    2,
+    -1
+   ],
+   "minor": true
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 4,
+   "roots": [
+    "C4",
+    "A4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "VI",
+     "IV",
+     "V"
+    ],
+    [
+     "VI",
+     "IV",
+     "I",
+     "V"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 100,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ],
+    [
+     0.5,
+     1,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

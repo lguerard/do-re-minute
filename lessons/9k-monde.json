@@ -1,0 +1,177 @@
+{
+ "id": "monde",
+ "title": "Musiques du monde",
+ "emoji": "🌍",
+ "unit": "Styles ★ · Rap et musiques du monde",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Un tour du monde en rythmes",
+   "text": "Salsa et musique cubaine : la clave 3-2 (trois coups, puis deux). Flamenco : la cadence andalouse La m – Sol – Fa – Mi, aux couleurs du mode phrygien. Bossa nova brésilienne : rythmes syncopés et accords de 7e (« The Girl from Ipanema », Jobim). Afrique de l'Ouest : polyrythmies, 3 contre 2.",
+   "play": [
+    "A2+A3+C4+E4",
+    "G2+G3+B3+D4",
+    "F2+F3+A3+C4",
+    "E2+E3+G#3+B3"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "La clave 3-2 fait entendre…",
+   "choices": [
+    "3 coups dans la 1re mesure, 2 dans la 2e",
+    "2 coups puis 3",
+    "un coup par temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "La cadence andalouse du flamenco, c'est…",
+   "choices": [
+    "La m – Sol – Fa – Mi",
+    "Do – Fa – Sol – Do",
+    "Ré m7 – Sol7 – Do maj7"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« The Girl from Ipanema » (Antônio Carlos Jobim) est une…",
+   "choices": [
+    "bossa nova brésilienne",
+    "valse viennoise",
+    "marche militaire"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« 3 contre 2 », c'est…",
+   "choices": [
+    "3 notes égales dans le temps de 2 (triolet contre croches)",
+    "3 musiciens contre 2",
+    "3 mesures puis 2"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape la clave 3-2 (son)",
+   "pattern": [
+    1.5,
+    1.5,
+    2,
+    1,
+    2
+   ],
+   "bpm": 100,
+   "beats": 4
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Encore la clave 3-2, un peu plus vite",
+   "pattern": [
+    1.5,
+    1.5,
+    2,
+    1,
+    2
+   ],
+   "bpm": 112,
+   "beats": 4
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "II",
+     "V",
+     "I"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "phrygian",
+    "major",
+    "minor"
+   ],
+   "roots": [
+    "E4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 72,
+   "beats": 2,
+   "cells": [
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 72,
+   "beats": 2,
+   "cells": [
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1
+    ]
+   ],
+   "choices": 3
+  }
+ ]
+}

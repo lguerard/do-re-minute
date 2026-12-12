@@ -1,0 +1,139 @@
+{
+ "id": "jazz-251",
+ "title": "II – V – I",
+ "emoji": "🔁",
+ "unit": "Styles ★ · Le jazz",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "L'enchaînement roi",
+   "text": "II – V – I : Dm7 → G7 → Cmaj7 en Do. Chaque basse descend d'une quinte (Ré → Sol → Do) : on « tombe » sur la tonique. Les standards de jazz en sont remplis, souvent les uns après les autres.",
+   "play": [
+    "D3+D4+F4+A4+C5",
+    "G2+G4+B4+D5+F5",
+    "C3+C4+E4+G4+B4"
+   ],
+   "playDur": [
+    2,
+    2,
+    4
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Do majeur, II – V – I donne…",
+   "choices": [
+    "Dm7 – G7 – Cmaj7",
+    "C – F – G",
+    "Am – Dm – E"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Fa majeur, II – V – I donne…",
+   "choices": [
+    "Gm7 – C7 – Fmaj7",
+    "Dm7 – G7 – Cmaj7",
+    "Am7 – D7 – Gmaj7"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "De Ré à Sol puis à Do, la basse…",
+   "choices": [
+    "descend de quinte en quinte",
+    "monte par demi-tons",
+    "reste sur Do"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 6,
+   "jazz": true,
+   "roots": [
+    "C4",
+    "F4"
+   ],
+   "progressions": [
+    [
+     "II",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "VI",
+     "II",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "jazz": true,
+   "roots": [
+    "G4",
+    "Bb3"
+   ],
+   "progressions": [
+    [
+     "II",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "M7",
+    "m7",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 2,
+   "roots": [
+    "C4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V",
+    "VI"
+   ]
+  }
+ ]
+}

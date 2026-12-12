@@ -81,6 +81,9 @@ export interface RhythmExercise extends Common {
   pulse?: number;
   /** chiffrage affiché (ex. [6, 8]) */
   meter?: [number, number];
+  /** lecture rythmique : mélodie dessinée sur la portée (une note ou « r » par élément de pattern) */
+  notes?: string[];
+  clef?: Clef;
   /** guitare : accord gratté à chaque note (un nom par élément de pattern, voir data/chords.json) */
   chords?: string[];
 }
@@ -106,6 +109,8 @@ export interface PlaceExercise extends Common {
   given?: string[];
   /** l'octave compte (sinon tout Ré convient) */
   exact?: boolean;
+  /** dictée : notes jouées (au début et sur 🔊) */
+  play?: string[];
 }
 
 /** Petite explication (non notée) : un texte court, un exemple sur la portée, un son. */
@@ -119,7 +124,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -158,6 +163,8 @@ export interface DrillSpec {
   length?: number;
   /** armure de la portée (name : bécarres et altérations de l'armure à lire en contexte) */
   key?: number;
+  /** harmonize : degrés proposés (I, IV, V…) */
+  degrees?: string[];
   /** build-interval : construire l'intervalle en dessous */
   down?: boolean;
   /** rythme : durée d'un temps en noires et chiffrage affiché (6/8 : pulse 0.5, beats 6) */

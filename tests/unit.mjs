@@ -494,3 +494,57 @@ test('leçons : pas plus de 3 exercices générés de la même forme d\'affilée
     for (let i = 1; i < forms.length; i++) { run = forms[i] === forms[i - 1] ? run + 1 : 1; assert.ok(run <= 3, `${l.id} : ${forms.slice(Math.max(0, i - 4), i + 1)}`); }
   }
 });
+
+test('théorie : accords des degrés, toniques des tonalités', () => {
+  assert.deepEqual(th.degreeChord('C4', 'V'), { notes: ['G4', 'B4', 'D5'], quality: 'M' });
+  assert.deepEqual(th.degreeChord('C4', 'VI'), { notes: ['A4', 'C5', 'E5'], quality: 'm' });
+  assert.deepEqual(th.degreeChord('G4', 'IV'), { notes: ['C5', 'E5', 'G5'], quality: 'M' });
+  assert.equal(th.degreeChord('C4', 'VII').quality, 'dim');
+  assert.equal(th.keyTonic(1), 'G4');
+  assert.equal(th.keyTonic(0, true), 'A4');
+  assert.equal(th.keyTonic(1, true), 'E4');
+  assert.equal(th.keyOfTonic('Bb3'), -2);
+});
+
+test('drill : tonalité d\'une mélodie, accord d\'une mesure, lecture rythmique', () => {
+  const rnd = dr.seeded(17);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'tonality', count: 40, keys: [0, 1, -1, 2], minor: true }, rnd)) {
+    const right = ex.choices[ex.answer];
+    const minor = right.includes('mineur');
+    const k = [0, 1, -1, 2].find(k => th.keyName(k, minor) === right);
+    const tonic = th.keyTonic(k, minor);
+    const scale = th.scaleNotes(tonic, minor ? 'harmonic' : 'major').map(th.pitchName);
+    for (const n of ex.staff.notes) assert.ok(scale.includes(th.pitchName(n)), `${n} hors de ${right}`);
+    assert.equal(th.pitchName(ex.staff.notes.at(-1)), th.pitchName(tonic), 'finit sur la tonique');
+    // la mélodie n'appartient à aucune autre tonalité proposée
+    for (const c of ex.choices) if (c !== right) {
+      const mi = c.includes('mineur'); const kk = [0, 1, -1, 2].find(x => th.keyName(x, mi) === c);
+      const other = th.scaleNotes(th.keyTonic(kk, mi), mi ? 'harmonic' : 'major').map(th.pitchName);
+      const fits = ex.staff.notes.every(n => other.includes(th.pitchName(n))) && th.pitchName(ex.staff.notes.at(-1)) === other[0];
+      assert.ok(!fits, `${ex.staff.notes} ambiguë : ${right} / ${c}`);
+    }
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'harmonize', count: 30, roots: ['C4', 'G4', 'F4'], degrees: ['I', 'IV', 'V'] }, rnd)) {
+    const deg = ex.choices[ex.answer].match(/\((\w+)\)/)[1];
+    const tonic = { 0: 'C4', 1: 'G4', [-1]: 'F4' }[ex.staff.key];
+    const tones = th.degreeChord(tonic, deg).notes.map(th.pitchName);
+    assert.ok(ex.staff.notes.every(n => tones.includes(th.pitchName(n))));
+    assert.equal(ex.staff.notes.length, 4);
+    assert.equal(new Set(ex.choices).size, ex.choices.length);
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'read-rhythm', count: 15, range: ['E4', 'E5'], cells: [[1], [2], [0.5, 0.5], [-1]] }, rnd)) {
+    assert.equal(ex.type, 'rhythm');
+    assert.equal(ex.notes.length, ex.pattern.length);
+    ex.pattern.forEach((d, i) => assert.equal(d < 0, ex.notes[i] === 'r'));
+  }
+});
+
+test('drill : dictée à placer (note jouée, référence donnée)', () => {
+  const rnd = dr.seeded(23);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-place', count: 20, range: ['C4', 'C5'], ref: 'C4' }, rnd)) {
+    assert.equal(ex.type, 'place');
+    assert.deepEqual(ex.play, ['C4', ex.answer]);
+    assert.deepEqual(ex.given, ['C4']);
+    assert.ok(th.naturalRange(...ex.range).includes(ex.answer) && ex.answer !== 'C4');
+  }
+});

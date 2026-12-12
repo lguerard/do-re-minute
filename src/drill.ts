@@ -3,7 +3,7 @@
 import type { Clef, DrillSpec, Exercise, Lesson } from './types';
 import { midi, parseNote } from './audio.ts';
 import { staffSvg } from './staff.ts';
-import { CHORD_TYPES, enharmonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
+import { CHORD_TYPES, degreeChord, enharmonic, keyOfTonic, keyTonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
 
 export type Rng = () => number;
 
@@ -141,6 +141,14 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       if (d.kind === 'ear-scale') return { type: 'ear', prompt: d.prompt ?? 'Quelle gamme entends-tu ?', play: notes, ...c, skill: `scale:${kind}`, gen: true };
       return { type: 'qcm', prompt: d.prompt ?? `Gamme de ${pitchName(tonic)} : laquelle ?`, staff: { clef, notes }, play: notes, ...c, skill: `scale:${kind}`, gen: true };
     }
+    case 'ear-place': {
+      // dictée : on entend la note de référence puis une note, on place celle-ci sur la portée
+      const ref = d.ref ?? 'C4';
+      const notes = drillNotes(d).filter(n => n !== ref);
+      const n = avoid(notes, x => `dictee:note:${x}`);
+      const range: [string, string] = [notes[0], notes[notes.length - 1]];
+      return { type: 'place', prompt: d.prompt ?? `Écoute ${pitchName(ref)}, puis une autre note : place-la !`, clef, given: [ref], answer: n, exact: true, range, play: [ref, n], skill: `dictee:note:${n}`, gen: true };
+    }
     case 'build-interval': {
       // construire : une note est donnée, on place la 2e (notes naturelles, intervalle par son nombre)
       const codes = d.intervals ?? ['2M', '3M', '4J', '5J', '6M', '7M', '8J'];
@@ -199,11 +207,55 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const c = choicesOf(pitchName(e), near, nc, rnd);
       return { type: 'qcm', prompt: d.prompt ?? `${pitchName(n)} s'appelle aussi…`, staff: { clef, notes: [n] }, play: [n], ...c, skill: `enh:${n}`, gen: true };
     }
+    case 'tonality': {
+      // une petite mélodie sans armure, qui finit sur la tonique : les altérations trahissent la tonalité
+      const opts = (d.keys ?? [0, 1, -1]).flatMap(k => (d.minor ? [{ k, m: false }, { k, m: true }] : [{ k, m: false }]));
+      const sk = (o: { k: number; m: boolean }) => `tonality:${o.k}${o.m ? 'm' : ''}`;
+      const o = avoid(opts, sk);
+      const tonic = keyTonic(o.k, o.m);
+      const sc = scaleNotes(tonic, o.m ? 'harmonic' : 'major');
+      const len = d.length ?? 6;
+      let mel: string[] = [];
+      for (let t = 0; t < 30; t++) {
+        let i = pick([0, 2, 4], rnd);
+        mel = [];
+        for (let k = 0; k < len - 1; k++) { mel.push(sc[i]); i = Math.max(0, Math.min(7, i + pick([-2, -1, 1, 1, 2, -1], rnd))); }
+        mel.push(sc[i >= 4 ? 7 : 0]);
+        if (mel.some(n => parseNote(n).alter !== 0) || sc.every(n => parseNote(n).alter === 0)) break;
+      }
+      const name = (x: { k: number; m: boolean }) => keyName(x.k, x.m);
+      const c = choicesOf(name(o), opts.map(name), Math.min(nc, opts.length), rnd);
+      return { type: 'qcm', prompt: d.prompt ?? 'Dans quelle tonalité est cette mélodie ?', staff: { clef, notes: mel }, play: mel, ...c, skill: sk(o), gen: true };
+    }
+    case 'harmonize': {
+      // une mesure de mélodie faite des notes d'un accord : lequel l'accompagne ?
+      const tonic = pick(d.roots ?? ['C4'], rnd);
+      const degs = d.degrees ?? ['I', 'IV', 'V'];
+      const deg = avoid(degs, x => `harmo:${x}`);
+      const label = (x: string) => { const ch = degreeChord(tonic, x); return `${pitchName(ch.notes[0])} ${ch.quality === 'm' ? 'mineur' : ch.quality === 'dim' ? 'diminué' : 'majeur'} (${x})`; };
+      const tones = degreeChord(tonic, deg).notes;
+      // chaque note de l'accord ramenée entre Ré4 et Fa5
+      const place = (n: string) => { const p = parseNote(n); let o = 4; if (midi(noteStr(p.letter, p.alter, o)) < midi('D4')) o = 5; return noteStr(p.letter, p.alter, o); };
+      const placed = tones.map(place);
+      const mel = [placed[0], ...shuffle(placed.slice(1), rnd)];
+      mel.push(pick(placed.filter(n => n !== mel[2]), rnd));
+      const c = choicesOf(label(deg), degs.map(label), Math.min(nc, degs.length), rnd);
+      const key = keyOfTonic(tonic);
+      return { type: 'qcm', prompt: d.prompt ?? `En ${pitchName(tonic)} majeur : quel accord va avec cette mesure ?`, staff: { clef, notes: mel, durations: [1, 1, 1, 1], time: [4, 4], key }, play: [...mel, tones.join('+')], playDur: [1, 1, 1, 1, 2], bpm: 96, ...c, skill: `harmo:${deg}`, gen: true };
+    }
+    case 'read-rhythm':
     case 'rhythm':
     case 'ear-rhythm': {
       const beats = d.beats ?? 4;
       const pattern = makePattern(d, rnd, last);
       if (d.kind === 'rhythm') return { type: 'rhythm', prompt: d.prompt ?? 'Tape ce rythme', bpm: d.bpm ?? 80, pattern, beats, pulse: d.pulse, meter: d.meter, skill: 'rhythm:' + pattern.join(' '), gen: true };
+      if (d.kind === 'read-rhythm') {
+        // lecture : la mélodie est écrite sur la portée (pas conjoints), on tape son rythme
+        const notes = drillNotes(d);
+        let i = Math.floor(rnd() * notes.length);
+        const mel = pattern.map(x => { if (x < 0) return 'r'; const n = notes[i]; i = Math.max(0, Math.min(notes.length - 1, i + pick([-1, 1, 1, -1, 2, -2, 0], rnd))); return n; });
+        return { type: 'rhythm', prompt: d.prompt ?? 'Lis la mesure et tape son rythme', bpm: d.bpm ?? 80, pattern, beats, pulse: d.pulse, meter: d.meter, notes: mel, clef, skill: 'rhythm:' + pattern.join(' '), gen: true };
+      }
       // dictée de rythme : on entend un rythme, on choisit sa notation
       const opts = [pattern.join()];
       for (let k = 0; k < 40 && opts.length < Math.min(nc, 3); k++) { const p = makePattern(d, rnd).join(); if (!opts.includes(p)) opts.push(p); }

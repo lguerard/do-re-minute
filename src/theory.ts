@@ -73,7 +73,7 @@ export function pitchName(n: string): string {
 }
 
 /** Armures : nombre d'altérations (dièses > 0, bémols < 0) → tonique majeure et relative mineure. */
-const MAJOR_KEYS: Record<number, string> = { 0: 'C4', 1: 'G4', 2: 'D4', 3: 'A4', 4: 'E4', 5: 'B4', 6: 'F#4', 7: 'C#4', [-1]: 'F4', [-2]: 'Bb4', [-3]: 'Eb4', [-4]: 'Ab4', [-5]: 'Db4', [-6]: 'Gb4', [-7]: 'Cb4' };
+export const MAJOR_KEYS: Record<number, string> = { 0: 'C4', 1: 'G4', 2: 'D4', 3: 'A4', 4: 'E4', 5: 'B4', 6: 'F#4', 7: 'C#4', [-1]: 'F4', [-2]: 'Bb4', [-3]: 'Eb4', [-4]: 'Ab4', [-5]: 'Db4', [-6]: 'Gb4', [-7]: 'Cb4' };
 
 export function keyName(key: number, minor = false): string {
   const tonic = MAJOR_KEYS[key];
@@ -121,4 +121,29 @@ export function enharmonic(n: string): string | null {
     if (Math.abs(alter) <= 1) return noteStr(letter, alter, octave);
   }
   return null;
+}
+
+/** Tonique d'une tonalité (armure `key`), majeure ou relative mineure, ramenée sous le Do5. */
+export function keyTonic(key: number, minor = false): string {
+  const t = minor ? above(MAJOR_KEYS[key], 5, 9) : MAJOR_KEYS[key];
+  const p = parseNote(t);
+  return p.octave >= 5 ? noteStr(p.letter, p.alter, p.octave - 1) : t;
+}
+
+/** Armure (nombre de dièses ou de bémols) d'une tonique majeure, ex. « G » → 1. */
+export function keyOfTonic(tonic: string): number {
+  const name = pitchName(tonic);
+  const k = Object.keys(MAJOR_KEYS).map(Number).find(k => pitchName(MAJOR_KEYS[k]) === name);
+  return k ?? 0;
+}
+
+export const DEGREES = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+
+/** Accord de trois sons construit sur un degré de la gamme majeure de `tonic` (notes de la gamme). */
+export function degreeChord(tonic: string, degree: string): { notes: string[]; quality: string } {
+  const i = DEGREES.indexOf(degree);
+  const sc = [...scaleNotes(tonic, 'major').slice(0, 7), ...scaleNotes(above(tonic, 7, 12), 'major').slice(0, 7)];
+  const notes = [sc[i], sc[i + 2], sc[i + 4]];
+  const third = midi(notes[1]) - midi(notes[0]), fifth = midi(notes[2]) - midi(notes[0]);
+  return { notes, quality: fifth === 6 ? 'dim' : third === 4 ? 'M' : 'm' };
 }

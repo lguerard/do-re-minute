@@ -184,8 +184,22 @@ for (let i = 0; i < 10; i++) await answerCurrent({ id: 'serie' });
   await page.screenshot({ path: 'test-results/serie-end.png' });
   await page.click('[data-act=home]');
   await page.waitForSelector('[data-sudden="p-construire"]');
-  if (!(await page.textContent('[data-sudden="p-construire"]')).includes('record 10')) fail('série parfaite : record non affiché');
+  if (!(await page.textContent('[data-sudden="p-construire"]')).includes('· 10')) fail('série parfaite : record non affiché');
+  if (!(await page.$('.practice .heat .n.h-good'))) fail('carte de chaleur des notes absente');
+  await page.screenshot({ path: 'test-results/practice-heat.png', fullPage: true });
 }
+// Chrono qui accélère : 5 bonnes réponses, puis on laisse filer le temps
+await page.click('[data-chrono="p-sol"]');
+for (let i = 0; i < 5; i++) await answerCurrent({ id: 'chrono' });
+await page.waitForSelector('.qtimer');
+await page.screenshot({ path: 'test-results/chrono.png' });
+await page.waitForSelector('.feedback.bad [data-act=next]', { timeout: 12000 });
+if (!(await page.textContent('.feedback')).includes('Temps écoulé')) fail('chrono : temps écoulé non signalé');
+await page.click('[data-act=next]');
+await page.waitForSelector('.end h1');
+await page.click('[data-act=home]');
+await page.waitForSelector('[data-chrono="p-sol"]');
+if (!(await page.textContent('[data-chrono="p-sol"]')).includes('· 5')) fail('chrono : record non affiché');
 await page.click('[data-act=back]');
 await page.waitForSelector('.home .node');
 console.log('✔ entraînement');

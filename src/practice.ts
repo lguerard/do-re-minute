@@ -5,6 +5,7 @@ import { drillNotes, drillOne } from './drill';
 import { load, skillAccuracy, skillWeight, weakest } from './store';
 import { LESSONS } from './lessons';
 import { mascot } from './mascot';
+import { staffSvg } from './staff';
 import { startSession } from './session';
 import { setBack, type Go } from './nav';
 import { unlockAudio } from './audio';
@@ -26,10 +27,12 @@ export function skillName(skill: string): string {
     if (kind === 'key') return keyName(Number(a.replace('m', '')), a.endsWith('m'));
     if (kind === 'scale') return `gamme ${SCALES[a]?.name ?? a}`;
     if (kind === 'rhythm') return `rythme ${a}`;
-    if (kind === 'dictee') return a === 'rythme' ? 'dictée de rythme' : 'dictée de mélodie';
+    if (kind === 'dictee') return a === 'rythme' ? 'dictée de rythme' : a === 'note' ? `dictée : ${pitchName(b)}` : 'dictée de mélodie';
     if (kind === 'step') return a;
     if (kind === 'work') return 'thème classique';
     if (kind === 'build') return `construire une ${a[0] === '8' ? 'octave' : NUMBER_NAMES[Number(a[0]) - 1]} ${a[1] === 'v' ? 'descendante' : 'ascendante'}`;
+    if (kind === 'tonality') return keyName(Number(a.replace('m', '')), a.endsWith('m'));
+    if (kind === 'harmo') return `accord du degré ${a}`;
     if (kind === 'octave') return `octave de ${pitchName(a)}`;
     if (kind === 'scalefix') return `corriger une gamme ${SCALES[a]?.name ?? a}`;
     if (kind === 'enh') return `${pitchName(a)} = ${pitchName(enharmonic(a) ?? a)}`;
@@ -65,6 +68,24 @@ export function topicStats(t: PracticeTopic): { acc: number; seen: number } {
   return { acc: Math.round((ks.reduce((a, [, k]) => a + k.ok / k.n, 0) / ks.length) * 100), seen: ks.length };
 }
 
+/** Carte de chaleur : toutes les notes de la notion sur une portée, colorées selon la précision. */
+export function heatMap(t: PracticeTopic): string {
+  if (!t.drills.every(d => NOTE_KINDS.includes(d.kind))) return '';
+  const clefs = [...new Set(t.drills.map(d => d.clef ?? 'treble'))];
+  if (clefs.length !== 1) return '';
+  const clef = clefs[0];
+  const notes = [...new Set(t.drills.flatMap(drillNotes))].filter(n => !/[#b]/.test(n.slice(1, -1)));
+  const order = (n: string) => 'CDEFGAB'.indexOf(n[0]) + 7 * Number(n.slice(-1));
+  notes.sort((a, b) => order(a) - order(b));
+  if (notes.length < 3) return '';
+  const skills = load().skills;
+  const svg = staffSvg(notes, clef);
+  // une classe par note : vue et réussie (good), moyenne (mid), ratée (bad), jamais vue (new)
+  const cls = notes.map(n => { const k = skills[`note:${clef}:${n}`]; if (!k) return 'new'; const a = skillAccuracy(k); return a >= 0.8 ? 'good' : a >= 0.55 ? 'mid' : 'bad'; });
+  let i = 0;
+  return `<div class="heat" aria-label="Carte de chaleur des notes">${svg.replace(/<g class="n"/g, () => `<g class="n h-${cls[i++]}"`)}</div>`;
+}
+
 export function renderPractice(root: HTMLElement, go: Go): void {
   setBack(() => { go('learn'); return true; });
   root.innerHTML = `<section class="screen practice">
@@ -81,21 +102,24 @@ export function renderPractice(root: HTMLElement, go: Go): void {
           const acc = Math.round(skillAccuracy(v) * 100);
           return `<span class="chip ${acc >= 80 ? 'good' : acc >= 55 ? 'mid' : 'bad'}" title="${v.ok}/${v.n} · ${v.ms ? (v.ms / 1000).toFixed(1) + ' s' : '–'}">${skillName(k)} <em>${Math.round((v.ok / v.n) * 100)}%${v.ms ? ` · ${(v.ms / 1000).toFixed(1)} s` : ''}</em></span>`;
         }).join('')}</div>` : ''}
-        ${open ? `<button class="btn small ghost psudden" data-sudden="${t.id}">⚡ Série parfaite · record ${load().series[t.id] ?? 0}</button>` : ''}
+        ${open && topicStats(t).seen ? heatMap(t) : ''}
+        ${open ? `<div class="pmodes"><button class="btn small ghost psudden" data-sudden="${t.id}">⚡ Série parfaite · ${load().series[t.id] ?? 0}</button>${t.drills.some(d => d.kind.includes('rhythm')) ? '' : `<button class="btn small ghost psudden" data-chrono="${t.id}">⏱️ Chrono · ${load().series[`${t.id}:chrono`] ?? 0}</button>`}</div>` : ''}
       </div>`;
     }).join('')}
   </section>`;
   root.querySelector('[data-act=back]')!.addEventListener('click', () => go('learn'));
-  const start = (t: PracticeTopic, sudden?: string) => {
+  const start = (t: PracticeTopic, sudden?: string, timed = false) => {
     unlockAudio();
     let last: string | undefined;
     startSession({ id: 'entrainement', title: t.title, emoji: t.emoji, unit: 'Entraînement', exercises: [] }, {
       root,
       onExit: () => renderPractice(root, go),
-      practice: { next: () => { const ex = practiceNext(t, last); last = ex.type === 'rhythm' ? ex.pattern.join() : ex.skill; return ex; }, skillName, sudden },
+      practice: { next: () => { const ex = practiceNext(t, last); last = ex.type === 'rhythm' ? ex.pattern.join() : ex.skill; return ex; }, skillName, sudden, timed },
     });
   };
   root.querySelectorAll<HTMLButtonElement>('[data-practice]:not([disabled])').forEach(b => b.addEventListener('click', () => start(TOPICS.find(x => x.id === b.dataset.practice)!)));
   // série parfaite : la première erreur arrête, record par notion
   root.querySelectorAll<HTMLButtonElement>('[data-sudden]').forEach(b => b.addEventListener('click', () => start(TOPICS.find(x => x.id === b.dataset.sudden)!, b.dataset.sudden)));
+  // chrono qui accélère : série parfaite avec un temps limité par question
+  root.querySelectorAll<HTMLButtonElement>('[data-chrono]').forEach(b => b.addEventListener('click', () => start(TOPICS.find(x => x.id === b.dataset.chrono)!, `${b.dataset.chrono}:chrono`, true)));
 }

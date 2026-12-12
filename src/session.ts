@@ -21,7 +21,7 @@ export interface SessionEnv {
   /** séance de révision : les exercices viennent de plusieurs leçons */
   review?: { lesson: string; idx: number }[];
   /** entraînement illimité : exercices tirés un par un, pas de cœurs perdus */
-  practice?: { next: () => Exercise; skillName: (skill: string) => string; /** « série parfaite » : la première erreur termine, record par notion */ sudden?: string };
+  practice?: { next: () => Exercise; skillName: (skill: string) => string; /** « série parfaite » : la première erreur termine, record par notion */ sudden?: string; /** chrono qui accélère : temps limité par question, de plus en plus court */ timed?: boolean };
 }
 
 /** Portée d'un exercice (durées, chiffrage, armure). */
@@ -47,13 +47,31 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   setBack(() => { exit(); return true; });
 
   let over = false;
+  // chrono : une barre qui se vide, de 9 s à 3 s selon la série en cours
+  let qTimer = 0;
+  const stopTimer = () => { clearTimeout(qTimer); qTimer = 0; env.root.querySelector<HTMLElement>('.qtimer i')?.style.setProperty('transition', 'none'); };
+  const startTimer = (ex: Exercise) => {
+    const ms = Math.max(3000, 9000 - 400 * okCount);
+    env.root.querySelector('.topbar')?.insertAdjacentHTML('afterend', '<div class="qtimer" aria-hidden="true"><i></i></div>');
+    const bar = env.root.querySelector<HTMLElement>('.qtimer i')!;
+    bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth;
+    bar.style.transition = `width ${ms}ms linear`; bar.style.width = '0%';
+    qTimer = window.setTimeout(() => {
+      if (env.root.querySelector('.feedback:not([hidden])')) return;
+      env.root.querySelectorAll<HTMLButtonElement>('.ex button').forEach(b => (b.disabled = true));
+      env.root.querySelectorAll('.hit, .fhit').forEach(h => h.classList.add('off'));
+      answered(ex, false, '', '⏱️ Temps écoulé !');
+    }, ms);
+  };
   const next = () => {
     cleanup();
+    stopTimer();
     if (over) return finish(false);
     if (!practice && hearts() <= 0) return finish(true);
     const ex = queue.shift() ?? practice?.next();
     if (!ex) return finish(false);
     renderExercise(ex);
+    if (practice?.timed && ex.type !== 'rhythm' && ex.type !== 'info') startTimer(ex);
     // tests e2e : l'exercice courant est exposé (les séries générées sont tirées au sort)
     if ((window as unknown as { __DRM_TEST__?: boolean }).__DRM_TEST__) env.root.querySelector<HTMLElement>('.ex')?.setAttribute('data-ex', JSON.stringify(ex));
     shownAt = performance.now();
@@ -89,6 +107,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   let combo = 0;
   const failed = new Set<string>();
   const answered = (ex: Exercise, ok: boolean, goodMsg: string, badMsg: string) => {
+    stopTimer();
     recordAnswer(ok, ex.type === 'rhythm');
     const ms = performance.now() - shownAt;
     if (ex.skill) { recordSkill(ex.skill, ok, ms, Boolean(practice)); seen.push({ skill: ex.skill, ok, ms }); }
@@ -182,10 +201,12 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         // départ au milieu de la plage, jamais sur la réponse
         let pos = Math.floor(range.length / 2);
         if (same(range[pos])) pos = Math.max(0, pos - 2);
-        shell(`<h2>${ex.prompt}</h2><div data-place>${staffSvg([...given, range[pos]], clef)}</div>
+        shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}<div data-place>${staffSvg([...given, range[pos]], clef)}</div>
           <div class="placebtns"><button class="btn ghost" data-act="down" aria-label="Descendre">▼</button><button class="btn ghost" data-act="up" aria-label="Monter">▲</button></div>
           <button class="btn" data-act="check">Valider</button>`);
         const box = env.root.querySelector<HTMLElement>('[data-place]')!;
+        // dictée : la note à placer est jouée (après la note de référence)
+        if (ex.play) { const pl = ex.play; env.root.querySelector('[data-act=play]')!.addEventListener('click', () => { unlockAudio(); playNotes(pl, 0.7); }); playNotes(pl, 0.7); }
         const draw = () => {
           box.innerHTML = staffSvg([...given, range[pos]], clef);
           box.dataset.note = range[pos];
@@ -251,7 +272,9 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         <button class="btn" data-act="tuto">C'est parti !</button></div>`;
     // chiffrage dans le titre : la page tient sur un écran de téléphone
     const meter = ex.meter ? `${ex.meter[0]}/${ex.meter[1]}` : count !== 4 ? `${count}/4` : '';
-    shell(`<h2>${ex.prompt}${meter ? ` <span class="meter">${meter}</span>` : ''}</h2><div class="rhythm">${blocks}</div>
+    // lecture rythmique : la mesure est écrite sur la portée (à la place des cases)
+    const read = ex.notes ? staffSvg(ex.notes, ex.clef ?? 'treble', { durations: ex.pattern.map(Math.abs), time: ex.meter ?? [count, 4] }) : '';
+    shell(`<h2>${ex.prompt}${meter && !read ? ` <span class="meter">${meter}</span>` : ''}</h2>${read ? `<div class="readr">${read}</div>` : `<div class="rhythm">${blocks}</div>`}
       <div class="beats" aria-hidden="true">${beatDots}</div>
       <div class="dancer" aria-hidden="true">${mascot('happy', 56)}</div>
       <p class="hint" id="rh">Écoute le modèle, puis ${ex.chords ? 'gratte' : 'tape'} en rythme ${ex.pattern.some(d => d < 0) ? '(pas pendant les silences !)' : ''}</p>
@@ -263,7 +286,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const listenBtn = env.root.querySelector<HTMLButtonElement>('[data-act=listen]')!;
     const hint = env.root.querySelector<HTMLElement>('#rh')!;
     const dots = env.root.querySelectorAll<HTMLElement>('.beats span');
-    const rb = env.root.querySelectorAll<HTMLElement>('.rb');
+    // une case par élément du rythme : les blocs, ou les notes de la portée en lecture
+    const rb: Element[] = ex.notes ? Array.from(env.root.querySelectorAll('.readr .n')) : Array.from(env.root.querySelectorAll('.rb'));
     const dancer = env.root.querySelector<HTMLElement>('.dancer');
     const timers: number[] = [];
     cleanup = () => timers.forEach(clearTimeout);
@@ -292,7 +316,8 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       const startS = LEAD + pms / 1000;
       click(true, LEAD, 0.2);
       for (let j = 0; j < nBeats; j++) click(j % count === 0, startS + (j * pms) / 1000, 0.1);
-      playRhythm(ex.pattern, ex.bpm * pq, 'C5', startS);
+      if (ex.notes) playMelody(ex.notes, ex.pattern.map(Math.abs), ex.bpm * pq, startS);
+      else playRhythm(ex.pattern, ex.bpm * pq, 'C5', startS);
       for (let j = 0; j <= nBeats; j++) later((LEAD * 1000) + j * pms, () => pulse(j));
       lightNotes(startS * 1000);
       later(startS * 1000 + totalBeats * beat + 200, () => { busy = false; listenBtn.disabled = goBtn.disabled = false; dots.forEach(d => d.classList.remove('on')); });

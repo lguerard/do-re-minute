@@ -121,7 +121,8 @@
     "une valse à 3 temps",
     "une grille I-V-VI-IV"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Johnny B. Goode garde la grille I-IV-V du blues de 12 mesures, jouée vite : le rock'n'roll est né du blues."
   },
   {
    "type": "qcm",
@@ -131,7 +132,8 @@
     "un 6/8",
     "une gamme par tons"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Hound Dog suit la grille du blues de 12 mesures (I, IV, V)."
   },
   {
    "type": "qcm",
@@ -141,7 +143,8 @@
     "majeur et très rapide",
     "à 3 temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "The Thrill Is Gone est un blues mineur et lent : la grille de 12 mesures, mais avec des accords mineurs."
   },
   {
    "type": "qcm",
@@ -151,7 +154,8 @@
     "de valse",
     "de marche à 2 temps égaux"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Robert Johnson joue en shuffle : chaque temps est coupé en longue-courte."
   },
   {
    "type": "qcm",
@@ -161,7 +165,8 @@
     "A B C D",
     "un seul vers répété 12 fois"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Forme A A B : on chante une ligne, on la répète (souvent avec des accords différents), puis une ligne de réponse."
   },
   {
    "type": "drill",

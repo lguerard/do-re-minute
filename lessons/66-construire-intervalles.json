@@ -27,7 +27,8 @@
     "Fa",
     "La"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Do, Ré, Mi, Fa, Sol : 5 notes → la quinte au-dessus de Do est Sol (7 demi-tons, quinte juste)."
   },
   {
    "type": "qcm",
@@ -37,7 +38,8 @@
     "Sol",
     "Si"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Mi, Fa, Sol, La : 4 notes → quarte (5 demi-tons, quarte juste)."
   },
   {
    "type": "drill",

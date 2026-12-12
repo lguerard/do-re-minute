@@ -21,7 +21,8 @@
     "La Ré Sol Do Fa Si Mi",
     "Si Mi La Ré Sol Do Fa"
    ],
-   "answer": 2
+   "answer": 2,
+   "explain": "Si, Mi, La, Ré, Sol, Do, Fa : l'ordre des dièses à l'envers (chaque bémol une quarte au-dessus)."
   },
   {
    "type": "qcm",
@@ -59,7 +60,8 @@
     "2",
     "3"
    ],
-   "answer": 2
+   "answer": 2,
+   "explain": "Mi♭ majeur : 3 bémols (Si♭, Mi♭, La♭). Truc : l'avant-dernier bémol (Mi♭) donne la tonalité."
   },
   {
    "type": "drill",

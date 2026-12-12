@@ -31,7 +31,8 @@
     "un demi-ton",
     "deux tons"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "Mi-Fa est un demi-ton naturel (pas de touche noire entre les deux)."
   },
   {
    "type": "qcm",
@@ -41,7 +42,8 @@
     "un ton",
     "un ton et demi"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Si-Do est l'autre demi-ton naturel de la gamme."
   },
   {
    "type": "qcm",
@@ -51,7 +53,8 @@
     "un demi-ton",
     "une octave"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "Le dièse monte d'un demi-ton : la touche voisine à droite."
   },
   {
    "type": "qcm",
@@ -61,7 +64,8 @@
     "un ton",
     "deux tons"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le bémol descend d'un demi-ton : la touche voisine à gauche."
   },
   {
    "type": "qcm",
@@ -71,7 +75,8 @@
     "1",
     "2"
    ],
-   "answer": 2
+   "answer": 2,
+   "explain": "1 ton = 2 demi-tons : par exemple Do-Ré passe par Do♯."
   },
   {
    "type": "qcm",
@@ -320,7 +325,8 @@
     "pareil (même touche)",
     "très différemment"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Do♯ et Ré♭ : même touche noire, même son, deux noms. Ce sont des enharmonies."
   },
   {
    "type": "drill",

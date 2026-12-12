@@ -52,7 +52,8 @@
     "sur une seule note",
     "jusqu'à la fin du morceau"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le bécarre (comme toute altération accidentelle) vaut jusqu'à la barre de mesure ; ensuite l'armure reprend."
   },
   {
    "type": "qcm",

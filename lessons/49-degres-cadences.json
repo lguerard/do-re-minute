@@ -31,7 +31,8 @@
     "Fa majeur",
     "La mineur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Degrés de Do majeur : I Do, II Ré, III Mi, IV Fa, V Sol. L'accord du V est Sol-Si-Ré, Sol majeur."
   },
   {
    "type": "qcm",
@@ -41,7 +42,8 @@
     "Mi mineur",
     "Fa majeur"
    ],
-   "answer": 2
+   "answer": 2,
+   "explain": "Le IVe degré de Do est Fa : accord Fa-La-Do, Fa majeur."
   },
   {
    "type": "qcm",
@@ -51,7 +53,8 @@
     "Do majeur",
     "La majeur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Sol, La, Si, Do, Ré : le Ve degré de Sol est Ré → Ré-Fa♯-La, Ré majeur."
   },
   {
    "type": "qcm",
@@ -61,7 +64,8 @@
     "Si ♭ majeur",
     "Sol majeur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Fa, Sol, La, Si♭, Do : le Ve degré de Fa est Do → Do-Mi-Sol, Do majeur."
   },
   {
    "type": "qcm",
@@ -71,7 +75,8 @@
     "majeur",
     "diminué"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Sur Ré avec les notes de Do majeur : Ré-Fa-La, tierce mineure en bas → accord mineur."
   },
   {
    "type": "qcm",
@@ -81,7 +86,8 @@
     "majeur",
     "mineur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Sur Si : Si-Ré-Fa, deux tierces mineures → accord diminué."
   },
   {
    "type": "qcm",
@@ -91,7 +97,8 @@
     "plagale",
     "rompue"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "V → I : la dominante revient à la tonique, la phrase est finie. C'est la cadence parfaite."
   },
   {
    "type": "qcm",
@@ -101,7 +108,8 @@
     "demi-cadence",
     "plagale"
    ],
-   "answer": 2
+   "answer": 2,
+   "explain": "IV → I : la cadence plagale, plus douce, celle du « A-men » à la fin des chants religieux."
   },
   {
    "type": "qcm",
@@ -115,7 +123,8 @@
     "G3+B3+D4",
     "C4+E4+G4"
    ],
-   "skill": "cadence:parfaite"
+   "skill": "cadence:parfaite",
+   "explain": "La phrase finit sur l'accord de tonique (I) après le V : c'est conclu, comme un point."
   },
   {
    "type": "qcm",
@@ -129,7 +138,8 @@
     "C4+E4+G4",
     "G3+B3+D4"
    ],
-   "skill": "cadence:demi"
+   "skill": "cadence:demi",
+   "explain": "La phrase s'arrête sur le V : ça reste en suspens, comme une virgule (demi-cadence)."
   },
   {
    "type": "qcm",
@@ -144,7 +154,8 @@
     "G4+B4+D5",
     "C4+E4+G4"
    ],
-   "skill": "cadence:parfaite"
+   "skill": "cadence:parfaite",
+   "explain": "V → I : on revient à la maison, la phrase est terminée (cadence parfaite)."
   },
   {
    "type": "qcm",
@@ -159,7 +170,8 @@
     "C4+E4+G4",
     "G3+B3+D4"
    ],
-   "skill": "cadence:demi"
+   "skill": "cadence:demi",
+   "explain": "Arrêt sur le V (demi-cadence) : on attend la suite."
   },
   {
    "type": "qcm",
@@ -169,7 +181,8 @@
     "Fa (IV)",
     "Do (I)"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Si est la tierce de Sol-Si-Ré : l'accord du Ve degré."
   },
   {
    "type": "qcm",
@@ -179,7 +192,8 @@
     "Do (I)",
     "Fa (IV)"
    ],
-   "answer": 2
+   "answer": 2,
+   "explain": "La est la tierce de Fa-La-Do : l'accord du IVe degré."
   },
   {
    "type": "qcm",

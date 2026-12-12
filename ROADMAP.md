@@ -23,7 +23,7 @@
 - [ ] 14. Synchro en ligne optionnelle des amis (nécessite un serveur : à décider)
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
 - [x] Bouton retour Android
-- [ ] Release signée : créer la clé et les 4 secrets `ANDROID_KEYSTORE_*` (voir README), puis pousser les tags v0.2.0 à v0.12.3 (refusés depuis les séances automatiques : à créer via « APK Android » → Run workflow sur main)
+- [x] Release signée : clé et secrets `ANDROID_KEYSTORE_*` en place, APK release v0.12.3 construit par le workflow « APK Android » (miroir Maven Central de Google contre les erreurs 429)
 - [x] Icône et écran de démarrage Android aux couleurs de la croche
 - [x] Contenu sous la barre d'état Android corrigé, nouveau look (v0.7.0)
 - [x] Rappel quotidien à l'heure choisie, vraies notifications Android (v0.7.0)
@@ -32,6 +32,9 @@
 - [x] Rythme réparé : modèle à écouter, métronome pendant toute la mesure, latence compensée + calibrage, notation tolérante, tutoriel (v0.9.0)
 - [ ] Rythme : vérifier sur téléphone (latence réelle Android/Bluetooth, calibrage)
 - [ ] Rappel : vérifier sur téléphone (Android 13+ : autorisation des notifications, Android 14+ : « Alarmes et rappels »)
+
+- [x] Mémo : fiches de révision sans exercice, notes jouables (v0.13.0)
+- [x] Explication après chaque réponse, juste ou fausse (v0.13.0)
 
 ## Cours complet de solfège (programme)
 

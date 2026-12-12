@@ -21,7 +21,8 @@
     "Si Mi La Ré Sol Do Fa",
     "Do Ré Mi Fa Sol La Si"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Fa, Do, Sol, Ré, La, Mi, Si : chaque dièse est une quinte au-dessus du précédent."
   },
   {
    "type": "qcm",
@@ -31,7 +32,8 @@
     "Do ♯",
     "Si ♯"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le 1er dièse est toujours Fa♯ (armure de Sol majeur)."
   },
   {
    "type": "qcm",
@@ -75,7 +77,8 @@
     ],
     "key": 1
    },
-   "skill": "key:read"
+   "skill": "key:read",
+   "explain": "L'armure de Sol majeur contient Fa♯ : tous les Fa du morceau sont dièse, sauf bécarre."
   },
   {
    "type": "drill",

@@ -58,6 +58,8 @@ export interface StaffOpts {
   repeat?: boolean;
   /** portée à une ligne (rythme seul, clé de percussion) : les notes sont posées sur la ligne */
   oneLine?: boolean;
+  /** un nom écrit sous chaque note (mémo) */
+  labels?: string[];
 }
 
 const DYN: Record<string, GlyphName> = { p: 'dynamicPiano', m: 'dynamicMezzo', f: 'dynamicForte' };
@@ -238,7 +240,9 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     else if (m && /^[mpf]+$/.test(m)) mk = up || d >= 4 ? dynamic(m, x, Math.max(BOTTOM_Y + 21, y + 16)) : dynamic(m, x - 2, BOTTOM_Y + 21, true);
     return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${tri}${mk}${hit(y)}</g>`;
   }).join('');
-  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}${beamSvg}</svg>`;
+  // noms sous les notes (mémo) : une ligne de texte de plus sous la portée
+  const labels = opts.labels ? opts.labels.map((t, i) => (t && xs[i] !== undefined ? `<text x="${xs[i].toFixed(1)}" y="${BOTTOM_Y + 42}" class="lab">${t}</text>` : '')).join('') : '';
+  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H + (opts.labels ? 18 : 0)}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}${beamSvg}${labels}</svg>`;
 }
 
 /** Petite icône d'altération (♭ ♮ ♯) en glyphe Bravura, couleur du texte : pour les boutons. */

@@ -115,7 +115,8 @@
         "Aucun",
         "Un seul"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "De C à G, la forme change complètement : tous les doigts se déplacent. On s'entraîne lentement, puis en rythme."
     },
     {
       "type": "rhythm",

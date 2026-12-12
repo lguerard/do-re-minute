@@ -12,7 +12,8 @@
         "une seule note très forte",
         "un rythme rapide"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Un accord, c'est au moins 3 notes jouées ensemble (ou très vite l'une après l'autre en grattant)."
     },
     {
       "type": "qcm",

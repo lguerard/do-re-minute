@@ -27,7 +27,8 @@
     "La",
     "Ré"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Les notes reviennent en boucle : après Si, on retrouve Do, une octave plus haut."
   },
   {
    "type": "qcm",
@@ -57,7 +58,8 @@
     "plus grave",
     "une autre note"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "À l'octave, la fréquence double : c'est plus aigu, mais l'oreille entend « la même note »."
   },
   {
    "type": "drill",

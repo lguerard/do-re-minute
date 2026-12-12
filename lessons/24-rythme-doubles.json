@@ -12,7 +12,8 @@
         "un quart de temps",
         "un temps"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "La double croche (deux crochets) vaut la moitié d'une croche : ¼ de temps."
     },
     {
       "type": "qcm",
@@ -22,7 +23,8 @@
         "8",
         "4"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "4 doubles croches = 1 noire : on compte « 1-e-et-a »."
     },
     {
       "type": "rhythm",
@@ -60,7 +62,8 @@
         "1 temps et demi",
         "2 temps"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Croche pointée (½ + ¼ = ¾) + double croche (¼) = 1 temps."
     },
     {
       "type": "rhythm",

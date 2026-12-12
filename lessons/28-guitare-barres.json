@@ -12,7 +12,8 @@
         "jouer sans la main gauche",
         "gratter très fort"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Le barré : l'index appuie toutes les cordes sur une même case, comme un sillet mobile."
     },
     {
       "type": "qcm",
@@ -59,7 +60,8 @@
         "D, à l'envers",
         "C sans le petit doigt"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "F = la forme de E décalée d'une case (un demi-ton plus haut), l'index faisant le barré en case 1."
     },
     {
       "type": "qcm",

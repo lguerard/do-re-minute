@@ -39,7 +39,8 @@
     "il n'y en a pas",
     "entre les notes 3-4 et 7-8"
    ],
-   "answer": 2
+   "answer": 2,
+   "explain": "T T ½ T T T ½ : les demi-tons sont entre les degrés 3-4 (Mi-Fa) et 7-8 (Si-Do) en Do majeur."
   },
   {
    "type": "qcm",
@@ -145,7 +146,8 @@
     "la sensible",
     "la tonique"
    ],
-   "answer": 2
+   "answer": 2,
+   "explain": "La tonique (1er degré) donne son nom à la gamme et à la tonalité : la note de repos."
   },
   {
    "type": "qcm",
@@ -155,7 +157,8 @@
     "la dominante",
     "la médiante"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "Le 5e degré, la dominante, est la note (et l'accord) la plus importante après la tonique : elle appelle le retour au I."
   },
   {
    "type": "qcm",
@@ -165,7 +168,8 @@
     "la sensible",
     "la tonique"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "La sensible, un demi-ton sous la tonique (Si en Do), « attire » la mélodie vers la tonique."
   },
   {
    "type": "drill",

@@ -30,7 +30,8 @@
     "F (Fa)",
     "Am (La mineur)"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "V en Do majeur = Sol → G en lettres (Sol-Si-Ré)."
   },
   {
    "type": "qcm",
@@ -40,7 +41,8 @@
     "I – IV – V – I",
     "I – VI – IV – V"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "C = I, G = V, Am = VI, F = IV : I – V – VI – IV, la grille pop."
   },
   {
    "type": "drill",

@@ -27,7 +27,8 @@
     "quinte",
     "sixte"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "On compte les deux notes extrêmes et celles du milieu : Do, Ré, Mi, Fa, Sol = 5 notes → quinte."
   },
   {
    "type": "qcm",
@@ -37,7 +38,8 @@
     "une octave",
     "une neuvième"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "Do à Do aigu : 8 notes (Do Ré Mi Fa Sol La Si Do) → octave (12 demi-tons)."
   },
   {
    "type": "qcm",
@@ -47,7 +49,8 @@
     "une tierce",
     "une quarte"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "Ligne → ligne voisine : on saute un interligne, soit 3 notes (par exemple Mi-Sol) → tierce."
   },
   {
    "type": "drill",

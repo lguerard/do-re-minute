@@ -706,3 +706,79 @@ test('leçons : toutes les notes générées s\'écrivent sur la portée (20 tir
     }
   }
 });
+
+test('explications : position des notes, intervalles, armures, gammes, rythmes', async () => {
+  const x = await import('../src/explain.ts');
+  assert.equal(x.notePosition('E4'), '1re ligne');
+  assert.equal(x.notePosition('F4'), '1er interligne');
+  assert.equal(x.notePosition('B4'), '3e ligne');
+  assert.equal(x.notePosition('D4'), 'juste sous la portée');
+  assert.equal(x.notePosition('C4'), '1re ligne supplémentaire en dessous');
+  assert.equal(x.notePosition('B3'), 'sous la 1re ligne supplémentaire');
+  assert.equal(x.notePosition('G5'), 'juste au-dessus de la portée');
+  assert.equal(x.notePosition('A5'), '1re ligne supplémentaire au-dessus');
+  assert.equal(x.notePosition('G2', 'bass'), '1re ligne');
+  assert.equal(x.notePosition('C4', 'alto'), '3e ligne');
+  assert.match(x.explainNote('C4'), /Do central/);
+  assert.match(x.explainNote('F#4', 'treble', 1), /armure/);
+  assert.match(x.explainNote('F4', 'treble', 1), /bécarre annule le dièse/);
+  const iv = x.explainInterval('C4', 'E4');
+  assert.match(iv, /Do-Ré-Mi = 3 notes/); assert.match(iv, /4 demi-tons : tierce majeure/);
+  assert.match(x.explainInterval('A4', 'A5'), /une octave ; 12 demi-tons/);
+  assert.match(x.explainKey(2), /Fa♯, Do♯.*Ré majeur/);
+  assert.match(x.explainKey(-3), /avant-dernier bémol, Mi♭, donne Mi♭ majeur/);
+  assert.match(x.explainKey(1, true), /Mi mineur/);
+  assert.match(x.explainScale('D4', 'major'), /Ré Mi Fa♯ Sol La Si Do♯ Ré \(T T ½ T T T ½\)/);
+  assert.match(x.explainScale('A4', 'harmonic'), /½ 1½ ½/);
+  assert.equal(x.explainRhythm([1, 0.5, 0.5, -1, 1]), 'noire (1) + croche (½) + croche (½) + soupir (1) + noire (1) = 4 temps (on ne tape pas les silences).');
+  assert.match(x.explainChord(['C4', 'E4', 'G4'], 'M'), /Do-Mi tierce majeure \+ Mi-Sol tierce mineure → accord majeur/);
+});
+
+test('explications : (presque) chaque exercice des leçons en a une, juste ou fausse', async () => {
+  const fs = await import('node:fs');
+  const x = await import('../src/explain.ts');
+  const rnd = dr.seeded(77);
+  let n = 0, with_ = 0;
+  const missing = new Map();
+  for (const f of fs.readdirSync('lessons')) {
+    const l = JSON.parse(fs.readFileSync('lessons/' + f, 'utf8'));
+    for (const ex of dr.expandLesson(l, rnd)) {
+      if (!ex.gen) continue;
+      n++;
+      const e = x.explainExercise(ex);
+      if (e) { with_++; assert.ok(!/undefined|NaN/.test(e), `${l.id} : ${e}`); }
+      else missing.set(ex.skill?.split(':')[0], (missing.get(ex.skill?.split(':')[0]) ?? 0) + 1);
+    }
+  }
+  // seuls les signes (le sens est déjà la réponse) n'ont pas d'explication calculée
+  assert.deepEqual([...missing.keys()].filter(k => k !== 'sign'), [], JSON.stringify([...missing]));
+  assert.ok(with_ / n > 0.95, `${with_}/${n}`);
+});
+
+test('mémo : fiches valides (notes, tableaux, noms sous les notes)', async () => {
+  const fs = await import('node:fs');
+  const { parseNote } = await import('../src/audio.ts');
+  const memo = JSON.parse(fs.readFileSync('data/memo.json', 'utf8'));
+  assert.ok(memo.length >= 10);
+  assert.equal(new Set(memo.map(m => m.id)).size, memo.length);
+  for (const c of memo) for (const it of c.items) {
+    assert.ok(it.text || it.staff || it.table, c.id);
+    if (it.staff) {
+      for (const n of it.staff.notes) for (const q of n.split('+')) if (q !== 'r') parseNote(q);
+      if (Array.isArray(it.staff.labels)) assert.equal(it.staff.labels.length, it.staff.notes.length, c.id);
+      if (it.staff.durations) assert.equal(it.staff.durations.length, it.staff.notes.length, c.id);
+    }
+    if (it.table) assert.ok(it.table.every(r => r.length === it.table[0].length), `${c.id} : tableau irrégulier`);
+  }
+});
+
+test('explications : chaque exercice écrit à la main en a une', async () => {
+  const fs = await import('node:fs');
+  const x = await import('../src/explain.ts');
+  const missing = [];
+  for (const f of fs.readdirSync('lessons')) {
+    const l = JSON.parse(fs.readFileSync('lessons/' + f, 'utf8'));
+    l.exercises.forEach((ex, i) => { if (ex.type !== 'drill' && ex.type !== 'info' && !x.explainExercise(ex)) missing.push(`${l.id}#${i}`); });
+  }
+  assert.deepEqual(missing, []);
+});

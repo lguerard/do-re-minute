@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.0
+- ✨ Mémo 📖 (accueil) : 13 fiches pour réviser sans exercice — notes en clé de sol, de fa et d'ut avec leurs noms sous la portée, lignes supplémentaires, octaves et noms en lettres, durées et silences, mesures, altérations et demi-tons, intervalles (demi-tons), armures et tonalités, gammes et modes, accords et renversements, degrés et grilles, nuances, tempo et signes ; on touche une note pour l'entendre (contenu dans `data/memo.json`)
+- ✨ Chaque exercice explique la réponse, juste ou fausse 💡 : position de la note sur la portée (« Mi : 1re ligne en clé de sol »), notes comptées et demi-tons d'un intervalle, tierces d'un accord, truc pour lire une armure, recette de la gamme, figures et somme d'un rythme, position sur le manche… (calculé par `src/explain.ts`), et une explication écrite pour chacun des exercices rédigés à la main (champ `explain` des leçons)
+- 🐛 « 1 notion » au singulier sur le bouton Entraînement
+
 ## v0.12.3
 - 👷 APK Android : Maven Central renvoyait 429 (Too Many Requests) aux runners GitHub et faisait échouer la construction ; Gradle passe maintenant par le miroir officiel de Google (script d'init `.github/gradle/maven-mirror.gradle`), avec cache Gradle et jusqu'à 3 essais
 

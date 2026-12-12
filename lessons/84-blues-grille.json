@@ -46,7 +46,8 @@
     "8",
     "16"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "12 mesures : 4 sur le I, 2 sur le IV, 2 sur le I, puis V, IV, I, V."
   },
   {
    "type": "qcm",
@@ -56,7 +57,8 @@
     "I, II et III",
     "I, VI et IV"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le blues n'utilise que la tonique (I), la sous-dominante (IV) et la dominante (V)."
   },
   {
    "type": "qcm",
@@ -66,7 +68,8 @@
     "G (Sol)",
     "D (Ré)"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Do (I), Ré, Mi, Fa (IV) : en lettres F."
   },
   {
    "type": "qcm",
@@ -76,7 +79,8 @@
     "V",
     "I"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Mesures 1 à 4 sur le I, puis mesures 5 et 6 sur le IV."
   },
   {
    "type": "qcm",
@@ -86,7 +90,8 @@
     "IV",
     "I"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La 9e mesure passe sur la dominante (V) : le moment le plus tendu avant le retour au I."
   },
   {
    "type": "qcm",
@@ -96,7 +101,8 @@
     "A7, B7 et C7",
     "Am, Dm et Em"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "En La : I = A, IV = D (Ré), V = E (Mi), joués en accords de 7e."
   },
   {
    "type": "qcm",

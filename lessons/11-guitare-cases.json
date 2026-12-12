@@ -12,7 +12,8 @@
         "plus grave",
         "identique"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Chaque case raccourcit la corde et monte le son d'un demi-ton."
     },
     {
       "type": "qcm",

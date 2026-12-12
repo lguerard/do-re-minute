@@ -65,7 +65,8 @@
     "2 noires par mesure",
     "2 blanches"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "2/4 : 2 temps par mesure, et le 4 du bas dit qu'un temps = une noire."
   },
   {
    "type": "qcm",
@@ -107,7 +108,8 @@
     "6 temps égaux et lourds",
     "4 temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "6/8 : 6 croches groupées par 3, donc 2 grands temps (noires pointées) qui se balancent."
   },
   {
    "type": "qcm",
@@ -117,7 +119,8 @@
     "1 temps ½",
     "2 temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le triolet met 3 croches à la place de 2 : il dure donc 1 temps."
   },
   {
    "type": "qcm",
@@ -127,7 +130,8 @@
     "2 temps",
     "4 temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La valse : 3/4, UN-deux-trois."
   },
   {
    "type": "qcm",
@@ -137,7 +141,8 @@
     "2",
     "◯"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le C (« common time ») est l'ancienne écriture du 4/4."
   },
   {
    "type": "qcm",
@@ -147,7 +152,8 @@
     "toujours sur le temps 1",
     "pendant un silence"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Syncope : attaque sur un temps faible, son prolongé sur le temps fort suivant."
   },
   {
    "type": "qcm",
@@ -157,7 +163,8 @@
     "tenue très longtemps",
     "jouée sur chaque temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Contretemps : silence sur le temps, note juste après (sur le « et »)."
   },
   {
    "type": "drill",

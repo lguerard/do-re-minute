@@ -1,0 +1,954 @@
+[
+ {
+  "id": "cle-sol",
+  "emoji": "🎼",
+  "title": "Les notes en clé de sol",
+  "items": [
+   {
+    "text": "La clé de sol s'enroule autour de la 2e ligne : c'est le Sol. On compte les lignes de bas en haut."
+   },
+   {
+    "text": "Sur les lignes : Mi, Sol, Si, Ré, Fa.",
+    "staff": {
+     "notes": [
+      "E4",
+      "G4",
+      "B4",
+      "D5",
+      "F5"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "text": "Dans les interlignes : Fa, La, Do, Mi (« FA-LA-DO-MI »).",
+    "staff": {
+     "notes": [
+      "F4",
+      "A4",
+      "C5",
+      "E5"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "text": "Toute la portée, du Do central (sous la portée, sur une petite ligne) au Sol au-dessus.",
+    "staff": {
+     "notes": [
+      "C4",
+      "D4",
+      "E4",
+      "F4",
+      "G4",
+      "A4",
+      "B4",
+      "C5"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "staff": {
+     "notes": [
+      "C5",
+      "D5",
+      "E5",
+      "F5",
+      "G5",
+      "A5"
+     ],
+     "labels": "auto"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cle-fa",
+  "emoji": "🎻",
+  "title": "Les notes en clé de fa",
+  "items": [
+   {
+    "text": "Les deux points de la clé de fa encadrent la 4e ligne : c'est le Fa (sous le Do central)."
+   },
+   {
+    "text": "Sur les lignes : Sol, Si, Ré, Fa, La.",
+    "staff": {
+     "notes": [
+      "G2",
+      "B2",
+      "D3",
+      "F3",
+      "A3"
+     ],
+     "labels": "auto",
+     "clef": "bass"
+    }
+   },
+   {
+    "text": "Dans les interlignes : La, Do, Mi, Sol.",
+    "staff": {
+     "notes": [
+      "A2",
+      "C3",
+      "E3",
+      "G3"
+     ],
+     "labels": "auto",
+     "clef": "bass"
+    }
+   },
+   {
+    "text": "Le Do central est au-dessus de la portée, sur une petite ligne.",
+    "staff": {
+     "notes": [
+      "E2",
+      "F2",
+      "G2",
+      "A2",
+      "B2",
+      "C3",
+      "D3",
+      "E3"
+     ],
+     "labels": "auto",
+     "clef": "bass"
+    }
+   },
+   {
+    "staff": {
+     "notes": [
+      "F3",
+      "G3",
+      "A3",
+      "B3",
+      "C4"
+     ],
+     "labels": "auto",
+     "clef": "bass"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cle-ut",
+  "emoji": "🔑",
+  "title": "La clé d'ut et les lignes supplémentaires",
+  "items": [
+   {
+    "text": "Clé d'ut 3e ligne (alto) : la ligne du milieu est le Do central. Lignes : Fa, La, Do, Mi, Sol.",
+    "staff": {
+     "notes": [
+      "F3",
+      "A3",
+      "C4",
+      "E4",
+      "G4"
+     ],
+     "labels": "auto",
+     "clef": "alto"
+    }
+   },
+   {
+    "text": "Lignes supplémentaires en clé de sol : en dessous Do (1 ligne), La (2 lignes) ; au-dessus La (1 ligne), Do (2 lignes).",
+    "staff": {
+     "notes": [
+      "A3",
+      "B3",
+      "C4",
+      "A5",
+      "B5",
+      "C6"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "text": "Le même Do central dans les trois clés : sous la portée en sol, au-dessus en fa, au milieu en ut."
+   }
+  ]
+ },
+ {
+  "id": "octaves",
+  "emoji": "🪜",
+  "title": "Les octaves",
+  "items": [
+   {
+    "text": "Après Si, on recommence : Do, Ré, Mi… Huit notes plus haut, c'est la même note, plus aiguë : une octave (12 demi-tons). En notation internationale, le Do central s'appelle Do4 (C4)."
+   },
+   {
+    "staff": {
+     "notes": [
+      "C4",
+      "C5",
+      "G4",
+      "G5"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "text": "Noms en lettres (pop, jazz, guitare) :",
+    "table": [
+     [
+      "La",
+      "Si",
+      "Do",
+      "Ré",
+      "Mi",
+      "Fa",
+      "Sol"
+     ],
+     [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "durees",
+  "emoji": "⏱️",
+  "title": "Durées des notes et des silences",
+  "items": [
+   {
+    "table": [
+     [
+      "Figure",
+      "Temps",
+      "Silence"
+     ],
+     [
+      "ronde",
+      "4",
+      "pause"
+     ],
+     [
+      "blanche",
+      "2",
+      "demi-pause"
+     ],
+     [
+      "noire",
+      "1",
+      "soupir"
+     ],
+     [
+      "croche",
+      "½",
+      "demi-soupir"
+     ],
+     [
+      "double croche",
+      "¼",
+      "quart de soupir"
+     ]
+    ]
+   },
+   {
+    "text": "Ronde, blanche, noire, croche, double croche :",
+    "staff": {
+     "notes": [
+      "G4",
+      "G4",
+      "G4",
+      "G4",
+      "G4"
+     ],
+     "durations": [
+      4,
+      2,
+      1,
+      0.5,
+      0.25
+     ],
+     "labels": [
+      "4",
+      "2",
+      "1",
+      "½",
+      "¼"
+     ]
+    }
+   },
+   {
+    "text": "Les silences (pause, demi-pause, soupir, demi-soupir) :",
+    "staff": {
+     "notes": [
+      "r",
+      "r",
+      "r",
+      "r"
+     ],
+     "durations": [
+      4,
+      2,
+      1,
+      0.5
+     ],
+     "labels": [
+      "4",
+      "2",
+      "1",
+      "½"
+     ]
+    }
+   },
+   {
+    "text": "Le point ajoute la moitié de la durée : blanche pointée = 3 temps, noire pointée = 1½. La liaison additionne deux notes de même hauteur. Le triolet : 3 notes dans le temps de 2.",
+    "staff": {
+     "notes": [
+      "G4",
+      "G4",
+      "G4"
+     ],
+     "durations": [
+      3,
+      1.5,
+      0.5
+     ],
+     "labels": [
+      "3",
+      "1½",
+      "½"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "mesures",
+  "emoji": "📏",
+  "title": "Les mesures",
+  "items": [
+   {
+    "text": "Le chiffre du haut : combien de temps par mesure. Celui du bas : quelle figure vaut un temps (4 = noire, 8 = croche)."
+   },
+   {
+    "table": [
+     [
+      "Chiffrage",
+      "On compte",
+      "Exemple"
+     ],
+     [
+      "2/4",
+      "2 noires",
+      "marche"
+     ],
+     [
+      "3/4",
+      "3 noires",
+      "valse"
+     ],
+     [
+      "4/4",
+      "4 noires",
+      "pop, rock"
+     ],
+     [
+      "6/8",
+      "6 croches en 2 groupes de 3",
+      "berceuse, jig"
+     ]
+    ]
+   },
+   {
+    "staff": {
+     "notes": [
+      "C5",
+      "D5",
+      "E5",
+      "C5",
+      "D5",
+      "E5"
+     ],
+     "durations": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "time": [
+      6,
+      8
+     ]
+    }
+   },
+   {
+    "text": "Syncope : une note commence sur un temps faible et se prolonge sur le temps fort. Contretemps : une note entre les temps, avec un silence sur le temps."
+   }
+  ]
+ },
+ {
+  "id": "alterations",
+  "emoji": "♯",
+  "title": "Altérations et demi-tons",
+  "items": [
+   {
+    "text": "Le dièse ♯ monte d'un demi-ton, le bémol ♭ descend d'un demi-ton, le bécarre ♮ annule l'altération (jusqu'à la fin de la mesure).",
+    "staff": {
+     "notes": [
+      "F#4",
+      "Bb4",
+      "B4"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "text": "Il n'y a qu'un demi-ton entre Mi et Fa, et entre Si et Do (pas de touche noire). Toutes les autres notes voisines sont à un ton.",
+    "table": [
+     [
+      "Do",
+      "Ré",
+      "Mi",
+      "Fa",
+      "Sol",
+      "La",
+      "Si",
+      "Do"
+     ],
+     [
+      "T",
+      "T",
+      "½",
+      "T",
+      "T",
+      "T",
+      "½",
+      ""
+     ]
+    ]
+   },
+   {
+    "text": "Enharmonies : même son, deux noms. Do♯ = Ré♭, Ré♯ = Mi♭, Fa♯ = Sol♭, Sol♯ = La♭, La♯ = Si♭, Mi♯ = Fa, Si♯ = Do."
+   }
+  ]
+ },
+ {
+  "id": "intervalles",
+  "emoji": "📐",
+  "title": "Les intervalles",
+  "items": [
+   {
+    "text": "On compte les deux notes et toutes celles du milieu (Do-Ré-Mi = 3 notes = une tierce), puis les demi-tons pour la qualité."
+   },
+   {
+    "table": [
+     [
+      "Intervalle",
+      "Demi-tons",
+      "Exemple"
+     ],
+     [
+      "seconde mineure",
+      "1",
+      "Mi-Fa"
+     ],
+     [
+      "seconde majeure",
+      "2",
+      "Do-Ré"
+     ],
+     [
+      "tierce mineure",
+      "3",
+      "Ré-Fa"
+     ],
+     [
+      "tierce majeure",
+      "4",
+      "Do-Mi"
+     ],
+     [
+      "quarte juste",
+      "5",
+      "Do-Fa"
+     ],
+     [
+      "quarte augmentée (triton)",
+      "6",
+      "Fa-Si"
+     ],
+     [
+      "quinte juste",
+      "7",
+      "Do-Sol"
+     ],
+     [
+      "sixte mineure",
+      "8",
+      "Mi-Do"
+     ],
+     [
+      "sixte majeure",
+      "9",
+      "Do-La"
+     ],
+     [
+      "septième mineure",
+      "10",
+      "Sol-Fa"
+     ],
+     [
+      "septième majeure",
+      "11",
+      "Do-Si"
+     ],
+     [
+      "octave",
+      "12",
+      "Do-Do"
+     ]
+    ]
+   },
+   {
+    "text": "Depuis Do : tierce, quarte, quinte, sixte, septième, octave (la seconde, Do-Ré, est trop serrée pour être empilée).",
+    "staff": {
+     "notes": [
+      "C4+E4",
+      "C4+F4",
+      "C4+G4",
+      "C4+A4",
+      "C4+B4",
+      "C4+C5"
+     ],
+     "labels": [
+      "3ce",
+      "4te",
+      "5te",
+      "6te",
+      "7e",
+      "8ve"
+     ]
+    }
+   },
+   {
+    "text": "Sur la portée : ligne → ligne voisine = tierce ; ligne → interligne voisin = seconde."
+   }
+  ]
+ },
+ {
+  "id": "armures",
+  "emoji": "🗝️",
+  "title": "Armures et tonalités",
+  "items": [
+   {
+    "text": "Ordre des dièses : Fa, Do, Sol, Ré, La, Mi, Si. Ordre des bémols : Si, Mi, La, Ré, Sol, Do, Fa (l'inverse).",
+    "staff": {
+     "notes": [],
+     "key": 7
+    }
+   },
+   {
+    "staff": {
+     "notes": [],
+     "key": -7
+    }
+   },
+   {
+    "text": "Avec des dièses : la tonique majeure est un demi-ton au-dessus du dernier dièse. Avec des bémols : c'est l'avant-dernier bémol (1 bémol = Fa majeur)."
+   },
+   {
+    "table": [
+     [
+      "Armure",
+      "Majeur",
+      "Mineur relatif"
+     ],
+     [
+      "rien",
+      "Do",
+      "La"
+     ],
+     [
+      "1♯",
+      "Sol",
+      "Mi"
+     ],
+     [
+      "2♯",
+      "Ré",
+      "Si"
+     ],
+     [
+      "3♯",
+      "La",
+      "Fa♯"
+     ],
+     [
+      "4♯",
+      "Mi",
+      "Do♯"
+     ],
+     [
+      "1♭",
+      "Fa",
+      "Ré"
+     ],
+     [
+      "2♭",
+      "Si♭",
+      "Sol"
+     ],
+     [
+      "3♭",
+      "Mi♭",
+      "Do"
+     ],
+     [
+      "4♭",
+      "La♭",
+      "Fa"
+     ]
+    ]
+   },
+   {
+    "text": "La relative mineure est une tierce mineure (3 demi-tons) sous la tonique majeure. Cycle des quintes : Do, Sol, Ré, La, Mi… (+1 dièse à chaque quinte) ; Do, Fa, Si♭, Mi♭… (+1 bémol)."
+   }
+  ]
+ },
+ {
+  "id": "gammes",
+  "emoji": "🎹",
+  "title": "Les gammes",
+  "items": [
+   {
+    "text": "Gamme majeure : T T ½ T T T ½.",
+    "staff": {
+     "notes": [
+      "C4",
+      "D4",
+      "E4",
+      "F4",
+      "G4",
+      "A4",
+      "B4",
+      "C5"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "text": "Mineure naturelle : T ½ T T ½ T T. Harmonique : on monte la 7e (Sol♯ en La mineur). Mélodique (en montant) : on monte la 6e et la 7e.",
+    "staff": {
+     "notes": [
+      "A4",
+      "B4",
+      "C5",
+      "D5",
+      "E5",
+      "F5",
+      "G#5",
+      "A5"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "text": "Pentatonique mineure (5 notes) et gamme blues (+ la « blue note » Mi♭) :",
+    "staff": {
+     "notes": [
+      "A4",
+      "C5",
+      "D5",
+      "Eb5",
+      "E5",
+      "G5",
+      "A5"
+     ],
+     "labels": "auto"
+    }
+   },
+   {
+    "text": "Degrés : I tonique, IV sous-dominante, V dominante, VII sensible (un demi-ton sous la tonique). Modes : dorien (mineur avec 6te majeure), phrygien (2de mineure), lydien (4te augmentée), mixolydien (majeur avec 7e mineure). Gamme par tons : 6 notes à un ton d'écart."
+   }
+  ]
+ },
+ {
+  "id": "accords",
+  "emoji": "🎶",
+  "title": "Les accords",
+  "items": [
+   {
+    "text": "Un accord de 3 sons empile deux tierces sur la fondamentale.",
+    "table": [
+     [
+      "Accord",
+      "Tierces",
+      "Exemple"
+     ],
+     [
+      "majeur",
+      "majeure + mineure",
+      "Do-Mi-Sol (C)"
+     ],
+     [
+      "mineur",
+      "mineure + majeure",
+      "La-Do-Mi (Am)"
+     ],
+     [
+      "diminué",
+      "mineure + mineure",
+      "Si-Ré-Fa (Bdim)"
+     ],
+     [
+      "augmenté",
+      "majeure + majeure",
+      "Do-Mi-Sol♯ (C+)"
+     ],
+     [
+      "7e de dominante",
+      "majeur + 7e mineure",
+      "Sol-Si-Ré-Fa (G7)"
+     ]
+    ]
+   },
+   {
+    "staff": {
+     "notes": [
+      "C4+E4+G4",
+      "A3+C4+E4",
+      "B3+D4+F4",
+      "C4+E4+G#4",
+      "G3+B3+D4+F4"
+     ],
+     "labels": [
+      "C",
+      "Am",
+      "Bdim",
+      "C+",
+      "G7"
+     ]
+    }
+   },
+   {
+    "text": "Renversements : la fondamentale passe en haut. Do-Mi-Sol (état fondamental), Mi-Sol-Do (1er renversement), Sol-Do-Mi (2e renversement).",
+    "staff": {
+     "notes": [
+      "C4+E4+G4",
+      "E4+G4+C5",
+      "G4+C5+E5"
+     ],
+     "labels": [
+      "fond.",
+      "1er",
+      "2e"
+     ]
+    }
+   },
+   {
+    "text": "Power chord (rock) : fondamentale + quinte, sans tierce (E5 = Mi-Si)."
+   }
+  ]
+ },
+ {
+  "id": "grilles",
+  "emoji": "🎛️",
+  "title": "Degrés, cadences et grilles",
+  "items": [
+   {
+    "text": "En Do majeur, les accords de chaque degré :",
+    "table": [
+     [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "V",
+      "VI",
+      "VII"
+     ],
+     [
+      "C",
+      "Dm",
+      "Em",
+      "F",
+      "G",
+      "Am",
+      "Bdim"
+     ]
+    ]
+   },
+   {
+    "text": "Cadence parfaite V → I (conclusive), plagale IV → I (« amen »), demi-cadence → V (suspendue)."
+   },
+   {
+    "table": [
+     [
+      "Grille",
+      "En Do",
+      "Style"
+     ],
+     [
+      "I – V – VI – IV",
+      "C – G – Am – F",
+      "pop"
+     ],
+     [
+      "I – VI – IV – V",
+      "C – Am – F – G",
+      "années 50"
+     ],
+     [
+      "II – V – I",
+      "Dm7 – G7 – Cmaj7",
+      "jazz"
+     ],
+     [
+      "12 mesures : I I I I | IV IV I I | V IV I V",
+      "C7 … F7 … G7",
+      "blues"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "signes",
+  "emoji": "🎚️",
+  "title": "Nuances, tempo et signes",
+  "items": [
+   {
+    "table": [
+     [
+      "Nuance",
+      "Sens"
+     ],
+     [
+      "pp",
+      "pianissimo : très doux"
+     ],
+     [
+      "p",
+      "piano : doux"
+     ],
+     [
+      "mp",
+      "mezzo piano : moyennement doux"
+     ],
+     [
+      "mf",
+      "mezzo forte : moyennement fort"
+     ],
+     [
+      "f",
+      "forte : fort"
+     ],
+     [
+      "ff",
+      "fortissimo : très fort"
+     ]
+    ]
+   },
+   {
+    "text": "Crescendo (<) : de plus en plus fort. Decrescendo (>) : de moins en moins fort.",
+    "staff": {
+     "notes": [
+      "E4",
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "time": [
+      4,
+      4
+     ],
+     "marks": [
+      "p",
+      "stacc",
+      "accent",
+      "fermata"
+     ]
+    }
+   },
+   {
+    "text": "Staccato (point) : piqué, court. Accent (>) : appuyer. Tenuto (trait) : tenir toute la valeur. Point d'orgue : tenir plus longtemps. Barres de reprise : rejouer le passage.",
+    "staff": {
+     "notes": [
+      "G4",
+      "A4",
+      "B4",
+      "C5"
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "time": [
+      4,
+      4
+     ],
+     "marks": [
+      "mf",
+      "tenuto",
+      "tenuto",
+      null
+     ],
+     "repeat": true
+    }
+   },
+   {
+    "text": "Tempo (battements par minute, approximatif) :",
+    "table": [
+     [
+      "Terme",
+      "Allure",
+      "BPM"
+     ],
+     [
+      "Largo",
+      "très lent",
+      "40-60"
+     ],
+     [
+      "Adagio",
+      "lent",
+      "66-76"
+     ],
+     [
+      "Andante",
+      "allant, au pas",
+      "76-108"
+     ],
+     [
+      "Moderato",
+      "modéré",
+      "108-120"
+     ],
+     [
+      "Allegro",
+      "rapide, joyeux",
+      "120-168"
+     ],
+     [
+      "Presto",
+      "très rapide",
+      "168-200"
+     ]
+    ]
+   },
+   {
+    "text": "Rit. (ritardando) : en ralentissant. Accel. (accelerando) : en accélérant. Legato : lié, sans couper le son."
+   }
+  ]
+ }
+]

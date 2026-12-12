@@ -17,7 +17,8 @@
     "romantiques",
     "impressionnistes"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Bach (1685-1750) et Vivaldi (1678-1741) sont des maîtres de l'époque baroque."
   },
   {
    "type": "ear",
@@ -58,7 +59,8 @@
     "baroque",
     "romantique"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Haydn et Mozart sont les grands noms du classicisme (vers 1750-1820)."
   },
   {
    "type": "ear",
@@ -107,7 +109,8 @@
     "baroques",
     "classiques"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Chopin, Brahms et Tchaïkovski vivent au XIXe siècle : l'époque romantique."
   },
   {
    "type": "ear",
@@ -158,7 +161,8 @@
     "romantique",
     "pop"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le clavecin et la basse continue (basse + accords improvisés) sont la marque du baroque."
   },
   {
    "type": "ear",
@@ -201,7 +205,8 @@
     "jouer très fort",
     "jouer sans s'arrêter au même tempo"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Rubato (« volé ») : on prend du temps sur une note pour le rendre plus loin, pour exprimer."
   },
   {
    "type": "ear",
@@ -248,7 +253,8 @@
     "le baroque et le jazz",
     "le Moyen Âge et le baroque"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Beethoven commence classique (dans la lignée de Haydn) et ouvre la voie aux romantiques."
   },
   {
    "type": "ear",

@@ -50,6 +50,19 @@ if (!(await page.textContent('.title')).includes('Do Ré Minute')) fail('titre a
 fs.mkdirSync('test-results', { recursive: true });
 await page.screenshot({ path: 'test-results/home.png' });
 
+// Mémo : fiches dépliables, une note de la portée se touche pour l'entendre
+await page.click('[data-act=memo]');
+await page.waitForSelector('.memo [data-memo]');
+if ((await page.$$('.memo [data-memo]')).length < 10) fail('mémo : fiches manquantes');
+await page.click('[data-memo="cle-sol"] summary');
+await page.click('[data-memo="cle-sol"] .mstaff .hit[data-idx="0"]', { force: true });
+if (!(await page.$('[data-memo="cle-sol"] .n.play'))) fail('mémo : la note touchée n\'est pas mise en avant');
+if (!(await page.textContent('[data-memo="cle-sol"]')).includes('Mi')) fail('mémo : noms des notes absents');
+await page.screenshot({ path: 'test-results/memo.png' });
+await page.click('[data-act=back]');
+await page.waitForSelector('.home .node');
+console.log('✔ mémo');
+
 /** Répond juste à l'exercice affiché (lu dans data-ex, exposé en mode test). */
 async function answerCurrent(lesson) {
   await page.waitForSelector('.ex[data-ex]');
@@ -115,6 +128,9 @@ async function answerCurrent(lesson) {
   if (ex.work && !fs.existsSync('test-results/classique.png')) await page.screenshot({ path: 'test-results/classique.png' });
   if (lesson.id === 'sol-lignes' && ex.type === 'qcm' && !fs.existsSync('test-results/staff.png')) await page.screenshot({ path: 'test-results/staff.png' });
   await page.waitForSelector('.feedback:not([hidden]) [data-act=next]', { timeout: 15000 });
+  // chaque exercice généré explique la réponse (sauf les signes, dont le sens est la réponse)
+  if (ex.gen && !ex.skill?.startsWith('sign:') && !(await page.$('.feedback .explain'))) fail(`explication absente : ${ex.skill}`);
+  if (ex.gen && !fs.existsSync('test-results/explain.png') && ex.type === 'qcm') await page.screenshot({ path: 'test-results/explain.png' });
   const good = await page.$('.feedback.good');
   if (!good) fail(`réponse refusée dans ${lesson.id} : ${ex.prompt}`);
   if (ex.type === 'rhythm' && !fs.existsSync('test-results/rhythm-result.png')) await page.screenshot({ path: 'test-results/rhythm-result.png' });

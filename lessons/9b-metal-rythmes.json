@@ -40,7 +40,8 @@
     "trois noires",
     "une blanche pointée"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Galop : croche + deux doubles croches (½ + ¼ + ¼ = 1 temps), « ta-taka »."
   },
   {
    "type": "qcm",
@@ -50,7 +51,8 @@
     "rondes",
     "silences"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Deux pédales de grosse caisse jouent en alternance des doubles croches régulières."
   },
   {
    "type": "qcm",
@@ -60,7 +62,8 @@
     "un quatuor à cordes",
     "un piano seul"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Painkiller s'ouvre sur un solo de batterie à la double pédale (Scott Travis)."
   },
   {
    "type": "rhythm",

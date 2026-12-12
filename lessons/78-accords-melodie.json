@@ -78,7 +78,8 @@
     "Ve degré",
     "Ier degré"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Fa est le 4e degré de Do majeur : Fa-La-Do est l'accord du IVe degré (sous-dominante)."
   },
   {
    "type": "drill",

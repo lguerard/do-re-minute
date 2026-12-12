@@ -27,7 +27,8 @@
     "Do",
     "Sol"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "En descendant : La (1), Sol (2), Fa (3) → la tierce en dessous de La est Fa."
   },
   {
    "type": "qcm",

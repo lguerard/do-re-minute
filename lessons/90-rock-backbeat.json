@@ -30,7 +30,8 @@
     "1 et 3",
     "1 seulement"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le backbeat accentue les temps faibles 2 et 4, ce qui donne son élan au rock et à la pop."
   },
   {
    "type": "qcm",
@@ -40,7 +41,8 @@
     "la grosse caisse",
     "la cymbale crash"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La caisse claire claque sur 2 et 4 ; la grosse caisse joue plutôt sur 1 et 3."
   },
   {
    "type": "rhythm",

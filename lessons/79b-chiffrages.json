@@ -28,7 +28,8 @@
     "La",
     "Si"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "C = Do : les lettres commencent à A = La (A B C D E F G = La Si Do Ré Mi Fa Sol)."
   },
   {
    "type": "qcm",
@@ -38,7 +39,8 @@
     "A majeur",
     "La majeur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "A = La, et le « m » minuscule veut dire mineur : Am = La mineur (La-Do-Mi)."
   },
   {
    "type": "qcm",
@@ -48,7 +50,8 @@
     "Sol joué 7 fois",
     "la 7e note de Sol"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "G = Sol, 7 = on ajoute la 7e mineure (Fa) : Sol-Si-Ré-Fa, l'accord de dominante de Do."
   },
   {
    "type": "drill",

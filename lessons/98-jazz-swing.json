@@ -34,7 +34,8 @@
     "1 et 3",
     "1 seulement"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Comme le backbeat du rock, le swing accentue les temps 2 et 4."
   },
   {
    "type": "qcm",
@@ -44,7 +45,8 @@
     "rondes",
     "doubles croches"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La walking bass « marche » note après note, une par temps (des noires)."
   },
   {
    "type": "qcm",
@@ -54,7 +56,8 @@
     "un silence",
     "une note pointée"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Ding (temps) – ding (temps) – da (la petite note swing, courte) – ding : le motif de la ride."
   },
   {
    "type": "rhythm",

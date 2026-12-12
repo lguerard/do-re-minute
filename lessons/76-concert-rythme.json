@@ -165,7 +165,8 @@
    ],
    "answer": 0,
    "work": "Offenbach · Orphée aux Enfers, Galop infernal (1858)",
-   "skill": "work:cancan"
+   "skill": "work:cancan",
+   "explain": "La première note du Galop dure toute la première mesure de 2/4 : une blanche, 2 temps."
   },
   {
    "type": "tapnote",
@@ -353,7 +354,8 @@
    ],
    "answer": 0,
    "work": "Satie · Gymnopédie n° 1 (1888)",
-   "skill": "work:satie"
+   "skill": "work:satie",
+   "explain": "La Gymnopédie est à 3/4 : un temps fort et deux temps faibles par mesure."
   },
   {
    "type": "ear",

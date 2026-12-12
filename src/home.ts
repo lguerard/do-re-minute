@@ -8,6 +8,7 @@ import { startSession } from './session';
 import type { Lesson } from './types';
 import { unlockAudio } from './audio';
 import { renderPractice, TOPICS, topicUnlocked } from './practice';
+import { renderMemo } from './memo';
 
 const HELLO = [
   'Allez, 5 minutes top chrono !',
@@ -60,7 +61,8 @@ export function renderHome(root: HTMLElement, go: Go): void {
     </div>
     ${chestReady() > 0 ? `<button class="reviewbtn chestbtn" data-act="chest"><span>🎁</span><b>Coffre de la semaine</b><small>Un palier est atteint : viens l'ouvrir !</small></button>` : ''}
     ${due.length ? `<button class="reviewbtn" data-act="review"><span>🧠</span><b>Révision du jour</b><small>${due.length} exercice${due.length > 1 ? 's' : ''} raté${due.length > 1 ? 's' : ''} à revoir</small></button>` : ''}
-    <button class="reviewbtn practicebtn" data-act="practice"><span>🏋️</span><b>Entraînement</b><small>${TOPICS.filter(topicUnlocked).length ? `${TOPICS.filter(topicUnlocked).length} notions à travailler sans limite, ciblé sur tes points faibles` : 'Termine « Les lignes » pour débloquer'}</small></button>
+    <button class="reviewbtn memobtn" data-act="memo"><span>📖</span><b>Mémo</b><small>Les fiches pour réviser sans exercice : notes, durées, intervalles, gammes…</small></button>
+    <button class="reviewbtn practicebtn" data-act="practice"><span>🏋️</span><b>Entraînement</b><small>${TOPICS.filter(topicUnlocked).length ? `${TOPICS.filter(topicUnlocked).length} notion${TOPICS.filter(topicUnlocked).length > 1 ? 's' : ''} à travailler sans limite, ciblé sur tes points faibles` : 'Termine « Les lignes » pour débloquer'}</small></button>
     <div class="duels">${DUELS.map(d => {
       const open = duelUnlocked(d);
       return `<button class="duelbtn" data-duel="${d.id}" ${open ? '' : 'disabled'}><span>${open ? d.emoji : '🔒'}</span><b>${d.title}</b><small>${open ? `${d.count} ${d.kind ? 'réponses' : 'notes'} en ${d.seconds} s · record ${s.records[d.id] ?? 0}` : `Termine « ${LESSONS.find(l => l.id === d.unlockAfter)?.title ?? '…'} » pour débloquer`}</small></button>`;
@@ -69,6 +71,7 @@ export function renderHome(root: HTMLElement, go: Go): void {
   </section>${tabbar('learn')}`;
   bindTabs(root, go);
   root.querySelector('[data-act=chest]')?.addEventListener('click', () => go('progress'));
+  root.querySelector('[data-act=memo]')?.addEventListener('click', () => { window.scrollTo?.(0, 0); renderMemo(root, go); });
   root.querySelector('[data-act=practice]')?.addEventListener('click', () => { window.scrollTo?.(0, 0); renderPractice(root, go); });
   root.querySelector('[data-act=review]')?.addEventListener('click', () => {
     unlockAudio();

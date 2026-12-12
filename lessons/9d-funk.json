@@ -38,7 +38,8 @@
     "le 4",
     "aucun"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "« On the one » : tout le groupe frappe ensemble le 1er temps, le reste du groove tourne autour."
   },
   {
    "type": "qcm",
@@ -48,7 +49,8 @@
     "Do majeur à 3 temps",
     "La majeur en 6/8"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Superstition : Mi♭ mineur (6 bémols), environ 100 BPM, riff de clavinet en doubles croches."
   },
   {
    "type": "qcm",
@@ -58,7 +60,8 @@
     "des rondes tenues",
     "un rythme de valse"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le funk joue sur les doubles croches décalées (syncopes) autour d'un temps 1 très appuyé."
   },
   {
    "type": "drill",

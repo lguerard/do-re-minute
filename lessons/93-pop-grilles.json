@@ -30,7 +30,8 @@
     "C – F – G – C",
     "Am – Dm – E – Am"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "I = C, V = G, VI = Am (mineur), IV = F."
   },
   {
    "type": "qcm",
@@ -40,7 +41,8 @@
     "majeur (A)",
     "diminué"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Sur La avec les notes de Do majeur : La-Do-Mi, tierce mineure → Am."
   },
   {
    "type": "qcm",
@@ -50,7 +52,8 @@
     "un blues de 12 mesures",
     "une valse en mineur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "C (I) – G (V) – Am (VI) – F (IV) : la grille pop la plus célèbre."
   },
   {
    "type": "qcm",
@@ -60,7 +63,8 @@
     "I – IV – V – I en Ré",
     "II – V – I en Do"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Ré majeur : D = I, A = V, Bm = VI, G = IV."
   },
   {
    "type": "qcm",
@@ -70,7 +74,8 @@
     "I – V – VI – IV",
     "du blues"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La majeur : A = I, F♯m = VI, D = IV, E = V → I – VI – IV – V."
   },
   {
    "type": "drill",

@@ -12,7 +12,8 @@
         "pince une seule corde",
         "appuie sur les cases"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "On balaie toutes les cordes d'un seul geste du poignet, souple, comme si on secouait de l'eau des doigts."
     },
     {
       "type": "rhythm",
@@ -39,7 +40,8 @@
         "la corde de Mi aigu (en bas)",
         "du milieu du manche"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Vers le bas, la main part des cordes graves (Mi grave, en haut quand on tient la guitare) vers les aiguës."
     },
     {
       "type": "rhythm",
@@ -66,7 +68,8 @@
         "Après le premier temps du nouvel accord",
         "On s'arrête une mesure entière"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "On anticipe : pendant le dernier temps de l'accord, les doigts se préparent pour arriver pile sur le temps suivant."
     },
     {
       "type": "rhythm",

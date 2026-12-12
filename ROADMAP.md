@@ -39,12 +39,14 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 
 - [x] Variété : jamais plus de 3 exercices de la même forme d'affilée (séries mélangées et intercalées entre les exercices écrits), 15 à 25 exercices par leçon de solfège (v0.10.0)
 - [x] Révisions mêlées ★ : toutes les notes, la théorie, l'oreille (v0.10.0)
+- [x] Unité Lecture ★ : tonalité d'une mélodie, accompagnement, lecture rythmique, boss (v0.10.0)
 - [x] Moteur : séries générées en JSON (`drill`), placer une note (▲▼), fiches d'explication, accords sur la portée, Entraînement par notion avec stats par note, mini-boss (v0.9.0)
 - **Notes**
   - [x] Clé de sol (lignes, interlignes, bas/haut de portée, toute la portée), clé de fa, Do central, lignes supplémentaires, boss
   - [x] Clé d'ut 3e ligne (lire, toucher, placer), trois clés mélangées (v0.10.0)
   - [x] Octaves : toucher le plus aigu / le plus grave, placer à l'octave (v0.10.0)
-  - [ ] Duels chronométrés par unité (clé d'ut, intervalles, armures)
+  - [x] Duels clé d'ut et « des graves » (clé de fa, lignes supplémentaires) (v0.10.0)
+  - [ ] Duels d'intervalles et d'armures
 - **Altérations**
   - [x] Dièse, bémol, bécarre (affichés), tons et demi-tons, armures à dièses et à bémols, ordre des dièses et des bémols
   - [x] Bécarre et armure en contexte (lire et toucher), enharmonies en série générée (v0.10.0)
@@ -54,21 +56,26 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - **Gammes et tonalités**
   - [x] Gamme majeure, degrés (tonique, dominante, sensible), mineures naturelle/harmonique/mélodique, relatives, cycle des quintes
   - [x] Gamme à corriger (trouver la note fausse), majeures et mineures (v0.10.0)
-  - [ ] Reconnaître la tonalité d'une mélodie, placer les notes d'une gamme une à une
+  - [x] Reconnaître la tonalité d'une mélodie (altérations + note finale, majeur et relatif mineur) (v0.10.0)
+  - [ ] Placer les notes d'une gamme une à une
 - **Accords**
   - [x] Triades M/m/dim/aug, renversements, accords de 7e, degrés I-IV-V, cadences (parfaite, plagale, demi), boss
-  - [ ] Accords dans une mélodie (choisir l'accompagnement mesure par mesure), chiffrages
+  - [x] Accompagner une mélodie : quel accord (I, IV, V, VI) va avec la mesure (v0.10.0)
+  - [ ] Chiffrages d'accords (C, Am, G7…) et grilles de plusieurs mesures
 - **Rythme**
   - [x] Figures et silences, points, liaisons, mesures 2/4, 3/4, 4/4, 6/8 (théorie), triolets, syncopes, contretemps (théorie + rythmes à taper)
   - [x] Rythmes à taper en 6/8 (métronome à la croche) et en triolets, dictées en 6/8 et en triolets (v0.10.0)
-  - [ ] Lecture rythmique sur portée à une ligne, croches ligaturées
+  - [x] Lecture rythmique : la mesure écrite sur la portée, notes colorées juste/faux (v0.10.0)
+  - [ ] Croches ligaturées, portée à une ligne
 - **Lecture complète**
   - [x] Nuances, tempo, signes (reprises, point d'orgue, staccato, legato, rit., accel.)
-  - [ ] Lire notes + rythme ensemble (taper le rythme d'une mélodie affichée, chanter/jouer), signes dessinés sur la portée
+  - [x] Lire notes + rythme ensemble : taper le rythme d'une mélodie écrite (v0.10.0)
+  - [ ] Signes dessinés sur la portée (nuances, reprises, point d'orgue, staccato)
 - **Oreille**
   - [x] Intervalles, accords M/m/dim/aug, gammes, cadences
   - [x] Dictées de rythmes et de mélodies (choisir la portée entendue)
-  - [ ] Dictée en plaçant les notes entendues une à une
+  - [x] Dictée de notes à placer sur la portée (après le Do de référence) (v0.10.0)
+  - [ ] Dictée de mélodies entières note par note
 - **Classiques ★ (domaine public)**
   - [x] 15 thèmes transcrits (Beethoven, Mozart, Bach, Petzold, Brahms, Dvořák, Grieg, Pachelbel, Vivaldi, Bizet, Rossini) : lire, deviner l'œuvre, fausse note, taper le rythme, compléter la mesure, accords (Prélude de Bach, Clair de lune), boss
   - [x] Unité Concert ★★ : Haydn (La Surprise), Mozart (Symphonie n° 40), Offenbach (Galop infernal), Satie (Gymnopédie n° 1), Wagner (chœur nuptial) (v0.10.0)
@@ -77,7 +84,28 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Notions : clé de sol, clé de fa, lignes supplémentaires, altérations, intervalles, accords, armures, rythmes
   - [x] Notions : octaves et clé d'ut, armure/bécarres/enharmonies, construire intervalles et gammes, 6/8 et triolets (v0.10.0)
   - [x] Mode « série parfaite » ⚡ par notion (la 1re erreur arrête, paliers, record, badges) (v0.10.0)
-  - [ ] Chrono qui accélère par notion, carte de chaleur de toute la portée
+  - [x] Chrono qui accélère ⏱️ par notion (9 s → 3 s par question), carte de chaleur des notes sur la portée (v0.10.0)
+
+### Répétitions par notion (v0.10.0, `node scripts/repetitions.mjs`)
+
+| Notion | Leçons | Exercices |
+|---|---|---|
+| Notes clé de sol | 24 | 196 |
+| Notes clé de fa | 7 | 75 |
+| Notes clé d'ut | 3 | 31 |
+| Altérations, armures en contexte | 9 | 48 |
+| Octaves | 6 | 28 |
+| Tons, demi-tons, intervalles | 14 | 138 |
+| Construire des intervalles | 6 | 38 |
+| Armures et tonalités | 8 | 73 |
+| Gammes | 9 | 66 |
+| Accords et renversements | 13 | 132 |
+| Degrés, cadences, accompagnement | 4 | 30 |
+| Rythmes à taper | 17 | 83 |
+| Dictées (rythme, mélodie, notes) | 20 | 99 |
+| Œuvres classiques | 7 | 87 |
+| Autres (théorie écrite, guitare, signes…) | – | 338 |
++ Entraînement illimité (14 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
 
 ## Idées fun
 

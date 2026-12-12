@@ -33,6 +33,9 @@
 - [ ] Rythme : vérifier sur téléphone (latence réelle Android/Bluetooth, calibrage)
 - [ ] Rappel : vérifier sur téléphone (Android 13+ : autorisation des notifications, Android 14+ : « Alarmes et rappels »)
 
+- [x] Mémo : fiches de révision sans exercice, notes jouables (v0.13.0)
+- [x] Explication après chaque réponse, juste ou fausse (v0.13.0)
+
 ## Cours complet de solfège (programme)
 
 Principe : explication très courte (fiche « info »), un exemple, puis **beaucoup** de pratique (séries « drill » générées, 15 à 25 exercices par leçon), un mini-boss 👾 en fin d'unité, et l'Entraînement illimité 🏋️ qui ressort les points faibles (précision et temps de réponse par note).

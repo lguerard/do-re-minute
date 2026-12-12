@@ -1,0 +1,132 @@
+{
+ "id": "intervalles-precis",
+ "title": "Intervalles au demi-ton près",
+ "emoji": "🎯",
+ "unit": "Construire ★ · Intervalles et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Compter les demi-tons",
+   "text": "Une tierce majeure = 4 demi-tons (Ré → Fa♯), une tierce mineure = 3 (Ré → Fa). Place d'abord la bonne lettre, puis ajoute ♯ ou ♭ pour avoir le bon nombre de demi-tons. Quarte juste = 5, quinte juste = 7.",
+   "staff": {
+    "notes": [
+     "D4",
+     "F#4"
+    ]
+   },
+   "play": [
+    "D4",
+    "F#4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une tierce majeure au-dessus de Ré, c'est…",
+   "choices": [
+    "Fa♯",
+    "Fa",
+    "Mi"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une quinte juste au-dessus de Si, c'est…",
+   "choices": [
+    "Fa♯",
+    "Fa",
+    "Sol"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "B3",
+     "F#4"
+    ]
+   },
+   "play": [
+    "B3",
+    "F#4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 6,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "3M",
+    "3m",
+    "5J",
+    "4J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "2M",
+    "2m",
+    "6M",
+    "6m",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 3,
+   "quality": true,
+   "down": true,
+   "range": [
+    "E5",
+    "A5"
+   ],
+   "intervals": [
+    "3M",
+    "3m",
+    "5J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "3M",
+    "3m",
+    "5J",
+    "4J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "3M",
+    "3m"
+   ]
+  }
+ ]
+}

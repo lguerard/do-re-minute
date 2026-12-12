@@ -1,0 +1,112 @@
+{
+ "id": "chiffrages",
+ "title": "Les chiffrages (C, Am, G7)",
+ "emoji": "🔤",
+ "unit": "Lecture ★ · Tonalité, harmonie, rythme",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Les notes en lettres",
+   "text": "En pop, en jazz et sur les grilles de guitare, les notes s'écrivent en lettres : A = La, B = Si, C = Do, D = Ré, E = Mi, F = Fa, G = Sol. Un accord : C = Do majeur, Am = La mineur, G7 = Sol septième.",
+   "staff": {
+    "notes": [
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "F5",
+     "G5"
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "C, en lettres, c'est…",
+   "choices": [
+    "Do",
+    "La",
+    "Si"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Am se lit…",
+   "choices": [
+    "La mineur",
+    "A majeur",
+    "La majeur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "G7, c'est…",
+   "choices": [
+    "Sol avec une 7e (accord de dominante)",
+    "Sol joué 7 fois",
+    "la 7e note de Sol"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 6,
+   "letters": true,
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "ask": "symbol",
+   "count": 7,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "ask": "symbol",
+   "count": 4,
+   "qualities": [
+    "M",
+    "m",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 2,
+   "roots": [
+    "C4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V"
+   ]
+  }
+ ]
+}

@@ -57,11 +57,13 @@
       { "type": "drill", "kind": "name", "count": 1, "key": -1, "notes": ["B4", "Bb4", "Bb3", "A4", "E4"] },
       { "type": "drill", "kind": "enharmonic", "count": 1, "notes": ["C#4", "Db4", "D#4", "Eb4", "F#4", "Gb4", "G#4", "Ab4", "A#4", "Bb4", "E#4", "Cb5"] }
     ] },
-  { "id": "p-construire", "title": "Construire intervalles et gammes", "emoji": "🧱", "prefix": "build:|scalefix:", "unlockAfter": "construire-intervalles",
+  { "id": "p-construire", "title": "Construire intervalles et gammes", "emoji": "🧱", "prefix": "build:|scalefix:|buildscale:", "unlockAfter": "construire-intervalles",
     "drills": [
       { "type": "drill", "kind": "build-interval", "count": 1, "range": ["C4", "A4"], "intervals": ["2M", "3M", "4J", "5J", "6M", "7M", "8J"] },
       { "type": "drill", "kind": "build-interval", "count": 1, "range": ["C5", "G5"], "intervals": ["2M", "3M", "4J", "5J", "6M"], "down": true },
-      { "type": "drill", "kind": "scale-fix", "count": 1, "scales": ["major", "harmonic"], "roots": ["C4", "G4", "D4", "F4", "A4", "E4"] }
+      { "type": "drill", "kind": "scale-fix", "count": 1, "scales": ["major", "harmonic"], "roots": ["C4", "G4", "D4", "F4", "A4", "E4"] },
+      { "type": "drill", "kind": "build-interval", "count": 1, "quality": true, "range": ["C4", "A4"], "intervals": ["2m", "2M", "3m", "3M", "4J", "5J", "6m", "6M", "8J"] },
+      { "type": "drill", "kind": "build-scale", "count": 1, "scales": ["major", "harmonic"], "roots": ["C4", "G4", "D4", "F4", "A4", "Bb3"] }
     ] },
   { "id": "p-ternaire", "title": "6/8 et triolets", "emoji": "⛵", "prefix": "rhythm:", "unlockAfter": "rythme-68",
     "drills": [

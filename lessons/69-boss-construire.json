@@ -85,6 +85,34 @@
     "C4",
     "C6"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 3,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "3M",
+    "3m",
+    "5J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-scale",
+   "count": 2,
+   "scales": [
+    "major"
+   ],
+   "roots": [
+    "G4",
+    "D4",
+    "F4"
+   ]
   }
  ]
 }

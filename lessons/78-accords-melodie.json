@@ -83,7 +83,7 @@
   {
    "type": "drill",
    "kind": "harmonize",
-   "count": 9,
+   "count": 7,
    "roots": [
     "C4"
    ],
@@ -96,7 +96,7 @@
   {
    "type": "drill",
    "kind": "harmonize",
-   "count": 4,
+   "count": 3,
    "roots": [
     "G4",
     "F4"
@@ -110,7 +110,7 @@
   {
    "type": "drill",
    "kind": "harmonize",
-   "count": 4,
+   "count": 3,
    "roots": [
     "C4"
    ],
@@ -134,6 +134,33 @@
     "F4",
     "G4",
     "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 2,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "3M",
+    "5J"
    ]
   }
  ]

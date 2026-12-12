@@ -76,7 +76,7 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const set: string[] = [n];
       for (const o of others) { if (set.length >= Math.min(nc, 4)) break; if (!set.some(s => pitchName(s) === pitchName(o))) set.push(o); }
       const shown = shuffle(set, rnd);
-      return { type: 'tapnote', prompt: d.prompt ?? `Touche le ${name}`, clef, notes: shown, answer: shown.indexOf(n), skill: sk(n), gen: true };
+      return { type: 'tapnote', prompt: d.prompt ?? `Touche le ${name}`, clef, notes: shown, answer: shown.indexOf(n), key: d.key, skill: sk(n), gen: true };
     }
     case 'interval':
     case 'ear-interval': {
@@ -274,8 +274,20 @@ export function expandLesson(lesson: Lesson, rnd: Rng = Math.random): Exercise[]
     if (ex.type === 'drill') gen.push(...drillSeries(ex, rnd));
     else fixed.push(ex);
   }
-  // les exercices écrits à la main (explications, exemples) d'abord, puis la pratique générée
-  return [...fixed, ...(lesson.mix === false ? gen : spread(shuffle(gen, rnd)))];
+  if (lesson.mix === false) return [...fixed, ...gen];
+  // les exercices écrits à la main (explications, exemples) gardent leur ordre ; la pratique générée suit,
+  // et s'intercale quand plus de 3 exercices écrits de la même forme s'enchaîneraient
+  const pool = spread(shuffle(gen, rnd));
+  const out: Exercise[] = [];
+  for (const ex of fixed) {
+    const tail = out.slice(-3).map(formOf);
+    if (ex.type !== 'info' && tail.length === 3 && tail.every(f => f === formOf(ex))) {
+      const i = pool.findIndex(g => formOf(g) !== formOf(ex));
+      if (i >= 0) out.push(...pool.splice(i, 1));
+    }
+    out.push(ex);
+  }
+  return [...out, ...spread(pool)];
 }
 
 /** Forme d'un exercice (QCM de notes, toucher, placer, oreille…) : pour varier les formes au fil de la leçon. */
@@ -287,8 +299,14 @@ export function spread(list: Exercise[], max = 3): Exercise[] {
   const out: Exercise[] = [];
   while (rest.length) {
     const tail = out.slice(-max).map(formOf);
-    const stuck = tail.length === max && tail.every(f => f === tail[0]);
-    const i = stuck ? rest.findIndex(e => formOf(e) !== tail[0]) : 0;
+    const stuck = tail.length === max && tail.every(f => f === tail[0]) ? tail[0] : null;
+    // forme majoritaire : à placer assez tôt pour pouvoir l'entrecouper jusqu'au bout
+    const counts = new Map<string, number>();
+    rest.forEach(e => counts.set(formOf(e), (counts.get(formOf(e)) ?? 0) + 1));
+    const [top, n] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+    let i = 0;
+    if (top !== stuck && n > max * (rest.length - n)) i = rest.findIndex(e => formOf(e) === top);
+    else if (stuck) i = rest.findIndex(e => formOf(e) !== stuck);
     out.push(...rest.splice(i < 0 ? 0 : i, 1));
   }
   return out;

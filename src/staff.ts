@@ -102,11 +102,14 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
   const barSvg = bars.map(bx => `<line x1="${bx}" x2="${bx}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/>`).join('')
     + (measure ? `<line x1="${width - 12}" x2="${width - 12}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/><line x1="${width - 8.5}" x2="${width - 8.5}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar end"/>` : '');
   const middle = BOTTOM_Y - 2 * SP;
+  const isTriplet = (d: number) => Math.abs(d - 1 / 3) < 0.01;
+  let tripletRun = 0;
   const body = notes.map((n, i) => {
     const x = xs[i];
     const d = durs ? Math.abs(durs[i] ?? 1) : 1;
     const hit = (y: number) => opts.clickable ? `<rect x="${x - 17}" y="${y - 13}" width="34" height="26" rx="8" class="hit" data-idx="${i}" tabindex="0"/>` : '';
     if (n === 'r') {
+      tripletRun = 0;
       const rest: GlyphName = d >= 4 ? 'restWhole' : d >= 2 ? 'restHalf' : d >= 1 ? 'restQuarter' : d >= 0.5 ? 'rest8th' : 'rest16th';
       const ry = d >= 4 ? BOTTOM_Y - 3 * SP : middle;
       const dot = [3, 1.5, 0.75].includes(d) ? glyph('augmentationDot', x + 10, middle - SP / 2, 'head') : '';
@@ -152,13 +155,17 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
       const sx = up ? hx + HEAD_W - 0.6 : hx + 0.6;
       const tip = up ? y - len : y + len;
       stem = `<line x1="${sx}" x2="${sx}" y1="${up ? y - 1.5 : y + 1.5}" y2="${tip}" class="stem"/>`;
-      const flag: GlyphName | null = d < 0.5 ? (up ? 'flag16thUp' : 'flag16thDown') : d < 1 ? (up ? 'flag8thUp' : 'flag8thDown') : null;
+      // triolet de croches (⅓ de temps) : crochet de croche, « 3 » au-dessus
+      const flag: GlyphName | null = d < 0.3 ? (up ? 'flag16thUp' : 'flag16thDown') : d < 1 ? (up ? 'flag8thUp' : 'flag8thDown') : null;
       if (flag) stem += glyph(flag, sx - 0.6, tip, 'head');
     }
     // point : dans l'interligne au-dessus si la note est sur une ligne
     const onLine = Math.round((BOTTOM_Y - y) / (SP / 2)) % 2 === 0;
     const dot = [3, 1.5, 0.75].includes(d) ? glyph('augmentationDot', x + hw / 2 + 3, onLine ? y - SP / 2 : y, 'head') : '';
-    return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${hit(y)}</g>`;
+    // « 3 » au-dessus de la 2e note de chaque groupe de triolet
+    let tri = '';
+    if (isTriplet(d)) { tripletRun++; if (tripletRun % 3 === 2) tri = `<text x="${x}" y="${Math.min(y, middle) - 40}" class="tri">3</text>`; } else tripletRun = 0;
+    return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${tri}${hit(y)}</g>`;
   }).join('');
   return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}</svg>`;
 }

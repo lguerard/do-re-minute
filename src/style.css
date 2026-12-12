@@ -431,3 +431,7 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .staff .n.wrong .head, :root[data-theme=dark] .staff .n.wrong .head { fill: var(--red); }
 .staff .n.given .head, :root[data-theme=dark] .staff .n.given .head, :root[data-theme=dark] .staff .n.given .acc { fill: var(--blue-d); }
 .staff .n.given .stem, :root[data-theme=dark] .staff .n.given .stem { stroke: var(--blue-d); }
+.bigscore { font-size: 34px; font-weight: 900; color: var(--accent-d); margin: 0; }
+.psudden { margin-top: 10px; width: 100%; }
+.staff .tri { font: 800 11px Nunito, sans-serif; fill: var(--ink); text-anchor: middle; }
+:root[data-theme=dark] .staff .tri { fill: #3c3c3c; }

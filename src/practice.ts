@@ -81,18 +81,21 @@ export function renderPractice(root: HTMLElement, go: Go): void {
           const acc = Math.round(skillAccuracy(v) * 100);
           return `<span class="chip ${acc >= 80 ? 'good' : acc >= 55 ? 'mid' : 'bad'}" title="${v.ok}/${v.n} · ${v.ms ? (v.ms / 1000).toFixed(1) + ' s' : '–'}">${skillName(k)} <em>${Math.round((v.ok / v.n) * 100)}%${v.ms ? ` · ${(v.ms / 1000).toFixed(1)} s` : ''}</em></span>`;
         }).join('')}</div>` : ''}
+        ${open ? `<button class="btn small ghost psudden" data-sudden="${t.id}">⚡ Série parfaite · record ${load().series[t.id] ?? 0}</button>` : ''}
       </div>`;
     }).join('')}
   </section>`;
   root.querySelector('[data-act=back]')!.addEventListener('click', () => go('learn'));
-  root.querySelectorAll<HTMLButtonElement>('[data-practice]:not([disabled])').forEach(b => b.addEventListener('click', () => {
+  const start = (t: PracticeTopic, sudden?: string) => {
     unlockAudio();
-    const t = TOPICS.find(x => x.id === b.dataset.practice)!;
     let last: string | undefined;
     startSession({ id: 'entrainement', title: t.title, emoji: t.emoji, unit: 'Entraînement', exercises: [] }, {
       root,
       onExit: () => renderPractice(root, go),
-      practice: { next: () => { const ex = practiceNext(t, last); last = ex.type === 'rhythm' ? ex.pattern.join() : ex.skill; return ex; }, skillName },
+      practice: { next: () => { const ex = practiceNext(t, last); last = ex.type === 'rhythm' ? ex.pattern.join() : ex.skill; return ex; }, skillName, sudden },
     });
-  }));
+  };
+  root.querySelectorAll<HTMLButtonElement>('[data-practice]:not([disabled])').forEach(b => b.addEventListener('click', () => start(TOPICS.find(x => x.id === b.dataset.practice)!)));
+  // série parfaite : la première erreur arrête, record par notion
+  root.querySelectorAll<HTMLButtonElement>('[data-sudden]').forEach(b => b.addEventListener('click', () => start(TOPICS.find(x => x.id === b.dataset.sudden)!, b.dataset.sudden)));
 }

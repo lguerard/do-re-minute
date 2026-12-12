@@ -105,6 +105,8 @@ export interface Save {
   practiced: number;
   /** mini-boss de fin d'unité battus */
   bosses: number;
+  /** « série parfaite » de l'Entraînement : record de bonnes réponses d'affilée par notion */
+  series: Record<string, number>;
 }
 
 /** Suivi d'une compétence : essais, réussites, temps moyen (ms) des bonnes réponses, série en cours. */
@@ -116,7 +118,7 @@ const fresh = (): Save => ({
   xp: 0, streak: 0, bestStreak: 0, lastDay: '', hearts: MAX_HEARTS, heartsAt: Date.now(), done: {},
   history: {}, badges: {}, stats: { answers: 0, correct: 0, perfect: 0, rhythm: 0 }, goalDays: 0,
   id: rid(), name: '', friends: [], daily: freshDaily(''), challenges: 0, reminder: -1, reminderAt: '', records: {}, review: {}, reviews: 0, coins: 0, owned: [], hat: '', color: '', freezes: 0,
-  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0, rhythmOffset: 0, rhythmTuto: false, skills: {}, practiced: 0, bosses: 0,
+  chest: { week: '', opened: 0 }, chests: 0, theme: 'auto', accent: '', boostUntil: 0, rhythmOffset: 0, rhythmTuto: false, skills: {}, practiced: 0, bosses: 0, series: {},
 });
 
 /** Compteurs du jour, remis à zéro chaque jour. */
@@ -341,6 +343,15 @@ export function completeReview(xp: number, now = new Date()): LessonResult {
   const milestone = touchStreak(now);
   save();
   return { goalReached, levelUp: levelOf(s.xp).level > before, milestone };
+}
+
+/** Enregistre une « série parfaite » (bonnes réponses d'affilée) ; renvoie true si c'est un record. */
+export function recordSeries(id: string, n: number): boolean {
+  const s = load();
+  const best = s.series[id] ?? 0;
+  if (n > best) s.series[id] = n;
+  save();
+  return n > best;
 }
 
 /** Enregistre un score de duel ; renvoie true si c'est un nouveau record. */

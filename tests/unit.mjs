@@ -454,3 +454,43 @@ test('drill : rythmes en 6/8 (pulsation croche) et triolets', () => {
     assert.ok(Math.abs(ex.pattern.reduce((a, b) => a + Math.abs(b), 0) - 2) < 1e-3);
   }
 });
+
+test('entraînement : chaque notion de data/practice.json produit des exercices valides', async () => {
+  const fs = await import('node:fs');
+  const topics = JSON.parse(fs.readFileSync('data/practice.json', 'utf8'));
+  const ids = new Set(fs.readdirSync('lessons').map(f => JSON.parse(fs.readFileSync('lessons/' + f, 'utf8')).id));
+  const rnd = dr.seeded(21);
+  for (const t of topics) {
+    assert.ok(!t.unlockAfter || ids.has(t.unlockAfter), `${t.id} : leçon ${t.unlockAfter} introuvable`);
+    for (const d of t.drills) for (const ex of dr.drillSeries({ ...d, count: 15 }, rnd)) {
+      assert.ok(ex.skill, t.id);
+      if (ex.type === 'qcm' || ex.type === 'ear') assert.ok(ex.answer >= 0 && ex.answer < ex.choices.length, t.id);
+      if (ex.type === 'tapnote') assert.ok(ex.answer >= 0 && ex.answer < ex.notes.length, t.id);
+    }
+  }
+});
+
+test('store : série parfaite, record par notion', () => {
+  const s = store.load();
+  assert.equal(store.recordSeries('p-x', 7), true);
+  assert.equal(store.recordSeries('p-x', 5), false);
+  assert.equal(s.series['p-x'], 7);
+});
+
+test('leçons : pas plus de 3 exercices générés de la même forme d\'affilée quand la leçon mélange les formes', async () => {
+  const fs = await import('node:fs');
+  const rnd = dr.seeded(13);
+  for (const f of fs.readdirSync('lessons')) {
+    const l = JSON.parse(fs.readFileSync('lessons/' + f, 'utf8'));
+    if (l.mix === false) continue;
+    const gen = dr.expandLesson(l, rnd).filter(e => e.gen);
+    const forms = gen.map(dr.formOf);
+    const counts = {};
+    forms.forEach(x => (counts[x] = (counts[x] ?? 0) + 1));
+    const top = Math.max(0, ...Object.values(counts));
+    // possible seulement si la forme dominante laisse assez d'autres exercices pour l'entrecouper
+    if (top > 3 * (gen.length - top + 1)) continue;
+    let run = 1;
+    for (let i = 1; i < forms.length; i++) { run = forms[i] === forms[i - 1] ? run + 1 : 1; assert.ok(run <= 3, `${l.id} : ${forms.slice(Math.max(0, i - 4), i + 1)}`); }
+  }
+});

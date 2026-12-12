@@ -7,7 +7,7 @@ import { audioLatencyMs, click, comboSfx, freq, frName, playMelody, playNotes, p
 import { expectedOnsets, scoreTaps } from './rhythm';
 import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
-import { STREAK_REWARDS, setRhythmTuto, boostActive, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo, recordSkill, completePractice, recordBoss } from './store';
+import { STREAK_REWARDS, setRhythmTuto, boostActive, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo, recordSkill, completePractice, recordBoss, recordSeries } from './store';
 import { checkBadges } from './achievements';
 import { buzz, syncReminders } from './native';
 import { setBack } from './nav';
@@ -21,7 +21,7 @@ export interface SessionEnv {
   /** séance de révision : les exercices viennent de plusieurs leçons */
   review?: { lesson: string; idx: number }[];
   /** entraînement illimité : exercices tirés un par un, pas de cœurs perdus */
-  practice?: { next: () => Exercise; skillName: (skill: string) => string };
+  practice?: { next: () => Exercise; skillName: (skill: string) => string; /** « série parfaite » : la première erreur termine, record par notion */ sudden?: string };
 }
 
 /** Portée d'un exercice (durées, chiffrage, armure). */
@@ -46,8 +46,10 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
   const exit = () => { cleanup(); env.onExit(); };
   setBack(() => { exit(); return true; });
 
+  let over = false;
   const next = () => {
     cleanup();
+    if (over) return finish(false);
     if (!practice && hearts() <= 0) return finish(true);
     const ex = queue.shift() ?? practice?.next();
     if (!ex) return finish(false);
@@ -102,8 +104,10 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     // œuvre classique : compositeur et titre rappelés après la réponse
     const credit = ex.work ? `<small class="work">🎼 ${ex.work}</small>` : '';
     goodMsg += credit; badMsg += credit;
-    if (ok && combo >= 3) goodMsg += ` <span class="combo${combo >= 10 ? ' mega' : ''}">${combo >= 10 ? '🚀' : combo >= 5 ? '⚡' : '🔥'} Combo x${combo}</span>`;
+    if (ok && practice?.sudden && [10, 20, 30, 50].includes(combo)) goodMsg += ` <span class="combo mega">🏅 Palier ${combo} !</span>`;
+    else if (ok && combo >= 3) goodMsg += ` <span class="combo${combo >= 10 ? ' mega' : ''}">${combo >= 10 ? '🚀' : combo >= 5 ? '⚡' : '🔥'} Combo x${combo}</span>`;
     if (ok) { okCount++; done++; comboSfx(combo); feedback(true, goodMsg); }
+    else if (practice?.sudden) { mistakes++; over = true; sfx('ko'); feedback(false, `${badMsg}<br>Fin de la série : ${okCount} d'affilée !`); }
     else if (practice) { mistakes++; queue.splice(2, 0, ex); sfx('ko'); feedback(false, badMsg); }
     else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
     const h = env.root.querySelector('.hearts'); if (h) h.textContent = `❤️ ${hearts()}`;
@@ -139,7 +143,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         break;
       }
       case 'tapnote': {
-        shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}${staffSvg(ex.notes, ex.clef, true)}`);
+        shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}${staffSvg(ex.notes, ex.clef, { clickable: true, key: ex.key })}`);
         env.root.querySelector('[data-act=play]')?.addEventListener('click', () => { unlockAudio(); playEx(ex.play!, ex.playDur, ex.bpm); });
         env.root.querySelectorAll<SVGElement>('.hit').forEach(h => {
           const go = () => {
@@ -392,6 +396,10 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const n = seen.length;
     const ok = seen.filter(x => x.ok).length;
     const xp = Math.min(60, ok * 2) * (boostActive() ? 2 : 1);
+    // série parfaite : record avant les badges (badge « série »)
+    const sudden = practice!.sudden;
+    const best = sudden ? load().series[sudden] ?? 0 : 0;
+    const isRecord = sudden ? recordSeries(sudden, ok) : false;
     const res = completePractice(xp);
     void syncReminders();
     const ch = checkChallenge();
@@ -403,7 +411,10 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     const by = new Map<string, { n: number; ok: number; ms: number }>();
     for (const x of seen) if (x.skill) { const b = by.get(x.skill) ?? { n: 0, ok: 0, ms: 0 }; b.n++; if (x.ok) b.ok++; b.ms += x.ms; by.set(x.skill, b); }
     const weak = [...by.entries()].filter(([, b]) => b.ok < b.n || b.ms / b.n > 4000).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).slice(0, 5);
-    env.root.innerHTML = `<section class="end">${mascot('happy', 120)}<h1>Entraînement terminé !</h1>
+    const head = sudden
+      ? `<h1>${isRecord ? 'Nouveau record ! 🏆' : 'Série terminée !'}</h1><p class="bigscore">⚡ ${ok} d'affilée</p><p>${isRecord ? (best ? `Ancien record : ${best}` : 'Premier record pour cette notion') : `Record : ${best}`}</p>`
+      : '<h1>Entraînement terminé !</h1>';
+    env.root.innerHTML = `<section class="end">${isRecord ? confetti() : ''}${mascot(ok >= 5 ? 'happy' : 'sad', 120)}${head}
       <div class="stats"><div><b>${ok}/${n}</b><span>justes ✅</span></div><div><b>${n ? Math.round((ok / n) * 100) : 0}%</b><span>précision 🎯</span></div><div><b>${avg} s</b><span>par réponse ⏱️</span></div></div>
       <ul class="rewards"><li>✨ +${xp} XP</li>${ch ? `<li class="newbadge">${ch.c.emoji} Défi du jour réussi : +${CHALLENGE_XP} XP</li>` : ''}${res.goalReached ? '<li>🎯 Objectif du jour atteint !</li>' : ''}${badges.map(b => `<li class="newbadge">${b.emoji} Badge débloqué : <b>${b.title}</b></li>`).join('')}
       ${weak.length ? `<li>🧐 À retravailler : ${weak.map(([k]) => `<b>${practice!.skillName(k)}</b>`).join(', ')}</li>` : n >= 5 ? '<li>💎 Aucun point faible dans cette séance !</li>' : ''}</ul>

@@ -165,6 +165,27 @@ await page.click('[data-act=home]');
 await page.waitForSelector('.practice .chips .chip');
 const prac = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')));
 if (prac.practiced < 22 || Object.keys(prac.skills).filter(k => k.startsWith('note:treble:')).length < 5) fail('statistiques par note non enregistrées');
+// Série parfaite : 10 bonnes réponses (construire des intervalles, gammes), puis une erreur arrête la série
+await page.click('[data-sudden="p-construire"]');
+for (let i = 0; i < 10; i++) await answerCurrent({ id: 'serie' });
+{
+  await page.waitForSelector('.ex[data-ex]');
+  const w = JSON.parse(await page.getAttribute('.ex', 'data-ex'));
+  if (w.type === 'tapnote') await page.click(`.hit:not([data-idx="${w.answer}"])`, { force: true });
+  else if (w.type === 'place') {
+    if (await page.getAttribute('[data-place]', 'data-note') === w.answer) await page.click('[data-act=up]');
+    await page.click('[data-act=check]');
+  } else await page.click(`.choice:not([data-idx="${w.answer}"])`);
+  await page.waitForSelector('.feedback.bad [data-act=next]');
+  if (!(await page.textContent('.feedback')).includes('10 d\'affilée')) fail('série parfaite : compteur');
+  await page.click('[data-act=next]');
+  await page.waitForSelector('.end h1');
+  if (!(await page.textContent('.end h1')).includes('record')) fail('série parfaite : record absent');
+  await page.screenshot({ path: 'test-results/serie-end.png' });
+  await page.click('[data-act=home]');
+  await page.waitForSelector('[data-sudden="p-construire"]');
+  if (!(await page.textContent('[data-sudden="p-construire"]')).includes('record 10')) fail('série parfaite : record non affiché');
+}
 await page.click('[data-act=back]');
 await page.waitForSelector('.home .node');
 console.log('✔ entraînement');

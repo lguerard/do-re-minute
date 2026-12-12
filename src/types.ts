@@ -61,6 +61,8 @@ export interface TapNoteExercise extends Common {
   clef?: Clef;
   notes: string[];
   answer: number;
+  /** armure de la portée */
+  key?: number;
   /** 🔊 modèle à écouter (ex. le vrai thème pour trouver la fausse note) */
   play?: string[];
   playDur?: number[];

@@ -52,25 +52,27 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Bécarre et armure en contexte (lire et toucher), enharmonies en série générée (v0.10.0)
 - **Écarts**
   - [x] Tons et demi-tons, intervalles 2de à octave (lire), qualité (majeur, mineur, juste, augmenté), à l'oreille, boss
-  - [x] Construire un intervalle (placer la 2e note), en montant et en descendant, augmentés et diminués en série (v0.10.0)
+  - [x] Construire un intervalle (placer la 2e note), en montant et en descendant, au demi-ton près avec ♭ ♮ ♯, augmentés et diminués en série (v0.10.0)
 - **Gammes et tonalités**
   - [x] Gamme majeure, degrés (tonique, dominante, sensible), mineures naturelle/harmonique/mélodique, relatives, cycle des quintes
   - [x] Gamme à corriger (trouver la note fausse), majeures et mineures (v0.10.0)
   - [x] Reconnaître la tonalité d'une mélodie (altérations + note finale, majeur et relatif mineur) (v0.10.0)
-  - [ ] Placer les notes d'une gamme une à une
+  - [x] Placer les notes d'une gamme une à une (avec ♭ ♮ ♯) (v0.10.0)
 - **Accords**
   - [x] Triades M/m/dim/aug, renversements, accords de 7e, degrés I-IV-V, cadences (parfaite, plagale, demi), boss
   - [x] Accompagner une mélodie : quel accord (I, IV, V, VI) va avec la mesure (v0.10.0)
-  - [ ] Chiffrages d'accords (C, Am, G7…) et grilles de plusieurs mesures
+  - [x] Chiffrages d'accords (C, Am, G7…) et notes en lettres (v0.10.0)
+  - [ ] Grilles de plusieurs mesures
 - **Rythme**
   - [x] Figures et silences, points, liaisons, mesures 2/4, 3/4, 4/4, 6/8 (théorie), triolets, syncopes, contretemps (théorie + rythmes à taper)
   - [x] Rythmes à taper en 6/8 (métronome à la croche) et en triolets, dictées en 6/8 et en triolets (v0.10.0)
   - [x] Lecture rythmique : la mesure écrite sur la portée, notes colorées juste/faux (v0.10.0)
-  - [ ] Croches ligaturées, portée à une ligne
+  - [x] Croches et doubles croches ligaturées (v0.10.0)
+  - [ ] Portée à une ligne (percussions)
 - **Lecture complète**
   - [x] Nuances, tempo, signes (reprises, point d'orgue, staccato, legato, rit., accel.)
   - [x] Lire notes + rythme ensemble : taper le rythme d'une mélodie écrite (v0.10.0)
-  - [ ] Signes dessinés sur la portée (nuances, reprises, point d'orgue, staccato)
+  - [x] Signes dessinés sur la portée : nuances, reprises, point d'orgue, staccato, accent, tenuto (v0.10.0)
 - **Oreille**
   - [x] Intervalles, accords M/m/dim/aug, gammes, cadences
   - [x] Dictées de rythmes et de mélodies (choisir la portée entendue)

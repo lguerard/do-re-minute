@@ -3,10 +3,13 @@
 ## v0.10.0
 - ✨ Nouvelles formes d'exercices générés : construire un intervalle (placer la 2e note, en montant ou en descendant), octaves (toucher le plus aigu / le plus grave), gamme à corriger (trouver la fausse note), enharmonies (Do♯ = Ré♭), notes à lire avec une armure et des bécarres (lire et toucher)
 - ✨ Rythme : 6/8 avec métronome à la croche et chiffrage affiché, triolets (à taper, à reconnaître, « 3 » dessiné sur la portée)
-- ✨ 20 nouvelles leçons : Clés ★ (octaves, clé d'ut, trois clés), Altérations ★ (armure et bécarre, enharmonies), Construire ★ (intervalles montants et descendants, augmentés et diminués, gammes à corriger, boss), Rythme 5 (6/8, triolets), Révision ★ (notes, théorie, oreille mélangées), Lecture ★, Concert ★★ (Haydn, Mozart, Offenbach, Satie, Wagner)
+- ✨ 23 nouvelles leçons : Clés ★ (octaves, clé d'ut, trois clés), Altérations ★ (armure et bécarre, enharmonies), Construire ★ (intervalles montants et descendants, au demi-ton près, augmentés et diminués, gammes à corriger et pas à pas, boss), Rythme 5 (6/8, triolets), Révision ★ (notes, théorie, oreille mélangées), Lecture ★ (tonalité, accompagnement, lecture rythmique, chiffrages), Concert ★★ (Haydn, Mozart, Offenbach, Satie, Wagner)
 - ✨ Plus de pratique et plus de variété : 40 leçons enrichies (tons et demi-tons, armures, cycle des quintes, renversements, 7e, cadences, rythmes 1 à 4, oreille, classiques…), jamais plus de 3 exercices de la même forme d'affilée
 - ✨ Unité Lecture ★ : trouver la tonalité d'une mélodie, choisir l'accord qui l'accompagne (I, IV, V, VI), lire et taper le rythme d'une mesure écrite sur la portée, boss
 - ✨ Dictée de notes : on entend Do puis une note, on la place sur la portée
+- ✨ Placer une note altérée avec ♭ ♮ ♯ : intervalles au demi-ton près (tierce majeure, quinte juste…), gammes construites note par note
+- ✨ Chiffrages anglo-saxons : notes en lettres (C, D, E…) et accords (C, Am, G7)
+- ✨ Signes dessinés sur la portée (glyphes Bravura) : nuances pp à ff, staccato, accent, tenuto, point d'orgue, reprises
 - ✨ Entraînement : 5 nouvelles notions, mode « série parfaite » ⚡ (la 1re erreur arrête, paliers 10/20/30, record par notion), chrono qui accélère ⏱️ (9 s → 3 s par question), carte de chaleur des notes sur la portée
 - ✨ 2 duels : clé d'ut, « des graves » (clé de fa et lignes supplémentaires)
 - 🏅 9 badges (nouvelles unités, séries parfaites de 10 et 30), 2 articles de boutique (clé d'or, bateau du 6/8)

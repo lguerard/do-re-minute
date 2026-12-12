@@ -150,7 +150,8 @@
     "accords de 7e jazz",
     "arpèges de harpe"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le riff de Smoke on the Water est joué en accords de deux notes à la quarte/quinte, en sol mineur."
   },
   {
    "type": "qcm",
@@ -160,7 +161,8 @@
     "une octave",
     "un triton"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Fa → Sol : un ton (2 demi-tons) entre les deux power chords."
   },
   {
    "type": "qcm",
@@ -170,7 +172,8 @@
     "C, G et Am",
     "F, B♭ et C"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "E, D, A : Mi (I), Ré (♭VII) et La (IV) en Mi, des enchaînements typiques du hard rock."
   },
   {
    "type": "qcm",
@@ -180,7 +183,8 @@
     "Do majeur à 3 temps",
     "Fa majeur en 6/8"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Seven Nation Army est en Mi mineur ; tout le morceau repose sur un riff répété."
   },
   {
    "type": "qcm",
@@ -190,7 +194,8 @@
     "à 3 temps",
     "à 7 temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le 4/4 avec backbeat sur 2 et 4 est le cadre de presque tout le rock."
   },
   {
    "type": "drill",

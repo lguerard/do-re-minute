@@ -37,7 +37,8 @@
     "une octave",
     "un accord majeur arpégé"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Deux notes à un demi-ton qui alternent de plus en plus vite : la seconde mineure, intervalle de la tension."
   },
   {
    "type": "qcm",
@@ -47,7 +48,8 @@
     "une seconde mineure",
     "une note répétée"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le thème de Star Wars s'élance d'une quinte juste (7 demi-tons) : un intervalle héroïque, ouvert."
   },
   {
    "type": "qcm",
@@ -57,7 +59,8 @@
     "un instrument",
     "un tempo"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Leitmotiv : un thème lié à un personnage ou une idée, qui revient chaque fois qu'il apparaît (Wagner l'a rendu célèbre)."
   },
   {
    "type": "qcm",
@@ -67,7 +70,8 @@
     "une berceuse",
     "une marche militaire"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Cordes stridentes et dissonantes jouées très fort et répétées : le son de la peur dans Psychose."
   },
   {
    "type": "qcm",
@@ -77,7 +81,8 @@
     "triste et lourde",
     "comme un blues"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La quarte augmentée du mode lydien (Fa♯ en Do) donne une couleur lumineuse, irréelle, très utilisée au cinéma."
   },
   {
    "type": "drill",

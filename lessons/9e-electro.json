@@ -38,7 +38,8 @@
     "sur le 1 seulement",
     "sur les contretemps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Four on the floor : la grosse caisse sur chacun des 4 temps."
   },
   {
    "type": "qcm",
@@ -48,7 +49,8 @@
     "60 BPM",
     "200 BPM"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La house tourne autour de 120-128 BPM."
   },
   {
    "type": "qcm",
@@ -58,7 +60,8 @@
     "80 BPM",
     "100 BPM"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La drum and bass est très rapide : 160 à 180 BPM."
   },
   {
    "type": "qcm",
@@ -68,7 +71,8 @@
     "70 BPM",
     "180 BPM"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "One More Time est à environ 123 BPM, un tempo house typique."
   },
   {
    "type": "rhythm",

@@ -80,7 +80,8 @@
     "6",
     "3"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "6/8 = 2 groupes de 3 croches : on sent 2 grands temps (noires pointées)."
   },
   {
    "type": "qcm",

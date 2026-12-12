@@ -27,7 +27,8 @@
     "Fa",
     "Mi"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Ré → Fa = 3 demi-tons (tierce mineure). Pour 4 demi-tons (majeure), il faut Fa♯."
   },
   {
    "type": "qcm",

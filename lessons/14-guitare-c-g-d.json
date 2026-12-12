@@ -279,7 +279,8 @@
         "une seule chanson",
         "seulement des gammes"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Em, Am, C, G et D sont les accords de base : ce sont les degrés de Sol majeur (I, II, IV, V, VI), présents dans énormément de chansons."
     }
   ]
 }

@@ -33,7 +33,8 @@
     "8",
     "2"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Blanche = 2 temps, croche = ½ temps → 4 croches."
   },
   {
    "type": "qcm",
@@ -43,7 +44,8 @@
     "4",
     "8"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "Noire = 1 temps, double croche = ¼ → 4 doubles croches."
   },
   {
    "type": "qcm",
@@ -97,7 +99,8 @@
     "durations": [
      1
     ]
-   }
+   },
+   "explain": "Le soupir (en zigzag) dure 1 temps, comme une noire."
   },
   {
    "type": "qcm",
@@ -115,7 +118,8 @@
     "durations": [
      2
     ]
-   }
+   },
+   "explain": "La demi-pause, posée sur la 3e ligne, dure 2 temps (comme une blanche)."
   },
   {
    "type": "qcm",
@@ -132,7 +136,8 @@
     "durations": [
      4
     ]
-   }
+   },
+   "explain": "La pause pend sous la 4e ligne : 4 temps (une mesure entière en 4/4). La demi-pause, elle, est posée sur la 3e."
   },
   {
    "type": "qcm",
@@ -142,7 +147,8 @@
     "2 temps",
     "1 temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La liaison additionne les durées : blanche (2) + noire (1) = 3 temps, sans rejouer la note."
   },
   {
    "type": "qcm",

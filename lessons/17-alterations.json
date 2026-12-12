@@ -12,7 +12,8 @@
         "un demi-ton plus grave",
         "plus longue"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Le dièse ♯ monte la note d'un demi-ton : Fa♯ est la touche noire juste à droite de Fa."
     },
     {
       "type": "qcm",
@@ -22,7 +23,8 @@
         "un demi-ton plus grave",
         "plus forte"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Le bémol ♭ descend la note d'un demi-ton : Si♭ est la touche noire juste à gauche de Si."
     },
     {
       "type": "qcm",
@@ -102,7 +104,8 @@
         "Do-Ré et Fa-Sol",
         "Ré-Mi et La-Si"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Entre Mi-Fa et Si-Do il n'y a pas de touche noire au piano : ce sont des demi-tons naturels."
     },
     {
       "type": "qcm",

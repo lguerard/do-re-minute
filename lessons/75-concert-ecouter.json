@@ -173,7 +173,8 @@
    ],
    "answer": 0,
    "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
-   "skill": "work:haydn"
+   "skill": "work:haydn",
+   "explain": "ff = fortissimo, très fort : d'où la surprise après un thème joué p (doux)."
   },
   {
    "type": "tapnote",
@@ -571,7 +572,8 @@
    ],
    "answer": 0,
    "work": "Satie · Gymnopédie n° 1 (1888)",
-   "skill": "work:satie"
+   "skill": "work:satie",
+   "explain": "Satie écrit ses indications en français : « Lent et douloureux » = un tempo lent."
   },
   {
    "type": "qcm",
@@ -679,7 +681,8 @@
    ],
    "answer": 0,
    "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
-   "skill": "work:moz40"
+   "skill": "work:moz40",
+   "explain": "Sol mineur : 2 bémols à l'armure (Si♭, Mi♭), relative de Si♭ majeur."
   },
   {
    "type": "qcm",
@@ -691,7 +694,8 @@
    ],
    "answer": 0,
    "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
-   "skill": "work:haydn"
+   "skill": "work:haydn",
+   "explain": "Piano = doux en italien (le nom de l'instrument vient de « piano-forte », qui joue doux et fort)."
   },
   {
    "type": "ear",

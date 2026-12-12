@@ -37,7 +37,8 @@
     "7 notes",
     "12 notes"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Pentatonique = 5 notes (penta = cinq en grec), sans demi-ton : facile à improviser."
   },
   {
    "type": "qcm",
@@ -47,7 +48,8 @@
     "Fa♯",
     "Si"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Mi♭ est la quinte diminuée de La : la blue note qui donne son grincement au blues."
   },
   {
    "type": "qcm",
@@ -57,7 +59,8 @@
     "Do",
     "Fa♯"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Pentatonique mineure : 1, ♭3, 4, 5, ♭7. Sur Mi : Mi, Sol, La, Si, Ré."
   },
   {
    "type": "drill",

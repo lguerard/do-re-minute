@@ -30,7 +30,8 @@
     "à 3 temps",
     "à 4 temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Take Five est à 5/4 : 5 temps par mesure, souvent sentis 3 + 2."
   },
   {
    "type": "qcm",
@@ -40,7 +41,8 @@
     "sur un blues de 12 mesures",
     "en 6/8"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "So What alterne deux modes dorien (Ré, puis Mi♭) au lieu d'une suite d'accords."
   },
   {
    "type": "qcm",
@@ -50,7 +52,8 @@
     "power chords",
     "accords de quinte augmentée"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Les Feuilles mortes enchaînent des II – V – I dans le ton majeur puis dans le relatif mineur."
   },
   {
    "type": "qcm",
@@ -60,7 +63,8 @@
     "un silence de 12 mesures",
     "la fin du morceau"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Thème, improvisations sur la même grille (chorus), puis retour au thème."
   },
   {
    "type": "qcm",

@@ -28,7 +28,8 @@
     "C – F – G",
     "Am – Dm – E"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "II = Ré → Dm7, V = Sol → G7, I = Do → Cmaj7."
   },
   {
    "type": "qcm",
@@ -38,7 +39,8 @@
     "Dm7 – G7 – Cmaj7",
     "Am7 – D7 – Gmaj7"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "En Fa : II = Sol (Gm7), V = Do (C7), I = Fa (Fmaj7)."
   },
   {
    "type": "qcm",
@@ -48,7 +50,8 @@
     "monte par demi-tons",
     "reste sur Do"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Ré → Sol → Do : chaque fois une quinte plus bas (ou une quarte plus haut)."
   },
   {
    "type": "drill",

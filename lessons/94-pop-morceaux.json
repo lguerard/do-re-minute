@@ -38,7 +38,8 @@
     "le couplet",
     "le pont"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le refrain revient plusieurs fois avec les mêmes paroles : c'est le moment qu'on chante tous."
   },
   {
    "type": "qcm",
@@ -48,7 +49,8 @@
     "Do majeur, 60 BPM",
     "Si♭ majeur, 200 BPM"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Billie Jean : Fa♯ mineur (3 dièses à l'armure), environ 117 battements par minute."
   },
   {
    "type": "qcm",
@@ -58,7 +60,8 @@
     "Sol majeur, 140 BPM",
     "La mineur en 3/4"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Shape of You : Do♯ mineur (4 dièses), environ 96 BPM."
   },
   {
    "type": "qcm",
@@ -68,7 +71,8 @@
     "I – IV – V – I en Mi",
     "un blues"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Mi majeur : E = I, B = V, C♯m = VI, A = IV."
   },
   {
    "type": "qcm",
@@ -78,7 +82,8 @@
     "VI – IV – I – V en Do",
     "I – II – III – IV"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La majeur : A = I, E = V, F♯m = VI, D = IV."
   },
   {
    "type": "qcm",
@@ -88,7 +93,8 @@
     "120 temps par seconde",
     "1 temps toutes les 2 secondes"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "120 battements en 60 secondes = 2 par seconde."
   },
   {
    "type": "drill",

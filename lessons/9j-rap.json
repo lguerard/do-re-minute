@@ -32,7 +32,8 @@
     "un instrument à vent",
     "un silence"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Un sample est un extrait d'un autre disque, découpé et répété pour faire le beat."
   },
   {
    "type": "qcm",
@@ -42,7 +43,8 @@
     "une grille de blues",
     "un quatuor à cordes"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Rapper's Delight reprend la boucle de basse de « Good Times » (Chic, 1979)."
   },
   {
    "type": "qcm",
@@ -52,7 +54,8 @@
     "le volume de la musique",
     "le nom du DJ"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le flow : où et comment le rappeur place ses syllabes (croches, doubles, syncopes, pauses)."
   },
   {
    "type": "qcm",
@@ -62,7 +65,8 @@
     "4 syllabes",
     "32 syllabes"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "4 temps × 4 doubles croches = 16 cases pour les syllabes."
   },
   {
    "type": "rhythm",

@@ -61,7 +61,8 @@
     "la quinte",
     "la tierce"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "À l'état fondamental, l'accord est rangé en tierces depuis sa fondamentale, qui est en bas (Do dans Do-Mi-Sol)."
   },
   {
    "type": "drill",

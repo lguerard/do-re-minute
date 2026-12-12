@@ -53,7 +53,8 @@
     "la flûte",
     "la batterie"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "L'alto (un peu plus grand que le violon) lit en clé d'ut 3e ligne : le Do central est sur la ligne du milieu."
   },
   {
    "type": "drill",

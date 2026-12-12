@@ -18,7 +18,8 @@
     "pause"
    ],
    "answer": 0,
-   "skill": "sign:p"
+   "skill": "sign:p",
+   "explain": "p = piano, mot italien pour « doux »."
   },
   {
    "type": "qcm",
@@ -29,7 +30,8 @@
     "faux"
    ],
    "answer": 0,
-   "skill": "sign:f"
+   "skill": "sign:f",
+   "explain": "f = forte, « fort » en italien."
   },
   {
    "type": "qcm",
@@ -40,7 +42,8 @@
     "deux pianos"
    ],
    "answer": 0,
-   "skill": "sign:pp"
+   "skill": "sign:pp",
+   "explain": "pp = pianissimo, très doux (plus doux que p)."
   },
   {
    "type": "qcm",
@@ -51,7 +54,8 @@
     "molto forte"
    ],
    "answer": 0,
-   "skill": "sign:mf"
+   "skill": "sign:mf",
+   "explain": "mf = mezzo forte, « moyennement fort »."
   },
   {
    "type": "qcm",
@@ -62,7 +66,8 @@
     "de plus en plus fort"
    ],
    "answer": 2,
-   "skill": "sign:cresc"
+   "skill": "sign:cresc",
+   "explain": "Le soufflet qui s'ouvre (<) : crescendo, de plus en plus fort."
   },
   {
    "type": "qcm",
@@ -73,7 +78,8 @@
     "plus lent"
    ],
    "answer": 0,
-   "skill": "sign:decresc"
+   "skill": "sign:decresc",
+   "explain": "Le soufflet qui se ferme (>) : decrescendo, de plus en plus doux."
   },
   {
    "type": "qcm",
@@ -84,7 +90,8 @@
     "très lent"
    ],
    "answer": 0,
-   "skill": "sign:allegro"
+   "skill": "sign:allegro",
+   "explain": "Allegro (« joyeux » en italien) : rapide, environ 120 à 168 BPM."
   },
   {
    "type": "qcm",
@@ -95,7 +102,8 @@
     "très rapide"
    ],
    "answer": 0,
-   "skill": "sign:adagio"
+   "skill": "sign:adagio",
+   "explain": "Adagio : lent, environ 66 à 76 BPM."
   },
   {
    "type": "qcm",
@@ -106,7 +114,8 @@
     "modéré"
    ],
    "answer": 0,
-   "skill": "sign:presto"
+   "skill": "sign:presto",
+   "explain": "Presto : très rapide, environ 168 à 200 BPM."
   },
   {
    "type": "qcm",
@@ -117,7 +126,8 @@
     "on la tient plus longtemps"
    ],
    "answer": 2,
-   "skill": "sign:fermata"
+   "skill": "sign:fermata",
+   "explain": "Le point d'orgue suspend le temps : on tient la note (ou le silence) plus longtemps que sa valeur."
   },
   {
    "type": "qcm",
@@ -128,7 +138,8 @@
     "note plus grave"
    ],
    "answer": 0,
-   "skill": "sign:staccato"
+   "skill": "sign:staccato",
+   "explain": "Le staccato (point sur ou sous la tête) : note piquée, détachée, plus courte."
   },
   {
    "type": "qcm",
@@ -139,7 +150,8 @@
     "notes très courtes"
    ],
    "answer": 1,
-   "skill": "sign:legato"
+   "skill": "sign:legato",
+   "explain": "Legato : la courbe relie les notes, on enchaîne sans couper le son."
   },
   {
    "type": "qcm",
@@ -150,7 +162,8 @@
     "on joue plus vite"
    ],
    "answer": 0,
-   "skill": "sign:reprise"
+   "skill": "sign:reprise",
+   "explain": "Entre ‖: et :‖ on joue le passage deux fois."
   },
   {
    "type": "qcm",
@@ -161,7 +174,8 @@
     "on accélère"
    ],
    "answer": 1,
-   "skill": "sign:rit"
+   "skill": "sign:rit",
+   "explain": "Rit. (ritardando) : on ralentit progressivement, souvent à la fin d'une phrase."
   },
   {
    "type": "qcm",
@@ -172,7 +186,8 @@
     "on accélère"
    ],
    "answer": 2,
-   "skill": "sign:accel"
+   "skill": "sign:accel",
+   "explain": "Accel. (accelerando) : on accélère progressivement."
   },
   {
    "type": "qcm",
@@ -183,7 +198,8 @@
     "60 mesures par minute"
    ],
    "answer": 0,
-   "skill": "sign:bpm"
+   "skill": "sign:bpm",
+   "explain": "60 BPM = 60 battements par minute = 1 par seconde (120 BPM = 2 par seconde)."
   },
   {
    "type": "drill",

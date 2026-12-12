@@ -11,7 +11,8 @@
         "triste, sombre",
         "joyeux, lumineux"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "L'accord majeur (tierce majeure en bas) sonne lumineux ; le mineur (tierce mineure) plus sombre ou triste."
     },
     {
       "type": "ear",
@@ -49,7 +50,8 @@
         "La note du milieu",
         "La note aiguë"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Seule la tierce change : Mi (4 demi-tons au-dessus de Do) devient Mi♭ (3 demi-tons). C'est elle qui fait majeur ou mineur."
     },
     {
       "type": "ear",

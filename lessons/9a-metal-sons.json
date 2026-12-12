@@ -39,7 +39,8 @@
     "Mi – Fa♯ (un ton)",
     "Mi – Sol"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Phrygien = mineur naturel avec la 2de abaissée : Mi-Fa est un demi-ton, d'où sa couleur sombre."
   },
   {
    "type": "qcm",
@@ -69,7 +70,8 @@
     "une gamme majeure joyeuse",
     "un accord de 7e majeure"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Sol → Do♯ = 6 demi-tons : le triton (quarte augmentée), l'« intervalle du diable »."
   },
   {
    "type": "qcm",
@@ -79,7 +81,8 @@
     "Do majeur",
     "Si♭ majeur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Enter Sandman est en Mi mineur, la tonalité favorite du metal (la corde grave de Mi à vide)."
   },
   {
    "type": "drill",

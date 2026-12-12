@@ -12,7 +12,8 @@
         "qui part sur un temps faible et déborde sur le temps fort",
         "jouée plus fort"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "La syncope déplace l'accent : la note commence sur un temps faible (ou entre deux temps) et se prolonge sur le temps fort."
     },
     {
       "type": "rhythm",
@@ -33,7 +34,8 @@
         "à la fin de la mesure",
         "entre deux temps"
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": "Croche (½) puis noire : la noire démarre sur le « et », entre le 1er et le 2e temps — c'est une syncope."
     },
     {
       "type": "rhythm",
@@ -55,7 +57,8 @@
         "exactement sur le temps",
         "deux fois plus fort"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Le contretemps tombe sur le « et », juste après un silence placé sur le temps."
     },
     {
       "type": "rhythm",

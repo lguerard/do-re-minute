@@ -5,6 +5,7 @@ import { naturalRange } from './theory';
 import { accidentalIcon, staffSvg } from './staff';
 import { audioLatencyMs, click, comboSfx, freq, frName, playMelody, playNotes, playRhythm, pluck, sfx, tone, unlockAudio } from './audio';
 import { expectedOnsets, scoreTaps } from './rhythm';
+import { explainExercise } from './explain';
 import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
 import { mascot } from './mascot';
 import { STREAK_REWARDS, setRhythmTuto, boostActive, completeLesson, completeReview, reviewAnswer, hearts, levelOf, load, loseHeart, MAX_HEARTS, recordAnswer, recordCombo, recordSkill, completePractice, recordBoss, recordSeries } from './store';
@@ -25,7 +26,7 @@ export interface SessionEnv {
 }
 
 /** Portée d'un exercice (durées, chiffrage, armure). */
-const staffOf = (st: StaffSpec, clickable = false) => staffSvg(st.notes, st.clef, { durations: st.durations, time: st.time, key: st.key, marks: st.marks, repeat: st.repeat, clickable });
+export const staffOf = (st: StaffSpec, clickable = false) => staffSvg(st.notes, st.clef, { durations: st.durations, time: st.time, key: st.key, marks: st.marks, repeat: st.repeat, clickable, labels: st.labels === 'auto' ? st.notes.map(n => (n === 'r' ? '' : n.split('+').map(pitchName).join('-'))) : st.labels });
 
 /** Joue les notes d'un exercice : mélodie avec durées si elles sont données. */
 function playEx(play: string[], dur?: number[], bpm?: number, step = 0.6): void {
@@ -95,11 +96,12 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     env.root.querySelector('[data-act=stop]')?.addEventListener('click', () => (seen.length ? finish(false) : exit()));
   };
 
-  const feedback = (ok: boolean, msg: string) => {
+  const feedback = (ok: boolean, msg: string, explain?: string) => {
     const f = env.root.querySelector<HTMLElement>('.feedback')!;
     f.hidden = false;
     f.className = 'feedback ' + (ok ? 'good' : 'bad');
-    f.innerHTML = `<div class="fmsg">${mascot(ok ? 'happy' : 'sad', 56)}<strong>${msg}</strong></div><button class="btn" data-act="next">Continuer</button>`;
+    // explication, que la réponse soit juste ou fausse : on apprend à chaque fois
+    f.innerHTML = `<div class="fbody"><div class="fmsg">${mascot(ok ? 'happy' : 'sad', 56)}<strong>${msg}</strong></div>${explain ? `<p class="explain">💡 ${explain}</p>` : ''}</div><button class="btn" data-act="next">Continuer</button>`;
     f.querySelector('[data-act=next]')!.addEventListener('click', next);
     f.querySelector<HTMLElement>('[data-act=next]')!.focus();
   };
@@ -125,10 +127,11 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
     goodMsg += credit; badMsg += credit;
     if (ok && practice?.sudden && [10, 20, 30, 50].includes(combo)) goodMsg += ` <span class="combo mega">🏅 Palier ${combo} !</span>`;
     else if (ok && combo >= 3) goodMsg += ` <span class="combo${combo >= 10 ? ' mega' : ''}">${combo >= 10 ? '🚀' : combo >= 5 ? '⚡' : '🔥'} Combo x${combo}</span>`;
-    if (ok) { okCount++; done++; comboSfx(combo); feedback(true, goodMsg); }
-    else if (practice?.sudden) { mistakes++; over = true; sfx('ko'); feedback(false, `${badMsg}<br>Fin de la série : ${okCount} d'affilée !`); }
-    else if (practice) { mistakes++; queue.splice(2, 0, ex); sfx('ko'); feedback(false, badMsg); }
-    else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg); }
+    const why = explainExercise(ex);
+    if (ok) { okCount++; done++; comboSfx(combo); feedback(true, goodMsg, why); }
+    else if (practice?.sudden) { mistakes++; over = true; sfx('ko'); feedback(false, `${badMsg}<br>Fin de la série : ${okCount} d'affilée !`, why); }
+    else if (practice) { mistakes++; queue.splice(2, 0, ex); sfx('ko'); feedback(false, badMsg, why); }
+    else { mistakes++; loseHeart(); queue.push(ex); sfx('ko'); feedback(false, badMsg, why); }
     const h = env.root.querySelector('.hearts'); if (h) h.textContent = `❤️ ${hearts()}`;
     const ps = env.root.querySelector('[data-pstat]'); if (ps) ps.textContent = `✅ ${okCount} / ${seen.length} · 🔥 ${combo}`;
     const i = env.root.querySelector<HTMLElement>('.bar i'); if (i) i.style.width = `${Math.round((done / total) * 100)}%`;

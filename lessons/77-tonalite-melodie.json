@@ -33,7 +33,8 @@
     "Do majeur",
     "Fa majeur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Un dièse, Fa♯, c'est l'armure de Sol majeur (ou Mi mineur) ; la fin sur Sol confirme Sol majeur."
   },
   {
    "type": "qcm",
@@ -43,7 +44,8 @@
     "Si♭ majeur",
     "Ré majeur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Si♭ seul : armure de Fa majeur (ou Ré mineur) ; la mélodie finit sur Fa → Fa majeur."
   },
   {
    "type": "drill",

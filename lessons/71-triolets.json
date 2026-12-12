@@ -34,7 +34,8 @@
     "1 temps ½",
     "3 temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Triolet = 3 croches dans le temps de 2 croches, soit 1 temps."
   },
   {
    "type": "qcm",
@@ -44,7 +45,8 @@
     "4 croches en triolet",
     "5 croches"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "On partage le temps en 2 (croches) ou en 3 (triolet)."
   },
   {
    "type": "qcm",
@@ -54,7 +56,8 @@
     "sur trois temps",
     "pendant un silence"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "« Tri-o-let » : trois syllabes égales sur un seul temps."
   },
   {
    "type": "drill",

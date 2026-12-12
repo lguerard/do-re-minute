@@ -38,7 +38,8 @@
     "sur chaque temps",
     "seulement sur le 1"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Le skank frappe l'accord sur le « et » de chaque temps : les contretemps."
   },
   {
    "type": "qcm",
@@ -48,7 +49,8 @@
     "le 1er temps",
     "le 2e temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "One drop : la grosse caisse et la caisse claire tombent ensemble sur le 3e temps, le 1er reste vide."
   },
   {
    "type": "qcm",
@@ -58,7 +60,8 @@
     "I – IV – V – I",
     "II – V – I"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Do majeur : C = I, G = V, Am = VI, F = IV."
   },
   {
    "type": "qcm",
@@ -68,7 +71,8 @@
     "I, II et III",
     "VI, IV et V"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La majeur : A = I, D = IV, E = V."
   },
   {
    "type": "rhythm",

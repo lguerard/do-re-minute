@@ -12,7 +12,8 @@
         "2 temps",
         "½ temps"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Le soupir est le silence d'une noire : 1 temps sans jouer."
     },
     {
       "type": "qcm",
@@ -22,7 +23,8 @@
         "blanche",
         "croche"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "La demi-pause (petit rectangle posé sur la 3e ligne) vaut 2 temps, comme une blanche."
     },
     {
       "type": "rhythm",
@@ -54,7 +56,8 @@
         "noire",
         "ronde"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Le demi-soupir vaut ½ temps, comme une croche."
     },
     {
       "type": "rhythm",

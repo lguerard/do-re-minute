@@ -45,7 +45,8 @@
     "un ton",
     "une tierce"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Mi-Fa : demi-ton naturel, pas de touche noire. Donc Mi♯ = Fa et Fa♭ = Mi."
   },
   {
    "type": "drill",

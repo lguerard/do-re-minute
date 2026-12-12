@@ -35,7 +35,8 @@
     "Do, Mi, Sol, Si♭",
     "Do, Mi♭, Sol, Si♭"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Cmaj7 = accord de Do majeur (Do-Mi-Sol) + 7e majeure (Si, un demi-ton sous l'octave)."
   },
   {
    "type": "qcm",
@@ -45,7 +46,8 @@
     "Gmaj7",
     "Gm7"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Sur Sol avec les notes de Do : Sol-Si-Ré-Fa, accord majeur + 7e mineure → G7."
   },
   {
    "type": "qcm",
@@ -55,7 +57,8 @@
     "Ré majeur + Do♯",
     "Ré diminué"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Dm7 = Ré-Fa-La (mineur) + Do (7e mineure, 10 demi-tons au-dessus de Ré)."
   },
   {
    "type": "drill",

@@ -12,7 +12,8 @@
         "6",
         "12"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "6 cordes, de la plus grave à la plus aiguë : Mi, La, Ré, Sol, Si, Mi."
     },
     {
       "type": "qcm",
@@ -22,7 +23,8 @@
         "Mi",
         "Fa"
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": "Mi, La, Ré, Sol, Si, Mi : les deux cordes extrêmes sont des Mi, à deux octaves d'écart."
     },
     {
       "type": "qcm",

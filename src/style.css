@@ -458,3 +458,25 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .readr ~ .dancer { display: none; }
 .quest small { display: block; margin-top: 4px; color: var(--muted); }
 .quest .btn { display: block; width: 100%; margin-top: 10px; }
+.feedback .fbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.feedback .explain { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); opacity: .9; }
+.feedback:has(.explain) { flex-wrap: wrap; }
+.feedback:has(.explain) > .btn { width: 100%; }
+.staff .lab { font: 800 13px Nunito, sans-serif; fill: var(--muted); text-anchor: middle; }
+:root[data-theme=dark] .staff .lab { fill: #555; }
+/* Mémo : fiches de révision dépliables */
+.memo .mcard { padding: 0; overflow: hidden; }
+.memo .mcard summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; font-size: 17px; }
+.memo .mcard summary::-webkit-details-marker { display: none; }
+.memo .mcard summary span { font-size: 26px; }
+.memo .mcard summary::after { content: '▾'; margin-left: auto; color: var(--muted); transition: transform .2s; }
+.memo .mcard[open] summary::after { transform: rotate(180deg); }
+.memo .mcard > :not(summary) { margin: 0 14px 12px; }
+.memo .mcard p { line-height: 1.4; font-weight: 700; color: var(--ink); }
+.memo .mstaff .staff { max-width: none; }
+.mtable { border-collapse: collapse; width: calc(100% - 28px); font-size: 14px; font-weight: 700; }
+.mtable th, .mtable td { border: 2px solid var(--line); padding: 6px 8px; text-align: left; color: var(--ink); }
+.mtable th { background: var(--soft); font-weight: 900; }
+.memobtn { background: var(--blue); box-shadow: 0 4px 0 var(--blue-d); }
+.memobtn span { animation: none; }
+@media (prefers-reduced-motion: reduce) { .memo .mcard summary::after { transition: none; } }

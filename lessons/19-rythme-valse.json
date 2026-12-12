@@ -12,7 +12,8 @@
         "4 temps",
         "2 temps"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "La valse est à 3 temps (3/4) : un temps fort, deux temps faibles — UN-deux-trois."
     },
     {
       "type": "rhythm",
@@ -36,7 +37,8 @@
         "un temps entier",
         "rien du tout"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Le point ajoute la moitié de la valeur : blanche pointée = 2 + 1 = 3 temps."
     },
     {
       "type": "qcm",
@@ -46,7 +48,8 @@
         "2 temps",
         "4 temps"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Blanche (2) + point (la moitié : 1) = 3 temps, une mesure entière de valse."
     },
     {
       "type": "rhythm",
@@ -68,7 +71,8 @@
         "2 temps",
         "½ temps"
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": "Noire (1) + point (½) = 1 temps ½, souvent suivie d'une croche pour compléter."
     },
     {
       "type": "rhythm",

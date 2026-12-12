@@ -39,7 +39,8 @@
     "Si♭",
     "rien"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Ré majeur doit suivre T T ½ T T T ½ : Mi→Fa♯ (ton) et Si→Do♯ (ton). D'où 2 dièses : Fa♯ et Do♯."
   },
   {
    "type": "drill",

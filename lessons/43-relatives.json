@@ -39,7 +39,8 @@
     "Mi mineur",
     "Ré mineur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Relative mineure = même armure, tonique une tierce mineure (3 demi-tons) plus bas : Do → La."
   },
   {
    "type": "qcm",
@@ -49,7 +50,8 @@
     "La mineur",
     "Do mineur"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Fa majeur (1 bémol) → 3 demi-tons plus bas : Ré mineur, même armure."
   },
   {
    "type": "qcm",

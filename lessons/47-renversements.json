@@ -47,7 +47,8 @@
     "le 2e renversement",
     "l'état fondamental"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "Ordre : fondamentale en bas = état fondamental ; tierce en bas = 1er renversement ; quinte en bas = 2e renversement."
   },
   {
    "type": "drill",

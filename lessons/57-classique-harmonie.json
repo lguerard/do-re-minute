@@ -313,7 +313,8 @@
     "B2+D4+F#4+B4"
    ],
    "work": "Pachelbel · Canon en ré, la basse (vers 1680)",
-   "skill": "chord:m"
+   "skill": "chord:m",
+   "explain": "En Ré majeur : Ré (I), Mi (II), Fa♯ (III), Sol (IV), La (V), Si (VI). Sur Si, avec les notes de la gamme : Si-Ré-Fa♯, accord mineur."
   },
   {
    "type": "qcm",

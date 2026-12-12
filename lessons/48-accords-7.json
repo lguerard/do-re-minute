@@ -45,7 +45,8 @@
     "4",
     "5"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "On empile 3 tierces : fondamentale, tierce, quinte et septième = 4 sons (Sol-Si-Ré-Fa)."
   },
   {
    "type": "drill",

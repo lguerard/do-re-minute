@@ -37,7 +37,8 @@
     "7 notes avec 2 demi-tons",
     "5 notes"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Do, Ré, Mi, Fa♯, Sol♯, La♯ : 6 notes, toutes à un ton d'écart."
   },
   {
    "type": "qcm",
@@ -47,7 +48,8 @@
     "le baroque",
     "le rock"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Debussy, comme Ravel, peint des « couleurs » sonores : on parle d'impressionnisme."
   },
   {
    "type": "qcm",
@@ -57,7 +59,8 @@
     "ton",
     "note"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Que des tons, aucun demi-ton : pas de sensible pour attirer vers une tonique, la gamme flotte."
   },
   {
    "type": "qcm",
@@ -67,7 +70,8 @@
     "Bach",
     "Vivaldi"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Clair de lune est le 3e mouvement de la Suite bergamasque de Debussy."
   },
   {
    "type": "drill",

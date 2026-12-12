@@ -109,7 +109,8 @@
         "D4",
         "E4"
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": "Au clair de la lune : Do Do Do Ré Mi Ré… Ré est juste au-dessus de Do : sous la 1re ligne, juste sous la portée."
     },
     {
       "type": "qcm",

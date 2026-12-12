@@ -29,7 +29,8 @@
     "5",
     "3"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Tierce majeure = 4 demi-tons (Do → Mi) ; tierce mineure = 3 (Ré → Fa)."
   },
   {
    "type": "qcm",
@@ -39,7 +40,8 @@
     "7",
     "5"
    ],
-   "answer": 1
+   "answer": 1,
+   "explain": "Quinte juste = 7 demi-tons (Do → Sol). Avec 6 demi-tons, c'est une quinte diminuée (Si → Fa)."
   },
   {
    "type": "qcm",

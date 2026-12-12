@@ -30,7 +30,8 @@
     "2 coups puis 3",
     "un coup par temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "Clave 3-2 : trois coups dans la première mesure, deux dans la seconde."
   },
   {
    "type": "qcm",
@@ -40,7 +41,8 @@
     "Do – Fa – Sol – Do",
     "Ré m7 – Sol7 – Do maj7"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La m – Sol – Fa – Mi : la basse descend jusqu'au Mi, qui sonne comme une tonique (couleur phrygienne)."
   },
   {
    "type": "qcm",
@@ -50,7 +52,8 @@
     "valse viennoise",
     "marche militaire"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "La bossa nova (Brésil, fin des années 1950) mêle samba et jazz : rythmes syncopés et accords de 7e."
   },
   {
    "type": "qcm",
@@ -60,7 +63,8 @@
     "3 musiciens contre 2",
     "3 mesures puis 2"
    ],
-   "answer": 0
+   "answer": 0,
+   "explain": "3 contre 2 : un triolet (3) joué en même temps que deux croches (2) dans le même temps."
   },
   {
    "type": "rhythm",

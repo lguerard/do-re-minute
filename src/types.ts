@@ -14,6 +14,8 @@ export interface StaffSpec {
   marks?: (string | null)[];
   /** barres de reprise au début et à la fin */
   repeat?: boolean;
+  /** noms écrits sous les notes (« auto » : Do, Ré, Mi…) */
+  labels?: string[] | 'auto';
 }
 
 /** Champs communs : compétence suivie (statistiques, entraînement) et exercice généré. */
@@ -24,6 +26,8 @@ interface Common {
   gen?: boolean;
   /** œuvre utilisée (musique classique du domaine public) */
   work?: string;
+  /** explication montrée après la réponse, juste ou fausse (sinon calculée, voir src/explain.ts) */
+  explain?: string;
 }
 
 /** Position sur le manche : corde 1 = Mi aigu … 6 = Mi grave ; case 0 = corde à vide, -1 = corde non jouée. */

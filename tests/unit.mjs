@@ -664,3 +664,22 @@ test('théorie : modes', () => {
   assert.deepEqual(th.scaleNotes('G4', 'mixolydian'), ['G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G5']);
   assert.deepEqual(th.scaleNotes('A4', 'phrygian'), ['A4', 'Bb4', 'C5', 'D5', 'E5', 'F5', 'G5', 'A5']);
 });
+
+test('quête d\'équipe : XP de la bande cette semaine, récompense une fois', () => {
+  const s = store.load();
+  const now = new Date('2026-12-09T12:00:00');
+  const wk = store.weekStart(now);
+  s.friends = [{ id: 'a', name: 'A', xp: 0, streak: 0, badges: 0, lessons: 0, weekXp: 500, week: wk }, { id: 'b', name: 'B', xp: 0, streak: 0, badges: 0, lessons: 0, weekXp: 900, week: '2026-11-30' }];
+  s.history = { '2026-12-08': 50 };
+  let q = store.questProgress(now);
+  assert.deepEqual([q.team, q.goal, q.members, q.done], [550, 600, 2, false]);
+  assert.equal(store.claimQuest(now), 0);
+  s.history['2026-12-09'] = 60;
+  q = store.questProgress(now);
+  assert.ok(q.done);
+  const coins = s.coins;
+  assert.equal(store.claimQuest(now), store.QUEST_COINS);
+  assert.equal(s.coins, coins + store.QUEST_COINS);
+  assert.equal(store.claimQuest(now), 0);
+  s.friends = [];
+});

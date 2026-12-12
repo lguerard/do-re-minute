@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.12.0
+- ✨ Styles : unité « Rap et musiques du monde » 🌍 (flow en doubles croches, beat sur une ligne, sample — Rapper's Delight ; clave 3-2 à taper, cadence andalouse du flamenco, bossa nova, 3 contre 2, boss de la tournée mondiale), badge Globe-trotteur·se, maracas en boutique
+
 ## v0.11.0
 - ✨ Quête d'équipe 🤝 dans l'onglet Amis : toute la bande (codes de la semaine) vise 300 XP par musicien, 15 ♪ à récupérer une fois par semaine
 - ✨ Styles : unité « Le rock » 🤘 (power chords à lire et à reconnaître, backbeat et batterie sur une ligne, riffs originaux à lire et taper, analyses : Smoke on the Water, You Really Got Me, Back in Black, Seven Nation Army, boss)

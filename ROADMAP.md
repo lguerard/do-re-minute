@@ -121,7 +121,8 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Jazz : accords de 7e des degrés, II-V-I à l'oreille, swing et ride, walking bass, 5/4, analyses (Take Five, So What, Autumn Leaves), boss (v0.11.0)
 - [x] Reggae (skank, one drop, No Woman No Cry, Three Little Birds), funk (on the one, syncopes, Superstition), électro (four on the floor, tempos par style, One More Time), musique de film (intervalles et leitmotivs : Les Dents de la mer, Star Wars, Psychose), boss du festival (v0.11.0)
 - [x] Classique par époques : baroque, classique, romantique à l'oreille, impressionnisme et gamme par tons (v0.11.0)
-- [ ] Suite : chanson française, rap/hip-hop, musiques du monde
+- [x] Rap (flow, beat, sample) et musiques du monde (clave 3-2, flamenco, bossa nova, polyrythmies) (v0.12.0)
+- [ ] Suite : chanson française, comédie musicale, musique électronique avancée (synthèse), musique traditionnelle française
 
 ## Idées fun
 

@@ -24,6 +24,7 @@
   {"id": "trompette", "kind": "hat", "emoji": "🎺", "title": "Trompette", "desc": "Pour les jazzmen et jazzwomen", "price": 50},
   {"id": "casque", "kind": "hat", "emoji": "🎧", "title": "Casque de DJ", "desc": "Pour les fans d'électro", "price": 55},
   {"id": "clap", "kind": "hat", "emoji": "🎬", "title": "Clap de cinéma", "desc": "Pour les fans de musique de film", "price": 50},
+  {"id": "maracas", "kind": "hat", "emoji": "🪇", "title": "Maracas", "desc": "Pour danser sur la clave", "price": 45},
   {"id": "bleu", "kind": "color", "emoji": "🔵", "title": "Croche bleue", "color": "#3ab0ff", "price": 25},
   {"id": "verte", "kind": "color", "emoji": "🟢", "title": "Croche verte", "color": "#3ddc84", "price": 25},
   {"id": "violette", "kind": "color", "emoji": "🟣", "title": "Croche violette", "color": "#9b5de5", "price": 25},

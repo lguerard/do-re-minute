@@ -57,5 +57,8 @@
   { "id": "blues", "emoji": "🎷", "title": "Blues dans l'âme", "desc": "Termine l'unité Le blues (grille, gamme blues, shuffle, boss)", "stat": "unit:Styles ★ · Le blues", "min": 1 },
   { "id": "rock", "emoji": "🤘", "title": "Rockeur·se", "desc": "Termine l'unité Le rock (power chords, backbeat, riffs, boss)", "stat": "unit:Styles ★ · Le rock", "min": 1 },
   { "id": "pop", "emoji": "🎤", "title": "Star de la pop", "desc": "Termine l'unité La pop (grilles à 4 accords, analyses, boss)", "stat": "unit:Styles ★ · La pop", "min": 1 },
-  { "id": "jazz", "emoji": "🎺", "title": "Jazzman·woman", "desc": "Termine l'unité Le jazz (accords de 7e, II-V-I, swing, boss)", "stat": "unit:Styles ★ · Le jazz", "min": 1 }
+  { "id": "jazz", "emoji": "🎺", "title": "Jazzman·woman", "desc": "Termine l'unité Le jazz (accords de 7e, II-V-I, swing, boss)", "stat": "unit:Styles ★ · Le jazz", "min": 1 },
+  { "id": "metal", "emoji": "🔥", "title": "Métalleux·se", "desc": "Termine l'unité Le metal (modes, triton, galop, double pédale)", "stat": "unit:Styles ★ · Le metal", "min": 1 },
+  { "id": "groove", "emoji": "🕺", "title": "Roi·reine du groove", "desc": "Termine l'unité Reggae et funk", "stat": "unit:Styles ★ · Reggae", "min": 1 },
+  { "id": "festival", "emoji": "🎬", "title": "Tête d'affiche", "desc": "Termine l'unité Électro et film, boss du festival compris", "stat": "unit:Styles ★ · Électro", "min": 1 }
 ]

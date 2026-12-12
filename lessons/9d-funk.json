@@ -1,0 +1,142 @@
+{
+ "id": "funk",
+ "title": "Funk : le groove",
+ "emoji": "🕺",
+ "unit": "Styles ★ · Reggae et funk",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Tout sur le « 1 »",
+   "text": "Le funk tourne souvent sur un seul accord, et le groove naît des syncopes en doubles croches. James Brown voulait que tout le groupe frappe ensemble le premier temps : « on the one ». Basse slappée, guitare en petits accords secs (« chicken scratch »).",
+   "play": [
+    "E3",
+    "r",
+    "E3",
+    "E4",
+    "r",
+    "E3",
+    "G3",
+    "A3"
+   ],
+   "playDur": [
+    0.75,
+    0.25,
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    1
+   ],
+   "bpm": 96
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans le funk, le temps le plus important est…",
+   "choices": [
+    "le 1 (« on the one »)",
+    "le 4",
+    "aucun"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Superstition » (Stevie Wonder, 1972) : son riff de clavinet tourne en…",
+   "choices": [
+    "Mi♭ mineur, autour de 100 BPM",
+    "Do majeur à 3 temps",
+    "La majeur en 6/8"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un groove funk repose surtout sur…",
+   "choices": [
+    "des syncopes en doubles croches",
+    "des rondes tenues",
+    "un rythme de valse"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 5,
+   "bpm": 72,
+   "cells": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.25,
+     0.5,
+     0.25
+    ],
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 4,
+   "bpm": 80,
+   "cells": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.25,
+     0.5,
+     0.25
+    ],
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "minorpent",
+    "dorian",
+    "major"
+   ],
+   "roots": [
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "7",
+    "m7",
+    "M"
+   ],
+   "roots": [
+    "C4",
+    "E4",
+    "G4"
+   ]
+  }
+ ]
+}

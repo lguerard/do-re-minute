@@ -89,6 +89,11 @@ export const SCALES: Record<string, { name: string; semis: number[]; steps?: num
   minor: { name: 'mineure naturelle', semis: [0, 2, 3, 5, 7, 8, 10, 12] },
   harmonic: { name: 'mineure harmonique', semis: [0, 2, 3, 5, 7, 8, 11, 12] },
   melodic: { name: 'mineure mélodique', semis: [0, 2, 3, 5, 7, 9, 11, 12] },
+  // modes (gammes de 7 notes) : dorien, phrygien, lydien, mixolydien
+  dorian: { name: 'mode dorien', semis: [0, 2, 3, 5, 7, 9, 10, 12] },
+  phrygian: { name: 'mode phrygien', semis: [0, 1, 3, 5, 7, 8, 10, 12] },
+  lydian: { name: 'mode lydien', semis: [0, 2, 4, 6, 7, 9, 11, 12] },
+  mixolydian: { name: 'mode mixolydien', semis: [0, 2, 4, 5, 7, 9, 10, 12] },
   // gammes à moins de 7 notes : degrés (lettres) donnés à part — 1 2 3 5 6, 1 ♭3 4 5 ♭7, 1 ♭3 4 ♭5 5 ♭7
   pentatonic: { name: 'pentatonique majeure', semis: [0, 2, 4, 7, 9, 12], steps: [0, 1, 2, 4, 5, 7] },
   minorpent: { name: 'pentatonique mineure', semis: [0, 3, 5, 7, 10, 12], steps: [0, 2, 3, 4, 6, 7] },

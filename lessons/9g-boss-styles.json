@@ -1,0 +1,133 @@
+{
+ "id": "boss-styles",
+ "title": "Boss : le festival",
+ "emoji": "👾",
+ "unit": "Styles ★ · Électro et film",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 4,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "II",
+     "V",
+     "I"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 4,
+   "qualities": [
+    "5",
+    "M",
+    "m",
+    "7"
+   ],
+   "roots": [
+    "E3",
+    "A3",
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 4,
+   "scales": [
+    "phrygian",
+    "dorian",
+    "minorpent",
+    "blues",
+    "major"
+   ],
+   "roots": [
+    "E4",
+    "D4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "2m",
+    "4A",
+    "5J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 90,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.25,
+     0.25
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 96,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     0.6667,
+     0.3333
+    ]
+   ],
+   "choices": 3
+  }
+ ]
+}

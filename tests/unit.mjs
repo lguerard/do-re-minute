@@ -656,3 +656,11 @@ test('théorie : accords de 7e des degrés (jazz)', () => {
     assert.ok(/7/.test(ex.choices[ex.answer]));
   }
 });
+
+test('théorie : modes', () => {
+  assert.deepEqual(th.scaleNotes('D4', 'dorian'), ['D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5']);
+  assert.deepEqual(th.scaleNotes('E4', 'phrygian'), ['E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5']);
+  assert.deepEqual(th.scaleNotes('F4', 'lydian'), ['F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5']);
+  assert.deepEqual(th.scaleNotes('G4', 'mixolydian'), ['G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G5']);
+  assert.deepEqual(th.scaleNotes('A4', 'phrygian'), ['A4', 'Bb4', 'C5', 'D5', 'E5', 'F5', 'G5', 'A5']);
+});

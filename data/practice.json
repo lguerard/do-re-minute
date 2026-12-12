@@ -95,5 +95,11 @@
       { "type": "drill", "kind": "ear-chord", "count": 1, "qualities": ["M7", "m7", "7"], "roots": ["C4", "D4", "G4"] },
       { "type": "drill", "kind": "chord", "count": 1, "ask": "symbol", "qualities": ["M7", "m7", "7"], "roots": ["C4", "D4", "F4", "G4", "A4"] },
       { "type": "drill", "kind": "ear-progression", "count": 1, "jazz": true, "roots": ["C4", "F4"], "progressions": [["II", "V", "I"], ["I", "VI", "II", "V"], ["I", "IV", "V", "I"]], "bpm": 90 }
+    ] },
+  { "id": "p-styles", "title": "Styles : modes, intervalles, grooves", "emoji": "🎧", "prefix": "scale:phrygian|scale:dorian|scale:lydian|interval:4A|interval:2m", "unlockAfter": "metal-sons",
+    "drills": [
+      { "type": "drill", "kind": "scale", "count": 1, "scales": ["phrygian", "dorian", "minor", "major"], "roots": ["E4", "D4", "A4"] },
+      { "type": "drill", "kind": "ear-scale", "count": 1, "scales": ["phrygian", "lydian", "major", "minor"] },
+      { "type": "drill", "kind": "ear-interval", "count": 1, "quality": true, "range": ["C4", "G4"], "intervals": ["2m", "4A", "5J", "8J"] }
     ] }
 ]

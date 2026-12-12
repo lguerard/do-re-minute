@@ -1,0 +1,186 @@
+{
+ "id": "electro",
+ "title": "Électro : boum boum",
+ "emoji": "🎧",
+ "unit": "Styles ★ · Électro et film",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Four on the floor",
+   "text": "En house et en techno, la grosse caisse frappe les 4 temps (« four on the floor ») et le charleston joue sur les contretemps. Chaque style a son tempo : house vers 120-128 BPM, techno 125-140, drum and bass 160-180.",
+   "play": [
+    "C3",
+    "C5",
+    "C3",
+    "C5",
+    "C3",
+    "C5",
+    "C3",
+    "C5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 124
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Four on the floor », c'est la grosse caisse…",
+   "choices": [
+    "sur les 4 temps",
+    "sur le 1 seulement",
+    "sur les contretemps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un morceau de house tourne autour de…",
+   "choices": [
+    "120-128 BPM",
+    "60 BPM",
+    "200 BPM"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "La drum and bass va à…",
+   "choices": [
+    "160-180 BPM",
+    "80 BPM",
+    "100 BPM"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« One More Time » (Daft Punk, 2000) tourne autour de…",
+   "choices": [
+    "123 BPM",
+    "70 BPM",
+    "180 BPM"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape la grosse caisse « four on the floor »",
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "beats": 4
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le charleston sur les contretemps",
+   "pattern": [
+    -0.5,
+    0.5,
+    -0.5,
+    0.5,
+    -0.5,
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "bpm": 120,
+   "beats": 4
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "bpm": 110,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "prompt": "Lis la boucle de batterie et tape-la"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 4,
+   "bpm": 110,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "A4",
+    "C4"
+   ],
+   "progressions": [
+    [
+     "VI",
+     "IV",
+     "I",
+     "V"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "VI",
+     "V",
+     "IV",
+     "V"
+    ]
+   ]
+  }
+ ]
+}

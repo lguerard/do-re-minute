@@ -114,9 +114,10 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Blues : grille de 12 mesures (I-IV-V en 7e), pentatonique mineure et gamme blues, shuffle, morceaux analysés (Johnny B. Goode, Hound Dog, The Thrill Is Gone, Sweet Home Chicago), boss (v0.10.0)
 - [x] Rock : power chords, backbeat (batterie sur une ligne), riffs originaux, analyses (Smoke on the Water, You Really Got Me, Back in Black, Seven Nation Army), boss (v0.11.0)
 - [x] Pop : I-V-VI-IV et variantes à l'oreille, couplet/refrain/pont, analyses (Let It Be, With or Without You, Stand by Me, Billie Jean, Shape of You, Don't Stop Believin', Someone Like You), boss (v0.11.0)
-- [ ] Metal : power chords, double pédale, modes (phrygien, éolien)
+- [x] Metal : modes phrygien/éolien, triton, galop, double pédale, analyses (Black Sabbath, Enter Sandman, Master of Puppets, Painkiller) (v0.11.0)
 - [x] Jazz : accords de 7e des degrés, II-V-I à l'oreille, swing et ride, walking bass, 5/4, analyses (Take Five, So What, Autumn Leaves), boss (v0.11.0)
-- [ ] Reggae, funk, électro, musique de film
+- [x] Reggae (skank, one drop, No Woman No Cry, Three Little Birds), funk (on the one, syncopes, Superstition), électro (four on the floor, tempos par style, One More Time), musique de film (intervalles et leitmotivs : Les Dents de la mer, Star Wars, Psychose), boss du festival (v0.11.0)
+- [ ] Suite : musique classique par époques (baroque, classique, romantique), chanson française, rap/hip-hop, musiques du monde
 
 ## Idées fun
 

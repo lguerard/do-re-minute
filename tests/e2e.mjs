@@ -63,12 +63,20 @@ async function answerCurrent(lesson) {
   else if (ex.type === 'tapnote') await page.click(`.hit[data-idx="${ex.answer}"]`, { force: true });
   else if (ex.type === 'place') {
     if (!fs.existsSync('test-results/place.png')) await page.screenshot({ path: 'test-results/place.png' });
+    if (ex.given && !fs.existsSync('test-results/build-interval.png')) await page.screenshot({ path: 'test-results/build-interval.png' });
     const order = n => 'CDEFGAB'.indexOf(n[0]) + 7 * Number(n.slice(-1));
+    const nat = n => n[0] + n.slice(-1);
     for (let k = 0; k < 30; k++) {
       const cur = await page.getAttribute('[data-place]', 'data-note');
-      if (cur === ex.answer) break;
+      if (nat(cur) === nat(ex.answer)) break;
       await page.click(order(cur) < order(ex.answer) ? '[data-act=up]' : '[data-act=down]');
     }
+    // note altérée : bouton ♯ ou ♭
+    if (ex.accidentals) {
+      if (!fs.existsSync('test-results/place-alt.png')) await page.screenshot({ path: 'test-results/place-alt.png' });
+      await page.click(`[data-alt="${ex.answer.includes('#') ? 1 : ex.answer[1] === 'b' ? -1 : 0}"]`);
+    }
+    if (await page.getAttribute('[data-place]', 'data-note') !== ex.answer) fail(`placer : ${await page.getAttribute('[data-place]', 'data-note')} au lieu de ${ex.answer}`);
     await page.click('[data-act=check]');
   }
   else if (ex.type === 'fret') {
@@ -77,7 +85,9 @@ async function answerCurrent(lesson) {
   }
   else if (ex.type === 'rhythm') {
     if (lesson.id === 'sol-lignes') await page.screenshot({ path: 'test-results/rhythm.png' });
-    const beat = 60000 / ex.bpm;
+    // durée d'une noire (en 6/8, le tempo compte les croches : pulse 0.5)
+    const beat = 60000 / ex.bpm / (ex.pulse ?? 1);
+    if (ex.meter && !fs.existsSync('test-results/rhythm-68.png')) await page.screenshot({ path: 'test-results/rhythm-68.png' });
     // 1er exercice de rythme : tutoriel, puis écoute du modèle
     if (await page.$('[data-act=tuto]')) {
       await page.screenshot({ path: 'test-results/rhythm-tuto.png' });
@@ -162,6 +172,41 @@ await page.click('[data-act=home]');
 await page.waitForSelector('.practice .chips .chip');
 const prac = await page.evaluate(() => JSON.parse(localStorage.getItem('doreminute.save.v1')));
 if (prac.practiced < 22 || Object.keys(prac.skills).filter(k => k.startsWith('note:treble:')).length < 5) fail('statistiques par note non enregistrées');
+// Série parfaite : 10 bonnes réponses (construire des intervalles, gammes), puis une erreur arrête la série
+await page.click('[data-sudden="p-construire"]');
+for (let i = 0; i < 10; i++) await answerCurrent({ id: 'serie' });
+{
+  await page.waitForSelector('.ex[data-ex]');
+  const w = JSON.parse(await page.getAttribute('.ex', 'data-ex'));
+  if (w.type === 'tapnote') await page.click(`.hit:not([data-idx="${w.answer}"])`, { force: true });
+  else if (w.type === 'place') {
+    if (await page.getAttribute('[data-place]', 'data-note') === w.answer) await page.click('[data-act=up]');
+    await page.click('[data-act=check]');
+  } else await page.click(`.choice:not([data-idx="${w.answer}"])`);
+  await page.waitForSelector('.feedback.bad [data-act=next]');
+  if (!(await page.textContent('.feedback')).includes('10 d\'affilée')) fail('série parfaite : compteur');
+  await page.click('[data-act=next]');
+  await page.waitForSelector('.end h1');
+  if (!(await page.textContent('.end h1')).includes('record')) fail('série parfaite : record absent');
+  await page.screenshot({ path: 'test-results/serie-end.png' });
+  await page.click('[data-act=home]');
+  await page.waitForSelector('[data-sudden="p-construire"]');
+  if (!(await page.textContent('[data-sudden="p-construire"]')).includes('· 10')) fail('série parfaite : record non affiché');
+  if (!(await page.$('.practice .heat .n.h-good'))) fail('carte de chaleur des notes absente');
+  await page.screenshot({ path: 'test-results/practice-heat.png', fullPage: true });
+}
+// Chrono qui accélère : 5 bonnes réponses, puis on laisse filer le temps
+await page.click('[data-chrono="p-sol"]');
+for (let i = 0; i < 5; i++) await answerCurrent({ id: 'chrono' });
+await page.waitForSelector('.qtimer');
+await page.screenshot({ path: 'test-results/chrono.png' });
+await page.waitForSelector('.feedback.bad [data-act=next]', { timeout: 12000 });
+if (!(await page.textContent('.feedback')).includes('Temps écoulé')) fail('chrono : temps écoulé non signalé');
+await page.click('[data-act=next]');
+await page.waitForSelector('.end h1');
+await page.click('[data-act=home]');
+await page.waitForSelector('[data-chrono="p-sol"]');
+if (!(await page.textContent('[data-chrono="p-sol"]')).includes('· 5')) fail('chrono : record non affiché');
 await page.click('[data-act=back]');
 await page.waitForSelector('.home .node');
 console.log('✔ entraînement');
@@ -181,7 +226,9 @@ for (const d of duels) {
     const n = await page.getAttribute('[data-staff]', 'data-note');
     if (i === 0 && d.positions) await page.screenshot({ path: 'test-results/duel-manche.png' });
     if (i === 0 && d === duel) await page.screenshot({ path: 'test-results/duel.png' });
-    await page.click(`[data-l="${n[0]}"]`);
+    // duel de théorie : la réponse est un mot (« tierce », « Ré majeur »), sinon une lettre
+    await page.click(d.kind ? `[data-l="${n}"]` : `[data-l="${n[0]}"]`);
+    if (i === 0 && d.kind && !fs.existsSync(`test-results/duel-${d.kind}.png`)) await page.screenshot({ path: `test-results/duel-${d.kind}.png` });
     if (i < d.count - 1) await page.waitForFunction(k => document.querySelector('[data-score]')?.textContent.includes(`${k}/`), i + 1);
   }
   await page.waitForSelector('.end h1');

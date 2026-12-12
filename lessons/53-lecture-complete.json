@@ -184,6 +184,61 @@
    ],
    "answer": 0,
    "skill": "sign:bpm"
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 84,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "sign",
+   "count": 6,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "signs": {
+    "p": "piano : doux",
+    "f": "forte : fort",
+    "mf": "mezzo forte : moyennement fort",
+    "pp": "pianissimo : très doux",
+    "ff": "fortissimo : très fort",
+    "stacc": "staccato : notes piquées, détachées",
+    "accent": "accent : appuyer la note",
+    "tenuto": "tenuto : tenir la note toute sa valeur",
+    "fermata": "point d'orgue : tenir la note plus longtemps",
+    "repeat": "reprise : rejouer le passage"
+   }
   }
  ]
 }

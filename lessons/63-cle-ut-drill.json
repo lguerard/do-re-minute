@@ -1,0 +1,72 @@
+{
+ "id": "cle-ut-drill",
+ "title": "Trois clés, un défi",
+ "emoji": "🔑",
+ "unit": "Clés ★ · Octaves et clé d'ut",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Trois clés",
+   "text": "Le même Do central s'écrit à trois endroits : sous la portée en clé de sol, au-dessus en clé de fa, au milieu en clé d'ut. Repère d'abord la clé, puis lis !",
+   "staff": {
+    "clef": "alto",
+    "notes": [
+     "C4"
+    ]
+   },
+   "play": [
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 7,
+   "clef": "alto",
+   "range": [
+    "D3",
+    "B4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "clef": "treble",
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "clef": "bass",
+   "range": [
+    "E2",
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 4,
+   "clef": "alto",
+   "range": [
+    "E3",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "octave",
+   "count": 3,
+   "clef": "alto",
+   "range": [
+    "D3",
+    "B4"
+   ]
+  }
+ ]
+}

@@ -52,6 +52,22 @@ export interface StaffOpts {
   time?: [number, number];
   /** armure : nombre de dièses (> 0) ou de bémols (< 0) */
   key?: number;
+  /** signes par note : nuances (pp, p, mp, mf, f, ff) sous la portée, stacc, accent, tenuto, fermata */
+  marks?: (string | null)[];
+  /** barres de reprise au début et à la fin */
+  repeat?: boolean;
+  /** portée à une ligne (rythme seul, clé de percussion) : les notes sont posées sur la ligne */
+  oneLine?: boolean;
+}
+
+const DYN: Record<string, GlyphName> = { p: 'dynamicPiano', m: 'dynamicMezzo', f: 'dynamicForte' };
+const ARTIC: Record<string, GlyphName> = { stacc: 'articStaccatoAbove', accent: 'articAccentAbove', tenuto: 'articTenutoAbove' };
+
+/** Nuance (« mf ») écrite avec les lettres Bravura, centrée en x (ou commençant en x). */
+function dynamic(mark: string, x: number, y: number, left = false): string {
+  const ws = [...mark].map(c => GLYPHS[DYN[c]].w * K * 0.92);
+  let cx = left ? x : x - ws.reduce((a, b) => a + b, 0) / 2;
+  return [...mark].map((c, i) => { const g = glyph(DYN[c], cx, y, 'head'); cx += ws[i]; return g; }).join('');
 }
 
 /** Portée SVG. Si `clickable`, chaque note reçoit un data-idx et la classe .hit. */
@@ -59,9 +75,11 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
   const opts: StaffOpts = typeof o === 'boolean' ? { clickable: o } : o;
   const key = opts.key ?? 0;
   const durs = opts.durations;
-  const clefGlyph: GlyphName = clef === 'treble' ? 'gClef' : clef === 'bass' ? 'fClef' : 'cClef';
+  const clefGlyph: GlyphName = opts.oneLine ? 'unpitchedPercussionClef1' : clef === 'treble' ? 'gClef' : clef === 'bass' ? 'fClef' : 'cClef';
+  // une ligne : toutes les notes sur la ligne du milieu (Si4 en clé de sol)
+  if (opts.oneLine) { notes = notes.map(n => (n === 'r' ? n : 'B4')); clef = 'treble'; }
   // la clé de sol s'enroule autour de la ligne du Sol, la clé de fa encadre la ligne du Fa, la clé d'ut est centrée sur le Do
-  const clefY = clef === 'treble' ? noteY('G4', clef) : clef === 'bass' ? noteY('F3', clef) : noteY('C4', clef);
+  const clefY = opts.oneLine ? noteY('B4', clef) : clef === 'treble' ? noteY('G4', clef) : clef === 'bass' ? noteY('F3', clef) : noteY('C4', clef);
   let x = 12;
   let head = glyph(clefGlyph, x, clefY, 'clef');
   x += GLYPHS[clefGlyph].w * K + 8;
@@ -70,6 +88,10 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     x += 9;
   });
   if (key) x += 4;
+  if (opts.repeat) {
+    head += glyph('repeatLeft', x, BOTTOM_Y, 'clef');
+    x += GLYPHS.repeatLeft.w * K + 6;
+  }
   if (opts.time) {
     const [num, den] = opts.time;
     head += glyph(`timeSig${num}` as GlyphName, x - 1, BOTTOM_Y - 3 * SP, 'acc') + glyph(`timeSig${den}` as GlyphName, x - 1, BOTTOM_Y - SP, 'acc');
@@ -98,15 +120,59 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     notes.forEach((_, i) => (xs[i] = left + i * gap));
     width = 300;
   } else if (notes.length === 1 && !durs) xs[0] = (left + width - 8) / 2;
-  const lines = [0, 1, 2, 3, 4].map(i => `<line x1="8" x2="${width - 8}" y1="${BOTTOM_Y - i * SP}" y2="${BOTTOM_Y - i * SP}" class="sl"/>`).join('');
-  const barSvg = bars.map(bx => `<line x1="${bx}" x2="${bx}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/>`).join('')
-    + (measure ? `<line x1="${width - 12}" x2="${width - 12}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar"/><line x1="${width - 8.5}" x2="${width - 8.5}" y1="${BOTTOM_Y - 4 * SP}" y2="${BOTTOM_Y}" class="bar end"/>` : '');
+  const lines = (opts.oneLine ? [2] : [0, 1, 2, 3, 4]).map(i => `<line x1="8" x2="${width - 8}" y1="${BOTTOM_Y - i * SP}" y2="${BOTTOM_Y - i * SP}" class="sl"/>`).join('');
+  const [bt, bb] = opts.oneLine ? [BOTTOM_Y - 3 * SP, BOTTOM_Y - SP] : [BOTTOM_Y - 4 * SP, BOTTOM_Y];
+  const barSvg = bars.map(bx => `<line x1="${bx}" x2="${bx}" y1="${bt}" y2="${bb}" class="bar"/>`).join('')
+    + (opts.repeat ? glyph('repeatRight', width - 8 - GLYPHS.repeatRight.w * K, BOTTOM_Y, 'clef')
+      : measure ? `<line x1="${width - 12}" x2="${width - 12}" y1="${bt}" y2="${bb}" class="bar"/><line x1="${width - 8.5}" x2="${width - 8.5}" y1="${bt}" y2="${bb}" class="bar end"/>` : '');
   const middle = BOTTOM_Y - 2 * SP;
+  const isTriplet = (d: number) => Math.abs(d - 1 / 3) < 0.01;
+  let tripletRun = 0;
+  // ligatures : croches et doubles croches d'un même temps (noire pointée en 6/8) reliées par une barre
+  const beamed: ({ up: boolean; tip: number } | undefined)[] = [];
+  let beamSvg = '';
+  if (durs) {
+    const unit = opts.time?.[1] === 8 ? 1.5 : 1;
+    const groups: number[][] = [];
+    let pos = 0, cur: number[] = [], win = -1;
+    notes.forEach((n, i) => {
+      const d = Math.abs(durs[i] ?? 1);
+      const w = Math.floor(pos / unit + 1e-6);
+      const can = n !== 'r' && !n.includes('+') && d < 1 - 1e-6 && (unit === 1.5 ? d <= 1 + 1e-6 : true);
+      if (!can || w !== win) { if (cur.length > 1) groups.push(cur); cur = []; }
+      if (can) { cur.push(i); win = w; }
+      pos += d;
+    });
+    if (cur.length > 1) groups.push(cur);
+    for (const g of groups) {
+      const ys = g.map(i => noteY(notes[i], clef));
+      const up = ys.reduce((a, b) => a + b, 0) / ys.length > middle;
+      const tip = up ? Math.min(...ys) - 32 : Math.max(...ys) + 32;
+      g.forEach(i => (beamed[i] = { up, tip }));
+      const sx = (i: number) => (up ? xs[i] - HEAD_W / 2 + HEAD_W - 0.6 : xs[i] - HEAD_W / 2 + 0.6);
+      const x1 = sx(g[0]), x2 = sx(g[g.length - 1]);
+      const bar = (a: number, b: number, k: number) => { const y = up ? tip + k * 7 : tip - k * 7 - 4; return `<rect x="${a.toFixed(1)}" y="${y.toFixed(1)}" width="${(b - a).toFixed(1)}" height="4.2" class="beam"/>`; };
+      beamSvg += bar(x1, x2 + 0.9, 0);
+      // 2e barre pour les doubles croches (bout de barre si la double est seule)
+      g.forEach((i, k) => {
+        if (Math.abs(durs[i]) >= 0.3) return;
+        const prev = g[k - 1], next = g[k + 1];
+        const pd = prev !== undefined && Math.abs(durs[prev]) < 0.3, nd = next !== undefined && Math.abs(durs[next]) < 0.3;
+        if (nd) beamSvg += bar(sx(i), sx(next!) + 0.9, 1);
+        else if (!pd) beamSvg += k === 0 ? bar(sx(i), sx(i) + 8, 1) : bar(sx(i) - 8, sx(i) + 0.9, 1);
+      });
+      if (g.every(i => isTriplet(Math.abs(durs[i])))) {
+        const mx = (xs[g[0]] + xs[g[g.length - 1]]) / 2;
+        beamSvg += `<text x="${mx.toFixed(1)}" y="${(up ? tip - 4 : tip + 14).toFixed(1)}" class="tri">3</text>`;
+      }
+    }
+  }
   const body = notes.map((n, i) => {
     const x = xs[i];
     const d = durs ? Math.abs(durs[i] ?? 1) : 1;
     const hit = (y: number) => opts.clickable ? `<rect x="${x - 17}" y="${y - 13}" width="34" height="26" rx="8" class="hit" data-idx="${i}" tabindex="0"/>` : '';
     if (n === 'r') {
+      tripletRun = 0;
       const rest: GlyphName = d >= 4 ? 'restWhole' : d >= 2 ? 'restHalf' : d >= 1 ? 'restQuarter' : d >= 0.5 ? 'rest8th' : 'rest16th';
       const ry = d >= 4 ? BOTTOM_Y - 3 * SP : middle;
       const dot = [3, 1.5, 0.75].includes(d) ? glyph('augmentationDot', x + 10, middle - SP / 2, 'head') : '';
@@ -144,21 +210,40 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     const accName: GlyphName | null = p.alter === ka ? null : p.alter > 0 ? 'accidentalSharp' : p.alter < 0 ? 'accidentalFlat' : 'accidentalNatural';
     const acc = accName ? glyph(accName, x - hw / 2 - 3 - GLYPHS[accName].w * K, y, 'acc') : '';
     // hampe en haut à droite sous la 3e ligne, en bas à gauche à partir de la 3e ligne (Si en clé de sol)
-    const up = y > middle;
+    const bm = beamed[i];
+    const up = bm ? bm.up : y > middle;
     let stem = '';
     if (d < 4) {
       // une hampe atteint au moins la ligne du milieu pour les notes très hautes ou très basses
       const len = Math.max(35, Math.abs(y - middle));
       const sx = up ? hx + HEAD_W - 0.6 : hx + 0.6;
-      const tip = up ? y - len : y + len;
+      const tip = bm ? bm.tip : up ? y - len : y + len;
       stem = `<line x1="${sx}" x2="${sx}" y1="${up ? y - 1.5 : y + 1.5}" y2="${tip}" class="stem"/>`;
-      const flag: GlyphName | null = d < 0.5 ? (up ? 'flag16thUp' : 'flag16thDown') : d < 1 ? (up ? 'flag8thUp' : 'flag8thDown') : null;
-      if (flag) stem += glyph(flag, sx - 0.6, tip, 'head');
+      // triolet de croches (⅓ de temps) : crochet de croche, « 3 » au-dessus
+      const flag: GlyphName | null = d < 0.3 ? (up ? 'flag16thUp' : 'flag16thDown') : d < 1 ? (up ? 'flag8thUp' : 'flag8thDown') : null;
+      if (flag && !bm) stem += glyph(flag, sx - 0.6, tip, 'head');
     }
     // point : dans l'interligne au-dessus si la note est sur une ligne
     const onLine = Math.round((BOTTOM_Y - y) / (SP / 2)) % 2 === 0;
     const dot = [3, 1.5, 0.75].includes(d) ? glyph('augmentationDot', x + hw / 2 + 3, onLine ? y - SP / 2 : y, 'head') : '';
-    return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${hit(y)}</g>`;
+    // « 3 » au-dessus de la 2e note de chaque groupe de triolet
+    let tri = '';
+    if (isTriplet(d) && !bm) { tripletRun++; if (tripletRun % 3 === 2) tri = `<text x="${x}" y="${Math.min(y, middle) - 40}" class="tri">3</text>`; } else tripletRun = 0;
+    // signes : articulation côté tête (à l'opposé de la hampe), point d'orgue au-dessus, nuance sous la portée
+    let mk = '';
+    const m = opts.marks?.[i];
+    if (m && ARTIC[m]) { const g = ARTIC[m]; mk = glyph(g, x - GLYPHS[g].w * K / 2, up || d >= 4 ? y + 12 + (m === 'accent' ? 3 : 0) : y - 9, 'head'); }
+    else if (m === 'fermata') mk = glyph('fermataAbove', x - GLYPHS.fermataAbove.w * K / 2, Math.min(y - 8, BOTTOM_Y - 4 * SP - 5), 'head');
+    // nuance : décalée à droite de la hampe quand elle descend
+    else if (m && /^[mpf]+$/.test(m)) mk = up || d >= 4 ? dynamic(m, x, Math.max(BOTTOM_Y + 21, y + 16)) : dynamic(m, x - 2, BOTTOM_Y + 21, true);
+    return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${tri}${mk}${hit(y)}</g>`;
   }).join('');
-  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}</svg>`;
+  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}${beamSvg}</svg>`;
+}
+
+/** Petite icône d'altération (♭ ♮ ♯) en glyphe Bravura, couleur du texte : pour les boutons. */
+export function accidentalIcon(alter: number): string {
+  const name: GlyphName = alter > 0 ? 'accidentalSharp' : alter < 0 ? 'accidentalFlat' : 'accidentalNatural';
+  const w = GLYPHS[name].w;
+  return `<svg class="acc-ico" viewBox="-30 -460 ${w + 60} 920" aria-hidden="true"><path d="${GLYPHS[name].d}" transform="scale(1 -1)" fill="currentColor"/></svg>`;
 }

@@ -197,6 +197,26 @@
         "F4"
       ],
       "answer": 3
+    },
+    {
+      "type": "drill",
+      "kind": "name",
+      "count": 4,
+      "range": [
+        "C4",
+        "A5"
+      ]
+    },
+    {
+      "type": "drill",
+      "kind": "ear-melody",
+      "count": 3,
+      "range": [
+        "C4",
+        "A4"
+      ],
+      "length": 4,
+      "choices": 3
     }
   ]
 }

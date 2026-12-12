@@ -1,0 +1,804 @@
+{
+ "id": "concert-ecouter",
+ "title": "Nouveaux thèmes : écoute et lis",
+ "emoji": "🎟️",
+ "unit": "Concert ★★ · Haydn, Mozart, Satie…",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "La Surprise de Haydn",
+   "text": "Un thème tout doux (piano), puis un accord très fort (fortissimo) qui réveille le public ! Haydn s'amusait des auditeurs qui s'endormaient au concert.",
+   "staff": {
+    "notes": [
+     "C4",
+     "C4",
+     "E4",
+     "E4",
+     "G4",
+     "G4",
+     "E4",
+     "F4",
+     "F4",
+     "D4",
+     "D4",
+     "B3",
+     "B3",
+     "G3"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "C4",
+    "E4",
+    "E4",
+    "G4",
+    "G4",
+    "E4",
+    "F4",
+    "F4",
+    "D4",
+    "D4",
+    "B3",
+    "B3",
+    "G3"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le thème de Haydn commence par…",
+   "choices": [
+    "Do Do Mi Mi Sol Sol",
+    "Do Ré Mi Fa Sol La",
+    "Sol Sol Mi Mi Do Do"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "C4",
+     "E4",
+     "E4",
+     "G4",
+     "G4",
+     "E4",
+     "F4",
+     "F4",
+     "D4",
+     "D4",
+     "B3",
+     "B3",
+     "G3"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "C4",
+    "E4",
+    "E4",
+    "G4",
+    "G4",
+    "E4",
+    "F4",
+    "F4",
+    "D4",
+    "D4",
+    "B3",
+    "B3",
+    "G3"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100,
+   "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
+   "skill": "work:haydn"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans « La Surprise », l'accord qui réveille est joué…",
+   "choices": [
+    "ff (fortissimo, très fort)",
+    "pp (pianissimo)",
+    "staccato"
+   ],
+   "answer": 0,
+   "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
+   "skill": "work:haydn"
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai thème avec 🔊, puis touche la fausse note",
+   "notes": [
+    "C4",
+    "C4",
+    "E4",
+    "E4",
+    "A4",
+    "G4",
+    "E4"
+   ],
+   "answer": 4,
+   "play": [
+    "C4",
+    "C4",
+    "E4",
+    "E4",
+    "G4",
+    "G4",
+    "E4",
+    "F4",
+    "F4",
+    "D4",
+    "D4",
+    "B3",
+    "B3",
+    "G3"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100,
+   "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
+   "skill": "work:haydn"
+  },
+  {
+   "type": "info",
+   "title": "La 40e de Mozart",
+   "text": "Mi♭-Ré-Ré, Mi♭-Ré-Ré… Le thème de la Symphonie n° 40 avance par petits demi-tons inquiets, en sol mineur (2 bémols à l'armure).",
+   "staff": {
+    "notes": [
+     "Eb5",
+     "D5",
+     "D5",
+     "Eb5",
+     "D5",
+     "D5",
+     "Eb5",
+     "D5",
+     "D5",
+     "Bb5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "key": -2
+   },
+   "play": [
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Bb5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 120
+  },
+  {
+   "type": "qcm",
+   "prompt": "Avec l'armure (2 bémols), la 1re note est…",
+   "choices": [
+    "Mi♭",
+    "Mi",
+    "Ré"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "Eb5",
+     "D5",
+     "D5",
+     "Eb5",
+     "D5",
+     "D5",
+     "Eb5",
+     "D5",
+     "D5",
+     "Bb5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "key": -2
+   },
+   "play": [
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Bb5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mi♭ → Ré, c'est…",
+   "choices": [
+    "un demi-ton",
+    "un ton",
+    "une tierce"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "Eb5",
+     "D5"
+    ],
+    "key": -2
+   },
+   "play": [
+    "Eb5",
+    "D5"
+   ],
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40"
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai thème avec 🔊, puis touche la fausse note",
+   "notes": [
+    "Eb5",
+    "C5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5"
+   ],
+   "answer": 1,
+   "play": [
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Bb5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40"
+  },
+  {
+   "type": "info",
+   "title": "La Gymnopédie de Satie",
+   "text": "Satie écrit « Lent et douloureux » : une mélodie calme en Ré majeur (Fa♯ et Do♯ à l'armure), qui flotte sur 3 temps.",
+   "staff": {
+    "notes": [
+     "r",
+     "F#5",
+     "A5",
+     "G5",
+     "F#5",
+     "C#5",
+     "B4",
+     "C#5",
+     "D5",
+     "A4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3
+    ],
+    "key": 2,
+    "time": [
+     3,
+     4
+    ]
+   },
+   "play": [
+    "r",
+    "F#5",
+    "A5",
+    "G5",
+    "F#5",
+    "C#5",
+    "B4",
+    "C#5",
+    "D5",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "bpm": 72
+  },
+  {
+   "type": "qcm",
+   "prompt": "Avec l'armure, la 1re note (après le soupir) est…",
+   "choices": [
+    "Fa♯",
+    "Fa",
+    "Sol"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "r",
+     "F#5",
+     "A5",
+     "G5",
+     "F#5",
+     "C#5",
+     "B4",
+     "C#5",
+     "D5",
+     "A4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3
+    ],
+    "key": 2,
+    "time": [
+     3,
+     4
+    ]
+   },
+   "play": [
+    "r",
+    "F#5",
+    "A5",
+    "G5",
+    "F#5",
+    "C#5",
+    "B4",
+    "C#5",
+    "D5",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "bpm": 72,
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Fa♯ → La, les deux premières notes, forment…",
+   "choices": [
+    "une tierce",
+    "une seconde",
+    "une quinte"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "F#5",
+     "A5"
+    ],
+    "key": 2
+   },
+   "play": [
+    "F#5",
+    "A5"
+   ],
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Lent et douloureux », le tempo est…",
+   "choices": [
+    "lent",
+    "très rapide",
+    "de plus en plus vite"
+   ],
+   "answer": 0,
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le chœur nuptial de Wagner finit sur…",
+   "choices": [
+    "Do",
+    "Sol",
+    "Ré"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "C5",
+     "C5",
+     "C5",
+     "G4",
+     "D5",
+     "B4"
+    ],
+    "durations": [
+     1,
+     1.5,
+     0.5,
+     2,
+     1,
+     1.5,
+     0.5
+    ]
+   },
+   "play": [
+    "G4",
+    "C5",
+    "C5",
+    "C5",
+    "G4",
+    "D5",
+    "B4"
+   ],
+   "playDur": [
+    1,
+    1.5,
+    0.5,
+    2,
+    1,
+    1.5,
+    0.5
+   ],
+   "bpm": 80,
+   "work": "Wagner · Lohengrin, chœur nuptial (1850)",
+   "skill": "work:wagner"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "C4",
+    "C4",
+    "E4",
+    "E4",
+    "G4",
+    "G4",
+    "E4",
+    "F4",
+    "F4",
+    "D4",
+    "D4",
+    "B3",
+    "B3",
+    "G3"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100,
+   "choices": [
+    "Gymnopédie (Satie)",
+    "Symphonie n° 40 (Mozart)",
+    "La Surprise (Haydn)"
+   ],
+   "answer": 2,
+   "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
+   "skill": "work:haydn"
+  },
+  {
+   "type": "qcm",
+   "prompt": "La 40e de Mozart est en…",
+   "choices": [
+    "sol mineur",
+    "do majeur",
+    "ré majeur"
+   ],
+   "answer": 0,
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Haydn joue son thème « piano ». Ça veut dire…",
+   "choices": [
+    "doux",
+    "au piano seulement",
+    "très fort"
+   ],
+   "answer": 0,
+   "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
+   "skill": "work:haydn"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Bb5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "choices": [
+    "Marche nuptiale (Wagner)",
+    "Symphonie n° 40 (Mozart)",
+    "La Surprise (Haydn)"
+   ],
+   "answer": 1,
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "r",
+    "F#5",
+    "A5",
+    "G5",
+    "F#5",
+    "C#5",
+    "B4",
+    "C#5",
+    "D5",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "bpm": 72,
+   "choices": [
+    "French cancan (Offenbach)",
+    "Gymnopédie (Satie)",
+    "Symphonie n° 40 (Mozart)"
+   ],
+   "answer": 1,
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie"
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "G4",
+    "C5",
+    "C5",
+    "C5",
+    "G4",
+    "D5",
+    "B4",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1.5,
+    0.5,
+    2,
+    1,
+    1.5,
+    0.5,
+    2
+   ],
+   "bpm": 80,
+   "choices": [
+    "Gymnopédie (Satie)",
+    "Marche nuptiale (Wagner)",
+    "La Surprise (Haydn)"
+   ],
+   "answer": 1,
+   "work": "Wagner · Lohengrin, chœur nuptial (1850)",
+   "skill": "work:wagner"
+  }
+ ]
+}

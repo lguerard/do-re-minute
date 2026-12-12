@@ -124,6 +124,34 @@
       ],
       "answer": 0
     },
-    {"type": "drill", "kind": "ear-chord", "count": 6, "qualities": ["M", "m"], "roots": ["C4", "D4", "F4", "G4"]}
+    {
+      "type": "drill",
+      "kind": "ear-chord",
+      "count": 6,
+      "qualities": [
+        "M",
+        "m"
+      ],
+      "roots": [
+        "C4",
+        "D4",
+        "F4",
+        "G4"
+      ]
+    },
+    {
+      "type": "drill",
+      "kind": "ear-chord",
+      "count": 2,
+      "qualities": [
+        "M",
+        "m"
+      ],
+      "roots": [
+        "D4",
+        "E4",
+        "A4"
+      ]
+    }
   ]
 }

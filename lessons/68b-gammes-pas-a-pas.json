@@ -1,0 +1,88 @@
+{
+ "id": "gammes-pas-a-pas",
+ "title": "Gammes pas à pas",
+ "emoji": "🪜",
+ "unit": "Construire ★ · Intervalles et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Construire la gamme",
+   "text": "Gamme majeure : ton, ton, demi-ton, ton, ton, ton, demi-ton. Ajoute les notes une à une et vérifie chaque écart : il faut parfois un ♯ ou un ♭ pour garder la recette.",
+   "staff": {
+    "notes": [
+     "G4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "F#5",
+     "G5"
+    ]
+   },
+   "play": [
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F#5",
+    "G5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Sol majeur, la 7e note est…",
+   "choices": [
+    "Fa♯",
+    "Fa",
+    "Mi"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "build-scale",
+   "count": 9,
+   "scales": [
+    "major"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "D4",
+    "F4",
+    "A4",
+    "Bb3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-scale",
+   "count": 4,
+   "scales": [
+    "minor",
+    "harmonic"
+   ],
+   "roots": [
+    "A4",
+    "D4",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 3,
+   "scales": [
+    "major"
+   ],
+   "roots": [
+    "G4",
+    "D4",
+    "F4"
+   ]
+  }
+ ]
+}

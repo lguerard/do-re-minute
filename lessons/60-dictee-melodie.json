@@ -26,7 +26,7 @@
   {
    "type": "drill",
    "kind": "ear-melody",
-   "count": 8,
+   "count": 7,
    "range": [
     "C4",
     "G4"
@@ -37,13 +37,43 @@
   {
    "type": "drill",
    "kind": "ear-melody",
-   "count": 10,
+   "count": 8,
    "range": [
     "C4",
     "C5"
    ],
    "length": 4,
    "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-note",
+   "count": 4,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "ref": "C4"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-place",
+   "count": 4,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "ref": "C4"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-dictation",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "length": 4
   }
  ]
 }

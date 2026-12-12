@@ -52,7 +52,7 @@
   {
    "type": "drill",
    "kind": "chord",
-   "count": 10,
+   "count": 8,
    "qualities": [
     "M",
     "m"
@@ -69,7 +69,7 @@
   {
    "type": "drill",
    "kind": "chord",
-   "count": 8,
+   "count": 6,
    "qualities": [
     "M",
     "m"
@@ -83,6 +83,21 @@
    ],
    "inversions": true,
    "ask": "root"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 4,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "F4",
+    "G4"
+   ]
   }
  ]
 }

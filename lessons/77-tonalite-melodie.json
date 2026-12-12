@@ -1,0 +1,85 @@
+{
+ "id": "tonalite-melodie",
+ "title": "Trouver la tonalité",
+ "emoji": "🧭",
+ "unit": "Lecture ★ · Tonalité, harmonie, rythme",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Détective des tonalités",
+   "text": "Repère les altérations : un Fa♯ → Sol majeur, Fa♯ et Do♯ → Ré majeur, un Si♭ → Fa majeur, aucune → Do majeur. Puis regarde la dernière note : une mélodie finit souvent sur sa tonique.",
+   "staff": {
+    "notes": [
+     "G4",
+     "A4",
+     "B4",
+     "F#4",
+     "G4"
+    ]
+   },
+   "play": [
+    "G4",
+    "A4",
+    "B4",
+    "F#4",
+    "G4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une mélodie avec des Fa♯ qui finit sur Sol est en…",
+   "choices": [
+    "Sol majeur",
+    "Do majeur",
+    "Fa majeur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une mélodie avec des Si♭ qui finit sur Fa est en…",
+   "choices": [
+    "Fa majeur",
+    "Si♭ majeur",
+    "Ré majeur"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "tonality",
+   "count": 10,
+   "keys": [
+    0,
+    1,
+    -1,
+    2
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 4,
+   "keys": [
+    0,
+    1,
+    2,
+    -1,
+    -2
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 3,
+   "scales": [
+    "major"
+   ],
+   "roots": [
+    "G4",
+    "D4",
+    "F4"
+   ]
+  }
+ ]
+}

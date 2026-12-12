@@ -10,6 +10,10 @@ export interface StaffSpec {
   time?: [number, number];
   /** armure : dièses (> 0) ou bémols (< 0) */
   key?: number;
+  /** signes par note : nuances (p, mp, mf, f, ff, pp) dessous, stacc, accent, tenuto, fermata dessus */
+  marks?: (string | null)[];
+  /** barres de reprise au début et à la fin */
+  repeat?: boolean;
 }
 
 /** Champs communs : compétence suivie (statistiques, entraînement) et exercice généré. */
@@ -61,6 +65,8 @@ export interface TapNoteExercise extends Common {
   clef?: Clef;
   notes: string[];
   answer: number;
+  /** armure de la portée */
+  key?: number;
   /** 🔊 modèle à écouter (ex. le vrai thème pour trouver la fausse note) */
   play?: string[];
   playDur?: number[];
@@ -75,6 +81,15 @@ export interface RhythmExercise extends Common {
   pattern: number[];
   /** temps par mesure (décompte) : 4 par défaut, 3 pour une valse */
   beats?: number;
+  /** durée d'un temps en noires (1 par défaut ; 0.5 : on compte les croches, ex. 6/8 à 6 temps) */
+  pulse?: number;
+  /** chiffrage affiché (ex. [6, 8]) */
+  meter?: [number, number];
+  /** lecture rythmique : mélodie dessinée sur la portée (une note ou « r » par élément de pattern) */
+  notes?: string[];
+  /** portée à une ligne (rythme seul) */
+  oneLine?: boolean;
+  clef?: Clef;
   /** guitare : accord gratté à chaque note (un nom par élément de pattern, voir data/chords.json) */
   chords?: string[];
 }
@@ -96,6 +111,14 @@ export interface PlaceExercise extends Common {
   answer: string;
   /** plage autorisée [grave, aigu] (notes naturelles) */
   range?: [string, string];
+  /** notes fixes affichées avant la note à placer (ex. la 1re note d'un intervalle à construire) */
+  given?: string[];
+  /** l'octave compte (sinon tout Ré convient) */
+  exact?: boolean;
+  /** dictée : notes jouées (au début et sur 🔊) */
+  play?: string[];
+  /** boutons ♭ ♮ ♯ pour placer une note altérée (réponse exacte, ex. « F#4 ») */
+  accidentals?: boolean;
 }
 
 /** Petite explication (non notée) : un texte court, un exemple sur la portée, un son. */
@@ -109,7 +132,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale' | 'sign' | 'ear-dictation' | 'ear-progression';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -133,7 +156,9 @@ export interface DrillSpec {
   qualities?: string[];
   roots?: string[];
   inversions?: boolean;
-  ask?: 'quality' | 'root' | 'inversion';
+  ask?: 'quality' | 'root' | 'inversion' | 'symbol';
+  /** name : réponses en lettres (C, D, E…) */
+  letters?: boolean;
   /** armures : nombres d'altérations ; minor : tonalité mineure relative */
   keys?: number[];
   minor?: boolean;
@@ -146,6 +171,22 @@ export interface DrillSpec {
   bars?: number;
   /** dictée de mélodie : nombre de notes */
   length?: number;
+  /** armure de la portée (name : bécarres et altérations de l'armure à lire en contexte) */
+  key?: number;
+  /** harmonize : degrés proposés (I, IV, V…) */
+  degrees?: string[];
+  /** ear-progression : grilles proposées (suites de degrés) ; sevenths : accords de 7e (blues) */
+  progressions?: string[][];
+  sevenths?: boolean;
+  /** sign : signe dessiné → sens (ex. { "stacc": "piqué, très court" }) */
+  signs?: Record<string, string>;
+  /** read-rhythm : portée à une ligne (percussions) */
+  oneLine?: boolean;
+  /** build-interval : construire l'intervalle en dessous */
+  down?: boolean;
+  /** rythme : durée d'un temps en noires et chiffrage affiché (6/8 : pulse 0.5, beats 6) */
+  pulse?: number;
+  meter?: [number, number];
 }
 
 export type Exercise = QcmExercise | EarExercise | TapNoteExercise | RhythmExercise | FretExercise | PlaceExercise | InfoExercise;
@@ -192,6 +233,10 @@ export interface Duel {
   notes?: string[];
   /** duel sur le manche : positions possibles (notes naturelles) */
   positions?: FretPos[];
+  /** duel de théorie : nommer des intervalles (codes « 3M »…, 1re note tirée dans `notes`) ou des armures */
+  kind?: 'interval' | 'key';
+  intervals?: string[];
+  keys?: number[];
   count: number;
   seconds: number;
   /** id de la leçon à terminer pour débloquer le duel */

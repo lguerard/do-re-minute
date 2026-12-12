@@ -80,7 +80,7 @@
   {
    "type": "drill",
    "kind": "key",
-   "count": 14,
+   "count": 9,
    "keys": [
     0,
     1,
@@ -88,6 +88,34 @@
     3,
     4,
     5
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "key": 2,
+   "notes": [
+    "F#4",
+    "F4",
+    "C#5",
+    "C5",
+    "D5",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "key": 1,
+   "notes": [
+    "F#4",
+    "F4",
+    "G4",
+    "E4",
+    "A4",
+    "D4"
    ]
   }
  ]

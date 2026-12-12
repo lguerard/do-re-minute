@@ -1,0 +1,167 @@
+{
+ "id": "accords-melodie",
+ "title": "Accompagner une mélodie",
+ "emoji": "🎹",
+ "unit": "Lecture ★ · Tonalité, harmonie, rythme",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Quel accord sous la mélodie ?",
+   "text": "Une mélodie se pose sur des accords. Si la mesure n'utilise que Do, Mi et Sol, l'accord de Do (I) l'accompagne ; Fa-La-Do → Fa (IV) ; Sol-Si-Ré → Sol (V).",
+   "staff": {
+    "notes": [
+     "C4",
+     "E4",
+     "G4",
+     "E4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "E4",
+    "C4+E4+G4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 96
+  },
+  {
+   "type": "qcm",
+   "prompt": "La mesure Sol-Si-Ré-Si (en Do majeur) va avec l'accord…",
+   "choices": [
+    "Sol (V)",
+    "Do (I)",
+    "Fa (IV)"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "B4",
+     "D5",
+     "B4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Fa-La-Do, c'est l'accord du…",
+   "choices": [
+    "IVe degré en Do majeur",
+    "Ve degré",
+    "Ier degré"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 7,
+   "roots": [
+    "C4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 3,
+   "roots": [
+    "G4",
+    "F4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 3,
+   "roots": [
+    "C4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V",
+    "VI"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 2,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "3M",
+    "5J"
+   ]
+  }
+ ]
+}

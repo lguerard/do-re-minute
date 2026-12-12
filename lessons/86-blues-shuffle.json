@@ -1,0 +1,127 @@
+{
+ "id": "blues-shuffle",
+ "title": "Le shuffle",
+ "emoji": "🚂",
+ "unit": "Styles ★ · Le blues",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Longue-courte, longue-courte",
+   "text": "Le shuffle (ou swing) coupe chaque temps en deux notes inégales : une longue, une courte, comme un triolet dont on lie les deux premières notes. On l'écrit souvent en croches, mais on le joue « ba-da ba-da », comme un train !",
+   "play": [
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5"
+   ],
+   "playDur": [
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333
+   ],
+   "bpm": 88
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans le shuffle, les deux notes d'un temps sont…",
+   "choices": [
+    "longue puis courte",
+    "courte puis longue",
+    "égales"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une croche « swing » longue dure…",
+   "choices": [
+    "les 2/3 du temps",
+    "la moitié du temps",
+    "tout le temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le shuffle ressemble à…",
+   "choices": [
+    "un triolet dont on lie les 2 premières notes",
+    "deux doubles croches",
+    "une noire pointée"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 6,
+   "bpm": 84,
+   "cells": [
+    [
+     0.6667,
+     0.3333
+    ],
+    [
+     1
+    ],
+    [
+     -1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 4,
+   "bpm": 84,
+   "cells": [
+    [
+     0.6667,
+     0.3333
+    ],
+    [
+     1
+    ],
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "bpm": 76,
+   "beats": 4,
+   "cells": [
+    [
+     0.6667,
+     0.3333
+    ],
+    [
+     1
+    ],
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ]
+   ]
+  }
+ ]
+}

@@ -73,7 +73,7 @@ export function pitchName(n: string): string {
 }
 
 /** Armures : nombre d'altérations (dièses > 0, bémols < 0) → tonique majeure et relative mineure. */
-const MAJOR_KEYS: Record<number, string> = { 0: 'C4', 1: 'G4', 2: 'D4', 3: 'A4', 4: 'E4', 5: 'B4', 6: 'F#4', 7: 'C#4', [-1]: 'F4', [-2]: 'Bb4', [-3]: 'Eb4', [-4]: 'Ab4', [-5]: 'Db4', [-6]: 'Gb4', [-7]: 'Cb4' };
+export const MAJOR_KEYS: Record<number, string> = { 0: 'C4', 1: 'G4', 2: 'D4', 3: 'A4', 4: 'E4', 5: 'B4', 6: 'F#4', 7: 'C#4', [-1]: 'F4', [-2]: 'Bb4', [-3]: 'Eb4', [-4]: 'Ab4', [-5]: 'Db4', [-6]: 'Gb4', [-7]: 'Cb4' };
 
 export function keyName(key: number, minor = false): string {
   const tonic = MAJOR_KEYS[key];
@@ -81,15 +81,20 @@ export function keyName(key: number, minor = false): string {
 }
 
 /** Gammes : majeure et mineures, à partir d'une tonique. */
-export const SCALES: Record<string, { name: string; semis: number[] }> = {
+export const SCALES: Record<string, { name: string; semis: number[]; steps?: number[] }> = {
   major: { name: 'majeure', semis: [0, 2, 4, 5, 7, 9, 11, 12] },
   minor: { name: 'mineure naturelle', semis: [0, 2, 3, 5, 7, 8, 10, 12] },
   harmonic: { name: 'mineure harmonique', semis: [0, 2, 3, 5, 7, 8, 11, 12] },
   melodic: { name: 'mineure mélodique', semis: [0, 2, 3, 5, 7, 9, 11, 12] },
+  // gammes à moins de 7 notes : degrés (lettres) donnés à part — 1 2 3 5 6, 1 ♭3 4 5 ♭7, 1 ♭3 4 ♭5 5 ♭7
+  pentatonic: { name: 'pentatonique majeure', semis: [0, 2, 4, 7, 9, 12], steps: [0, 1, 2, 4, 5, 7] },
+  minorpent: { name: 'pentatonique mineure', semis: [0, 3, 5, 7, 10, 12], steps: [0, 2, 3, 4, 6, 7] },
+  blues: { name: 'blues', semis: [0, 3, 5, 6, 7, 10, 12], steps: [0, 2, 3, 4, 4, 6, 7] },
 };
 
 export function scaleNotes(tonic: string, kind: string): string[] {
-  return SCALES[kind].semis.map((se, i) => above(tonic, i, se));
+  const sc = SCALES[kind];
+  return sc.semis.map((se, i) => above(tonic, sc.steps?.[i] ?? i, se));
 }
 
 /** Toutes les notes naturelles de `low` à `high` inclus. */
@@ -101,4 +106,62 @@ export function naturalRange(low: string, high: string): string[] {
   const hi = LETTERS.indexOf(ph.letter) + 7 * ph.octave;
   for (; li <= hi; li++) out.push(LETTERS[li % 7] + Math.floor(li / 7));
   return out;
+}
+
+/** Note naturelle située `k` degrés plus haut (k > 0) ou plus bas (k < 0) : Ré4 + 2 = Fa4. */
+export function natStep(n: string, k: number): string {
+  const p = parseNote(n);
+  const li = LETTERS.indexOf(p.letter) + 7 * p.octave + k;
+  return LETTERS[((li % 7) + 7) % 7] + Math.floor(li / 7);
+}
+
+/** Autre nom de la même note (enharmonie) avec au plus une altération : Do♯ ↔ Ré♭, Mi ↔ Fa♭. */
+export function enharmonic(n: string): string | null {
+  const p = parseNote(n);
+  for (const k of [1, -1]) {
+    const li = LETTERS.indexOf(p.letter) + k;
+    const letter = LETTERS[((li % 7) + 7) % 7];
+    const octave = p.octave + Math.floor(li / 7);
+    const alter = midi(n) - (12 * (octave + 1) + NAT[letter]);
+    if (Math.abs(alter) <= 1) return noteStr(letter, alter, octave);
+  }
+  return null;
+}
+
+/** Tonique d'une tonalité (armure `key`), majeure ou relative mineure, ramenée sous le Do5. */
+export function keyTonic(key: number, minor = false): string {
+  const t = minor ? above(MAJOR_KEYS[key], 5, 9) : MAJOR_KEYS[key];
+  const p = parseNote(t);
+  return p.octave >= 5 ? noteStr(p.letter, p.alter, p.octave - 1) : t;
+}
+
+/** Armure (nombre de dièses ou de bémols) d'une tonique majeure, ex. « G » → 1. */
+export function keyOfTonic(tonic: string): number {
+  const name = pitchName(tonic);
+  const k = Object.keys(MAJOR_KEYS).map(Number).find(k => pitchName(MAJOR_KEYS[k]) === name);
+  return k ?? 0;
+}
+
+export const DEGREES = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+
+/** Accord de trois sons construit sur un degré de la gamme majeure de `tonic` (notes de la gamme). */
+export function degreeChord(tonic: string, degree: string): { notes: string[]; quality: string } {
+  const i = DEGREES.indexOf(degree);
+  const sc = [...scaleNotes(tonic, 'major').slice(0, 7), ...scaleNotes(above(tonic, 7, 12), 'major').slice(0, 7)];
+  const notes = [sc[i], sc[i + 2], sc[i + 4]];
+  const third = midi(notes[1]) - midi(notes[0]), fifth = midi(notes[2]) - midi(notes[0]);
+  return { notes, quality: fifth === 6 ? 'dim' : third === 4 ? 'M' : 'm' };
+}
+
+/** Nom anglo-saxon d'une note : « F#4 » → « F♯ ». */
+export function letterName(n: string): string {
+  const p = parseNote(n);
+  return p.letter + (p.alter > 0 ? '♯'.repeat(p.alter) : p.alter < 0 ? '♭'.repeat(-p.alter) : '');
+}
+
+const SYMBOL_SUFFIX: Record<string, string> = { M: '', m: 'm', dim: 'dim', aug: '+', '7': '7', M7: 'maj7', m7: 'm7' };
+
+/** Chiffrage anglo-saxon d'un accord : (« A3 », « m ») → « Am », (« G4 », « 7 ») → « G7 ». */
+export function chordSymbol(root: string, quality: string): string {
+  return letterName(root) + SYMBOL_SUFFIX[quality];
 }

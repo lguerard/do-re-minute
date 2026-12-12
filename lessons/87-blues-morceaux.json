@@ -1,0 +1,229 @@
+{
+ "id": "blues-morceaux",
+ "title": "Écouter les grands blues",
+ "emoji": "📻",
+ "unit": "Styles ★ · Le blues",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Un riff de boogie",
+   "text": "Ce riff de basse (écrit pour l'appli, dans le style boogie-woogie) monte sur l'accord de Do avec la 6te (La) puis la 7e mineure (Si♭) : c'est la couleur du blues. On l'entend, transposé, sous des centaines de morceaux.",
+   "staff": {
+    "notes": [
+     "C4",
+     "E4",
+     "G4",
+     "A4",
+     "Bb4",
+     "A4",
+     "G4",
+     "E4"
+    ],
+    "durations": [
+     0.6667,
+     0.3333,
+     0.6667,
+     0.3333,
+     0.6667,
+     0.3333,
+     0.6667,
+     0.3333
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "A4",
+    "Bb4",
+    "A4",
+    "G4",
+    "E4"
+   ],
+   "playDur": [
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans ce riff, quelle note donne la couleur blues (la 7e mineure) ?",
+   "choices": [
+    "Si♭",
+    "Mi",
+    "Sol"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "E4",
+     "G4",
+     "A4",
+     "Bb4",
+     "A4",
+     "G4",
+     "E4"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "A4",
+    "Bb4",
+    "A4",
+    "G4",
+    "E4"
+   ],
+   "playDur": [
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333,
+    0.6667,
+    0.3333
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Johnny B. Goode » (Chuck Berry, 1958) repose sur…",
+   "choices": [
+    "une grille de blues de 12 mesures",
+    "une valse à 3 temps",
+    "une grille I-V-VI-IV"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Hound Dog » (Elvis Presley, 1956) est construit sur…",
+   "choices": [
+    "le blues de 12 mesures",
+    "un 6/8",
+    "une gamme par tons"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« The Thrill Is Gone » (B.B. King, 1969) est un blues…",
+   "choices": [
+    "mineur (en Si mineur), lent",
+    "majeur et très rapide",
+    "à 3 temps"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Sweet Home Chicago » (Robert Johnson, 1936) se joue avec un rythme…",
+   "choices": [
+    "shuffle (longue-courte)",
+    "de valse",
+    "de marche à 2 temps égaux"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans un blues, le chanteur répète souvent son premier vers. La forme des paroles est…",
+   "choices": [
+    "A A B (deux fois la même ligne, puis la réponse)",
+    "A B C D",
+    "un seul vers répété 12 fois"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 4,
+   "roots": [
+    "C4",
+    "A4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "I",
+     "I",
+     "I"
+    ],
+    [
+     "IV",
+     "IV",
+     "I",
+     "I"
+    ],
+    [
+     "V",
+     "IV",
+     "I",
+     "V"
+    ]
+   ],
+   "sevenths": true,
+   "prompt": "Quelle ligne de la grille blues entends-tu ?"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "minorpent",
+    "blues",
+    "major"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 88,
+   "cells": [
+    [
+     0.6667,
+     0.3333
+    ],
+    [
+     1
+    ],
+    [
+     -1
+    ],
+    [
+     2
+    ]
+   ]
+  }
+ ]
+}

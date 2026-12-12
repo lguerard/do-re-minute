@@ -1,0 +1,89 @@
+{
+ "id": "boss-lecture",
+ "title": "Boss : le chef de pupitre",
+ "emoji": "👾",
+ "unit": "Lecture ★ · Tonalité, harmonie, rythme",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "tonality",
+   "count": 6,
+   "keys": [
+    0,
+    1,
+    -1
+   ],
+   "minor": true
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 6,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 4,
+   "bpm": 80,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "3m",
+    "3M",
+    "4J",
+    "5J",
+    "6M"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 2,
+   "qualities": [
+    "M",
+    "m"
+   ]
+  }
+ ]
+}

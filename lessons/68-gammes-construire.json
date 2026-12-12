@@ -1,0 +1,92 @@
+{
+ "id": "gammes-construire",
+ "title": "Gammes : la fausse note",
+ "emoji": "🕵️",
+ "unit": "Construire ★ · Intervalles et gammes",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "La recette de la gamme",
+   "text": "Gamme majeure : ton, ton, demi-ton, ton, ton, ton, demi-ton. En Ré majeur, il faut Fa♯ et Do♯ pour respecter la recette. Une altération oubliée, et la gamme sonne faux !",
+   "staff": {
+    "notes": [
+     "D4",
+     "E4",
+     "F#4",
+     "G4",
+     "A4",
+     "B4",
+     "C#5",
+     "D5"
+    ]
+   },
+   "play": [
+    "D4",
+    "E4",
+    "F#4",
+    "G4",
+    "A4",
+    "B4",
+    "C#5",
+    "D5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Il manque quoi dans « Ré Mi Fa Sol La Si Do Ré » pour Ré majeur ?",
+   "choices": [
+    "Fa♯ et Do♯",
+    "Si♭",
+    "rien"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 9,
+   "scales": [
+    "major"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "D4",
+    "F4",
+    "A4",
+    "Bb3",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 5,
+   "scales": [
+    "minor",
+    "harmonic"
+   ],
+   "roots": [
+    "A4",
+    "D4",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 4,
+   "scales": [
+    "major",
+    "minor",
+    "harmonic",
+    "melodic"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "A4"
+   ]
+  }
+ ]
+}

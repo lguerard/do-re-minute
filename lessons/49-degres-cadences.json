@@ -202,6 +202,67 @@
     "E5",
     "G5"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "qualities": [
+    "M",
+    "m",
+    "dim"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "VI",
+     "IV",
+     "V"
+    ]
+   ]
   }
  ]
 }

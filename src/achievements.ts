@@ -27,6 +27,7 @@ export function statValue(stat: string, s: Save = load()): number {
     case 'reviews': return s.reviews;
     case 'practiced': return s.practiced;
     case 'boss': return s.bosses;
+    case 'series': return Math.max(0, ...Object.values(s.series ?? {}));
     case 'duelBest': return Math.max(0, ...Object.values(s.records));
     default: return 0;
   }

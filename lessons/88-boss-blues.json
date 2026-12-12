@@ -1,0 +1,128 @@
+{
+ "id": "boss-blues",
+ "title": "Boss : le bœuf blues",
+ "emoji": "👾",
+ "unit": "Styles ★ · Le blues",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 5,
+   "roots": [
+    "C4",
+    "G4",
+    "A4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "I",
+     "I",
+     "I"
+    ],
+    [
+     "IV",
+     "IV",
+     "I",
+     "I"
+    ],
+    [
+     "V",
+     "IV",
+     "I",
+     "V"
+    ]
+   ],
+   "sevenths": true,
+   "prompt": "Quelle ligne de la grille blues entends-tu ?"
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 4,
+   "scales": [
+    "minorpent",
+    "blues",
+    "major"
+   ],
+   "roots": [
+    "A4",
+    "E4",
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 3,
+   "scales": [
+    "minorpent",
+    "blues"
+   ],
+   "roots": [
+    "A4",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "7",
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 88,
+   "cells": [
+    [
+     0.6667,
+     0.3333
+    ],
+    [
+     1
+    ],
+    [
+     -1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 84,
+   "cells": [
+    [
+     0.6667,
+     0.3333
+    ],
+    [
+     1
+    ],
+    [
+     0.3333,
+     0.3333,
+     0.3334
+    ]
+   ],
+   "choices": 3
+  }
+ ]
+}

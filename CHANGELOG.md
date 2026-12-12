@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.10.0
+- ✨ Premier style : unité « Le blues » 🎷 (grille de 12 mesures en accords de 7e à l'oreille, pentatonique mineure et gamme blues, shuffle à taper, analyse de morceaux célèbres : Chuck Berry, Elvis Presley, B.B. King, Robert Johnson, riff original de boogie, boss), notion d'entraînement, badge, saxophone en boutique
+- ✨ Nouvelles formes d'exercices générés : construire un intervalle (placer la 2e note, en montant ou en descendant), octaves (toucher le plus aigu / le plus grave), gamme à corriger (trouver la fausse note), enharmonies (Do♯ = Ré♭), notes à lire avec une armure et des bécarres (lire et toucher)
+- ✨ Rythme : 6/8 avec métronome à la croche et chiffrage affiché, triolets (à taper, à reconnaître, « 3 » dessiné sur la portée)
+- ✨ 24 nouvelles leçons : Clés ★ (octaves, clé d'ut, trois clés), Altérations ★ (armure et bécarre, enharmonies), Construire ★ (intervalles montants et descendants, au demi-ton près, augmentés et diminués, gammes à corriger et pas à pas, boss), Rythme 5 (6/8, triolets), Révision ★ (notes, théorie, oreille mélangées), Lecture ★ (tonalité, accompagnement, lecture rythmique, chiffrages, grilles), Concert ★★ (Haydn, Mozart, Offenbach, Satie, Wagner)
+- ✨ Plus de pratique et plus de variété : 40 leçons enrichies (tons et demi-tons, armures, cycle des quintes, renversements, 7e, cadences, rythmes 1 à 4, oreille, classiques…), jamais plus de 3 exercices de la même forme d'affilée
+- ✨ Unité Lecture ★ : trouver la tonalité d'une mélodie, choisir l'accord qui l'accompagne (I, IV, V, VI), lire et taper le rythme d'une mesure écrite sur la portée, boss
+- ✨ Dictée de notes : on entend Do puis une note, on la place sur la portée
+- ✨ Placer une note altérée avec ♭ ♮ ♯ : intervalles au demi-ton près (tierce majeure, quinte juste…), gammes construites note par note
+- ✨ Chiffrages anglo-saxons : notes en lettres (C, D, E…) et accords (C, Am, G7)
+- ✨ Signes dessinés sur la portée (glyphes Bravura) : nuances pp à ff, staccato, accent, tenuto, point d'orgue, reprises
+- ✨ Entraînement : 5 nouvelles notions, mode « série parfaite » ⚡ (la 1re erreur arrête, paliers 10/20/30, record par notion), chrono qui accélère ⏱️ (9 s → 3 s par question), carte de chaleur des notes sur la portée
+- ✨ 4 duels : clé d'ut, « des graves » (clé de fa et lignes supplémentaires), intervalles, armures
+- ✨ Grilles d'accords à l'oreille (I-IV-V-I, I-V-VI-IV…), dictée de mélodies note après note, lecture rythmique sur une ligne (clé de percussion)
+- 🏅 9 badges (nouvelles unités, séries parfaites de 10 et 30), 2 articles de boutique (clé d'or, bateau du 6/8)
+- 💄 Portée : croches et doubles croches ligaturées par temps (par noire pointée en 6/8), triolets avec leur « 3 »
+- 🐛 Notes en vert/rouge bien visibles sur la portée claire du thème sombre ; notion « Lignes supplémentaires » débloquée au bon moment
+- ✅ Tests : nouvelles formes, enharmonies, 6/8 et triolets, variété des leçons, notions d'entraînement, série parfaite (e2e)
+
 ## v0.9.0
 - 🐛 Vraie clé de sol : glyphes SMuFL de la police Bravura (SIL OFL 1.1), spirale autour de la ligne du Sol ; clés de fa et d'ut, têtes, hampes, crochets, silences, points, armures et chiffrages dessinés proprement
 - 🐛 Rythme réparé : bouton « 🔊 Écouter le rythme », métronome audible et visuel pendant toute la mesure, clics calés sur l'horloge audio, latence Android/Bluetooth compensée, calibrage dans Progrès, notation tolérante (≈ 1 erreur sur 5), retour note par note (✓, tôt, tard, ✗), tutoriel au premier exercice, plus de zoom sur le bouton TAP

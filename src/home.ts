@@ -63,7 +63,7 @@ export function renderHome(root: HTMLElement, go: Go): void {
     <button class="reviewbtn practicebtn" data-act="practice"><span>🏋️</span><b>Entraînement</b><small>${TOPICS.filter(topicUnlocked).length ? `${TOPICS.filter(topicUnlocked).length} notions à travailler sans limite, ciblé sur tes points faibles` : 'Termine « Les lignes » pour débloquer'}</small></button>
     <div class="duels">${DUELS.map(d => {
       const open = duelUnlocked(d);
-      return `<button class="duelbtn" data-duel="${d.id}" ${open ? '' : 'disabled'}><span>${open ? d.emoji : '🔒'}</span><b>${d.title}</b><small>${open ? `${d.count} notes en ${d.seconds} s · record ${s.records[d.id] ?? 0}` : `Termine « ${LESSONS.find(l => l.id === d.unlockAfter)?.title ?? '…'} » pour débloquer`}</small></button>`;
+      return `<button class="duelbtn" data-duel="${d.id}" ${open ? '' : 'disabled'}><span>${open ? d.emoji : '🔒'}</span><b>${d.title}</b><small>${open ? `${d.count} ${d.kind ? 'réponses' : 'notes'} en ${d.seconds} s · record ${s.records[d.id] ?? 0}` : `Termine « ${LESSONS.find(l => l.id === d.unlockAfter)?.title ?? '…'} » pour débloquer`}</small></button>`;
     }).join('')}</div>
     <div class="path">${nodes}</div>
   </section>${tabbar('learn')}`;

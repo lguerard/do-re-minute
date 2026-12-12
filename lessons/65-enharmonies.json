@@ -1,0 +1,95 @@
+{
+ "id": "enharmonies",
+ "title": "Enharmonies",
+ "emoji": "🎭",
+ "unit": "Altérations ★ · En contexte",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Même son, deux noms",
+   "text": "Do♯ et Ré♭ se jouent sur la même touche du piano : ce sont des enharmonies. Mi et Fa (ou Si et Do) sont à un demi-ton : Mi♯ sonne comme Fa, Fa♭ comme Mi.",
+   "staff": {
+    "notes": [
+     "C#4",
+     "Db4"
+    ]
+   },
+   "play": [
+    "C#4",
+    "Db4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do♯ s'appelle aussi…",
+   "choices": [
+    "Ré♭",
+    "Do♭",
+    "Ré♯"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C#4"
+    ]
+   },
+   "play": [
+    "C#4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Entre Mi et Fa, il y a…",
+   "choices": [
+    "un demi-ton (pas de touche noire)",
+    "un ton",
+    "une tierce"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "enharmonic",
+   "count": 12,
+   "notes": [
+    "C#4",
+    "Db4",
+    "D#4",
+    "Eb4",
+    "F#4",
+    "Gb4",
+    "G#4",
+    "Ab4",
+    "A#4",
+    "Bb4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "enharmonic",
+   "count": 4,
+   "notes": [
+    "E4",
+    "F4",
+    "B4",
+    "C5",
+    "E#4",
+    "Cb5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "notes": [
+    "C#4",
+    "Db4",
+    "F#4",
+    "Gb4",
+    "Ab4",
+    "Bb4",
+    "Eb5"
+   ]
+  }
+ ]
+}

@@ -214,6 +214,43 @@
    "skill": "work:maman"
   },
   {
+   "type": "tapnote",
+   "prompt": "Touche le Ré ♯",
+   "notes": [
+    "E5",
+    "D#5",
+    "E5",
+    "B4",
+    "D5"
+   ],
+   "answer": 1,
+   "play": [
+    "E5",
+    "D#5",
+    "E5",
+    "D#5",
+    "E5",
+    "B4",
+    "D5",
+    "C5",
+    "A4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5
+   ],
+   "bpm": 100,
+   "work": "Beethoven · Lettre à Élise, WoO 59 (1810)",
+   "skill": "work:elise"
+  },
+  {
    "type": "qcm",
    "prompt": "Lis le début de ce thème. Il commence par…",
    "choices": [
@@ -333,6 +370,50 @@
    "bpm": 120,
    "work": "Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)",
    "skill": "work:menuet"
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Touche la note la plus grave du thème",
+   "notes": [
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "answer": 3,
+   "play": [
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5",
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 90,
+   "work": "Grieg · Peer Gynt, « Au matin » (1875)",
+   "skill": "work:aumatin"
   },
   {
    "type": "qcm",
@@ -901,85 +982,24 @@
    "skill": "work:turque"
   },
   {
-   "type": "tapnote",
-   "prompt": "Touche le Ré ♯",
-   "notes": [
-    "E5",
-    "D#5",
-    "E5",
-    "B4",
-    "D5"
-   ],
-   "answer": 1,
-   "play": [
-    "E5",
-    "D#5",
-    "E5",
-    "D#5",
-    "E5",
-    "B4",
-    "D5",
-    "C5",
-    "A4"
-   ],
-   "playDur": [
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    1.5
-   ],
-   "bpm": 100,
-   "work": "Beethoven · Lettre à Élise, WoO 59 (1810)",
-   "skill": "work:elise"
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "range": [
+    "C4",
+    "A5"
+   ]
   },
   {
-   "type": "tapnote",
-   "prompt": "Touche la note la plus grave du thème",
-   "notes": [
-    "G5",
-    "E5",
-    "D5",
-    "C5",
-    "D5",
-    "E5"
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
    ],
-   "answer": 3,
-   "play": [
-    "G5",
-    "E5",
-    "D5",
-    "C5",
-    "D5",
-    "E5",
-    "G5",
-    "E5",
-    "D5",
-    "C5",
-    "D5",
-    "E5"
-   ],
-   "playDur": [
-    1,
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    1,
-    1,
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    1
-   ],
-   "bpm": 90,
-   "work": "Grieg · Peer Gynt, « Au matin » (1875)",
-   "skill": "work:aumatin"
+   "length": 4,
+   "choices": 3
   }
  ]
 }

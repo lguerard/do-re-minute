@@ -50,7 +50,7 @@
   {
    "type": "drill",
    "kind": "chord",
-   "count": 12,
+   "count": 9,
    "qualities": [
     "7",
     "M7",
@@ -61,6 +61,31 @@
     "D4",
     "F4",
     "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 4,
+   "qualities": [
+    "M",
+    "7"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4"
+   ],
+   "prompt": "Accord parfait ou accord de 7e ?"
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m",
+    "dim"
    ]
   }
  ]

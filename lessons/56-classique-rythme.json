@@ -89,85 +89,6 @@
    "skill": "work:joie"
   },
   {
-   "type": "rhythm",
-   "prompt": "Ode à la joie : la fin de la phrase",
-   "bpm": 96,
-   "pattern": [
-    1,
-    1,
-    1,
-    1,
-    1.5,
-    0.5,
-    2
-   ],
-   "beats": 4,
-   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
-   "skill": "work:joie"
-  },
-  {
-   "type": "rhythm",
-   "prompt": "Petite musique de nuit : la 1re mesure",
-   "bpm": 96,
-   "pattern": [
-    1,
-    -0.5,
-    0.5,
-    1,
-    -0.5,
-    0.5
-   ],
-   "work": "Mozart · Une petite musique de nuit, K. 525 (1787)",
-   "skill": "work:nachtmusik"
-  },
-  {
-   "type": "rhythm",
-   "prompt": "Nouveau Monde : une mesure lente",
-   "bpm": 80,
-   "pattern": [
-    1.5,
-    0.5,
-    2
-   ],
-   "work": "Dvořák · Symphonie « Du Nouveau Monde », Largo (1893)",
-   "skill": "work:nouveaumonde"
-  },
-  {
-   "type": "rhythm",
-   "prompt": "Menuet en sol : une mesure à 3 temps",
-   "bpm": 96,
-   "beats": 3,
-   "pattern": [
-    1,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "work": "Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)",
-   "skill": "work:menuet"
-  },
-  {
-   "type": "rhythm",
-   "prompt": "Guillaume Tell (Rossini, 1829) : le galop",
-   "bpm": 72,
-   "pattern": [
-    0.25,
-    0.25,
-    0.5,
-    0.25,
-    0.25,
-    0.5,
-    0.25,
-    0.25,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "work": "Rossini · Guillaume Tell, ouverture (1829)",
-   "skill": "work:tell"
-  },
-  {
    "type": "qcm",
    "prompt": "Complète la mesure de l'Ode à la joie (4/4) : noire pointée, croche, puis…",
    "choices": [
@@ -203,6 +124,38 @@
    "bpm": 110,
    "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
    "skill": "work:joie"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Ode à la joie : la fin de la phrase",
+   "bpm": 96,
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    0.5,
+    2
+   ],
+   "beats": 4,
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
+   "skill": "work:joie"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Petite musique de nuit : la 1re mesure",
+   "bpm": 96,
+   "pattern": [
+    1,
+    -0.5,
+    0.5,
+    1,
+    -0.5,
+    0.5
+   ],
+   "work": "Mozart · Une petite musique de nuit, K. 525 (1787)",
+   "skill": "work:nachtmusik"
   },
   {
    "type": "qcm",
@@ -257,6 +210,18 @@
    "bpm": 120,
    "work": "Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)",
    "skill": "work:menuet"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Nouveau Monde : une mesure lente",
+   "bpm": 80,
+   "pattern": [
+    1.5,
+    0.5,
+    2
+   ],
+   "work": "Dvořák · Symphonie « Du Nouveau Monde », Largo (1893)",
+   "skill": "work:nouveaumonde"
   },
   {
    "type": "qcm",
@@ -326,6 +291,21 @@
    "skill": "work:maman"
   },
   {
+   "type": "rhythm",
+   "prompt": "Menuet en sol : une mesure à 3 temps",
+   "bpm": 96,
+   "beats": 3,
+   "pattern": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "work": "Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)",
+   "skill": "work:menuet"
+  },
+  {
    "type": "qcm",
    "prompt": "Combien de temps dure la note finale (Eb, une blanche) de « ta-ta-ta-taaa » ?",
    "choices": [
@@ -382,6 +362,26 @@
    "bpm": 108,
    "work": "Beethoven · Symphonie n° 5 (1808)",
    "skill": "work:cinquieme"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Guillaume Tell (Rossini, 1829) : le galop",
+   "bpm": 72,
+   "pattern": [
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "work": "Rossini · Guillaume Tell, ouverture (1829)",
+   "skill": "work:tell"
   },
   {
    "type": "qcm",
@@ -449,6 +449,28 @@
    "bpm": 88,
    "work": "Mozart · Marche turque, sonate K. 331 (1783)",
    "skill": "work:turque"
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "bpm": 80,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ]
   }
  ]
 }

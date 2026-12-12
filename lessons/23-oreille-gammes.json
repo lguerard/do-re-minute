@@ -156,6 +156,28 @@
         "Une fausse note ❌"
       ],
       "answer": 0
+    },
+    {
+      "type": "drill",
+      "kind": "ear-scale",
+      "count": 3,
+      "scales": [
+        "major",
+        "minor"
+      ]
+    },
+    {
+      "type": "drill",
+      "kind": "scale",
+      "count": 3,
+      "scales": [
+        "major",
+        "minor"
+      ],
+      "roots": [
+        "C4",
+        "A4"
+      ]
     }
   ]
 }

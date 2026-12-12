@@ -196,6 +196,19 @@
     "D4",
     "F4"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 4,
+   "scales": [
+    "major"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ]
   }
  ]
 }

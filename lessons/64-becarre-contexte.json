@@ -115,6 +115,32 @@
     "D4",
     "A4"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "key": 1,
+   "notes": [
+    "F#4",
+    "F4",
+    "G4",
+    "E4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "key": -1,
+   "notes": [
+    "Bb4",
+    "B4",
+    "A4",
+    "C5",
+    "G4"
+   ]
   }
  ]
 }

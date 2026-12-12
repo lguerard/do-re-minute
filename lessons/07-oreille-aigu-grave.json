@@ -107,6 +107,29 @@
         "🔼 La 2e"
       ],
       "answer": 0
+    },
+    {
+      "type": "drill",
+      "kind": "ear-melody",
+      "count": 3,
+      "range": [
+        "C4",
+        "G4"
+      ],
+      "length": 2,
+      "choices": 2
+    },
+    {
+      "type": "drill",
+      "kind": "ear-note",
+      "count": 3,
+      "notes": [
+        "C4",
+        "G4",
+        "C5"
+      ],
+      "ref": "C4",
+      "choices": 3
     }
   ]
 }

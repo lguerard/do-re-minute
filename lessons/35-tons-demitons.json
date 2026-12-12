@@ -321,6 +321,36 @@
     "très différemment"
    ],
    "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "B4"
+   ],
+   "intervals": [
+    "2m",
+    "2M"
+   ],
+   "prompt": "Ton (seconde majeure) ou demi-ton (seconde mineure) ?"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "2m",
+    "2M"
+   ],
+   "prompt": "Ton (seconde majeure) ou demi-ton (seconde mineure) ?"
   }
  ]
 }

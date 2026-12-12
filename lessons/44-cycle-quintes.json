@@ -64,7 +64,7 @@
   {
    "type": "drill",
    "kind": "key",
-   "count": 16,
+   "count": 11,
    "keys": [
     0,
     1,
@@ -89,6 +89,34 @@
     -2
    ],
    "minor": true
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 3,
+   "scales": [
+    "major"
+   ],
+   "roots": [
+    "G4",
+    "D4",
+    "F4",
+    "Bb3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "key": 3,
+   "notes": [
+    "F#4",
+    "C#5",
+    "G#4",
+    "G4",
+    "A4",
+    "B4"
+   ]
   }
  ]
 }

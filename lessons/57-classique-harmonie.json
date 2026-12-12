@@ -486,6 +486,21 @@
    "answer": 1,
    "work": "Bach · Prélude en do, BWV 846 (1722)",
    "skill": "chord:M"
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4",
+    "A4"
+   ]
   }
  ]
 }

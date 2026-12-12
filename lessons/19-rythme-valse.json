@@ -94,6 +94,43 @@
         1
       ],
       "beats": 3
+    },
+    {
+      "type": "drill",
+      "kind": "rhythm",
+      "count": 4,
+      "bpm": 96,
+      "beats": 3,
+      "cells": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "type": "drill",
+      "kind": "ear-rhythm",
+      "count": 3,
+      "bpm": 96,
+      "beats": 3,
+      "cells": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "choices": 3
     }
   ]
 }

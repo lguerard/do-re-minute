@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.2
+- 🐛 Gammes générées : plus de double dièse impossible à dessiner (gamme par tons de Mi) qui bloquait le boss « tournée mondiale » ; la tonique est tirée parmi celles qui s'écrivent
+- ✅ Test : toutes les notes générées de toutes les leçons s'écrivent sur la portée (20 tirages)
+
 ## v0.12.1
 - 💄 Quête d'équipe : compteur et bouton « Récupérer » sur leur propre ligne
 

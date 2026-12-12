@@ -124,6 +124,12 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Rap (flow, beat, sample) et musiques du monde (clave 3-2, flamenco, bossa nova, polyrythmies) (v0.12.0)
 - [ ] Suite : chanson française, comédie musicale, musique électronique avancée (synthèse), musique traditionnelle française
 
+## Prochaine séance
+
+- Vérifier sur téléphone le rythme (latence Bluetooth), les nouveaux écrans (placer avec ♭ ♮ ♯, chrono, carte de chaleur) et la durée des leçons de styles
+- Raccourcir le test e2e (plus de 30 min) : jouer une leçon sur deux en CI ou paralléliser hors rythme
+- Plus d'œuvres classiques vérifiées, chanson française, comédie musicale
+
 ## Idées fun
 
 - [x] La croche met ses lunettes de soleil dès 7 jours de série 😎 (autres chapeaux : voir item 11)

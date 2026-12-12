@@ -149,7 +149,9 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
     case 'ear-scale': {
       const kinds = d.scales ?? ['major', 'minor'];
       const kind = avoid(kinds, k => `scale:${k}`);
-      const tonic = pick(d.roots ?? ['C4', 'D4', 'G4', 'A4'], rnd);
+      // tonique tirée parmi celles dont toutes les notes s'écrivent (pas de double dièse : Mi par tons → Do𝄪)
+      const tonics = (d.roots ?? ['C4', 'D4', 'G4', 'A4']).filter(t => scaleNotes(t, kind).every(valid));
+      const tonic = pick(tonics.length ? tonics : ['C4'], rnd);
       const notes = scaleNotes(tonic, kind);
       const c = choicesOf(SCALES[kind].name, kinds.map(k => SCALES[k].name), Math.min(nc, kinds.length), rnd);
       if (d.kind === 'ear-scale') return { type: 'ear', prompt: d.prompt ?? 'Quelle gamme entends-tu ?', play: notes, ...c, skill: `scale:${kind}`, gen: true };
@@ -232,7 +234,9 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       // construire une gamme degré par degré : les premières notes sont données, on place la suivante
       const kinds = d.scales ?? ['major'];
       const kind = avoid(kinds, k => `buildscale:${k}`);
-      const tonic = pick(d.roots ?? ['C4', 'G4', 'D4', 'F4'], rnd);
+      // tonique tirée parmi celles dont toutes les notes s'écrivent (pas de double dièse : Mi par tons → Do𝄪)
+      const tonics = (d.roots ?? ['C4', 'G4', 'D4', 'F4']).filter(t => scaleNotes(t, kind).every(valid));
+      const tonic = pick(tonics.length ? tonics : ['C4'], rnd);
       const sc = scaleNotes(tonic, kind);
       const k = 1 + Math.floor(rnd() * (sc.length - 1));
       const tn = tonic[0] + tonic.slice(-1);
@@ -257,7 +261,9 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       // une gamme avec une note fausse (altération oubliée ou en trop) : la toucher
       const kinds = d.scales ?? ['major'];
       const kind = avoid(kinds, k => `scalefix:${k}`);
-      const tonic = pick(d.roots ?? ['C4', 'G4', 'D4', 'F4'], rnd);
+      // tonique tirée parmi celles dont toutes les notes s'écrivent (pas de double dièse : Mi par tons → Do𝄪)
+      const tonics = (d.roots ?? ['C4', 'G4', 'D4', 'F4']).filter(t => scaleNotes(t, kind).every(valid));
+      const tonic = pick(tonics.length ? tonics : ['C4'], rnd);
       const notes = scaleNotes(tonic, kind);
       // la note fausse ne doit pas sonner comme une autre note de la gamme (gamme blues : Mi♭ → Mi)
       let j = 1, wrong = '';

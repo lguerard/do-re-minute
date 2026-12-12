@@ -688,3 +688,21 @@ test('théorie : gamme par tons', () => {
   assert.deepEqual(th.scaleNotes('C4', 'wholetone'), ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4', 'C5']);
   assert.deepEqual(th.scaleNotes('D4', 'wholetone'), ['D4', 'E4', 'F#4', 'G#4', 'A#4', 'B#4', 'D5']);
 });
+
+test('leçons : toutes les notes générées s\'écrivent sur la portée (20 tirages par leçon)', async () => {
+  const fs = await import('node:fs');
+  const { staffSvg } = await import('../src/staff.ts');
+  const { parseNote } = await import('../src/audio.ts');
+  const files = fs.readdirSync('lessons');
+  for (let seed = 1; seed <= 20; seed++) {
+    const rnd = dr.seeded(seed * 101);
+    for (const f of files) {
+      const l = JSON.parse(fs.readFileSync('lessons/' + f, 'utf8'));
+      for (const ex of dr.expandLesson(l, rnd)) {
+        const notes = [...(ex.staff?.notes ?? []), ...(ex.type === 'tapnote' ? ex.notes : []), ...(ex.type === 'place' ? [ex.answer, ...(ex.given ?? [])] : []), ...(ex.play ?? [])];
+        for (const n of notes) for (const q of n.split('+')) if (q !== 'r') assert.doesNotThrow(() => parseNote(q), `${l.id} : ${q}`);
+        if (ex.staff) staffSvg(ex.staff.notes, ex.staff.clef, { durations: ex.staff.durations, key: ex.staff.key });
+      }
+    }
+  }
+});

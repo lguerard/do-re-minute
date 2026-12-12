@@ -182,10 +182,16 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const tonic = pick(d.roots ?? ['C4'], rnd);
       const progs = d.progressions ?? [['I', 'IV', 'V', 'I'], ['I', 'V', 'VI', 'IV'], ['I', 'VI', 'IV', 'V']];
       const prog = avoid(progs, p => `grille:${p.join('-')}`);
-      const sym = (deg: string) => { const ch = degreeChord(tonic, deg); return chordSymbol(ch.notes[0], ch.quality); };
+      // blues : accords de 7e de dominante (C7, F7, G7)
+      const sym = (deg: string) => { const ch = degreeChord(tonic, deg); return d.sevenths ? chordSymbol(ch.notes[0], '7') : chordSymbol(ch.notes[0], ch.quality); };
       const label = (p: string[]) => p.map(sym).join(' – ');
       // accords serrés autour du Do4 : basse (fondamentale grave) + accord
-      const voiced = (deg: string) => { const ch = degreeChord(tonic, deg).notes; const b = parseNote(ch[0]); return [noteStr(b.letter, b.alter, b.octave - 1), ...ch].join('+'); };
+      const voiced = (deg: string) => {
+        const root = degreeChord(tonic, deg).notes[0];
+        const ch = d.sevenths ? chordNotes(root, '7') : degreeChord(tonic, deg).notes;
+        const b = parseNote(ch[0]);
+        return [noteStr(b.letter, b.alter, b.octave - 1), ...ch].join('+');
+      };
       const c = choicesOf(label(prog), progs.map(label), Math.min(nc, progs.length), rnd);
       return { type: 'ear', prompt: d.prompt ?? `Quelle grille entends-tu (en ${pitchName(tonic)} majeur) ?`, play: prog.map(voiced), playDur: prog.map(() => 2), bpm: 100, ...c, skill: `grille:${prog.join('-')}`, gen: true };
     }
@@ -227,7 +233,7 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const kind = avoid(kinds, k => `buildscale:${k}`);
       const tonic = pick(d.roots ?? ['C4', 'G4', 'D4', 'F4'], rnd);
       const sc = scaleNotes(tonic, kind);
-      const k = 1 + Math.floor(rnd() * 7);
+      const k = 1 + Math.floor(rnd() * (sc.length - 1));
       const tn = tonic[0] + tonic.slice(-1);
       return { type: 'place', prompt: d.prompt ?? `Gamme ${SCALES[kind].name} de ${pitchName(tonic)} : place la ${k + 1}e note`, clef, given: sc.slice(0, k), answer: sc[k], exact: true, accidentals: true,
         range: [natStep(tn, 1), natStep(tn, 8)], skill: `buildscale:${kind}`, gen: true };
@@ -252,11 +258,17 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const kind = avoid(kinds, k => `scalefix:${k}`);
       const tonic = pick(d.roots ?? ['C4', 'G4', 'D4', 'F4'], rnd);
       const notes = scaleNotes(tonic, kind);
-      const j = 1 + Math.floor(rnd() * 6);
-      const p = parseNote(notes[j]);
-      const alt = p.alter !== 0 ? 0 : rnd() < 0.5 ? 1 : -1;
+      // la note fausse ne doit pas sonner comme une autre note de la gamme (gamme blues : Mi♭ → Mi)
+      let j = 1, wrong = '';
+      for (let t = 0; t < 20; t++) {
+        j = 1 + Math.floor(rnd() * (notes.length - 2));
+        const p = parseNote(notes[j]);
+        const alt = p.alter !== 0 ? 0 : rnd() < 0.5 ? 1 : -1;
+        wrong = noteStr(p.letter, alt, p.octave);
+        if (!notes.some(n => midi(n) === midi(wrong))) break;
+      }
       const shown = [...notes];
-      shown[j] = noteStr(p.letter, alt, p.octave);
+      shown[j] = wrong;
       return { type: 'tapnote', prompt: d.prompt ?? `Gamme ${SCALES[kind].name} de ${pitchName(tonic)} : touche la fausse note`, clef, notes: shown, answer: j, skill: `scalefix:${kind}`, gen: true };
     }
     case 'enharmonic': {

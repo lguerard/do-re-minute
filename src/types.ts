@@ -175,8 +175,9 @@ export interface DrillSpec {
   key?: number;
   /** harmonize : degrés proposés (I, IV, V…) */
   degrees?: string[];
-  /** ear-progression : grilles proposées (suites de degrés) */
+  /** ear-progression : grilles proposées (suites de degrés) ; sevenths : accords de 7e (blues) */
   progressions?: string[][];
+  sevenths?: boolean;
   /** sign : signe dessiné → sens (ex. { "stacc": "piqué, très court" }) */
   signs?: Record<string, string>;
   /** read-rhythm : portée à une ligne (percussions) */

@@ -1,0 +1,114 @@
+{
+ "id": "blues-gamme",
+ "title": "Pentatonique et gamme blues",
+ "emoji": "🎸",
+ "unit": "Styles ★ · Le blues",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "5 notes magiques",
+   "text": "La pentatonique mineure de La : La, Do, Ré, Mi, Sol (5 notes, pas de demi-ton). Ajoute la « blue note » Mi♭ (la quinte diminuée) : c'est la gamme blues. Presque tous les solos de blues et de rock en viennent !",
+   "staff": {
+    "notes": [
+     "A4",
+     "C5",
+     "D5",
+     "Eb5",
+     "E5",
+     "G5",
+     "A5"
+    ]
+   },
+   "play": [
+    "A4",
+    "C5",
+    "D5",
+    "Eb5",
+    "E5",
+    "G5",
+    "A5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "La pentatonique a…",
+   "choices": [
+    "5 notes différentes",
+    "7 notes",
+    "12 notes"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "La « blue note » de la gamme blues de La est…",
+   "choices": [
+    "Mi♭ (quinte diminuée)",
+    "Fa♯",
+    "Si"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Pentatonique mineure de Mi : Mi, Sol, La, Si, …",
+   "choices": [
+    "Ré",
+    "Do",
+    "Fa♯"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 5,
+   "scales": [
+    "minorpent",
+    "blues",
+    "minor"
+   ],
+   "roots": [
+    "A4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 4,
+   "scales": [
+    "minorpent",
+    "major"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 4,
+   "scales": [
+    "minorpent",
+    "blues"
+   ],
+   "roots": [
+    "A4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-scale",
+   "count": 4,
+   "scales": [
+    "minorpent"
+   ],
+   "roots": [
+    "A4",
+    "E4",
+    "D4"
+   ]
+  }
+ ]
+}

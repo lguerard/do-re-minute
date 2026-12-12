@@ -615,3 +615,25 @@ test('drill : dictée note après note et grilles d\'accords à l\'oreille', () 
     assert.equal(new Set(ex.choices).size, ex.choices.length);
   }
 });
+
+test('théorie : pentatoniques et gamme blues', () => {
+  assert.deepEqual(th.scaleNotes('C4', 'pentatonic'), ['C4', 'D4', 'E4', 'G4', 'A4', 'C5']);
+  assert.deepEqual(th.scaleNotes('A3', 'minorpent'), ['A3', 'C4', 'D4', 'E4', 'G4', 'A4']);
+  assert.deepEqual(th.scaleNotes('E4', 'minorpent'), ['E4', 'G4', 'A4', 'B4', 'D5', 'E5']);
+  assert.deepEqual(th.scaleNotes('A3', 'blues'), ['A3', 'C4', 'D4', 'Eb4', 'E4', 'G4', 'A4']);
+  assert.deepEqual(th.scaleNotes('C4', 'blues'), ['C4', 'Eb4', 'F4', 'Gb4', 'G4', 'Bb4', 'C5']);
+});
+
+test('drill : gamme blues à corriger sans ambiguïté, grille blues en 7e', () => {
+  const rnd = dr.seeded(43);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'scale-fix', count: 40, scales: ['blues', 'minorpent'], roots: ['A4', 'E4', 'D4'] }, rnd)) {
+    const w = ex.notes[ex.answer];
+    const others = ex.notes.filter((_, i) => i !== ex.answer).map(n => th.pitchName(n));
+    assert.ok(!ex.notes.some((n, i) => i !== ex.answer && Math.abs(th.intervalOf(n, w).semis) % 12 === 0), `${ex.notes}`);
+    assert.ok(others.length > 0);
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'ear-progression', count: 10, roots: ['C4'], sevenths: true, progressions: [['I', 'I', 'I', 'I'], ['IV', 'IV', 'I', 'I'], ['V', 'IV', 'I', 'V']] }, rnd)) {
+    assert.ok(ex.choices[ex.answer].split(' – ').every(c => c.endsWith('7')));
+    assert.ok(ex.play.every(ch => ch.split('+').length === 5));
+  }
+});

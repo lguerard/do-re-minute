@@ -77,5 +77,11 @@
       { "type": "drill", "kind": "harmonize", "count": 1, "roots": ["C4", "G4", "F4"], "degrees": ["I", "IV", "V"] },
       { "type": "drill", "kind": "ear-progression", "count": 1, "roots": ["C4", "G4"] },
       { "type": "drill", "kind": "chord", "count": 1, "ask": "symbol", "qualities": ["M", "m", "7"], "roots": ["C4", "D4", "F4", "G4", "A4"] }
+    ] },
+  { "id": "p-blues", "title": "Blues : grille, gamme, shuffle", "emoji": "🎷", "prefix": "grille:|scale:minorpent|scale:blues|scalefix:minorpent|scalefix:blues", "unlockAfter": "blues-grille",
+    "drills": [
+      { "type": "drill", "kind": "ear-progression", "count": 1, "roots": ["C4", "G4", "A4"], "sevenths": true, "progressions": [["I", "I", "I", "I"], ["IV", "IV", "I", "I"], ["V", "IV", "I", "V"]], "prompt": "Quelle ligne de la grille blues entends-tu ?" },
+      { "type": "drill", "kind": "scale", "count": 1, "scales": ["minorpent", "blues", "minor"], "roots": ["A4", "E4", "D4"] },
+      { "type": "drill", "kind": "scale-fix", "count": 1, "scales": ["minorpent", "blues"], "roots": ["A4", "E4", "D4"] }
     ] }
 ]

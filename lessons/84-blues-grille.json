@@ -1,0 +1,182 @@
+{
+ "id": "blues-grille",
+ "title": "La grille de 12 mesures",
+ "emoji": "🎷",
+ "unit": "Styles ★ · Le blues",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "12 mesures, 3 accords",
+   "text": "Le blues tourne sur 12 mesures et 3 accords de 7e : I pendant 4 mesures, IV (2), I (2), puis V, IV, I, V. En Do : C7 C7 C7 C7 | F7 F7 C7 C7 | G7 F7 C7 G7. Écoute la grille entière !",
+   "play": [
+    "C3+C4+E4+G4+Bb4",
+    "C3+C4+E4+G4+Bb4",
+    "C3+C4+E4+G4+Bb4",
+    "C3+C4+E4+G4+Bb4",
+    "F2+F4+A4+C5+Eb5",
+    "F2+F4+A4+C5+Eb5",
+    "C3+C4+E4+G4+Bb4",
+    "C3+C4+E4+G4+Bb4",
+    "G2+G4+B4+D5+F5",
+    "F2+F4+A4+C5+Eb5",
+    "C3+C4+E4+G4+Bb4",
+    "G2+G4+B4+D5+F5"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "bpm": 132
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de mesures dans une grille de blues classique ?",
+   "choices": [
+    "12",
+    "8",
+    "16"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Les trois accords du blues sont les degrés…",
+   "choices": [
+    "I, IV et V",
+    "I, II et III",
+    "I, VI et IV"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "En Do, le IVe degré est…",
+   "choices": [
+    "F (Fa)",
+    "G (Sol)",
+    "D (Ré)"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "La 5e mesure de la grille passe sur…",
+   "choices": [
+    "IV",
+    "V",
+    "I"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "La 9e mesure (la plus tendue) est sur…",
+   "choices": [
+    "V",
+    "IV",
+    "I"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "En La, la grille blues utilise…",
+   "choices": [
+    "A7, D7 et E7",
+    "A7, B7 et C7",
+    "Am, Dm et Em"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "C7, c'est Do majeur avec en plus…",
+   "choices": [
+    "la 7e mineure (Si♭)",
+    "la 7e majeure (Si)",
+    "la quarte (Fa)"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4+E4+G4+Bb4"
+    ]
+   },
+   "play": [
+    "C4+E4+G4+Bb4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 6,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "I",
+     "I",
+     "I"
+    ],
+    [
+     "IV",
+     "IV",
+     "I",
+     "I"
+    ],
+    [
+     "V",
+     "IV",
+     "I",
+     "V"
+    ]
+   ],
+   "sevenths": true,
+   "prompt": "Quelle ligne de la grille blues entends-tu ?"
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 4,
+   "ask": "symbol",
+   "qualities": [
+    "7",
+    "M"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 3,
+   "qualities": [
+    "7",
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "G4"
+   ]
+  }
+ ]
+}

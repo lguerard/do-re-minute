@@ -466,11 +466,13 @@ const REST_NAMES: Record<string, string> = { '4': 'pause', '2': 'demi-pause', '1
 
 function durName(d: number): string {
   if (Math.abs(Math.abs(d) - 1 / 3) < 0.01) return d < 0 ? 'soupir de triolet' : 'triolet';
+  if (Math.abs(Math.abs(d) - 2 / 3) < 0.01) return 'swing long';
   return (d < 0 ? REST_NAMES : DUR_NAMES)[String(Math.abs(d))] ?? `${Math.abs(d)} temps`; }
 
 function symbol(d: number): string {
   if (d < 0) return Math.abs(d) >= 2 ? '▬' : Math.abs(d) >= 1 ? '𝄽' : '𝄾';
   if (Math.abs(d - 1 / 3) < 0.01) return '♪³';
+  if (Math.abs(d - 2 / 3) < 0.01) return '♩³';
   const dotted = d === 1.5 || d === 3 || d === 0.75 ? '.' : '';
   return (d >= 1 ? '♩' : d >= 0.5 ? '♪' : '♬') + dotted;
 }

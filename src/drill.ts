@@ -3,7 +3,7 @@
 import type { Clef, DrillSpec, Exercise, Lesson } from './types';
 import { midi, parseNote } from './audio.ts';
 import { staffSvg } from './staff.ts';
-import { CHORD_TYPES, degreeChord, enharmonic, keyOfTonic, keyTonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
+import { above, chordSymbol, letterName, CHORD_TYPES, degreeChord, enharmonic, keyOfTonic, keyTonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
 
 export type Rng = () => number;
 
@@ -58,6 +58,13 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const name = pitchName(n);
       const names = [...new Set(notes.map(pitchName))];
       if (d.kind === 'name') {
+        if (d.letters) {
+          // notation anglo-saxonne : C = Do, D = Ré…
+          const ln = letterName(n);
+          const ls = [...new Set(notes.map(letterName))];
+          const c = choicesOf(ln, ls.length >= nc ? ls : ['C', 'D', 'E', 'F', 'G', 'A', 'B'], nc, rnd);
+          return { type: 'qcm', prompt: d.prompt ?? 'Cette note en lettre ?', staff: { clef, notes: [n], key: d.key }, ...c, skill: `letter:${ln}`, gen: true };
+        }
         const c = choicesOf(name, names.length >= nc ? names : ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'], nc, rnd);
         // avec une armure : l'altération vient de l'armure, un bécarre l'annule
         return { type: 'qcm', prompt: d.prompt ?? 'Quelle est cette note ?', staff: { clef, notes: [n], key: d.key }, ...c, skill: sk(n), gen: true };
@@ -113,6 +120,13 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
         const c = choicesOf(rn, notes.map(pitchName).concat(['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si']), nc, rnd);
         return { type: 'qcm', prompt: d.prompt ?? 'Quelle est la fondamentale de cet accord ?', staff: { clef, notes: [notes.join('+')] }, play: notes, ...c, skill: `chord:root:${inv}`, gen: true };
       }
+      if (d.ask === 'symbol') {
+        // chiffrage anglo-saxon (C, Am, G7…) : fondamentale et couleur de l'accord
+        const sym = chordSymbol(root, q);
+        const pool = [...new Set(roots.flatMap(r => qs.map(x => chordSymbol(r, x))))];
+        const c = choicesOf(sym, pool, nc, rnd);
+        return { type: 'qcm', prompt: d.prompt ?? 'Quel est le chiffrage de cet accord ?', staff: { clef, notes: [notes.join('+')] }, play: [notes.join('+')], ...c, skill: `symbol:${q}`, gen: true };
+      }
       if (d.ask === 'inversion') {
         const invNames = ['état fondamental', '1er renversement', '2e renversement'];
         const c = choicesOf(invNames[inv], invNames, 3, rnd);
@@ -162,7 +176,27 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
         : `Place une ${NUMBER_NAMES[st]} ${d.down ? 'en dessous' : 'au-dessus'} de ${pitchName(low)}`);
       const ends = [natStep(low, dir), natStep(low, dir * 9)];
       const range: [string, string] = d.down ? [ends[1], ends[0]] : [ends[0], ends[1]];
+      if (d.quality) {
+        // nom complet (tierce majeure, quarte juste…) : la note exacte, avec ♭ ♮ ♯
+        const se = INTERVALS[code][1];
+        let base = low, t = above(low, dir * st, dir * se);
+        for (let k = 0; k < 12 && Math.abs(parseNote(t).alter) > 1; k++) { base = pick(drillNotes(d), rnd); t = above(base, dir * st, dir * se); }
+        const e2 = [natStep(base, dir), natStep(base, dir * 9)];
+        return { type: 'place', prompt: d.prompt ?? `Place une ${INTERVALS[code][2]} ${d.down ? 'en dessous' : 'au-dessus'} de ${pitchName(base)}`, clef, given: [base], answer: t, exact: true, accidentals: true,
+          range: d.down ? [e2[1], e2[0]] : [e2[0], e2[1]], skill: `build:${code}${d.down ? 'v' : '^'}`, gen: true };
+      }
       return { type: 'place', prompt, clef, given: [low], answer: target, exact: true, range, skill: `build:${code[0]}${d.down ? 'v' : '^'}`, gen: true };
+    }
+    case 'build-scale': {
+      // construire une gamme degré par degré : les premières notes sont données, on place la suivante
+      const kinds = d.scales ?? ['major'];
+      const kind = avoid(kinds, k => `buildscale:${k}`);
+      const tonic = pick(d.roots ?? ['C4', 'G4', 'D4', 'F4'], rnd);
+      const sc = scaleNotes(tonic, kind);
+      const k = 1 + Math.floor(rnd() * 7);
+      const tn = tonic[0] + tonic.slice(-1);
+      return { type: 'place', prompt: d.prompt ?? `Gamme ${SCALES[kind].name} de ${pitchName(tonic)} : place la ${k + 1}e note`, clef, given: sc.slice(0, k), answer: sc[k], exact: true, accidentals: true,
+        range: [natStep(tn, 1), natStep(tn, 8)], skill: `buildscale:${kind}`, gen: true };
     }
     case 'octave': {
       // deux notes de même nom à l'octave parmi des intrus : toucher la plus aiguë ou la plus grave

@@ -449,3 +449,7 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .qtimer i { display: block; height: 100%; width: 100%; background: var(--orange); border-radius: 4px; }
 .staff .beam { fill: var(--ink); }
 :root[data-theme=dark] .staff .beam { fill: #3c3c3c; }
+.altbtns { display: flex; gap: 10px; }
+.altbtns .btn { min-width: 64px; font-size: 22px; padding: 6px 12px; }
+.altbtns .btn.ghost.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent-d); box-shadow: 0 4px 0 var(--accent-d); }
+.altbtns .acc-ico { height: 32px; width: 24px; display: block; margin: 0 auto; }

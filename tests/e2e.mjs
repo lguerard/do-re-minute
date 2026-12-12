@@ -65,11 +65,18 @@ async function answerCurrent(lesson) {
     if (!fs.existsSync('test-results/place.png')) await page.screenshot({ path: 'test-results/place.png' });
     if (ex.given && !fs.existsSync('test-results/build-interval.png')) await page.screenshot({ path: 'test-results/build-interval.png' });
     const order = n => 'CDEFGAB'.indexOf(n[0]) + 7 * Number(n.slice(-1));
+    const nat = n => n[0] + n.slice(-1);
     for (let k = 0; k < 30; k++) {
       const cur = await page.getAttribute('[data-place]', 'data-note');
-      if (cur === ex.answer) break;
+      if (nat(cur) === nat(ex.answer)) break;
       await page.click(order(cur) < order(ex.answer) ? '[data-act=up]' : '[data-act=down]');
     }
+    // note altérée : bouton ♯ ou ♭
+    if (ex.accidentals) {
+      if (!fs.existsSync('test-results/place-alt.png')) await page.screenshot({ path: 'test-results/place-alt.png' });
+      await page.click(`[data-alt="${ex.answer.includes('#') ? 1 : ex.answer[1] === 'b' ? -1 : 0}"]`);
+    }
+    if (await page.getAttribute('[data-place]', 'data-note') !== ex.answer) fail(`placer : ${await page.getAttribute('[data-place]', 'data-note')} au lieu de ${ex.answer}`);
     await page.click('[data-act=check]');
   }
   else if (ex.type === 'fret') {

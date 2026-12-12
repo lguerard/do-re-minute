@@ -147,3 +147,16 @@ export function degreeChord(tonic: string, degree: string): { notes: string[]; q
   const third = midi(notes[1]) - midi(notes[0]), fifth = midi(notes[2]) - midi(notes[0]);
   return { notes, quality: fifth === 6 ? 'dim' : third === 4 ? 'M' : 'm' };
 }
+
+/** Nom anglo-saxon d'une note : « F#4 » → « F♯ ». */
+export function letterName(n: string): string {
+  const p = parseNote(n);
+  return p.letter + (p.alter > 0 ? '♯'.repeat(p.alter) : p.alter < 0 ? '♭'.repeat(-p.alter) : '');
+}
+
+const SYMBOL_SUFFIX: Record<string, string> = { M: '', m: 'm', dim: 'dim', aug: '+', '7': '7', M7: 'maj7', m7: 'm7' };
+
+/** Chiffrage anglo-saxon d'un accord : (« A3 », « m ») → « Am », (« G4 », « 7 ») → « G7 ». */
+export function chordSymbol(root: string, quality: string): string {
+  return letterName(root) + SYMBOL_SUFFIX[quality];
+}

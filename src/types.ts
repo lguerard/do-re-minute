@@ -111,6 +111,8 @@ export interface PlaceExercise extends Common {
   exact?: boolean;
   /** dictée : notes jouées (au début et sur 🔊) */
   play?: string[];
+  /** boutons ♭ ♮ ♯ pour placer une note altérée (réponse exacte, ex. « F#4 ») */
+  accidentals?: boolean;
 }
 
 /** Petite explication (non notée) : un texte court, un exemple sur la portée, un son. */
@@ -124,7 +126,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -148,7 +150,9 @@ export interface DrillSpec {
   qualities?: string[];
   roots?: string[];
   inversions?: boolean;
-  ask?: 'quality' | 'root' | 'inversion';
+  ask?: 'quality' | 'root' | 'inversion' | 'symbol';
+  /** name : réponses en lettres (C, D, E…) */
+  letters?: boolean;
   /** armures : nombres d'altérations ; minor : tonalité mineure relative */
   keys?: number[];
   minor?: boolean;

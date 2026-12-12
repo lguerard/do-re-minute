@@ -2,7 +2,7 @@ import type { Exercise, Lesson, StaffSpec } from './types';
 import { expandLesson } from './drill';
 import { pitchName } from './theory';
 import { naturalRange } from './theory';
-import { staffSvg } from './staff';
+import { accidentalIcon, staffSvg } from './staff';
 import { audioLatencyMs, click, comboSfx, freq, frName, playMelody, playNotes, playRhythm, pluck, sfx, tone, unlockAudio } from './audio';
 import { expectedOnsets, scoreTaps } from './rhythm';
 import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
@@ -198,32 +198,43 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         const given = ex.given ?? [];
         const mi = given.length;
         const same = (n: string) => (ex.exact ? n === ex.answer : pitchName(n) === pitchName(ex.answer));
+        // altération choisie avec ♭ ♮ ♯ (si l'exercice le permet)
+        let alt = 0;
+        const cur = () => { const r = range[pos]; return alt ? r[0] + (alt > 0 ? '#' : 'b') + r.slice(1) : r; };
         // départ au milieu de la plage, jamais sur la réponse
         let pos = Math.floor(range.length / 2);
         if (same(range[pos])) pos = Math.max(0, pos - 2);
+        const altBtns = ex.accidentals ? `<div class="altbtns" role="group" aria-label="Altération">${([[-1, 'bémol'], [0, 'bécarre'], [1, 'dièse']] as [number, string][]).map(([v, l]) => `<button class="btn ghost${v === 0 ? ' on' : ''}" data-alt="${v}" aria-label="${l}">${accidentalIcon(v)}</button>`).join('')}</div>` : '';
         shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}<div data-place>${staffSvg([...given, range[pos]], clef)}</div>
-          <div class="placebtns"><button class="btn ghost" data-act="down" aria-label="Descendre">▼</button><button class="btn ghost" data-act="up" aria-label="Monter">▲</button></div>
+          <div class="placebtns"><button class="btn ghost" data-act="down" aria-label="Descendre">▼</button><button class="btn ghost" data-act="up" aria-label="Monter">▲</button></div>${altBtns}
           <button class="btn" data-act="check">Valider</button>`);
         const box = env.root.querySelector<HTMLElement>('[data-place]')!;
         // dictée : la note à placer est jouée (après la note de référence)
         if (ex.play) { const pl = ex.play; env.root.querySelector('[data-act=play]')!.addEventListener('click', () => { unlockAudio(); playNotes(pl, 0.7); }); playNotes(pl, 0.7); }
         const draw = () => {
-          box.innerHTML = staffSvg([...given, range[pos]], clef);
-          box.dataset.note = range[pos];
+          box.innerHTML = staffSvg([...given, cur()], clef);
+          box.dataset.note = cur();
           if (mi) box.querySelectorAll('.n').forEach((n, i) => i < mi && n.classList.add('given'));
         };
         draw();
-        const move = (d: number) => { pos = Math.max(0, Math.min(range.length - 1, pos + d)); draw(); playNotes([...given, range[pos]], 0.3); };
+        const move = (d: number) => { pos = Math.max(0, Math.min(range.length - 1, pos + d)); draw(); playNotes([...given, cur()], 0.3); };
         env.root.querySelector('[data-act=up]')!.addEventListener('click', () => { unlockAudio(); move(1); });
         env.root.querySelector('[data-act=down]')!.addEventListener('click', () => { unlockAudio(); move(-1); });
+        env.root.querySelectorAll<HTMLButtonElement>('[data-alt]').forEach(btn => btn.addEventListener('click', () => {
+          unlockAudio();
+          alt = Number(btn.dataset.alt);
+          env.root.querySelectorAll('[data-alt]').forEach(x => x.classList.toggle('on', x === btn));
+          move(0);
+        }));
         env.root.querySelector('[data-act=check]')!.addEventListener('click', () => {
-          env.root.querySelectorAll<HTMLButtonElement>('.placebtns button, [data-act=check]').forEach(b => (b.disabled = true));
+          env.root.querySelectorAll<HTMLButtonElement>('.placebtns button, .altbtns button, [data-act=check]').forEach(b => (b.disabled = true));
           // sans « exact » : même nom de note (Ré grave ou Ré aigu), c'est juste
-          const ok = same(range[pos]);
+          const mine = cur();
+          const ok = same(mine);
           const good = ex.exact ? [ex.answer] : range.filter(n => pitchName(n) === pitchName(ex.answer));
-          box.innerHTML = staffSvg([...given, range[pos], ...(ok ? [] : good)], clef);
+          box.innerHTML = staffSvg([...given, mine, ...(ok ? [] : good)], clef);
           box.querySelectorAll('.n').forEach((n, i) => n.classList.add(i < mi ? 'given' : i === mi ? (ok ? 'right' : 'wrong') : 'right'));
-          if (mi) playNotes([...given, ok ? range[pos] : ex.answer], 0.4);
+          if (mi) playNotes([...given, ok ? mine : ex.answer], 0.4);
           answered(ex, ok, 'Bien placé !', `Le ${pitchName(ex.answer)} est ici (en vert)`);
         });
         break;

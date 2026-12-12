@@ -209,3 +209,10 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
   }).join('');
   return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}${beamSvg}</svg>`;
 }
+
+/** Petite icône d'altération (♭ ♮ ♯) en glyphe Bravura, couleur du texte : pour les boutons. */
+export function accidentalIcon(alter: number): string {
+  const name: GlyphName = alter > 0 ? 'accidentalSharp' : alter < 0 ? 'accidentalFlat' : 'accidentalNatural';
+  const w = GLYPHS[name].w;
+  return `<svg class="acc-ico" viewBox="-30 -460 ${w + 60} 920" aria-hidden="true"><path d="${GLYPHS[name].d}" transform="scale(1 -1)" fill="currentColor"/></svg>`;
+}

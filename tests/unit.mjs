@@ -548,3 +548,40 @@ test('drill : dictée à placer (note jouée, référence donnée)', () => {
     assert.ok(th.naturalRange(...ex.range).includes(ex.answer) && ex.answer !== 'C4');
   }
 });
+
+test('drill : notes en lettres et chiffrages d\'accords (C, Am, G7)', () => {
+  assert.equal(th.chordSymbol('A3', 'm'), 'Am');
+  assert.equal(th.chordSymbol('G4', '7'), 'G7');
+  assert.equal(th.chordSymbol('Bb3', 'M'), 'B♭');
+  assert.equal(th.chordSymbol('F#4', 'm7'), 'F♯m7');
+  const rnd = dr.seeded(29);
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'name', count: 20, letters: true, range: ['C4', 'A5'] }, rnd)) {
+    assert.equal(ex.choices[ex.answer], th.letterName(ex.staff.notes[0]));
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'chord', ask: 'symbol', count: 30, qualities: ['M', 'm', '7'], roots: ['C4', 'D4', 'F4', 'G4', 'A4'] }, rnd)) {
+    const notes = ex.staff.notes[0].split('+');
+    const third = th.intervalOf(notes[0], notes[1]).semis;
+    const q = notes.length === 4 ? '7' : third === 4 ? 'M' : 'm';
+    assert.equal(ex.choices[ex.answer], th.chordSymbol(notes[0], q));
+    assert.equal(new Set(ex.choices).size, ex.choices.length);
+  }
+});
+
+test('drill : construire un intervalle qualifié et une gamme degré par degré', () => {
+  const rnd = dr.seeded(31);
+  for (const down of [false, true]) for (const ex of dr.drillSeries({ type: 'drill', kind: 'build-interval', quality: true, down, count: 40, range: ['C4', 'A4'], intervals: ['2m', '3M', '3m', '4J', '4A', '5J', '6m', '7M', '8J'] }, rnd)) {
+    assert.ok(ex.accidentals && ex.exact);
+    const [lo, hi] = down ? [ex.answer, ex.given[0]] : [ex.given[0], ex.answer];
+    const code = th.intervalOf(lo, hi).code;
+    assert.ok(code && ex.prompt.includes(th.INTERVALS[code][2]), `${ex.prompt} → ${ex.answer}`);
+    assert.ok(Math.abs((ex.answer.length === 4 ? 1 : 0)) <= 1 && !/##|bb/.test(ex.answer.slice(1)));
+    const r = th.naturalRange(ex.range[0], ex.range[1]);
+    assert.ok(r.includes(ex.answer[0] + ex.answer.slice(-1)), 'lettre dans la plage');
+  }
+  for (const ex of dr.drillSeries({ type: 'drill', kind: 'build-scale', count: 30, scales: ['major', 'harmonic'], roots: ['C4', 'G4', 'D4', 'F4', 'A4'] }, rnd)) {
+    const kind = ex.prompt.includes('harmonique') ? 'harmonic' : 'major';
+    const sc = th.scaleNotes(ex.given[0], kind);
+    assert.deepEqual([...ex.given, ex.answer], sc.slice(0, ex.given.length + 1));
+    assert.ok(ex.prompt.includes(`${ex.given.length + 1}e note`));
+  }
+});

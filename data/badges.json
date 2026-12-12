@@ -60,5 +60,6 @@
   { "id": "jazz", "emoji": "🎺", "title": "Jazzman·woman", "desc": "Termine l'unité Le jazz (accords de 7e, II-V-I, swing, boss)", "stat": "unit:Styles ★ · Le jazz", "min": 1 },
   { "id": "metal", "emoji": "🔥", "title": "Métalleux·se", "desc": "Termine l'unité Le metal (modes, triton, galop, double pédale)", "stat": "unit:Styles ★ · Le metal", "min": 1 },
   { "id": "groove", "emoji": "🕺", "title": "Roi·reine du groove", "desc": "Termine l'unité Reggae et funk", "stat": "unit:Styles ★ · Reggae", "min": 1 },
-  { "id": "festival", "emoji": "🎬", "title": "Tête d'affiche", "desc": "Termine l'unité Électro et film, boss du festival compris", "stat": "unit:Styles ★ · Électro", "min": 1 }
+  { "id": "festival", "emoji": "🎬", "title": "Tête d'affiche", "desc": "Termine l'unité Électro et film, boss du festival compris", "stat": "unit:Styles ★ · Électro", "min": 1 },
+  { "id": "epoques", "emoji": "🏛️", "title": "Voyageur·se du temps", "desc": "Termine l'unité Le classique par époques (baroque, classique, romantique, impressionnisme)", "stat": "unit:Styles ★ · Le classique", "min": 1 }
 ]

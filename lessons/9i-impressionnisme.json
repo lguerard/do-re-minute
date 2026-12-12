@@ -1,0 +1,119 @@
+{
+ "id": "impressionnisme",
+ "title": "Debussy et la gamme par tons",
+ "emoji": "🌫️",
+ "unit": "Styles ★ · Le classique par époques",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Des couleurs floues",
+   "text": "Vers 1900, Debussy et Ravel peignent avec les sons : la gamme par tons (6 notes à un ton d'écart : Do, Ré, Mi, Fa♯, Sol♯, La♯) n'a ni tonique ni sensible, elle flotte. On parle d'impressionnisme, comme en peinture. Debussy l'utilise dans « Voiles » (1910).",
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "F#4",
+     "G#4",
+     "A#4",
+     "C5"
+    ]
+   },
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "F#4",
+    "G#4",
+    "A#4",
+    "C5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "La gamme par tons contient…",
+   "choices": [
+    "6 notes, toutes à un ton d'écart",
+    "7 notes avec 2 demi-tons",
+    "5 notes"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Debussy (1862-1918) est associé à…",
+   "choices": [
+    "l'impressionnisme",
+    "le baroque",
+    "le rock"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans la gamme par tons, il n'y a pas de…",
+   "choices": [
+    "demi-ton (donc pas de sensible)",
+    "ton",
+    "note"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Clair de lune » (Suite bergamasque) est de…",
+   "choices": [
+    "Debussy",
+    "Bach",
+    "Vivaldi"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 5,
+   "scales": [
+    "wholetone",
+    "major",
+    "minor"
+   ],
+   "roots": [
+    "C4",
+    "F4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 5,
+   "scales": [
+    "wholetone",
+    "major",
+    "minorpent"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale-fix",
+   "count": 3,
+   "scales": [
+    "wholetone"
+   ],
+   "roots": [
+    "C4",
+    "F4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "aug",
+    "M",
+    "m"
+   ]
+  }
+ ]
+}

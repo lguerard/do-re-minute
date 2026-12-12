@@ -683,3 +683,8 @@ test('quête d\'équipe : XP de la bande cette semaine, récompense une fois', (
   assert.equal(store.claimQuest(now), 0);
   s.friends = [];
 });
+
+test('théorie : gamme par tons', () => {
+  assert.deepEqual(th.scaleNotes('C4', 'wholetone'), ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4', 'C5']);
+  assert.deepEqual(th.scaleNotes('D4', 'wholetone'), ['D4', 'E4', 'F#4', 'G#4', 'A#4', 'B#4', 'D5']);
+});

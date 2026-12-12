@@ -6,7 +6,8 @@
 - ✨ Styles : unité « La pop » 🎤 (I-V-VI-IV et variantes à l'oreille, accompagnement, couplet/refrain/pont, tempo, analyses : Let It Be, With or Without You, Stand by Me, Billie Jean, Shape of You, Don't Stop Believin', Someone Like You, boss)
 - ✨ Styles : unité « Le jazz » 🎺 (accords de 7e des degrés Cmaj7, Dm7, G7…, II-V-I à l'oreille, swing, ride et walking bass, rythmes à 5 temps, analyses : Take Five, So What, Autumn Leaves, boss)
 - ✨ Styles : unités « Le metal » 🔥 (modes phrygien et éolien, triton, galop, double pédale, analyses : Black Sabbath, Enter Sandman, Master of Puppets, Painkiller), « Reggae et funk » 🕺 (skank, one drop, on the one, syncopes, analyses : No Woman No Cry, Three Little Birds, Superstition), « Électro et film » 🎬 (four on the floor, tempos par style, One More Time, intervalles et leitmotivs : Les Dents de la mer, Star Wars, Psychose, boss du festival)
-- ✨ Modes dorien, phrygien, lydien, mixolydien dans la théorie ; notion d'entraînement « Styles »
+- ✨ Styles : unité « Le classique par époques » 🏛️ (baroque, classique, romantique à reconnaître à l'oreille sur les thèmes de l'appli, Debussy et la gamme par tons)
+- ✨ Modes dorien, phrygien, lydien, mixolydien et gamme par tons dans la théorie ; notion d'entraînement « Styles »
 - ✨ Power chords (E5, A5…) et accords demi-diminués dans la théorie, notion d'entraînement « Jazz », notion d'entraînement « Rock et pop », 6 badges, guitare électrique, micro, trompette, casque de DJ et clap de cinéma en boutique
 
 ## v0.10.0

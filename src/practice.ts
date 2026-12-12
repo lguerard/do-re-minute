@@ -34,6 +34,7 @@ export function skillName(skill: string): string {
     if (kind === 'buildscale') return `construire une gamme ${SCALES[a]?.name ?? a}`;
     if (kind === 'tonality') return keyName(Number(a.replace('m', '')), a.endsWith('m'));
     if (kind === 'harmo') return `accord du degré ${a}`;
+    if (kind === 'era') return `époque ${a.toLowerCase()}`;
     if (kind === 'grille') return `grille ${a}`;
     if (kind === 'sign') return `signe ${a}`;
     if (kind === 'letter') return `${a} en lettre`;

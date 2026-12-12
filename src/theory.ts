@@ -98,6 +98,8 @@ export const SCALES: Record<string, { name: string; semis: number[]; steps?: num
   pentatonic: { name: 'pentatonique majeure', semis: [0, 2, 4, 7, 9, 12], steps: [0, 1, 2, 4, 5, 7] },
   minorpent: { name: 'pentatonique mineure', semis: [0, 3, 5, 7, 10, 12], steps: [0, 2, 3, 4, 6, 7] },
   blues: { name: 'blues', semis: [0, 3, 5, 6, 7, 10, 12], steps: [0, 2, 3, 4, 4, 6, 7] },
+  // Debussy : six notes à un ton d'écart (Do Ré Mi Fa♯ Sol♯ La♯)
+  wholetone: { name: 'par tons', semis: [0, 2, 4, 6, 8, 10, 12], steps: [0, 1, 2, 3, 4, 5, 7] },
 };
 
 export function scaleNotes(tonic: string, kind: string): string[] {

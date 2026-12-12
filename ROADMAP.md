@@ -117,7 +117,8 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Metal : modes phrygien/éolien, triton, galop, double pédale, analyses (Black Sabbath, Enter Sandman, Master of Puppets, Painkiller) (v0.11.0)
 - [x] Jazz : accords de 7e des degrés, II-V-I à l'oreille, swing et ride, walking bass, 5/4, analyses (Take Five, So What, Autumn Leaves), boss (v0.11.0)
 - [x] Reggae (skank, one drop, No Woman No Cry, Three Little Birds), funk (on the one, syncopes, Superstition), électro (four on the floor, tempos par style, One More Time), musique de film (intervalles et leitmotivs : Les Dents de la mer, Star Wars, Psychose), boss du festival (v0.11.0)
-- [ ] Suite : musique classique par époques (baroque, classique, romantique), chanson française, rap/hip-hop, musiques du monde
+- [x] Classique par époques : baroque, classique, romantique à l'oreille, impressionnisme et gamme par tons (v0.11.0)
+- [ ] Suite : chanson française, rap/hip-hop, musiques du monde
 
 ## Idées fun
 

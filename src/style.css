@@ -456,3 +456,5 @@ select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(-
 .altbtns .btn.ghost.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent-d); box-shadow: 0 4px 0 var(--accent-d); }
 .altbtns .acc-ico { height: 32px; width: 24px; display: block; margin: 0 auto; }
 .readr ~ .dancer { display: none; }
+.quest small { display: block; margin-top: 4px; color: var(--muted); }
+.quest .btn { display: block; width: 100%; margin-top: 10px; }

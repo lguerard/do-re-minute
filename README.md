@@ -2,6 +2,8 @@
 
 # Do Ré Minute 🎵
 
+*Français · [English](README.en.md)*
+
 Une appli façon Duolingo pour apprendre la musique en s'amusant : des séances de ~5 minutes, sans prise de tête (solfège en clés de sol et de fa, guitare, rythme, oreille). Sa mascotte : une **croche pressée**.
 
 Appli Android (Capacitor) et web, **un seul code**. Interface en français, mobile-first, tous les sons sont générés (Web Audio, aucun fichier audio).
@@ -92,3 +94,8 @@ keytool -genkeypair -v -keystore release.jks -alias doreminute -keyalg RSA -keys
 base64 -w0 release.jks   # → secret ANDROID_KEYSTORE_BASE64
 ```
 Garder `release.jks` hors du dépôt : la perdre empêche de publier des mises à jour de l'appli.
+
+## Licence
+
+[MIT](LICENSE). La police Bravura garde sa propre licence (SIL Open Font
+License 1.1, `assets/LICENSE-Bravura.txt`).

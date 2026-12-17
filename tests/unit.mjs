@@ -782,3 +782,27 @@ test('explications : chaque exercice écrit à la main en a une', async () => {
   }
   assert.deepEqual(missing, []);
 });
+
+test('données et CSS : identifiants uniques, liens valides et variables CSS saines', async () => {
+  const fs = await import('node:fs');
+  const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+  const lessons = fs.readdirSync('lessons').map(f => read('lessons/' + f));
+  const lessonIds = new Set(lessons.map(l => l.id));
+  assert.equal(lessonIds.size, lessons.length, 'identifiants de leçons uniques');
+  for (const file of ['data/shop.json', 'data/badges.json', 'data/challenges.json', 'data/duels.json', 'data/practice.json', 'data/memo.json']) {
+    const arr = read(file);
+    assert.equal(new Set(arr.map(x => x.id)).size, arr.length, `identifiants uniques dans ${file}`);
+  }
+  for (const file of ['data/duels.json', 'data/practice.json']) {
+    for (const item of read(file)) if (item.unlockAfter) assert.ok(lessonIds.has(item.unlockAfter), `${file} : ${item.id} -> ${item.unlockAfter}`);
+  }
+  for (const b of read('data/badges.json')) {
+    if (b.stat.startsWith('unit:')) {
+      assert.ok(lessons.some(l => l.unit.startsWith(b.stat.slice(5))), `badge ${b.id} : unité introuvable (${b.stat})`);
+    }
+  }
+  const css = fs.readFileSync('src/style.css', 'utf8');
+  for (const m of css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+    assert.ok(!m[2].includes(`var(${m[1]})`), `variable CSS auto-référentielle : ${m[0]}`);
+  }
+});

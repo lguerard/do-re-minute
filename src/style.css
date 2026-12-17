@@ -8,7 +8,7 @@
   --yellow: #ffc800; --yellow-d: #e5a400; --yellow-l: #fff5d3;
   --orange: #ff9600; --orange-d: #e07c00;
   --purple: #ce82ff; --purple-d: #a568cc; --purple-l: #f3e3ff;
-  --blue-b: var(--blue-b); --line-d: #b7b7b7; --mascot-ink: #1f2a44;
+  --blue-b: #7dd3fc; --line-d: #b7b7b7; --mascot-ink: #1f2a44;
   /* couleur du thème (boutons, chemin, onglet actif) : changée par src/theme.ts */
   --accent: #58cc02; --accent-d: #58a700; --on-accent: #fff;
   --accent-l: color-mix(in srgb, var(--accent) 20%, var(--bg)); --accent-b: color-mix(in srgb, var(--accent) 55%, var(--bg));

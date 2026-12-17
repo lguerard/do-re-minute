@@ -33,7 +33,7 @@ export function applyTheme(): void {
   root.style.setProperty('--accent', main);
   root.style.setProperty('--accent-d', shadow);
   root.style.setProperty('--on-accent', item?.darkText ? '#3c3c3c' : '#fff');
-  const bg = dark ? '#131f24' : '#ffffff';
+  const bg = dark ? '#0f1720' : '#f6f7fb';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', bg);
   if (Capacitor.isNativePlatform()) void SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## À venir
+- 💄 Nouvelle icône 3D (la croche sans les traits bleus), favicon et écrans de démarrage Android assortis, mascotte SVG modernisée (`src/mascot.ts`, `scripts/android-icons.py`)
+- 💄 Design modernisé en clair et sombre : surfaces douces, barres fixes translucides, raccourcis Mémo et Entraînement en 2 colonnes à l'accueil, tiroir d'explication encadré, portées papier ivoire
+- 🐛 Identifiants uniques dans `data/shop.json` (`casque-dj` « Platine de DJ ») et `data/badges.json` (`parfaite-30` « Infaillible »), variable CSS `--blue-b` corrigée
+- ✅ Tests d'intégrité des données JSON et des variables CSS (`tests/unit.mjs`)
+
 ## v0.13.0
 - ✨ Mémo 📖 (accueil) : 13 fiches pour réviser sans exercice — notes en clé de sol, de fa et d'ut avec leurs noms sous la portée, lignes supplémentaires, octaves et noms en lettres, durées et silences, mesures, altérations et demi-tons, intervalles (demi-tons), armures et tonalités, gammes et modes, accords et renversements, degrés et grilles, nuances, tempo et signes ; on touche une note pour l'entendre (contenu dans `data/memo.json`)
 - ✨ Chaque exercice explique la réponse, juste ou fausse 💡 : position de la note sur la portée (« Mi : 1re ligne en clé de sol »), notes comptées et demi-tons d'un intervalle, tierces d'un accord, truc pour lire une armure, recette de la gamme, figures et somme d'un rythme, position sur le manche… (calculé par `src/explain.ts`), et une explication écrite pour chacun des exercices rédigés à la main (champ `explain` des leçons)

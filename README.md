@@ -10,7 +10,7 @@ Appli Android (Capacitor) et web, **un seul code**. Interface en français, mobi
 
 ## But
 
-Un cours complet de solfège (notes, altérations, intervalles, gammes et armures, accords, rythme, lecture, oreille, grands thèmes classiques, puis les styles : blues, rock, pop) avec énormément de pratique : séries d'exercices générées, Entraînement illimité ciblé sur les points faibles 🏋️ « série parfaite » ⚡ et chrono ⏱️ (records par notion), carte de chaleur des notes, mini-boss de fin d'unité 👾. Un Mémo 📖 rassemble des fiches pour réviser sans exercice, et chaque réponse est expliquée 💡. Pour rester motivé : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
+Un cours complet de solfège (notes, altérations, intervalles, gammes et armures, accords, rythme, lecture, oreille, grands thèmes classiques, puis les styles : blues, rock, pop, jazz, metal, reggae, funk, électro, film, classique par époques, rap et musiques du monde) avec énormément de pratique : séries d'exercices générées, Entraînement illimité ciblé sur les points faibles 🏋️ « série parfaite » ⚡ et chrono ⏱️ (records par notion), carte de chaleur des notes, mini-boss de fin d'unité 👾. Un Mémo 📖 rassemble des fiches pour réviser sans exercice, et chaque réponse est expliquée 💡. Pour rester motivé : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
 
 ## Prérequis
 
@@ -52,7 +52,7 @@ src/rhythm.ts      notation des rythmes (tolérance, taps en trop, calibrage de 
 src/practice.ts    Entraînement illimité : tirage pondéré par les erreurs et la lenteur, stats par note
 src/lessons.ts     charge tous les JSON de lessons/ (import.meta.glob)
 src/session.ts     moteur de séance : file d'exercices, cœurs, XP, écran de fin
-src/router.ts      onglets Leçons / Progrès / Badges / Amis
+src/router.ts      onglets Leçons / Progrès / Badges / Amis / Boutique
 src/home.ts        écran d'accueil : objectif et défi du jour, duels, chemin des leçons
 src/progress.ts    niveau, XP des 7 derniers jours, statistiques, rappel quotidien
 src/badges.ts      grille des badges (src/achievements.ts les évalue)

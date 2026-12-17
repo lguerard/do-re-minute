@@ -10,7 +10,7 @@ Android app (Capacitor) and web app from **a single codebase**. The interface is
 
 ## Goal
 
-A complete music theory course (notes, accidentals, intervals, scales and key signatures, chords, rhythm, sight-reading, ear training, great classical themes, then styles: blues, rock, pop) with a lot of practice: generated exercise series, unlimited Practice targeting weak spots 🏋️, "perfect streak" ⚡ and timed ⏱️ modes (records per topic), a note heat map, and end-of-unit mini-bosses 👾. A Memo 📖 gathers cards for reviewing without exercises, and every answer is explained 💡. To stay motivated: XP ✨, levels, day streak 🔥, hearts ❤️, daily goal 🎯, daily challenge ⚔️, badges 🏅, speed duel ⚡, mistake review 🧠, weekly chest 🎁, friends (code or QR code 🔳, weekly league 🏆, comparison 📊), a ♪ shop (mascot outfits, streak freeze 🧊), and a little mascot to keep you going.
+A complete music theory course (notes, accidentals, intervals, scales and key signatures, chords, rhythm, sight-reading, ear training, great classical themes, then styles: blues, rock, pop, jazz, metal, reggae, funk, electro, film, classical eras, rap and world music) with a lot of practice: generated exercise series, unlimited Practice targeting weak spots 🏋️, "perfect streak" ⚡ and timed ⏱️ modes (records per topic), a note heat map, and end-of-unit mini-bosses 👾. A Memo 📖 gathers cards for reviewing without exercises, and every answer is explained 💡. To stay motivated: XP ✨, levels, day streak 🔥, hearts ❤️, daily goal 🎯, daily challenge ⚔️, badges 🏅, speed duel ⚡, mistake review 🧠, weekly chest 🎁, friends (code or QR code 🔳, weekly league 🏆, comparison 📊), a ♪ shop (mascot outfits, streak freeze 🧊), and a little mascot to keep you going.
 
 ## Requirements
 
@@ -52,7 +52,7 @@ src/rhythm.ts      rhythm scoring (tolerance, extra taps, latency calibration)
 src/practice.ts    unlimited Practice: draws weighted by mistakes and slowness, per-note stats
 src/lessons.ts     loads every JSON file in lessons/ (import.meta.glob)
 src/session.ts     session engine: exercise queue, hearts, XP, end screen
-src/router.ts      Lessons / Progress / Badges / Friends tabs
+src/router.ts      Lessons / Progress / Badges / Friends / Shop tabs
 src/home.ts        home screen: daily goal and challenge, duels, lesson path
 src/progress.ts    level, XP over the last 7 days, statistics, daily reminder
 src/badges.ts      badge grid (src/achievements.ts evaluates them)

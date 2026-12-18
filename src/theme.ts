@@ -13,7 +13,8 @@ let you: { light: Palette; dark: Palette } | null = null;
 /** Material You disponible (appli Android, Android 12+). */
 export function youAvailable(): boolean { return you !== null; }
 
-const DEFAULT: [string, string] = ['#58cc02', '#58a700'];
+const DEFAULT: [string, string] = ['#d49b1a', '#9c6e0a'];
+const DEFAULT_DARK: [string, string] = ['#ebb83a', '#b58415'];
 const media = (): MediaQueryList | null => { try { return window.matchMedia('(prefers-color-scheme: dark)'); } catch { return null; } };
 
 export function isDark(): boolean {
@@ -28,12 +29,13 @@ export function applyTheme(): void {
   const root = document.documentElement;
   root.dataset.theme = dark ? 'dark' : 'light';
   const item = SHOP.find(i => i.kind === 'accent' && i.id === s.accent);
-  let [main, shadow] = item?.accent ?? DEFAULT;
+  let [main, shadow] = item?.accent ?? (dark ? DEFAULT_DARK : DEFAULT);
+  if (dark && s.accent === 'vert') [main, shadow] = DEFAULT_DARK;
   if (s.accent === 'you' && you) ({ primary: main, dark: shadow } = dark ? you.dark : you.light);
   root.style.setProperty('--accent', main);
   root.style.setProperty('--accent-d', shadow);
-  root.style.setProperty('--on-accent', item?.darkText ? '#3c3c3c' : '#fff');
-  const bg = dark ? '#0f1720' : '#f6f7fb';
+  root.style.setProperty('--on-accent', item?.darkText || (!item && s.accent !== 'you') || s.accent === 'vert' ? '#1d1507' : '#fff');
+  const bg = dark ? '#1d1714' : '#efe7d8';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', bg);
   if (Capacitor.isNativePlatform()) void SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
 }

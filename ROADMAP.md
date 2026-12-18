@@ -36,6 +36,7 @@
 - [x] Mémo : fiches de révision sans exercice, notes jouables (v0.13.0)
 - [x] Explication après chaque réponse, juste ou fausse (v0.13.0)
 - [x] Design modernisé (clair/sombre, barres translucides, grille 2 colonnes à l'accueil) et correctifs d'identifiants boutique/badges + `--blue-b`
+- [x] Refonte visuelle et interactive « Le Xylophone » (racks de lames émaillées, lames verticales en séances/duels, Boîte à musique glockenspiel dans le Mémo)
 
 ## Cours complet de solfège (programme)
 

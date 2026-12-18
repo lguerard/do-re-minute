@@ -2,7 +2,8 @@
 import type { Duel } from './types';
 import DUELS_JSON from '../data/duels.json';
 import { staffSvg } from './staff';
-import { FR_NAMES, parseNote, playNotes, pluck, sfx, unlockAudio } from './audio';
+import { FR_NAMES, freq, parseNote, playGlock, playNotes, pluck, sfx, unlockAudio } from './audio';
+import { XYLO_SCALE } from './xylo';
 import { fretboardSvg, posLetter, posMidi } from './guitar';
 import type { FretPos } from './types';
 import { mascot } from './mascot';
@@ -43,11 +44,17 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
     prev = key(q);
     return q;
   };
+  const choiceHtml = answers
+    ? answers.map(a => `<button class="choice" data-l="${a}">${a}</button>`).join('')
+    : LETTERS.map((l, i) => {
+        const bar = XYLO_SCALE[i];
+        return `<button class="choice" data-l="${l}" style="--bar-col:${bar.color};--bar-h:${bar.height}px"><span class="rivet" aria-hidden="true"></span><span class="clbl">${FR_NAMES[l]}</span><span class="rivet" aria-hidden="true"></span></button>`;
+      }).join('');
   root.innerHTML = `<section class="session duel">
     <header class="topbar"><button class="x" aria-label="Quitter" data-act="quit">✕</button>
       <div class="bar timer"><i style="width:100%"></i></div><div class="hearts" data-score>⚡ 0/${duel.count}</div></header>
-    <main class="ex">${rival ? `<p class="rival">⚔️ À battre : <b>${esc(rival.name)}</b> · ${rival.score} notes</p>` : ''}<h2>${duel.kind === 'interval' ? 'Quel est cet intervalle ?' : duel.kind === 'key' ? 'Quelle tonalité majeure ?' : 'Quelle est cette note ?'}</h2><div data-staff></div>
-      <div class="choices letters${answers ? ' words' : ''}">${answers ? answers.map(a => `<button class="choice" data-l="${a}">${a}</button>`).join('') : LETTERS.map(l => `<button class="choice" data-l="${l}">${FR_NAMES[l]}</button>`).join('')}</div></main>
+    <main class="ex">${rival ? `<p class="rival">⚔️ À battre : <b>${esc(rival.name)}</b> · ${rival.score} notes</p>` : ''}<h2>${duel.kind === 'interval' ? 'Quel est cet intervalle ?' : duel.kind === 'key' ? 'Quelle tonalité majeure ?' : 'Quelle est cette note ?'}</h2><div class="sheet-clip"><div data-staff></div></div>
+      <div class="choices letters${answers ? ' words' : ' xylo-bars'}" style="--cols:${answers ? answers.length : 7}">${choiceHtml}</div></main>
   </section>`;
   const staffEl = root.querySelector<HTMLElement>('[data-staff]')!;
   const bar = root.querySelector<HTMLElement>('.timer i')!;
@@ -71,7 +78,11 @@ export function startDuel(duel: Duel, root: HTMLElement, onExit: () => void, riv
     }
     staffEl.dataset.note = note;
   };
-  const sound = () => { if (typeof cur !== 'string') pluck([posMidi(cur)]); else if (shown.length) playNotes(shown, 0.25); };
+  const sound = () => {
+    if (typeof cur !== 'string') pluck([posMidi(cur)]);
+    else if (!duel.kind) playGlock(freq(cur), 0, 0.36, 0.18);
+    else if (shown.length) playNotes(shown, 0.25);
+  };
   const stop = () => { ended = true; cancelAnimationFrame(raf); };
   root.querySelector('[data-act=quit]')!.addEventListener('click', () => { stop(); onExit(); });
   setBack(() => { stop(); onExit(); return true; });

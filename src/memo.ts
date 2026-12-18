@@ -4,7 +4,8 @@ import type { StaffSpec } from './types';
 import memoData from '../data/memo.json';
 import { mascot } from './mascot';
 import { setBack, type Go } from './nav';
-import { playNotes, unlockAudio } from './audio';
+import { playGlock, playNotes, unlockAudio } from './audio';
+import { XYLO_SCALE, XYLO_SONGS } from './xylo';
 import { staffOf } from './session';
 
 export interface MemoItem { text?: string; staff?: StaffSpec; table?: string[][] }
@@ -20,14 +21,59 @@ function itemHtml(it: MemoItem, k: string): string {
 }
 
 export function renderMemo(root: HTMLElement, go: Go, open = ''): void {
-  setBack(() => { go('learn'); return true; });
+  let timers: number[] = [];
+  const clearSong = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    root.querySelectorAll<HTMLElement>('[data-xbar]').forEach(b => b.classList.remove('hot'));
+  };
+  setBack(() => { clearSong(); go('learn'); return true; });
+
+  const xyloBars = XYLO_SCALE.map((bar, i) =>
+    `<button class="choice" data-xbar="${i}" style="--bar-col:${bar.color};--bar-h:${bar.height}px"><span class="rivet" aria-hidden="true"></span><span class="clbl">${bar.name}</span><span class="rivet" aria-hidden="true"></span></button>`).join('');
+
   root.innerHTML = `<section class="screen memo">
-    <header class="phead"><button class="x" data-act="back" aria-label="Retour">←</button><h1 class="title">Mémo 📖</h1></header>
-    <div class="hero">${mascot('happy', 72)}<p class="bubble">Tout ce qu'il faut savoir pour réussir les exercices. Touche une note pour l'entendre !</p></div>
+    <header class="phead"><button class="x" data-act="back" aria-label="Retour">←</button><h1 class="title">Mémo &amp; Boîte à musique</h1></header>
+    <div class="hero">${mascot('happy', 72)}<p class="bubble">Tout ce qu'il faut savoir pour réussir, plus un xylophone jouable à l'oreille !</p></div>
+    <div class="card xylo-box">
+      <div class="xylo-readout"><b data-xread>Touche une lame pour l'entendre</b><small data-xfreq>Do → Si · synthèse glockenspiel</small></div>
+      <div class="choices xylo-bars xylo-memo" style="--cols:7">${xyloBars}</div>
+      <div class="xylo-songs">${XYLO_SONGS.map((s, i) => `<button class="btn small ghost" data-xsong="${i}">▶ ${esc(s.title)}</button>`).join('')}</div>
+    </div>
     ${MEMO.map(c => `<details class="card mcard" data-memo="${c.id}" ${c.id === open ? 'open' : ''}><summary><span>${c.emoji}</span><b>${esc(c.title)}</b></summary>
       ${c.items.map((it, i) => itemHtml(it, `${c.id}:${i}`)).join('')}</details>`).join('')}
   </section>`;
-  root.querySelector('[data-act=back]')!.addEventListener('click', () => go('learn'));
+
+  root.querySelector('[data-act=back]')!.addEventListener('click', () => { clearSong(); go('learn'); });
+
+  const xRead = root.querySelector<HTMLElement>('[data-xread]')!;
+  const xFreq = root.querySelector<HTMLElement>('[data-xfreq]')!;
+  const strikeBar = (idx: number) => {
+    const bar = XYLO_SCALE[idx];
+    playGlock(bar.freq, 0, 0.72, 0.19);
+    root.querySelectorAll<HTMLElement>('[data-xbar]').forEach(b => b.classList.toggle('hot', Number(b.dataset.xbar) === idx));
+    xRead.textContent = `Lame ${bar.name} (${bar.code})`;
+    xFreq.textContent = `${bar.freq.toFixed(1)} Hz`;
+  };
+
+  root.querySelectorAll<HTMLButtonElement>('[data-xbar]').forEach(b => b.addEventListener('click', () => {
+    unlockAudio();
+    clearSong();
+    strikeBar(Number(b.dataset.xbar));
+  }));
+
+  root.querySelectorAll<HTMLButtonElement>('[data-xsong]').forEach(b => b.addEventListener('click', () => {
+    unlockAudio();
+    clearSong();
+    const song = XYLO_SONGS[Number(b.dataset.xsong)];
+    song.seq.forEach((idx, step) => {
+      timers.push(window.setTimeout(() => strikeBar(idx), step * 300));
+    });
+    timers.push(window.setTimeout(() => {
+      root.querySelectorAll<HTMLElement>('[data-xbar]').forEach(el => el.classList.remove('hot'));
+    }, song.seq.length * 300 + 260));
+  }));
+
   // toucher une note de la portée : on l'entend (accords compris)
   root.querySelectorAll<HTMLElement>('.mstaff').forEach(box => {
     const [id, i] = box.dataset.staff!.split(':');

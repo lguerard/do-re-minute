@@ -129,3 +129,33 @@ export function pluck(midis: number[], step = 0.45): void {
     tone(f * 2, i * step, 0.5, 0.05, 'sawtooth');
   });
 }
+
+/** Lame de xylophone / glockenspiel synthétisée avec Web Audio (harmonique brillante + décroissance douce). */
+export function playGlock(f: number, start = 0, dur = 0.65, vol = 0.19): void {
+  const c = ac();
+  if (!c) return;
+  try {
+    const t = c.currentTime + start;
+    const fund = c.createOscillator();
+    const ping = c.createOscillator();
+    const g = c.createGain();
+    const gPing = c.createGain();
+    fund.type = 'sine';
+    fund.frequency.setValueAtTime(f * 2, t);
+    ping.type = 'sine';
+    ping.frequency.setValueAtTime(f * 3.98, t);
+    gPing.gain.setValueAtTime(0.14, t);
+    gPing.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    fund.connect(g);
+    ping.connect(gPing);
+    gPing.connect(g);
+    g.connect(c.destination);
+    fund.start(t);
+    ping.start(t);
+    fund.stop(t + dur + 0.03);
+    ping.stop(t + 0.15);
+  } catch { /* audio indisponible */ }
+}

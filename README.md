@@ -2,13 +2,15 @@
 
 # Do Ré Minute 🎵
 
+*Français · [English](README.en.md)*
+
 Une appli façon Duolingo pour apprendre la musique en s'amusant : des séances de ~5 minutes, sans prise de tête (solfège en clés de sol et de fa, guitare, rythme, oreille). Sa mascotte : une **croche pressée**.
 
 Appli Android (Capacitor) et web, **un seul code**. Interface en français, mobile-first, tous les sons sont générés (Web Audio, aucun fichier audio).
 
 ## But
 
-Un cours complet de solfège (notes, altérations, intervalles, gammes et armures, accords, rythme, lecture, oreille, grands thèmes classiques, puis les styles : blues, rock, pop) avec énormément de pratique : séries d'exercices générées, Entraînement illimité ciblé sur les points faibles 🏋️ « série parfaite » ⚡ et chrono ⏱️ (records par notion), carte de chaleur des notes, mini-boss de fin d'unité 👾. Un Mémo 📖 rassemble des fiches pour réviser sans exercice, et chaque réponse est expliquée 💡. Pour rester motivé : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
+Un cours complet de solfège (notes, altérations, intervalles, gammes et armures, accords, rythme, lecture, oreille, grands thèmes classiques, puis les styles : blues, rock, pop, jazz, metal, reggae, funk, électro, film, classique par époques, rap et musiques du monde) avec énormément de pratique : séries d'exercices générées, Entraînement illimité ciblé sur les points faibles 🏋️ « série parfaite » ⚡ et chrono ⏱️ (records par notion), carte de chaleur des notes, mini-boss de fin d'unité 👾. Un Mémo 📖 rassemble des fiches pour réviser sans exercice, et chaque réponse est expliquée 💡. Pour rester motivé : XP ✨, niveaux, série de jours 🔥, cœurs ❤️, objectif du jour 🎯, défi du jour ⚔️, badges 🏅, duel de vitesse ⚡, révision des erreurs 🧠, coffre de la semaine 🎁, amis (code ou QR code 🔳, ligue de la semaine 🏆, comparaison 📊), boutique ♪ (tenues de mascotte, gel de série 🧊), et une petite mascotte pour garder la motivation.
 
 ## Prérequis
 
@@ -50,7 +52,7 @@ src/rhythm.ts      notation des rythmes (tolérance, taps en trop, calibrage de 
 src/practice.ts    Entraînement illimité : tirage pondéré par les erreurs et la lenteur, stats par note
 src/lessons.ts     charge tous les JSON de lessons/ (import.meta.glob)
 src/session.ts     moteur de séance : file d'exercices, cœurs, XP, écran de fin
-src/router.ts      onglets Leçons / Progrès / Badges / Amis
+src/router.ts      onglets Leçons / Progrès / Badges / Amis / Boutique
 src/home.ts        écran d'accueil : objectif et défi du jour, duels, chemin des leçons
 src/progress.ts    niveau, XP des 7 derniers jours, statistiques, rappel quotidien
 src/badges.ts      grille des badges (src/achievements.ts les évalue)
@@ -92,3 +94,8 @@ keytool -genkeypair -v -keystore release.jks -alias doreminute -keyalg RSA -keys
 base64 -w0 release.jks   # → secret ANDROID_KEYSTORE_BASE64
 ```
 Garder `release.jks` hors du dépôt : la perdre empêche de publier des mises à jour de l'appli.
+
+## Licence
+
+[MIT](LICENSE). La police Bravura garde sa propre licence (SIL Open Font
+License 1.1, `assets/LICENSE-Bravura.txt`).

@@ -24,7 +24,7 @@
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
 - [x] Bouton retour Android
 - [x] Release signée : clé et secrets `ANDROID_KEYSTORE_*` en place, APK release v0.12.3 construit par le workflow « APK Android » (miroir Maven Central de Google contre les erreurs 429)
-- [x] Icône et écran de démarrage Android aux couleurs de la croche
+- [x] Icône 3D et écrans de démarrage Android assortis, mascotte SVG modernisée (sans traits bleus) (v0.14.0)
 - [x] Contenu sous la barre d'état Android corrigé, nouveau look (v0.7.0)
 - [x] Rappel quotidien à l'heure choisie, vraies notifications Android (v0.7.0)
 - [x] Thème clair/sombre/auto, couleur de l'appli et Material You, boutique agrandie (v0.8.0)
@@ -35,6 +35,8 @@
 
 - [x] Mémo : fiches de révision sans exercice, notes jouables (v0.13.0)
 - [x] Explication après chaque réponse, juste ou fausse (v0.13.0)
+- [x] Design modernisé (clair/sombre, barres translucides, grille 2 colonnes à l'accueil) et correctifs d'identifiants boutique/badges + `--blue-b` (v0.14.0)
+- [x] Refonte visuelle et interactive « Le Xylophone » (racks de lames émaillées, lames verticales en séances/duels, Boîte à musique glockenspiel dans le Mémo) (v0.14.0)
 
 ## Cours complet de solfège (programme)
 

@@ -3,6 +3,7 @@ import { expandLesson } from './drill';
 import { pitchName } from './theory';
 import { naturalRange } from './theory';
 import { accidentalIcon, staffSvg } from './staff';
+import { noteBarIndex, XYLO_SCALE } from './xylo';
 import { audioLatencyMs, click, comboSfx, freq, frName, playMelody, playNotes, playRhythm, pluck, sfx, tone, unlockAudio } from './audio';
 import { expectedOnsets, scoreTaps } from './rhythm';
 import { explainExercise } from './explain';
@@ -144,12 +145,23 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       case 'ear': {
         const play = ex.play;
         const tab = ex.type === 'qcm' ? ex.tab : undefined;
-        const visual = ex.type === 'qcm'
+        const rawVisual = ex.type === 'qcm'
           ? (ex.staff ? staffOf(ex.staff) : '') + (ex.fretboard ? fretboardSvg(ex.fretboard) : '') + (tab ? tabSvg(tab) : '')
           : '';
+        const visual = rawVisual ? `<div class="sheet-clip">${rawVisual}</div>` : '';
         const strum = ex.type === 'qcm' && ex.strum && ex.fretboard ? ex.fretboard : undefined;
         const speaker = play || tab || strum ? `<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>` : '';
-        shell(`<h2>${ex.prompt}</h2>${speaker}${visual}<div class="choices${ex.choices[0]?.includes('<svg') ? ' visual' : ''}">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`);
+        const barIdxs = !ex.choices[0]?.includes('<svg') && ex.choices.length >= 3 && ex.choices.length <= 7
+          ? ex.choices.map(c => noteBarIndex(c))
+          : [];
+        const isXylo = barIdxs.length > 0 && barIdxs.every((idx): idx is number => idx !== null);
+        const choicesHtml = isXylo
+          ? `<div class="choices xylo-bars" style="--cols:${ex.choices.length}">${ex.choices.map((c, i) => {
+              const bar = XYLO_SCALE[barIdxs[i]!];
+              return `<button class="choice" data-idx="${i}" data-bar-idx="${barIdxs[i]}" style="--bar-col:${bar.color};--bar-h:${bar.height}px"><span class="rivet" aria-hidden="true"></span><span class="clbl">${c}</span><span class="rivet" aria-hidden="true"></span></button>`;
+            }).join('')}</div>`
+          : `<div class="choices${ex.choices[0]?.includes('<svg') ? ' visual' : ''}">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`;
+        shell(`<h2>${ex.prompt}</h2>${speaker}${visual}${choicesHtml}`);
         const playIt = () => { if (play) playEx(play, ex.playDur, ex.bpm, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); else if (strum) pluck(chordMidis(strum), 0.05); };
         env.root.querySelector('[data-act=play]')?.addEventListener('click', playIt);
         if (ex.type === 'ear') playIt();
@@ -165,7 +177,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         break;
       }
       case 'tapnote': {
-        shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}${staffSvg(ex.notes, ex.clef, { clickable: true, key: ex.key })}`);
+        shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}<div class="sheet-clip">${staffSvg(ex.notes, ex.clef, { clickable: true, key: ex.key })}</div>`);
         env.root.querySelector('[data-act=play]')?.addEventListener('click', () => { unlockAudio(); playEx(ex.play!, ex.playDur, ex.bpm); });
         env.root.querySelectorAll<SVGElement>('.hit').forEach(h => {
           const go = () => {
@@ -208,7 +220,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         let pos = Math.floor(range.length / 2);
         if (same(range[pos])) pos = Math.max(0, pos - 2);
         const altBtns = ex.accidentals ? `<div class="altbtns" role="group" aria-label="Altération">${([[-1, 'bémol'], [0, 'bécarre'], [1, 'dièse']] as [number, string][]).map(([v, l]) => `<button class="btn ghost${v === 0 ? ' on' : ''}" data-alt="${v}" aria-label="${l}">${accidentalIcon(v)}</button>`).join('')}</div>` : '';
-        shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}<div data-place>${staffSvg([...given, range[pos]], clef)}</div>
+        shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}<div class="sheet-clip" data-place>${staffSvg([...given, range[pos]], clef)}</div>
           <div class="placebtns"><button class="btn ghost" data-act="down" aria-label="Descendre">▼</button><button class="btn ghost" data-act="up" aria-label="Monter">▲</button></div>${altBtns}
           <button class="btn" data-act="check">Valider</button>`);
         const box = env.root.querySelector<HTMLElement>('[data-place]')!;

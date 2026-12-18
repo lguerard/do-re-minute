@@ -1,6 +1,6 @@
 # Changelog
 
-## À venir
+## v0.14.0
 - ✨ Refonte visuelle et interactive « Le Xylophone » (bouleau clair & noyer fumé sombre, laiton brossé et thème Émeraude, parcours en racks de lames émaillées avec son glockenspiel Web Audio, lames verticales jouables en séances et duels, pince laiton sur les portées, Boîte à musique interactive dans le Mémo, barre de navigation à icônes SVG)
 - 💄 Nouvelle icône 3D (la croche sans les traits bleus), favicon et écrans de démarrage Android assortis, mascotte SVG modernisée (`src/mascot.ts`, `scripts/android-icons.py`)
 - 💄 Design modernisé en clair et sombre : surfaces douces, barres fixes translucides, raccourcis Mémo et Entraînement en 2 colonnes à l'accueil, tiroir d'explication encadré, portées papier ivoire

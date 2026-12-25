@@ -136,7 +136,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale' | 'sign' | 'ear-dictation' | 'ear-progression';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale' | 'sign' | 'ear-dictation' | 'ear-progression' | 'cadence' | 'degree';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -182,6 +182,9 @@ export interface DrillSpec {
   /** ear-progression : grilles proposées (suites de degrés) ; sevenths : accords de 7e (blues) */
   progressions?: string[][];
   sevenths?: boolean;
+  /** cadence : cadences proposées (parfaite, plagale, demi, rompue) ; see : accords écrits sur la portée (sinon à l'oreille) */
+  cadences?: string[];
+  see?: boolean;
   /** ear-progression : accords de 4 sons de la gamme (Dm7 – G7 – Cmaj7) */
   jazz?: boolean;
   /** sign : signe dessiné → sens (ex. { "stacc": "piqué, très court" }) */

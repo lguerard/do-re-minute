@@ -636,6 +636,8 @@ h1, h2, h3 { font-weight: 900; letter-spacing: -.02em; }
 .staff .dot { fill: var(--paper-ink); }
 .staff .head { fill: var(--paper-ink); }
 .staff .stem { stroke: var(--paper-ink); stroke-width: 1.8; }
+.staff .slur { fill: none; stroke: var(--paper-ink); stroke-width: 1.6; stroke-linecap: round; }
+.staff .hairpin { fill: none; stroke: var(--paper-ink); stroke-width: 1.5; stroke-linejoin: miter; }
 .staff .acc { fill: var(--paper-ink); }
 .staff .beam { fill: var(--paper-ink); }
 .staff .tri { font: 800 11px 'Nunito Variable', Nunito, sans-serif; fill: var(--paper-ink); text-anchor: middle; }

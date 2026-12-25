@@ -4,7 +4,7 @@ import type { Clef, Exercise } from './types';
 import { parseNote } from './audio.ts';
 import { keyAlter } from './staff.ts';
 import type { FretPos } from './types';
-import { CHORD_TYPES, INTERVALS, intervalOf, keyName, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
+import { CADENCES, CHORD_TYPES, DEGREE_NAMES, DEGREES, INTERVALS, intervalOf, keyName, keyTonic, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
 
 const LETTERS = 'CDEFGAB';
 const step = (n: string) => { const p = parseNote(n); return LETTERS.indexOf(p.letter) + 7 * p.octave; };
@@ -175,6 +175,12 @@ export function explainExercise(ex: Exercise): string | undefined {
         const k = Number(a.replace('m', '')), minor = a.endsWith('m');
         const acc = [...new Set(staffNotes.filter(n => parseNote(n).alter !== 0).map(pitchName))];
         return `${acc.length ? `Altérations : ${acc.join(', ')}` : 'Aucune altération'} ; la mélodie finit sur ${pitchName(staffNotes[staffNotes.length - 1])} → ${keyName(k, minor)}.`;
+      }
+      case 'cadence': return CADENCES[a] ? `Cadence ${CADENCES[a].name} : ${CADENCES[a].idea}.` : undefined;
+      case 'degre': {
+        if (!DEGREE_NAMES[a] || ex.type !== 'qcm') return undefined;
+        const k = ex.staff?.key ?? 0, sc = scaleNotes(keyTonic(k), 'major');
+        return `En ${keyName(k)} : ${DEGREES.map((x, i) => `${x} ${pitchName(sc[i])}`).join(', ')}. Le degré ${a} (${DEGREE_NAMES[a]}) est ${pitchName(sc[DEGREES.indexOf(a)])}.`;
       }
       case 'harmo': return ex.type === 'qcm' ? `${[...new Set(staffNotes.map(pitchName))].join(', ')} sont des notes de l'accord ${ex.choices[ex.answer]}.` : undefined;
       case 'grille': return ex.type === 'ear' ? `${ex.choices[ex.answer]} = ${a.split('-').join(' – ')} (degrés de la gamme).` : undefined;

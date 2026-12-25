@@ -806,3 +806,30 @@ test('données et CSS : identifiants uniques, liens valides et variables CSS sai
     assert.ok(!m[2].includes(`var(${m[1]})`), `variable CSS auto-référentielle : ${m[0]}`);
   }
 });
+
+test('drill : cadences (oreille et portée) et noms des degrés', async () => {
+  const dr = await import('../src/drill.ts');
+  const ex = await import('../src/explain.ts');
+  const rnd = dr.seeded(7);
+  const seen = new Set();
+  for (let i = 0; i < 40; i++) {
+    const e = dr.drillOne({ type: 'drill', kind: 'cadence', count: 1, roots: ['C4', 'G4', 'F4', 'D4'], see: i % 2 === 0 }, rnd);
+    const k = e.skill.split(':')[1];
+    seen.add(k);
+    assert.ok(e.choices[e.answer].startsWith(k === 'demi' ? 'demi-cadence' : k));
+    assert.equal(e.play.length, 4);
+    if (e.type === 'qcm') assert.equal(e.staff.notes.length, 4);
+    assert.ok(ex.explainExercise(e).includes('Cadence'));
+  }
+  assert.equal(seen.size, 4);
+  // parfaite en Do : la dernière paire est Sol majeur → Do majeur, basse sur la fondamentale
+  const p = dr.drillOne({ type: 'drill', kind: 'cadence', count: 1, cadences: ['parfaite'] }, rnd);
+  assert.deepEqual(p.play.slice(2), ['G3+G4+B4+D5', 'C3+C4+E4+G4']);
+  const g = dr.drillOne({ type: 'drill', kind: 'degree', count: 1, roots: ['G4'], degrees: ['V'] }, rnd);
+  assert.equal(g.choices[g.answer], 'Ré');
+  assert.equal(g.staff.key, 1);
+  assert.ok(ex.explainExercise(g).includes('Ré'));
+  const s = dr.drillOne({ type: 'drill', kind: 'degree', count: 1, roots: ['D4'], degrees: ['VII'], ask: 'root' }, rnd);
+  assert.equal(s.choices[s.answer], 'sensible (VII)');
+  assert.equal(s.staff.notes[0], 'C#5');
+});

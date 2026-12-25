@@ -154,6 +154,17 @@ export function keyOfTonic(tonic: string): number {
 
 export const DEGREES = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
+/** Noms des degrés de la gamme majeure. */
+export const DEGREE_NAMES: Record<string, string> = { I: 'tonique', II: 'sus-tonique', III: 'médiante', IV: 'sous-dominante', V: 'dominante', VI: 'sus-dominante', VII: 'sensible' };
+
+/** Cadences : une phrase de 4 accords dont les deux derniers font la cadence. */
+export const CADENCES: Record<string, { name: string; prog: string[]; idea: string }> = {
+  parfaite: { name: 'parfaite', prog: ['I', 'IV', 'V', 'I'], idea: 'V → I : la phrase se termine, comme un point final' },
+  plagale: { name: 'plagale', prog: ['I', 'VI', 'IV', 'I'], idea: 'IV → I : fin douce, « Amen »' },
+  demi: { name: 'demi-cadence', prog: ['I', 'VI', 'IV', 'V'], idea: 'on s\'arrête sur V : suspendu, comme une virgule ou une question' },
+  rompue: { name: 'rompue', prog: ['I', 'IV', 'V', 'VI'], idea: 'V → VI au lieu de V → I : la fin attendue est « trompée »' },
+};
+
 /** Accord de trois sons construit sur un degré de la gamme majeure de `tonic` (notes de la gamme). */
 export function degreeChord(tonic: string, degree: string): { notes: string[]; quality: string } {
   const i = DEGREES.indexOf(degree);

@@ -1,0 +1,135 @@
+{
+ "id": "renfort-alterations",
+ "title": "Dièses, bémols, bécarres",
+ "emoji": "♯",
+ "unit": "Révision ★★ · Clés, signes et cadences",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Trois petits signes",
+   "text": "Le dièse ♯ monte la note d'un demi-ton, le bémol ♭ la baisse d'un demi-ton, le bécarre ♮ annule. Devant une note, le signe vaut jusqu'à la fin de la mesure ; dans l'armure, il vaut pour tout le morceau.",
+   "staff": {
+    "notes": [
+     "F4",
+     "F#4",
+     "B4",
+     "Bb4"
+    ]
+   },
+   "play": [
+    "F4",
+    "F#4",
+    "B4",
+    "Bb4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un dièse…",
+   "choices": [
+    "monte la note d'un demi-ton",
+    "baisse la note d'un demi-ton",
+    "double la durée"
+   ],
+   "answer": 0,
+   "explain": "Le dièse monte d'un demi-ton : Fa → Fa♯, la touche noire juste à droite."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une altération écrite devant une note dure…",
+   "choices": [
+    "jusqu'à la fin de la mesure",
+    "tout le morceau",
+    "une seule note"
+   ],
+   "answer": 0,
+   "explain": "Altération accidentelle : valable jusqu'à la barre de mesure. Seule l'armure vaut pour tout le morceau."
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 5,
+   "notes": [
+    "F#4",
+    "C#5",
+    "Bb4",
+    "Eb4",
+    "G#4",
+    "Ab4",
+    "D#5",
+    "Eb5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "key": 2,
+   "notes": [
+    "F#4",
+    "F4",
+    "C#5",
+    "C5",
+    "D4",
+    "A4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "key": -2,
+   "notes": [
+    "B4",
+    "Bb4",
+    "E4",
+    "Eb4",
+    "Eb5",
+    "F4",
+    "C5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "key": -1,
+   "notes": [
+    "Bb4",
+    "B4",
+    "A4",
+    "C5",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "key": 1,
+   "notes": [
+    "F#4",
+    "F4",
+    "G4",
+    "E4",
+    "D5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "enharmonic",
+   "count": 4,
+   "notes": [
+    "C#4",
+    "Db4",
+    "F#4",
+    "Gb4",
+    "G#4",
+    "Ab4",
+    "A#4",
+    "Bb4"
+   ]
+  }
+ ]
+}

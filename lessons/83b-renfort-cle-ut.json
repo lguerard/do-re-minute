@@ -1,0 +1,104 @@
+{
+ "id": "renfort-cle-ut",
+ "title": "Clé d'ut : on s'y met",
+ "emoji": "🗝️",
+ "unit": "Révision ★★ · Clés, signes et cadences",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le Do au milieu",
+   "text": "La clé d'ut 3e ligne pince la ligne du milieu : c'est le Do central. Au-dessus Ré, Mi, Fa… en dessous Si, La, Sol. C'est la clé de l'alto (le violon alto).",
+   "staff": {
+    "clef": "alto",
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "B3",
+     "A3"
+    ],
+    "labels": "auto"
+   },
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "B3",
+    "A3"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "En clé d'ut 3e ligne, la ligne du milieu est…",
+   "choices": [
+    "le Do central",
+    "le Sol",
+    "le Fa"
+   ],
+   "answer": 0,
+   "explain": "Le centre de la clé d'ut désigne le Do central (Do4) : ici la 3e ligne."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quel instrument lit surtout la clé d'ut 3e ligne ?",
+   "choices": [
+    "l'alto",
+    "la flûte",
+    "la contrebasse"
+   ],
+   "answer": 0,
+   "explain": "L'alto (un peu plus grand que le violon) joue entre les graves et les aigus : la clé d'ut 3e ligne lui évite les lignes supplémentaires."
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 6,
+   "clef": "alto",
+   "range": [
+    "D3",
+    "B4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 4,
+   "clef": "alto",
+   "range": [
+    "E3",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 4,
+   "clef": "alto",
+   "range": [
+    "E3",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "octave",
+   "count": 3,
+   "clef": "alto",
+   "range": [
+    "D3",
+    "B4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "clef": "alto",
+   "range": [
+    "F3",
+    "G4"
+   ],
+   "letters": true
+  }
+ ]
+}

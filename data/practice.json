@@ -101,5 +101,17 @@
       { "type": "drill", "kind": "scale", "count": 1, "scales": ["phrygian", "dorian", "minor", "major"], "roots": ["E4", "D4", "A4"] },
       { "type": "drill", "kind": "ear-scale", "count": 1, "scales": ["phrygian", "lydian", "major", "minor"] },
       { "type": "drill", "kind": "ear-interval", "count": 1, "quality": true, "range": ["C4", "G4"], "intervals": ["2m", "4A", "5J", "8J"] }
+    ] },
+  { "id": "p-signes", "title": "Signes de la partition", "emoji": "🎼", "prefix": "sign:", "unlockAfter": "renfort-signes",
+    "drills": [
+      { "type": "drill", "kind": "sign", "count": 1, "range": ["E4", "D5"], "signs": {"pp": "pianissimo : très doux", "p": "piano : doux", "mf": "mezzo forte : moyennement fort", "f": "forte : fort", "ff": "fortissimo : très fort", "stacc": "staccato : notes piquées, détachées", "accent": "accent : appuyer la note", "tenuto": "tenuto : tenir la note toute sa valeur", "fermata": "point d'orgue : tenir la note plus longtemps", "cresc": "crescendo : de plus en plus fort", "decresc": "decrescendo : de moins en moins fort", "slur": "legato : notes liées, sans couper le son", "repeat": "reprise : rejouer le passage"} }
+    ] },
+  { "id": "p-degres", "title": "Degrés et cadences", "emoji": "🎯", "prefix": "degre:|cadence:|harmo:", "unlockAfter": "renfort-degres",
+    "drills": [
+      { "type": "drill", "kind": "degree", "count": 1, "roots": ["C4", "G4", "F4", "D4"] },
+      { "type": "drill", "kind": "degree", "count": 1, "roots": ["C4", "G4", "F4"], "ask": "root" },
+      { "type": "drill", "kind": "cadence", "count": 1, "roots": ["C4", "G4", "F4"] },
+      { "type": "drill", "kind": "cadence", "count": 1, "roots": ["C4", "G4", "F4"], "see": true },
+      { "type": "drill", "kind": "harmonize", "count": 1, "roots": ["C4", "G4", "F4"], "degrees": ["I", "IV", "V", "VI"] }
     ] }
 ]

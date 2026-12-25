@@ -1,0 +1,213 @@
+{
+ "id": "renfort-signes",
+ "title": "Les signes de la partition",
+ "emoji": "🎼",
+ "unit": "Révision ★★ · Clés, signes et cadences",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Comment jouer ?",
+   "text": "Les nuances disent la force (p doux, f fort), les articulations disent comment attaquer (point : piqué, tiret : tenu, > : appuyé). Nouveau : le soufflet < grandit (crescendo), > diminue (decrescendo) ; la liaison courbe relie des notes à jouer legato.",
+   "staff": {
+    "notes": [
+     "C5",
+     "D5",
+     "E5",
+     "F5"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "marks": [
+     "cresc",
+     null,
+     null,
+     null
+    ]
+   },
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "F5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le soufflet qui s'ouvre (<) demande…",
+   "choices": [
+    "de jouer de plus en plus fort",
+    "de ralentir",
+    "de jouer piqué"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "G4",
+     "B4",
+     "D5"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "marks": [
+     "cresc",
+     null,
+     null,
+     null
+    ]
+   },
+   "explain": "Crescendo : le soufflet s'ouvre comme le son qui grandit. Fermé à droite (>), c'est decrescendo."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une courbe qui relie des notes différentes, c'est…",
+   "choices": [
+    "une liaison : jouer legato, lié",
+    "un point d'orgue",
+    "une reprise"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "A4",
+     "B4",
+     "C5"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "marks": [
+     "slur",
+     null,
+     null,
+     null
+    ]
+   },
+   "explain": "La liaison de phrasé relie des notes différentes : on les enchaîne sans couper le son (legato). Sur deux notes identiques, c'est une liaison de durée."
+  },
+  {
+   "type": "drill",
+   "kind": "sign",
+   "count": 5,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "signs": {
+    "pp": "pianissimo : très doux",
+    "p": "piano : doux",
+    "mp": "mezzo piano : moyennement doux",
+    "mf": "mezzo forte : moyennement fort",
+    "f": "forte : fort",
+    "ff": "fortissimo : très fort"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "sign",
+   "count": 5,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "signs": {
+    "stacc": "staccato : notes piquées, détachées",
+    "accent": "accent : appuyer la note",
+    "tenuto": "tenuto : tenir la note toute sa valeur",
+    "fermata": "point d'orgue : tenir la note plus longtemps",
+    "slur": "legato : notes liées, sans couper le son"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "sign",
+   "count": 5,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "signs": {
+    "cresc": "crescendo : de plus en plus fort",
+    "decresc": "decrescendo : de moins en moins fort",
+    "slur": "legato : notes liées, sans couper le son",
+    "repeat": "reprise : rejouer le passage"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 80
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "range": [
+    "E4",
+    "F5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 2,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 80
+  }
+ ]
+}

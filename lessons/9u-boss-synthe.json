@@ -1,0 +1,114 @@
+{
+ "id": "boss-synthe",
+ "title": "Boss : le DJ set",
+ "emoji": "👾",
+ "unit": "Styles ★ · Synthèse sonore",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 5,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "timbres": {
+    "sine": "sinus : pur et doux, comme une flûte",
+    "square": "carré : creux, façon jeu vidéo 8 bits",
+    "sawtooth": "dent de scie : brillant et mordant"
+   },
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 3,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "synthParam": "attack",
+   "timbres": {
+    "0.01": "attaque rapide : le son claque tout de suite",
+    "0.45": "attaque lente : le son gonfle doucement"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 3,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "synthParam": "cutoff",
+   "timbres": {
+    "350": "presque fermé : son sombre, étouffé",
+    "8000": "grand ouvert : son brillant"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "A3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4",
+    "A3"
+   ],
+   "progressions": [
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "VI",
+     "IV",
+     "I",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ]
+  }
+ ]
+}

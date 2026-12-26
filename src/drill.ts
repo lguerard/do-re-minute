@@ -334,6 +334,19 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       if (d.see) return { type: 'qcm', prompt: d.prompt ?? `En ${pitchName(tonic)} majeur : quelle cadence termine cette phrase ?`, staff: { clef, notes: prog.map(deg => voiced(deg).join('+')), key: keyOfTonic(tonic) }, ...base };
       return { type: 'ear', prompt: d.prompt ?? `En ${pitchName(tonic)} majeur : quelle cadence entends-tu à la fin ?`, ...base };
     }
+    case 'ear-synth': {
+      // synthèse : forme d'onde, attaque ou filtre, sur une petite mélodie
+      const param = d.synthParam ?? 'wave';
+      const tim = d.timbres ?? {};
+      const k = avoid(Object.keys(tim), x => `synth:${param}:${x}`);
+      const notes = drillNotes(d);
+      let i = Math.floor(rnd() * notes.length);
+      const mel = [0, 1, 2, 3].map(() => { const n = notes[i]; i = Math.max(0, Math.min(notes.length - 1, i + pick([-2, -1, 1, 2], rnd))); return n; });
+      const synth = param === 'wave' ? { wave: k as 'sine' } : param === 'attack' ? { wave: 'sawtooth' as const, attack: Number(k), cutoff: 2500 } : { wave: 'sawtooth' as const, cutoff: Number(k) };
+      const c = choicesOf(tim[k], Object.values(tim), Math.min(nc, Object.keys(tim).length), rnd);
+      const ask = param === 'wave' ? 'Quelle forme d\'onde entends-tu ?' : param === 'attack' ? 'Comment le son démarre-t-il ?' : 'Le filtre est…';
+      return { type: 'ear', prompt: d.prompt ?? ask, play: mel, playDur: [1, 1, 1, 1], bpm: d.bpm ?? 96, synth, ...c, skill: `synth:${param}:${k}`, gen: true };
+    }
     case 'degree': {
       // nom des degrés : en Sol majeur, la dominante est Ré ; Fa♯ est la sensible
       const tonic = pick(d.roots ?? ['C4'], rnd);

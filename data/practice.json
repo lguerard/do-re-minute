@@ -113,5 +113,11 @@
       { "type": "drill", "kind": "cadence", "count": 1, "roots": ["C4", "G4", "F4"] },
       { "type": "drill", "kind": "cadence", "count": 1, "roots": ["C4", "G4", "F4"], "see": true },
       { "type": "drill", "kind": "harmonize", "count": 1, "roots": ["C4", "G4", "F4"], "degrees": ["I", "IV", "V", "VI"] }
+    ] },
+  { "id": "p-synthe", "title": "Synthèse : ondes, attaque, filtre", "emoji": "🎛️", "prefix": "synth:", "unlockAfter": "synthe-ondes",
+    "drills": [
+      { "type": "drill", "kind": "ear-synth", "count": 1, "range": ["C4", "C5"], "choices": 3, "timbres": { "sine": "sinus : pur et doux, comme une flûte", "square": "carré : creux, façon jeu vidéo 8 bits", "sawtooth": "dent de scie : brillant et mordant" } },
+      { "type": "drill", "kind": "ear-synth", "count": 1, "range": ["C4", "C5"], "synthParam": "attack", "timbres": { "0.01": "attaque rapide : le son claque tout de suite", "0.45": "attaque lente : le son gonfle doucement" } },
+      { "type": "drill", "kind": "ear-synth", "count": 1, "range": ["C4", "C5"], "synthParam": "cutoff", "timbres": { "350": "presque fermé : son sombre, étouffé", "8000": "grand ouvert : son brillant" } }
     ] }
 ]

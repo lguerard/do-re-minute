@@ -176,6 +176,7 @@ export function explainExercise(ex: Exercise): string | undefined {
         const acc = [...new Set(staffNotes.filter(n => parseNote(n).alter !== 0).map(pitchName))];
         return `${acc.length ? `Altérations : ${acc.join(', ')}` : 'Aucune altération'} ; la mélodie finit sur ${pitchName(staffNotes[staffNotes.length - 1])} → ${keyName(k, minor)}.`;
       }
+      case 'synth': return ex.type === 'ear' ? `${a === 'wave' ? 'Forme d\'onde' : a === 'attack' ? 'Attaque' : 'Filtre'} : ${ex.choices[ex.answer]}.` : undefined;
       case 'cadence': return CADENCES[a] ? `Cadence ${CADENCES[a].name} : ${CADENCES[a].idea}.` : undefined;
       case 'degre': {
         if (!DEGREE_NAMES[a] || ex.type !== 'qcm') return undefined;

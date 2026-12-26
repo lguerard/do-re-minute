@@ -833,3 +833,21 @@ test('drill : cadences (oreille et portée) et noms des degrés', async () => {
   assert.equal(s.choices[s.answer], 'sensible (VII)');
   assert.equal(s.staff.notes[0], 'C#5');
 });
+
+test('drill : synthèse (forme d\'onde, attaque, filtre)', async () => {
+  const dr = await import('../src/drill.ts');
+  const ex = await import('../src/explain.ts');
+  const rnd = dr.seeded(3);
+  const tim = { sine: 'sinus', square: 'carré', sawtooth: 'dent de scie' };
+  for (const e of dr.drillSeries({ type: 'drill', kind: 'ear-synth', count: 12, range: ['C4', 'C5'], timbres: tim }, rnd)) {
+    const k = e.skill.split(':')[2];
+    assert.equal(e.synth.wave, k);
+    assert.equal(e.choices[e.answer], tim[k]);
+    assert.equal(e.play.length, 4);
+    assert.ok(ex.explainExercise(e).includes(tim[k]));
+  }
+  const a = dr.drillOne({ type: 'drill', kind: 'ear-synth', count: 1, synthParam: 'attack', timbres: { '0.45': 'lente' } }, rnd);
+  assert.equal(a.synth.attack, 0.45);
+  const c = dr.drillOne({ type: 'drill', kind: 'ear-synth', count: 1, synthParam: 'cutoff', timbres: { '350': 'fermé' } }, rnd);
+  assert.equal(c.synth.cutoff, 350);
+});

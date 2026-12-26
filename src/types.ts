@@ -28,6 +28,8 @@ interface Common {
   work?: string;
   /** explication montrée après la réponse, juste ou fausse (sinon calculée, voir src/explain.ts) */
   explain?: string;
+  /** timbre de synthé pour les sons joués (forme d'onde, attaque en s, filtre passe-bas en Hz) */
+  synth?: { wave?: 'sine' | 'square' | 'sawtooth' | 'triangle'; attack?: number; cutoff?: number };
 }
 
 /** Position sur le manche : corde 1 = Mi aigu … 6 = Mi grave ; case 0 = corde à vide, -1 = corde non jouée. */
@@ -136,7 +138,7 @@ export interface InfoExercise extends Common {
   bpm?: number;
 }
 
-export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale' | 'sign' | 'ear-dictation' | 'ear-progression' | 'cadence' | 'degree';
+export type DrillKind = 'name' | 'tap' | 'place' | 'ear-note' | 'interval' | 'ear-interval' | 'chord' | 'ear-chord' | 'key' | 'scale' | 'ear-scale' | 'rhythm' | 'ear-rhythm' | 'ear-melody' | 'build-interval' | 'octave' | 'scale-fix' | 'enharmonic' | 'tonality' | 'harmonize' | 'read-rhythm' | 'ear-place' | 'build-scale' | 'sign' | 'ear-dictation' | 'ear-progression' | 'cadence' | 'degree' | 'ear-synth';
 
 /** Série générée (voir src/drill.ts) : la description reste en JSON, les questions sont tirées au sort. */
 export interface DrillSpec {
@@ -184,6 +186,9 @@ export interface DrillSpec {
   sevenths?: boolean;
   /** cadence : cadences proposées (parfaite, plagale, demi, rompue) ; see : accords écrits sur la portée (sinon à l'oreille) */
   cadences?: string[];
+  /** ear-synth : timbres proposés (clé → réponse affichée, ex. { "sawtooth": "dent de scie : brillant" }) et réglage comparé */
+  timbres?: Record<string, string>;
+  synthParam?: 'wave' | 'attack' | 'cutoff';
   see?: boolean;
   /** ear-progression : accords de 4 sons de la gamme (Dm7 – G7 – Cmaj7) */
   jazz?: boolean;

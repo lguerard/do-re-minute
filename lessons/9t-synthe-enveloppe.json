@@ -1,0 +1,203 @@
+{
+ "id": "synthe-enveloppe",
+ "title": "Enveloppe et filtre",
+ "emoji": "🌊",
+ "unit": "Styles ★ · Synthèse sonore",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Façonner le son",
+   "text": "L'enveloppe ADSR règle la vie d'une note : Attaque (le temps pour monter), Déclin, Maintien, Relâchement. Attaque lente : le son « gonfle » (une nappe). Le filtre passe-bas enlève les aigus : fermé, le son est sombre ; ouvert, il est brillant. En électro, on ouvre le filtre peu à peu pour faire monter la tension.",
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 90,
+   "synth": {
+    "wave": "sawtooth",
+    "attack": 0.45,
+    "cutoff": 2500
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans ADSR, le « A » veut dire…",
+   "choices": [
+    "Attaque",
+    "Accord",
+    "Aigu"
+   ],
+   "answer": 0,
+   "explain": "A comme Attaque : le temps que met le son à atteindre son volume maximal. Puis Déclin, Maintien (Sustain), Relâchement (Release)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : ce son démarre…",
+   "choices": [
+    "doucement, il gonfle (attaque lente)",
+    "tout de suite (attaque rapide)",
+    "il n’a pas de son"
+   ],
+   "answer": 0,
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 90,
+   "synth": {
+    "wave": "sawtooth",
+    "attack": 0.45,
+    "cutoff": 2500
+   },
+   "skill": "synth:attack:0.45",
+   "explain": "Attaque lente : le volume monte progressivement. Idéal pour les nappes (« pads ») qui flottent derrière la musique."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Filtre passe-bas presque fermé : le son devient…",
+   "choices": [
+    "sombre, étouffé",
+    "plus aigu",
+    "plus rapide"
+   ],
+   "answer": 0,
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 100,
+   "synth": {
+    "wave": "sawtooth",
+    "cutoff": 350
+   },
+   "skill": "synth:cutoff:350",
+   "explain": "Le passe-bas laisse passer les graves et coupe les aigus : presque fermé, il ne reste que le « cœur » du son, comme derrière une porte."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Pour faire monter la tension avant le « drop », un DJ…",
+   "choices": [
+    "ouvre le filtre peu à peu",
+    "coupe le son pendant 10 minutes",
+    "passe à 3 temps"
+   ],
+   "answer": 0,
+   "explain": "Le « filter sweep » : le filtre s'ouvre, le son devient de plus en plus brillant… et tout repart sur le drop."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 5,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "synthParam": "attack",
+   "timbres": {
+    "0.01": "attaque rapide : le son claque tout de suite",
+    "0.45": "attaque lente : le son gonfle doucement"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 5,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "synthParam": "cutoff",
+   "timbres": {
+    "350": "presque fermé : son sombre, étouffé",
+    "8000": "grand ouvert : son brillant"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 3,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "timbres": {
+    "sine": "sinus : pur et doux, comme une flûte",
+    "square": "carré : creux, façon jeu vidéo 8 bits",
+    "sawtooth": "dent de scie : brillant et mordant"
+   },
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 2,
+   "roots": [
+    "C4",
+    "A3"
+   ],
+   "progressions": [
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "VI",
+     "IV",
+     "I",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ]
+  }
+ ]
+}

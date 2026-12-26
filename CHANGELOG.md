@@ -14,7 +14,7 @@
 - ✨ Styles : unité « Musique indienne » 🪷 (sargam Sa Re Ga Ma Pa Dha Ni, bourdon et quinte, râga Bhupali pentatonique ; tâlas tîntâl 16, jhaptâl 10, rûpak 7 temps, sam, tabla ; rythmes à 7 temps ; boss), badge
 - ✨ Styles : unité « Gospel et soul » 🙌 (Amazing Grace en pentatonique à lire, compléter et taper ; cadence « amen » ; question-réponse, mains sur 2 et 4, blue notes, 7e de dominante ; Oh Happy Day ; boss), badge
 - 🐛 Portée : plus de plantage pour un chiffrage sans glyphe (7/4 des dictées de rythme à 7 temps)
-- ✨ Les nouvelles notions reviennent dans les révisions mêlées (degrés, cadences, signes, clé d'ut)
+- ✨ Les nouvelles notions reviennent dans les révisions mêlées (degrés, cadences, signes, clé d'ut) ; nouvelle « Révision ★★★ · Styles mêlés » (grilles, gammes, timbres, cadences, grooves à 3 temps, 6/8, syncopes)
 - 🐛 Le badge « Rien n'est oublié » ne dépend plus de la nouvelle unité Révision ★★
 
 ## v0.14.0

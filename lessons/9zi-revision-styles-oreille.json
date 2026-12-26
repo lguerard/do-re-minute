@@ -1,0 +1,136 @@
+{
+ "id": "revision-styles-oreille",
+ "title": "Révision : l’oreille des styles",
+ "emoji": "🎧",
+ "unit": "Révision ★★★ · Styles mêlés",
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 4,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "VI",
+     "II",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "I",
+     "V"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4"
+   ],
+   "sevenths": true,
+   "progressions": [
+    [
+     "I",
+     "I",
+     "IV",
+     "I"
+    ],
+    [
+     "IV",
+     "IV",
+     "I",
+     "I"
+    ],
+    [
+     "V",
+     "IV",
+     "I",
+     "V"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 4,
+   "scales": [
+    "pentatonic",
+    "blues",
+    "major",
+    "minor",
+    "dorian"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 3,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "timbres": {
+    "sine": "sinus : pur et doux",
+    "square": "carré : creux, 8 bits",
+    "sawtooth": "dent de scie : brillant et mordant"
+   },
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m",
+    "7",
+    "5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "4A",
+    "7m",
+    "8J",
+    "5J"
+   ]
+  }
+ ]
+}

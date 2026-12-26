@@ -1,0 +1,132 @@
+{
+ "id": "sol-do-central",
+ "title": "Do central et petites lignes",
+ "emoji": "🎯",
+ "unit": "Solfège 1 · Clé de sol",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Sous et au-dessus de la portée",
+   "text": "Sous la portée : Ré (juste en dessous), puis Do, barré d'une petite ligne supplémentaire : c'est le Do central, au milieu du piano. Au-dessus : Sol (juste au-dessus), puis La sur une petite ligne.",
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "F5",
+     "G5",
+     "A5"
+    ],
+    "labels": "auto"
+   },
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "F5",
+    "G5",
+    "A5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "La note barrée d’une petite ligne sous la portée est…",
+   "choices": [
+    "Do (le Do central)",
+    "Ré",
+    "La"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4"
+    ]
+   },
+   "play": [
+    "C4"
+   ],
+   "explain": "Sous la 1re ligne (Mi) : Ré juste en dessous, puis Do sur la 1re ligne supplémentaire."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Juste sous la portée, collée à la 1re ligne, c’est…",
+   "choices": [
+    "Do",
+    "Fa",
+    "Ré"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "D4"
+    ]
+   },
+   "play": [
+    "D4"
+   ],
+   "explain": "Mi est la 1re ligne ; juste en dessous, sans ligne supplémentaire : Ré."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Juste au-dessus de la portée, c’est…",
+   "choices": [
+    "La",
+    "Sol",
+    "Fa"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "G5"
+    ]
+   },
+   "play": [
+    "G5"
+   ],
+   "explain": "Fa est la 5e ligne ; juste au-dessus : Sol."
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 6,
+   "notes": [
+    "C4",
+    "D4",
+    "G5",
+    "A5",
+    "E4",
+    "F5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 4,
+   "notes": [
+    "C4",
+    "D4",
+    "E4",
+    "G5",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 3,
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "range": [
+    "C4",
+    "A5"
+   ]
+  }
+ ]
+}

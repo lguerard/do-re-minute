@@ -1,0 +1,227 @@
+{
+ "id": "ordre-des-notes",
+ "title": "Do Ré Mi Fa Sol La Si",
+ "emoji": "🔤",
+ "unit": "Premiers pas",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Sept notes qui tournent",
+   "text": "Il n'y a que 7 noms de notes : Do Ré Mi Fa Sol La Si. Après Si, on recommence à Do, plus aigu. Chaque note monte d'un cran : sur la portée, une ligne, puis un interligne, puis une ligne…",
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "F4",
+     "G4",
+     "A4",
+     "B4",
+     "C5"
+    ],
+    "labels": "auto"
+   },
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do, Ré, Mi, Fa, Sol, La, Si… Quelle note vient après Do ?",
+   "choices": [
+    "Mi",
+    "Si",
+    "Ré"
+   ],
+   "answer": 2,
+   "explain": "On récite dans l'ordre : … Do, Ré… Après Si, on recommence à Do."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do, Ré, Mi, Fa, Sol, La, Si… Quelle note vient après Mi ?",
+   "choices": [
+    "Sol",
+    "Fa",
+    "Ré"
+   ],
+   "answer": 1,
+   "explain": "On récite dans l'ordre : … Mi, Fa… Après Si, on recommence à Do."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do, Ré, Mi, Fa, Sol, La, Si… Quelle note vient après Sol ?",
+   "choices": [
+    "La",
+    "Si",
+    "Fa"
+   ],
+   "answer": 0,
+   "explain": "On récite dans l'ordre : … Sol, La… Après Si, on recommence à Do."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do, Ré, Mi, Fa, Sol, La, Si… Quelle note vient après Si ?",
+   "choices": [
+    "Do",
+    "Ré",
+    "La"
+   ],
+   "answer": 0,
+   "explain": "On récite dans l'ordre : … Si, Do… Après Si, on recommence à Do."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Et quelle note vient juste avant Fa ?",
+   "choices": [
+    "Sol",
+    "Ré",
+    "Mi"
+   ],
+   "answer": 2,
+   "explain": "À l'envers : Fa, Mi… (avant Do, on retombe sur Si)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Et quelle note vient juste avant La ?",
+   "choices": [
+    "Sol",
+    "Si",
+    "Fa"
+   ],
+   "answer": 0,
+   "explain": "À l'envers : La, Sol… (avant Do, on retombe sur Si)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Et quelle note vient juste avant Do ?",
+   "choices": [
+    "Si",
+    "Ré",
+    "La"
+   ],
+   "answer": 0,
+   "explain": "À l'envers : Do, Si… (avant Do, on retombe sur Si)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Do, Ré, Mi, Fa, Sol, La, Si… Quelle note vient après Ré ?",
+   "choices": [
+    "Fa",
+    "Mi",
+    "Do"
+   ],
+   "answer": 1,
+   "explain": "On récite dans l'ordre : … Ré, Mi… Après Si, on recommence à Do."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Et quelle note vient juste avant Sol ?",
+   "choices": [
+    "La",
+    "Mi",
+    "Fa"
+   ],
+   "answer": 2,
+   "explain": "À l'envers : Sol, Fa… (avant Do, on retombe sur Si)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien y a-t-il de noms de notes différents ?",
+   "choices": [
+    "8",
+    "7",
+    "12"
+   ],
+   "answer": 1,
+   "explain": "Do Ré Mi Fa Sol La Si : 7 noms. Le 8e Do est le même nom, une octave plus haut."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Sur la portée, une note qui monte d’un cran passe…",
+   "choices": [
+    "d’une ligne à la ligne suivante",
+    "d’une ligne à l’interligne juste au-dessus",
+    "à la portée suivante"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "E4",
+     "F4",
+     "G4"
+    ],
+    "labels": "auto"
+   },
+   "play": [
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "explain": "Ligne, interligne, ligne, interligne… chaque note suivante est juste au-dessus de la précédente."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : ça monte ou ça descend ?",
+   "choices": [
+    "ça descend",
+    "ça monte (Do Ré Mi Fa Sol)",
+    "ça reste pareil"
+   ],
+   "answer": 1,
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "explain": "Do Ré Mi Fa Sol : chaque note est un peu plus aiguë que la précédente."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : ça monte ou ça descend ?",
+   "choices": [
+    "ça monte",
+    "ça reste pareil",
+    "ça descend (Sol Fa Mi Ré Do)"
+   ],
+   "answer": 2,
+   "play": [
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C4"
+   ],
+   "explain": "Sol Fa Mi Ré Do : on redescend la gamme, de plus en plus grave."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-note",
+   "count": 3,
+   "notes": [
+    "C4",
+    "D4",
+    "E4"
+   ],
+   "ref": "C4",
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ]
+  }
+ ]
+}

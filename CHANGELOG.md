@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.16.0
+- ✨ Les bases, beaucoup plus pratiquées dès le début : 9 nouvelles leçons (179 exercices) — l'ordre des notes (Do Ré Mi… avant/après, ça monte ou ça descend), les lignes puis les interlignes encore et encore, toute la portée, Do central et petites lignes, noires/blanches/rondes, croches à volonté, oreille (comparer à Do, dictées de notes), et un boss « les bases »
+- 👷 Tag automatique : quand le CI de `main` est vert et que la version de `package.json` n'a pas encore de tag, le workflow « Tag automatique » lance « APK Android » (tag, release, notes, APK)
+
 ## v0.15.0
 - ✨ Unité « Révision ★★ · Clés, signes et cadences » 🧩 : 7 leçons (149 exercices) pour renforcer les notions les moins pratiquées — clé d'ut, clé de fa, octaves, dièses/bémols/bécarres, signes de la partition, degrés et cadences — et un boss mêlé ; badge « Sans point faible », loupe de détective en boutique
 - ✨ Nouvelles séries générées : cadences à reconnaître (parfaite, plagale, demi-cadence, rompue) à l'oreille ou écrites sur la portée, noms des degrés (tonique… sensible) dans toutes les tonalités, avec explications

@@ -1,0 +1,107 @@
+{
+ "id": "boss-bases",
+ "title": "Boss : les bases",
+ "emoji": "👾",
+ "unit": "Oreille 1",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 5,
+   "range": [
+    "C4",
+    "A5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 3,
+   "range": [
+    "E4",
+    "F5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 3,
+   "range": [
+    "C4",
+    "G5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 80
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 2,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 80
+  },
+  {
+   "type": "drill",
+   "kind": "ear-note",
+   "count": 3,
+   "notes": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "ref": "C4",
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 2,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "length": 3,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "range": [
+    "E4",
+    "F5"
+   ],
+   "letters": true
+  }
+ ]
+}

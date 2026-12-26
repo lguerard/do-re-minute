@@ -1,0 +1,132 @@
+{
+ "id": "sol-interlignes-pratique",
+ "title": "Les interlignes, encore !",
+ "emoji": "🧱",
+ "unit": "Solfège 1 · Clé de sol",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Fa La Do Mi",
+   "text": "Les 4 interlignes (les espaces entre les lignes), de bas en haut : Fa, La, Do, Mi. Une ligne, un interligne : chaque espace est la note juste au-dessus de la ligne d'en dessous.",
+   "staff": {
+    "notes": [
+     "F4",
+     "A4",
+     "C5",
+     "E5"
+    ],
+    "labels": "auto"
+   },
+   "play": [
+    "F4",
+    "A4",
+    "C5",
+    "E5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le 1er interligne (en bas) est…",
+   "choices": [
+    "Mi",
+    "Fa",
+    "Sol"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "F4"
+    ]
+   },
+   "play": [
+    "F4"
+   ],
+   "explain": "Entre la 1re ligne (Mi) et la 2e (Sol), il y a Fa."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le 3e interligne est…",
+   "choices": [
+    "La",
+    "Si",
+    "Do"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "C5"
+    ]
+   },
+   "play": [
+    "C5"
+   ],
+   "explain": "Fa, La, Do, Mi : le 3e interligne est Do (celui du dessus du Si)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Juste au-dessus de la ligne du Sol, dans l’interligne, on trouve…",
+   "choices": [
+    "La",
+    "Fa",
+    "Si"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "A4"
+    ]
+   },
+   "play": [
+    "G4",
+    "A4"
+   ],
+   "explain": "Sol (2e ligne), puis La (2e interligne) : on monte d'un cran."
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 6,
+   "notes": [
+    "F4",
+    "A4",
+    "C5",
+    "E5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 4,
+   "notes": [
+    "F4",
+    "A4",
+    "C5",
+    "E5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 4,
+   "notes": [
+    "F4",
+    "A4",
+    "C5",
+    "E5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "notes": [
+    "F4",
+    "A4",
+    "C5",
+    "E5"
+   ],
+   "letters": true
+  }
+ ]
+}

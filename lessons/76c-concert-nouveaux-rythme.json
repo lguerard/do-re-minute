@@ -1,0 +1,533 @@
+{
+ "id": "concert-nouveaux-rythme",
+ "title": "Taper les nouvelles œuvres",
+ "emoji": "🎻",
+ "unit": "Concert ★★ · Haydn, Mozart, Satie…",
+ "exercises": [
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme de l'Allegretto (Beethoven)",
+   "bpm": 76,
+   "pattern": [
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "beats": 2,
+   "notes": [
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4"
+   ],
+   "work": "Beethoven · Symphonie n° 7, Allegretto (1812)",
+   "skill": "work:septieme",
+   "explain": "Longue, brève-brève, longue, longue : noire, deux croches, noire, noire, deux fois."
+  },
+  {
+   "type": "place",
+   "prompt": "Complète le thème : place la note suivante",
+   "given": [
+    "C5",
+    "E5"
+   ],
+   "answer": "G5",
+   "exact": true,
+   "range": [
+    "C4",
+    "A5"
+   ],
+   "play": [
+    "C5",
+    "E5",
+    "G5",
+    "B4",
+    "C5",
+    "D5",
+    "C5"
+   ],
+   "work": "Mozart · Sonate « facile » en do, K. 545 (1788)",
+   "skill": "work:facile",
+   "explain": "Do-Mi-Sol : après Do et Mi, l'accord de Do continue sur Sol, juste au-dessus de la portée."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape « Al-le-lu-ia ! Al-le-lu-ia ! » (Haendel)",
+   "bpm": 72,
+   "pattern": [
+    1,
+    0.75,
+    0.25,
+    1,
+    -1,
+    1,
+    0.75,
+    0.25,
+    1,
+    -1
+   ],
+   "beats": 4,
+   "notes": [
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r",
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r"
+   ],
+   "work": "Haendel · Le Messie, chœur « Alléluia » (1742)",
+   "skill": "work:alleluia",
+   "explain": "Noire, croche pointée + double croche, noire, soupir : le rebond « long-court » sur « le-lu »."
+  },
+  {
+   "type": "place",
+   "prompt": "Complète le thème : place la note suivante",
+   "given": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5"
+   ],
+   "answer": "E5",
+   "exact": true,
+   "range": [
+    "C4",
+    "A5"
+   ],
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "La-Si-Do-Ré… et le thème arrive en haut sur Mi."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mesure 2 de la sonate : noire pointée, deux doubles croches et…",
+   "choices": [
+    "une blanche",
+    "une ronde",
+    "une croche"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C5",
+     "E5",
+     "G5",
+     "B4",
+     "C5",
+     "D5",
+     "C5"
+    ],
+    "durations": [
+     2,
+     1,
+     1,
+     1.5,
+     0.25,
+     0.25,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "E5",
+    "G5",
+    "B4",
+    "C5",
+    "D5",
+    "C5"
+   ],
+   "playDur": [
+    2,
+    1,
+    1,
+    1.5,
+    0.25,
+    0.25,
+    2
+   ],
+   "bpm": 72,
+   "work": "Mozart · Sonate « facile » en do, K. 545 (1788)",
+   "skill": "work:facile",
+   "explain": "1½ + ¼ + ¼ = 2 temps ; il manque 2 temps pour finir la mesure à 4/4 : une blanche."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le début de la sonate « facile » (Mozart)",
+   "bpm": 72,
+   "pattern": [
+    2,
+    1,
+    1,
+    1.5,
+    0.25,
+    0.25,
+    2
+   ],
+   "beats": 4,
+   "notes": [
+    "C5",
+    "E5",
+    "G5",
+    "B4",
+    "C5",
+    "D5",
+    "C5"
+   ],
+   "work": "Mozart · Sonate « facile » en do, K. 545 (1788)",
+   "skill": "work:facile",
+   "explain": "Blanche, noire, noire ; puis noire pointée, deux doubles croches rapides, blanche."
+  },
+  {
+   "type": "place",
+   "prompt": "Complète le thème : place la note suivante",
+   "given": [
+    "D5",
+    "A4",
+    "B4"
+   ],
+   "answer": "A4",
+   "exact": true,
+   "range": [
+    "C4",
+    "A5"
+   ],
+   "play": [
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "D5",
+    "A4",
+    "B4",
+    "A4"
+   ],
+   "work": "Haendel · Le Messie, chœur « Alléluia » (1742)",
+   "skill": "work:alleluia",
+   "explain": "« Al-le-lu-ia » : Ré, La, Si… et on revient sur La."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de fois entend-on la note Mi dans ces deux mesures… répétées deux fois ?",
+   "choices": [
+    "10",
+    "5",
+    "8"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     1,
+     1,
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 76,
+   "work": "Beethoven · Symphonie n° 7, Allegretto (1812)",
+   "skill": "work:septieme",
+   "explain": "5 notes par motif (noire, 2 croches, 2 noires), joué deux fois : 10 Mi."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le thème du cygne (Tchaïkovski)",
+   "bpm": 80,
+   "pattern": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "beats": 4,
+   "notes": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "Blanche, quatre croches ; noire pointée + croche, deux fois ; ronde pour finir."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La dernière note du thème dure…",
+   "choices": [
+    "4 temps (une ronde)",
+    "2 temps (une blanche)",
+    "1 temps (une noire)"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "C5",
+     "E5",
+     "C5",
+     "E5"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1.5,
+     0.5,
+     1.5,
+     0.5,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "bpm": 80,
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "La ronde, tête blanche sans hampe, dure 4 temps : toute une mesure à 4/4."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai thème avec 🔊, puis touche la fausse note",
+   "notes": [
+    "E4",
+    "E4",
+    "E4",
+    "G4",
+    "E4"
+   ],
+   "answer": 3,
+   "play": [
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 76,
+   "work": "Beethoven · Symphonie n° 7, Allegretto (1812)",
+   "skill": "work:septieme",
+   "explain": "L'Allegretto reste sur une seule note, Mi : le Sol était faux."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 72
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ],
+   "bpm": 72
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 72
+  },
+  {
+   "type": "drill",
+   "kind": "ear-dictation",
+   "count": 3,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "length": 4
+  }
+ ]
+}

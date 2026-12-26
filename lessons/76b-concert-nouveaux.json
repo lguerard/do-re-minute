@@ -1,0 +1,948 @@
+{
+ "id": "concert-nouveaux",
+ "title": "Cygnes, Alléluia et sonate",
+ "emoji": "🦢",
+ "unit": "Concert ★★ · Haydn, Mozart, Satie…",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le Lac des cygnes",
+   "text": "Tchaïkovski raconte une princesse changée en cygne. Au hautbois, une longue note, quatre croches qui montent, puis le thème qui se balance. Ici simplifié et transposé en la mineur.",
+   "staff": {
+    "notes": [
+     "E4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "C5",
+     "E5",
+     "C5",
+     "E5"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1.5,
+     0.5,
+     1.5,
+     0.5,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "bpm": 80,
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le thème du cygne commence par…",
+   "choices": [
+    "Mi La Si Do Ré Mi",
+    "Mi Ré Do Si La Sol",
+    "La Si Do Ré Mi Fa"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "C5",
+     "E5",
+     "C5",
+     "E5"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1.5,
+     0.5,
+     1.5,
+     0.5,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "bpm": 80,
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "Mi (1re ligne), puis La-Si-Do-Ré-Mi qui montent pas à pas jusqu'au Mi aigu (4e interligne)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ce thème sonne triste et mystérieux : il est en…",
+   "choices": [
+    "mineur (la mineur)",
+    "majeur (do majeur)",
+    "gamme par tons"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "A4",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "C5",
+     "E5",
+     "C5",
+     "E5"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     1.5,
+     0.5,
+     1.5,
+     0.5,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "bpm": 80,
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "La, Do, Mi reviennent sans cesse : l'accord de la mineur. Le mode mineur donne cette couleur sombre et mystérieuse."
+  },
+  {
+   "type": "info",
+   "title": "L'Alléluia de Haendel",
+   "text": "Dans Le Messie, le chœur éclate : « Al-le-lu-ia ! ». Haendel écrit en Ré majeur (deux dièses à l'armure) ; le public se lève traditionnellement à ce moment.",
+   "staff": {
+    "notes": [
+     "D5",
+     "A4",
+     "B4",
+     "A4",
+     "r",
+     "D5",
+     "A4",
+     "B4",
+     "A4",
+     "r"
+    ],
+    "durations": [
+     1,
+     0.75,
+     0.25,
+     1,
+     1,
+     1,
+     0.75,
+     0.25,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "key": 2
+   },
+   "play": [
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r",
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r"
+   ],
+   "playDur": [
+    1,
+    0.75,
+    0.25,
+    1,
+    1,
+    1,
+    0.75,
+    0.25,
+    1,
+    1
+   ],
+   "bpm": 72,
+   "work": "Haendel · Le Messie, chœur « Alléluia » (1742)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le chœur chante « Al-le-lu-ia » sur…",
+   "choices": [
+    "Ré La Si La",
+    "Ré Mi Fa♯ Sol",
+    "La Si Do♯ Ré"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "D5",
+     "A4",
+     "B4",
+     "A4",
+     "r",
+     "D5",
+     "A4",
+     "B4",
+     "A4",
+     "r"
+    ],
+    "durations": [
+     1,
+     0.75,
+     0.25,
+     1,
+     1,
+     1,
+     0.75,
+     0.25,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "key": 2
+   },
+   "play": [
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r",
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r"
+   ],
+   "playDur": [
+    1,
+    0.75,
+    0.25,
+    1,
+    1,
+    1,
+    0.75,
+    0.25,
+    1,
+    1
+   ],
+   "bpm": 72,
+   "work": "Haendel · Le Messie, chœur « Alléluia » (1742)",
+   "skill": "work:alleluia",
+   "explain": "Ré (4e ligne), puis on descend sur La (2e interligne), on remonte sur Si (3e ligne) et on revient sur La."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Sur « le » et « lu », on trouve…",
+   "choices": [
+    "une croche pointée et une double croche",
+    "deux noires",
+    "une blanche et une ronde"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "D5",
+     "A4",
+     "B4",
+     "A4",
+     "r",
+     "D5",
+     "A4",
+     "B4",
+     "A4",
+     "r"
+    ],
+    "durations": [
+     1,
+     0.75,
+     0.25,
+     1,
+     1,
+     1,
+     0.75,
+     0.25,
+     1,
+     1
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "key": 2
+   },
+   "play": [
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r",
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r"
+   ],
+   "playDur": [
+    1,
+    0.75,
+    0.25,
+    1,
+    1,
+    1,
+    0.75,
+    0.25,
+    1,
+    1
+   ],
+   "bpm": 72,
+   "work": "Haendel · Le Messie, chœur « Alléluia » (1742)",
+   "skill": "work:alleluia",
+   "explain": "Croche pointée (¾ de temps) + double croche (¼ de temps) = 1 temps : c'est ce rebond « long-court » qui rend l'Alléluia si énergique."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ré → La en descendant (« Al-le… ») : quel intervalle ?",
+   "choices": [
+    "une quarte",
+    "une quinte",
+    "une tierce"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "D5",
+     "A4"
+    ],
+    "key": 2
+   },
+   "play": [
+    "D5",
+    "A4"
+   ],
+   "work": "Haendel · Le Messie, chœur « Alléluia » (1742)",
+   "skill": "interval:4",
+   "explain": "Ré-Do-Si-La : 4 notes en descendant, c'est une quarte (5 demi-tons, quarte juste)."
+  },
+  {
+   "type": "info",
+   "title": "La sonate « facile »",
+   "text": "Mozart l'a écrite « pour les débutants » ! Mesure 1 : les notes de l'accord de Do. Mesure 2 : une noire pointée, deux doubles croches qui tournent, une blanche.",
+   "staff": {
+    "notes": [
+     "C5",
+     "E5",
+     "G5",
+     "B4",
+     "C5",
+     "D5",
+     "C5"
+    ],
+    "durations": [
+     2,
+     1,
+     1,
+     1.5,
+     0.25,
+     0.25,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "E5",
+    "G5",
+    "B4",
+    "C5",
+    "D5",
+    "C5"
+   ],
+   "playDur": [
+    2,
+    1,
+    1,
+    1.5,
+    0.25,
+    0.25,
+    2
+   ],
+   "bpm": 72,
+   "work": "Mozart · Sonate « facile » en do, K. 545 (1788)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Mesure 1 : Do, Mi, Sol forment…",
+   "choices": [
+    "l'accord de Do majeur (arpégé)",
+    "la gamme de Do",
+    "l'accord de Sol majeur"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C5",
+     "E5",
+     "G5",
+     "B4",
+     "C5",
+     "D5",
+     "C5"
+    ],
+    "durations": [
+     2,
+     1,
+     1,
+     1.5,
+     0.25,
+     0.25,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "E5",
+    "G5",
+    "B4",
+    "C5",
+    "D5",
+    "C5"
+   ],
+   "playDur": [
+    2,
+    1,
+    1,
+    1.5,
+    0.25,
+    0.25,
+    2
+   ],
+   "bpm": 72,
+   "work": "Mozart · Sonate « facile » en do, K. 545 (1788)",
+   "skill": "work:facile",
+   "explain": "Do-Mi (tierce majeure) + Mi-Sol (tierce mineure) : l'accord de Do majeur, joué note après note (arpège)."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai thème avec 🔊, puis touche la fausse note",
+   "notes": [
+    "C5",
+    "E5",
+    "A5",
+    "B4",
+    "C5",
+    "D5",
+    "C5"
+   ],
+   "answer": 2,
+   "play": [
+    "C5",
+    "E5",
+    "G5",
+    "B4",
+    "C5",
+    "D5",
+    "C5"
+   ],
+   "playDur": [
+    2,
+    1,
+    1,
+    1.5,
+    0.25,
+    0.25,
+    2
+   ],
+   "bpm": 72,
+   "work": "Mozart · Sonate « facile » en do, K. 545 (1788)",
+   "skill": "work:facile",
+   "explain": "Le vrai thème monte Do-Mi-Sol (l'accord de Do) : le La était la fausse note."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai thème avec 🔊, puis touche la fausse note",
+   "notes": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "F5",
+    "C5",
+    "E5"
+   ],
+   "answer": 5,
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "bpm": 80,
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "Après La-Si-Do-Ré, le thème arrive sur Mi (4e interligne), pas sur Fa."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai thème avec 🔊, puis touche la fausse note",
+   "notes": [
+    "D5",
+    "G4",
+    "B4",
+    "A4"
+   ],
+   "answer": 1,
+   "play": [
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r",
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r"
+   ],
+   "playDur": [
+    1,
+    0.75,
+    0.25,
+    1,
+    1,
+    1,
+    0.75,
+    0.25,
+    1,
+    1
+   ],
+   "bpm": 72,
+   "work": "Haendel · Le Messie, chœur « Alléluia » (1742)",
+   "skill": "work:alleluia",
+   "explain": "« Al-le-lu-ia » : Ré, La, Si, La. Le Sol (2e ligne) était un ton trop bas.",
+   "key": 2
+  },
+  {
+   "type": "info",
+   "title": "L'Allegretto de Beethoven",
+   "text": "Un rythme obsédant sur une seule note : longue, brève-brève, longue, longue. Il revient sans cesse et grandit pendant tout le mouvement, en la mineur.",
+   "staff": {
+    "notes": [
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     1,
+     1,
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 76,
+   "work": "Beethoven · Symphonie n° 7, Allegretto (1812)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Ce rythme en 2/4, c'est…",
+   "choices": [
+    "noire, 2 croches, noire, noire",
+    "4 croches et une blanche",
+    "une ronde"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4",
+     "E4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     1,
+     1,
+     0.5,
+     0.5,
+     1,
+     1
+    ],
+    "time": [
+     2,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 76,
+   "work": "Beethoven · Symphonie n° 7, Allegretto (1812)",
+   "skill": "work:septieme",
+   "explain": "Mesure 1 : noire (1) + deux croches (½ + ½) = 2 temps ; mesure 2 : deux noires = 2 temps."
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "bpm": 80,
+   "choices": [
+    "Le Lac des cygnes (Tchaïkovski)",
+    "Le Messie, « Alléluia » (Haendel)",
+    "Lettre à Élise (Beethoven)"
+   ],
+   "answer": 0,
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "Une longue note, quatre croches qui montent, puis Mi-Do-Mi-Do : le thème du cygne de Tchaïkovski."
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r",
+    "D5",
+    "A4",
+    "B4",
+    "A4",
+    "r"
+   ],
+   "playDur": [
+    1,
+    0.75,
+    0.25,
+    1,
+    1,
+    1,
+    0.75,
+    0.25,
+    1,
+    1
+   ],
+   "bpm": 72,
+   "choices": [
+    "Sonate « facile » (Mozart)",
+    "Le Messie, « Alléluia » (Haendel)",
+    "Le Lac des cygnes (Tchaïkovski)"
+   ],
+   "answer": 1,
+   "work": "Haendel · Le Messie, chœur « Alléluia » (1742)",
+   "skill": "work:alleluia",
+   "explain": "« Al-le-lu-ia » avec son rebond long-court, en Ré majeur : le chœur du Messie de Haendel."
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "C5",
+    "E5",
+    "G5",
+    "B4",
+    "C5",
+    "D5",
+    "C5"
+   ],
+   "playDur": [
+    2,
+    1,
+    1,
+    1.5,
+    0.25,
+    0.25,
+    2
+   ],
+   "bpm": 72,
+   "choices": [
+    "Gymnopédie n° 1 (Satie)",
+    "Symphonie n° 7, Allegretto (Beethoven)",
+    "Sonate « facile » (Mozart)"
+   ],
+   "answer": 2,
+   "work": "Mozart · Sonate « facile » en do, K. 545 (1788)",
+   "skill": "work:facile",
+   "explain": "Do-Mi-Sol puis Si-Do-Ré-Do : la sonate « facile » de Mozart."
+  },
+  {
+   "type": "ear",
+   "prompt": "Quelle œuvre entends-tu ?",
+   "play": [
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 76,
+   "choices": [
+    "Symphonie n° 7, Allegretto (Beethoven)",
+    "Le Lac des cygnes (Tchaïkovski)",
+    "Le Messie, « Alléluia » (Haendel)"
+   ],
+   "answer": 0,
+   "work": "Beethoven · Symphonie n° 7, Allegretto (1812)",
+   "skill": "work:septieme",
+   "explain": "Une seule note répétée en longue, brève-brève, longue, longue : l'Allegretto de la 7e symphonie de Beethoven."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "length": 4,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "range": [
+    "E4",
+    "G5"
+   ]
+  }
+ ]
+}

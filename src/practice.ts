@@ -9,7 +9,7 @@ import { staffSvg } from './staff';
 import { startSession } from './session';
 import { setBack, type Go } from './nav';
 import { unlockAudio } from './audio';
-import { CHORD_TYPES, enharmonic, INTERVALS, keyName, NUMBER_NAMES, pitchName, SCALES } from './theory';
+import { CADENCES, CHORD_TYPES, DEGREE_NAMES, enharmonic, INTERVALS, keyName, NUMBER_NAMES, pitchName, SCALES } from './theory';
 
 export interface PracticeTopic { id: string; title: string; emoji: string; prefix: string; unlockAfter?: string; drills: DrillSpec[] }
 
@@ -18,6 +18,9 @@ export const TOPICS = practiceData as PracticeTopic[];
 const CLEF_FR: Record<string, string> = { treble: 'sol', bass: 'fa', alto: 'ut' };
 
 /** Nom lisible d'une compétence : « Mi4 (clé de sol) », « tierce majeure », « accord mineur »… */
+const SIGN_FR: Record<string, string> = { stacc: 'staccato', accent: 'accent', tenuto: 'tenuto', fermata: "point d'orgue", repeat: 'reprise', slur: 'legato', cresc: 'crescendo', decresc: 'decrescendo' };
+const WAVE_FR: Record<string, string> = { sine: 'sinus', square: 'carrée', sawtooth: 'dent de scie', triangle: 'triangle' };
+
 export function skillName(skill: string): string {
   const [kind, a, b] = skill.split(':');
   try {
@@ -36,7 +39,12 @@ export function skillName(skill: string): string {
     if (kind === 'harmo') return `accord du degré ${a}`;
     if (kind === 'era') return `époque ${a.toLowerCase()}`;
     if (kind === 'grille') return `grille ${a}`;
-    if (kind === 'sign') return `signe ${a}`;
+    if (kind === 'sign') return `signe ${SIGN_FR[a] ?? a}`;
+    if (kind === 'degre') return `degré ${a} (${DEGREE_NAMES[a] ?? ''})`;
+    if (kind === 'cadence') return `cadence ${CADENCES[a]?.name ?? a}`;
+    if (kind === 'synth') return a === 'wave' ? `onde ${WAVE_FR[b] ?? b}` : a === 'attack' ? `attaque ${Number(b) > 0.1 ? 'lente' : 'rapide'}` : `filtre ${Number(b) < 1000 ? 'fermé' : 'ouvert'}`;
+    if (kind === 'jeu') return 'jingle de jeu vidéo';
+    if (kind === 'inde') return `sargam ${b}`;
     if (kind === 'letter') return `${a} en lettre`;
     if (kind === 'symbol') return `chiffrage ${CHORD_TYPES[a]?.name ?? a}`;
     if (kind === 'octave') return `octave de ${pitchName(a)}`;

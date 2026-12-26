@@ -1,0 +1,189 @@
+{
+ "id": "musical-scene",
+ "title": "Sur scène",
+ "emoji": "🎤",
+ "unit": "Styles ★ · Comédie musicale",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Un spectacle en musique",
+   "text": "Une comédie musicale enchaîne des « numéros » chantés et dansés : l'ouverture (un pot-pourri des airs), des ballades à 4 temps, des valses à 3 temps, des marches à 2 temps. Pour le dernier refrain, on monte souvent toute la chanson d'un demi-ton ou d'un ton : c'est une modulation, qui donne un coup d'énergie.",
+   "play": [
+    "C4+E4+G4",
+    "F4+A4+C5",
+    "G3+B3+D4+F4",
+    "C4+E4+G4",
+    "A3+C#4+E4",
+    "D4+F#4+A4",
+    "E4+G#4+B4",
+    "D4+F#4+A4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "L'ouverture d'une comédie musicale, c'est…",
+   "choices": [
+    "un morceau d’orchestre qui enchaîne les airs du spectacle",
+    "la dernière chanson",
+    "un solo de batterie"
+   ],
+   "answer": 0,
+   "explain": "Avant le lever de rideau, l'orchestre joue l'ouverture : un pot-pourri des airs qu'on entendra ensuite."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dernier refrain monté d’un demi-ton : Do majeur devient…",
+   "choices": [
+    "Ré♭ majeur",
+    "Ré majeur",
+    "Si majeur"
+   ],
+   "answer": 0,
+   "explain": "Do + un demi-ton = Do♯ / Ré♭. Ré♭ majeur (5 bémols) : toute la chanson sonne un cran plus haut."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dernier refrain monté d’un ton : Sol majeur devient…",
+   "choices": [
+    "La majeur",
+    "La♭ majeur",
+    "Fa majeur"
+   ],
+   "answer": 0,
+   "explain": "Sol + un ton (2 demi-tons) = La. La majeur a 3 dièses (Fa♯, Do♯, Sol♯)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Les Parapluies de Cherbourg » (Michel Legrand et Jacques Demy, 1964) a une particularité…",
+   "choices": [
+    "tous les dialogues sont chantés",
+    "il n’y a aucune musique",
+    "tout est en 5/4"
+   ],
+   "answer": 0,
+   "explain": "Dans ce film musical, même les phrases de tous les jours sont chantées : Demy parlait de « film en-chanté »."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une marche se compte le plus souvent à…",
+   "choices": [
+    "2 temps",
+    "3 temps",
+    "5 temps"
+   ],
+   "answer": 0,
+   "explain": "Gauche, droite : la marche est à 2 temps (2/4) ou à 4 temps, avec un temps fort bien marqué."
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 4,
+   "keys": [
+    0,
+    1,
+    2,
+    3,
+    -1,
+    -2,
+    -5
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 112
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 2,
+   "meter": [
+    2,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ]
+   ],
+   "bpm": 92
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4",
+    "F4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "VI",
+     "II",
+     "V"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "id": "boss-musical",
+ "title": "Boss : la première",
+ "emoji": "👾",
+ "unit": "Styles ★ · Comédie musicale",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 5,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "8J",
+    "4A",
+    "7m",
+    "5J",
+    "6M"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "4A",
+    "7m",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "key",
+   "count": 3,
+   "keys": [
+    0,
+    1,
+    2,
+    -1,
+    -2,
+    -5
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 112
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "VI",
+     "II",
+     "V"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 2,
+   "roots": [
+    "C4",
+    "F4"
+   ],
+   "see": true
+  },
+  {
+   "type": "drill",
+   "kind": "sign",
+   "count": 2,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "signs": {
+    "f": "forte : fort",
+    "p": "piano : doux",
+    "cresc": "crescendo : de plus en plus fort",
+    "fermata": "point d'orgue : tenir la note plus longtemps"
+   }
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "musical-intervalles",
+ "title": "Intervalles de Broadway",
+ "emoji": "🎭",
+ "unit": "Styles ★ · Comédie musicale",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Un saut pour retenir un intervalle",
+   "text": "Les débuts de chansons célèbres aident à reconnaître les intervalles : « Over the Rainbow » (Le Magicien d'Oz, 1939) saute d'une octave, « Maria » (West Side Story, Bernstein, 1957) monte d'une quarte augmentée, « Somewhere » (même spectacle) d'une septième mineure. On n'écoute ici que les deux notes du saut.",
+   "staff": {
+    "notes": [
+     "C4",
+     "C5"
+    ]
+   },
+   "play": [
+    "C4",
+    "C5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Over the Rainbow » (1939) commence par un grand saut d'octave. Lequel de ces écarts ?",
+   "choices": [
+    "octave",
+    "quinte juste",
+    "tierce majeure"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "E5"
+    ]
+   },
+   "play": [
+    "E4",
+    "E5"
+   ],
+   "skill": "interval:8",
+   "explain": "Mi → Mi : 8 notes, 12 demi-tons, même nom : une octave, le saut du début de « Over the Rainbow »."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Maria » (West Side Story, 1957) : « Ma-RI… » monte d'une quarte augmentée (le triton). Combien de demi-tons ?",
+   "choices": [
+    "6 demi-tons",
+    "5 demi-tons",
+    "7 demi-tons"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "F#4"
+    ]
+   },
+   "play": [
+    "C4",
+    "F#4"
+   ],
+   "skill": "interval:4",
+   "explain": "Do → Fa♯ : 3 tons = 6 demi-tons, la moitié de l'octave. Bernstein le fait aussitôt « se résoudre » d'un demi-ton vers la quinte."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Somewhere » (West Side Story) s'ouvre sur un grand saut de septième mineure. Lequel de ces écarts ?",
+   "choices": [
+    "septième mineure",
+    "sixte majeure",
+    "octave"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "D4",
+     "C5"
+    ]
+   },
+   "play": [
+    "D4",
+    "C5"
+   ],
+   "skill": "interval:7",
+   "explain": "Ré → Do : 7 notes, 10 demi-tons (un ton de moins que l'octave) : une septième mineure."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Do-Ré-Mi » (La Mélodie du bonheur, 1959) apprend aux enfants…",
+   "choices": [
+    "les notes de la gamme majeure",
+    "les accords de 7e",
+    "le rythme du tango"
+   ],
+   "answer": 0,
+   "explain": "La chanson fait chanter la gamme : Do Ré Mi Fa Sol La Si Do, la gamme majeure, puis des petites mélodies faites avec ces notes."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Edelweiss » (La Mélodie du bonheur, 1959) est une valse douce : combien de temps par mesure ?",
+   "choices": [
+    "3",
+    "4",
+    "2"
+   ],
+   "answer": 0,
+   "explain": "Une valse se compte à 3 temps : un temps fort, deux temps faibles."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le triton (quarte augmentée) sonne…",
+   "choices": [
+    "tendu, instable : il veut bouger",
+    "doux et reposant",
+    "exactement comme l’octave"
+   ],
+   "answer": 0,
+   "explain": "6 demi-tons, pile au milieu de l'octave : très dissonant. Dans « Maria », cette tension se résout tout de suite sur la quinte juste."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 5,
+   "quality": true,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "8J",
+    "4A",
+    "7m",
+    "5J",
+    "3M"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "interval",
+   "count": 4,
+   "quality": true,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "intervals": [
+    "8J",
+    "4A",
+    "7m",
+    "6M",
+    "4J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 4,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "8J",
+    "4A",
+    "7m"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 2,
+   "scales": [
+    "major"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ]
+  }
+ ]
+}

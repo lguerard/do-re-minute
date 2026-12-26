@@ -94,11 +94,15 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     head += glyph('repeatLeft', x, BOTTOM_Y, 'clef');
     x += GLYPHS.repeatLeft.w * K + 6;
   }
-  // chiffrage dessiné seulement si ses chiffres existent en glyphes (2, 3, 4, 6, 8) : pas de 5/4 ni de 7/4
-  if (opts.time && `timeSig${opts.time[0]}` in GLYPHS && `timeSig${opts.time[1]}` in GLYPHS) {
-    const [num, den] = opts.time;
-    head += glyph(`timeSig${num}` as GlyphName, x - 1, BOTTOM_Y - 3 * SP, 'acc') + glyph(`timeSig${den}` as GlyphName, x - 1, BOTTOM_Y - SP, 'acc');
-    x += 22;
+  // chiffrage : chiffres Bravura côte à côte (12/8 = « 1 » + « 2 »), centrés l'un sur l'autre
+  if (opts.time) {
+    const digits = (n: number) => String(n).split('').map(c => `timeSig${c}` as GlyphName);
+    const wOf = (g: GlyphName[]) => g.reduce((a, d) => a + GLYPHS[d].w * K, 0);
+    const [top, bot] = opts.time.map(digits);
+    const wd = Math.max(wOf(top), wOf(bot));
+    const row = (g: GlyphName[], y: number) => { let cx = x - 1 + (wd - wOf(g)) / 2; return g.map(d => { const out = glyph(d, cx, y, 'acc'); cx += GLYPHS[d].w * K; return out; }).join(''); };
+    head += row(top, BOTTOM_Y - 3 * SP) + row(bot, BOTTOM_Y - SP);
+    x += Math.max(22, wd + 4);
   }
   const left = Math.max(x + 14, 62);
   // espacement : un peu plus large pour les notes longues

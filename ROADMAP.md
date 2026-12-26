@@ -76,6 +76,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Lecture rythmique : la mesure écrite sur la portée, notes colorées juste/faux (v0.10.0)
   - [x] Croches et doubles croches ligaturées (v0.10.0)
   - [x] Portée à une ligne (clé de percussion) pour la lecture rythmique (v0.10.0)
+  - [x] Chiffrages 5/4, 7/4, 9/8, 12/8 (v0.15.0)
 - **Lecture complète**
   - [x] Nuances, tempo, signes (reprises, point d'orgue, staccato, legato, rit., accel.)
   - [x] Lire notes + rythme ensemble : taper le rythme d'une mélodie écrite (v0.10.0)
@@ -146,7 +147,6 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - Vérifier sur téléphone : rythme (latence Bluetooth), sons de synthé (ondes, attaque, filtre) et soufflets/liaisons sur la portée
 - Raccourcir le test e2e (plus de 40 min avec 145 leçons) : jouer les leçons sans rythme en parallèle, ou une leçon de style sur deux en CI
 - Plus d'œuvres classiques vérifiées (Schubert, Saint-Saëns, Debussy, Smetana), country et folk américain, tango et salsa
-- Chiffrages 5/4, 7/4 et 9/8 dessinés (glyphes Bravura manquants)
 
 ## Idées fun
 

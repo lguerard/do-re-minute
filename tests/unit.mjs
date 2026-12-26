@@ -851,3 +851,12 @@ test('drill : synthèse (forme d\'onde, attaque, filtre)', async () => {
   const c = dr.drillOne({ type: 'drill', kind: 'ear-synth', count: 1, synthParam: 'cutoff', timbres: { '350': 'fermé' } }, rnd);
   assert.equal(c.synth.cutoff, 350);
 });
+
+test('portée : chiffrages à plusieurs chiffres (5/4, 7/4, 9/8, 12/8)', async () => {
+  const { staffSvg } = await import('../src/staff.ts');
+  for (const time of [[5, 4], [7, 4], [9, 8], [12, 8], [4, 4]]) {
+    const svg = staffSvg(['C5', 'D5'], 'treble', { durations: [1, 1], time });
+    const digits = String(time[0]).length + String(time[1]).length;
+    assert.equal((svg.match(/class="acc"/g) ?? []).length, digits, `${time}`);
+  }
+});

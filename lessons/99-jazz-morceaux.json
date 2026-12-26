@@ -119,7 +119,11 @@
      2
     ]
    ],
-   "prompt": "Tape ce rythme à 5 temps"
+   "prompt": "Tape ce rythme à 5 temps",
+   "meter": [
+    5,
+    4
+   ]
   },
   {
    "type": "drill",

@@ -189,6 +189,33 @@
     "plagale",
     "parfaite"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "prompt": "Balancement gospel en 12/8 : tape ce rythme",
+   "bpm": 150,
+   "beats": 12,
+   "pulse": 0.5,
+   "meter": [
+    12,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
   }
  ]
 }

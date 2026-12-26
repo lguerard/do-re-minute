@@ -70,5 +70,6 @@
   { "id": "bal", "emoji": "💃", "title": "Reine·roi du bal", "desc": "Termine l'unité Danses (menuet, sarabande, gigue, polka, mazurka, bourrée)", "stat": "unit:Styles ★ · Danses", "min": 1 },
   { "id": "high-score", "emoji": "🕹️", "title": "High score", "desc": "Termine l'unité Musique de jeu vidéo (chiptune, Korobeïniki, jingles)", "stat": "unit:Styles ★ · Musique de jeu", "min": 1 },
   { "id": "raga", "emoji": "🪷", "title": "Maître du râga", "desc": "Termine l'unité Musique indienne (sargam, râgas, tâlas)", "stat": "unit:Styles ★ · Musique indienne", "min": 1 },
-  { "id": "gospel", "emoji": "🙌", "title": "Voix du chœur", "desc": "Termine l'unité Gospel et soul (Amazing Grace, cadence amen, question-réponse)", "stat": "unit:Styles ★ · Gospel", "min": 1 }
+  { "id": "gospel", "emoji": "🙌", "title": "Voix du chœur", "desc": "Termine l'unité Gospel et soul (Amazing Grace, cadence amen, question-réponse)", "stat": "unit:Styles ★ · Gospel", "min": 1 },
+  { "id": "celtique", "emoji": "🍀", "title": "Barde celtique", "desc": "Termine l'unité Musiques celtiques et folk (Greensleeves, jigs, reels, modes)", "stat": "unit:Styles ★ · Musiques celtiques", "min": 1 }
 ]

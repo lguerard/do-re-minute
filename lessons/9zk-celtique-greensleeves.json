@@ -1,0 +1,456 @@
+{
+ "id": "celtique-greensleeves",
+ "title": "Greensleeves",
+ "emoji": "🍀",
+ "unit": "Styles ★ · Musiques celtiques et folk",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Un air de la Renaissance",
+   "text": "« Greensleeves » est un air anglais de la fin du XVIe siècle (la légende qui l'attribue au roi Henri VIII est fausse). Il est en la mineur, à 3 temps, et balance en long-court : noire pointée, croche.",
+   "staff": {
+    "notes": [
+     "C5",
+     "D5",
+     "E5",
+     "F5",
+     "E5",
+     "D5",
+     "B4",
+     "G4",
+     "A4",
+     "B4",
+     "C5",
+     "A4",
+     "A4",
+     "G#4",
+     "A4"
+    ],
+    "durations": [
+     2,
+     1,
+     1.5,
+     0.5,
+     1,
+     2,
+     1,
+     1.5,
+     0.5,
+     1,
+     2,
+     1,
+     1.5,
+     0.5,
+     1
+    ],
+    "time": [
+     3,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "A4",
+    "A4",
+    "G#4",
+    "A4"
+   ],
+   "playDur": [
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1
+   ],
+   "bpm": 96,
+   "work": "Air anglais · Greensleeves (fin du XVIe siècle)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Greensleeves commence (après la levée) par…",
+   "choices": [
+    "Do Si La Sol Fa",
+    "Do Ré Mi Fa Mi",
+    "La Si Do Ré Mi"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "C5",
+     "D5",
+     "E5",
+     "F5",
+     "E5"
+    ],
+    "durations": [
+     2,
+     1,
+     1.5,
+     0.5,
+     1
+    ],
+    "time": [
+     3,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "A4",
+    "A4",
+    "G#4",
+    "A4"
+   ],
+   "playDur": [
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1
+   ],
+   "bpm": 96,
+   "work": "Air anglais · Greensleeves (fin du XVIe siècle)",
+   "skill": "work:greensleeves",
+   "explain": "Do (3e interligne), Ré (4e ligne), Mi (4e interligne), Fa (5e ligne), puis on redescend sur Mi."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le motif « noire pointée + croche » donne un balancement…",
+   "choices": [
+    "court-long",
+    "long-court",
+    "tout égal"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "C5",
+     "D5",
+     "E5",
+     "F5",
+     "E5"
+    ],
+    "durations": [
+     2,
+     1,
+     1.5,
+     0.5,
+     1
+    ],
+    "time": [
+     3,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "A4",
+    "A4",
+    "G#4",
+    "A4"
+   ],
+   "playDur": [
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1
+   ],
+   "bpm": 96,
+   "work": "Air anglais · Greensleeves (fin du XVIe siècle)",
+   "skill": "work:greensleeves",
+   "explain": "Noire pointée (1½ temps) puis croche (½ temps) : une note longue suivie d'une courte, comme un pas de danse."
+  },
+  {
+   "type": "qcm",
+   "prompt": "À la fin de la phrase, Sol devient Sol♯ juste avant La. Pourquoi ?",
+   "choices": [
+    "c’est une faute de copie",
+    "pour créer une sensible qui monte vers la tonique La",
+    "pour changer de clé"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "A4",
+     "G#4",
+     "A4"
+    ],
+    "durations": [
+     1.5,
+     0.5,
+     1
+    ],
+    "time": [
+     3,
+     4
+    ]
+   },
+   "play": [
+    "A4",
+    "G#4",
+    "A4"
+   ],
+   "playDur": [
+    1.5,
+    0.5,
+    1
+   ],
+   "bpm": 96,
+   "skill": "scale:harmonic",
+   "explain": "Le Sol♯ est à un demi-ton sous La : une sensible, comme dans la gamme de la mineur harmonique. Elle « tire » vers la tonique."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai air avec 🔊, puis touche la fausse note",
+   "notes": [
+    "C5",
+    "D5",
+    "E5",
+    "G5",
+    "E5",
+    "D5",
+    "B4"
+   ],
+   "answer": 3,
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "A4",
+    "A4",
+    "G#4",
+    "A4"
+   ],
+   "playDur": [
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1
+   ],
+   "bpm": 96,
+   "work": "Air anglais · Greensleeves (fin du XVIe siècle)",
+   "skill": "work:greensleeves",
+   "explain": "Do Ré Mi Fa Mi Ré Si : la mélodie monte pas à pas jusqu'à Fa (5e ligne), pas jusqu'à Sol."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme de Greensleeves (à 3 temps)",
+   "bpm": 88,
+   "pattern": [
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1
+   ],
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "notes": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4"
+   ],
+   "work": "Air anglais · Greensleeves (fin du XVIe siècle)",
+   "skill": "work:greensleeves",
+   "explain": "Blanche + noire ; noire pointée + croche + noire ; blanche + noire ; noire pointée + croche + noire."
+  },
+  {
+   "type": "place",
+   "prompt": "Complète l’air : place la dernière note",
+   "given": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "A4",
+    "A4",
+    "G#4"
+   ],
+   "answer": "A4",
+   "exact": true,
+   "range": [
+    "E4",
+    "G5"
+   ],
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "A4",
+    "A4",
+    "G#4",
+    "A4"
+   ],
+   "work": "Air anglais · Greensleeves (fin du XVIe siècle)",
+   "skill": "work:greensleeves",
+   "explain": "Après la sensible Sol♯, la phrase se pose sur La (2e interligne), la tonique."
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "minor",
+    "harmonic",
+    "major"
+   ],
+   "roots": [
+    "A4",
+    "E4",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "minor",
+    "harmonic",
+    "major"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ],
+   "bpm": 88
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "range": [
+    "E4",
+    "G5"
+   ]
+  }
+ ]
+}

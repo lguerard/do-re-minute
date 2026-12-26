@@ -137,13 +137,15 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Musique de jeu vidéo : chiptune, Korobeïniki (Tetris), jingles (v0.15.0)
 - [x] Musique indienne : sargam, râgas, tâlas (v0.15.0)
 - [x] Gospel et soul : Amazing Grace, cadence amen, question-réponse (v0.15.0)
-- [ ] Suite : chanson des années 60-80, musiques celtiques, country et folk américain
+- [x] Musiques celtiques et folk : Greensleeves, reels, jigs, modes (v0.15.0)
+- [x] Révision ★★★ des styles (oreille et grooves) (v0.15.0)
+- [ ] Suite : chanson des années 60-80, country et folk américain, musiques latines approfondies (salsa, tango)
 
 ## Prochaine séance
 
 - Vérifier sur téléphone : rythme (latence Bluetooth), sons de synthé (ondes, attaque, filtre) et soufflets/liaisons sur la portée
 - Raccourcir le test e2e (plus de 40 min avec 145 leçons) : jouer les leçons sans rythme en parallèle, ou une leçon de style sur deux en CI
-- Plus d'œuvres classiques vérifiées (Schubert, Saint-Saëns, Debussy, Smetana), musiques celtiques, country et folk américain
+- Plus d'œuvres classiques vérifiées (Schubert, Saint-Saëns, Debussy, Smetana), country et folk américain, tango et salsa
 - Chiffrages 5/4, 7/4 et 9/8 dessinés (glyphes Bravura manquants)
 
 ## Idées fun

@@ -14,6 +14,7 @@
 - ✨ Styles : unité « Musique indienne » 🪷 (sargam Sa Re Ga Ma Pa Dha Ni, bourdon et quinte, râga Bhupali pentatonique ; tâlas tîntâl 16, jhaptâl 10, rûpak 7 temps, sam, tabla ; rythmes à 7 temps ; boss), badge
 - ✨ Styles : unité « Gospel et soul » 🙌 (Amazing Grace en pentatonique à lire, compléter et taper ; cadence « amen » ; question-réponse, mains sur 2 et 4, blue notes, 7e de dominante ; Oh Happy Day ; boss), badge
 - ✨ Styles : unité « Musiques celtiques et folk » 🍀 (Greensleeves et sa sensible Sol♯, reels, jigs en 6/8, cornemuse et bourdon, modes mixolydien et dorien, bodhrán ; boss), badge et trèfle en boutique
+- ✨ Blind tests 🎧 : « Blind test classique » (24 œuvres) et « tous les airs » (classiques, airs traditionnels, Tetris, Amazing Grace, Greensleeves), entrecoupés de dictées
 - ✨ Mémo : 3 nouvelles fiches (degrés et cadences, danses et mesures, synthèse sonore) ; soufflet et liaison dessinés dans la fiche des signes
 - ✨ Portée : chiffrages 5/4, 7/4, 9/8 et 12/8 dessinés (nouveaux chiffres Bravura, chiffrages à deux chiffres) ; Take Five en 5/4, tâlas à 7 temps, slip jig en 9/8, gospel en 12/8
 - ✨ Les nouvelles notions reviennent dans les révisions mêlées (degrés, cadences, signes, clé d'ut) ; nouvelle « Révision ★★★ · Styles mêlés » (grilles, gammes, timbres, cadences, grooves à 3 temps, 6/8, syncopes)

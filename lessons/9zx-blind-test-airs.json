@@ -1,0 +1,714 @@
+{
+ "id": "blind-test-airs",
+ "title": "Blind test : tous les airs",
+ "emoji": "🎧",
+ "unit": "Révision ★★★ · Styles mêlés",
+ "exercises": [
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "C4",
+    "C4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "G4",
+    "F4",
+    "F4",
+    "E4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 110,
+   "choices": [
+    "Petite musique de nuit (Mozart)",
+    "Le Lac des cygnes (Tchaïkovski)",
+    "Berceuse (Brahms)",
+    "Ah ! vous dirai-je, maman (Mozart)"
+   ],
+   "answer": 3,
+   "work": "Mozart · Variations sur « Ah ! vous dirai-je, maman », K. 265 (thème populaire)",
+   "skill": "work:maman",
+   "explain": "C'était Ah ! vous dirai-je, maman (Mozart) — Mozart · Variations sur « Ah ! vous dirai-je, maman », K. 265 (thème populaire)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "A4",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 120,
+   "synth": {
+    "wave": "square"
+   },
+   "choices": [
+    "Le Lac des cygnes (Tchaïkovski)",
+    "Korobeïniki (Tetris)",
+    "Symphonie n° 7, Allegretto (Beethoven)",
+    "French cancan (Offenbach)"
+   ],
+   "answer": 1,
+   "work": "Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris",
+   "skill": "work:korobeiniki",
+   "explain": "C'était Korobeïniki (Tetris) — Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "r",
+    "F#5",
+    "A5",
+    "G5",
+    "F#5",
+    "C#5",
+    "B4",
+    "C#5",
+    "D5",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "bpm": 72,
+   "choices": [
+    "Gymnopédie (Satie)",
+    "Le Lac des cygnes (Tchaïkovski)",
+    "Ode à la joie (Beethoven)",
+    "Korobeïniki (Tetris)"
+   ],
+   "answer": 0,
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie",
+   "explain": "C'était Gymnopédie (Satie) — Satie · Gymnopédie n° 1 (1888)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "D4",
+    "C4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "bpm": 100,
+   "choices": [
+    "Petite musique de nuit (Mozart)",
+    "Au clair de la lune",
+    "Antre du roi de la montagne (Grieg)",
+    "Greensleeves"
+   ],
+   "answer": 1,
+   "work": "Air populaire · Au clair de la lune (XVIIIe siècle)",
+   "skill": "work:lune",
+   "explain": "C'était Au clair de la lune — Air populaire · Au clair de la lune (XVIIIe siècle)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "A4",
+    "A4",
+    "G#4",
+    "A4"
+   ],
+   "playDur": [
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1
+   ],
+   "bpm": 96,
+   "choices": [
+    "French cancan (Offenbach)",
+    "Ode à la joie (Beethoven)",
+    "Au clair de la lune",
+    "Greensleeves"
+   ],
+   "answer": 3,
+   "work": "Air anglais · Greensleeves (fin du XVIe siècle)",
+   "skill": "work:greensleeves",
+   "explain": "C'était Greensleeves — Air anglais · Greensleeves (fin du XVIe siècle)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "E4",
+    "F4",
+    "G4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "bpm": 104,
+   "choices": [
+    "Toccata (Bach)",
+    "Frère Jacques",
+    "Ah ! vous dirai-je, maman (Mozart)",
+    "Marche nuptiale (Wagner)"
+   ],
+   "answer": 1,
+   "work": "Air populaire · Frère Jacques (XVIIIe siècle)",
+   "skill": "work:jacques",
+   "explain": "C'était Frère Jacques — Air populaire · Frère Jacques (XVIIIe siècle)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Bb5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "choices": [
+    "Gymnopédie (Satie)",
+    "Nouveau Monde (Dvořák)",
+    "Symphonie n° 40 (Mozart)",
+    "Le Messie, « Alléluia » (Haendel)"
+   ],
+   "answer": 2,
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40",
+   "explain": "C'était Symphonie n° 40 (Mozart) — Mozart · Symphonie n° 40, K. 550 (1788)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "G4",
+    "C5",
+    "C5",
+    "C5",
+    "G4",
+    "D5",
+    "B4",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1.5,
+    0.5,
+    2,
+    1,
+    1.5,
+    0.5,
+    2
+   ],
+   "bpm": 80,
+   "choices": [
+    "Marche nuptiale (Wagner)",
+    "La Surprise (Haydn)",
+    "Ode à la joie (Beethoven)",
+    "Sonate « facile » (Mozart)"
+   ],
+   "answer": 0,
+   "work": "Wagner · Lohengrin, chœur nuptial (1850)",
+   "skill": "work:wagner",
+   "explain": "C'était Marche nuptiale (Wagner) — Wagner · Lohengrin, chœur nuptial (1850)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "D#5",
+    "B4",
+    "D#5",
+    "D5",
+    "Bb4",
+    "D5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100,
+   "choices": [
+    "La Surprise (Haydn)",
+    "Le Messie, « Alléluia » (Haendel)",
+    "Habanera de Carmen (Bizet)",
+    "Antre du roi de la montagne (Grieg)"
+   ],
+   "answer": 3,
+   "work": "Grieg · Peer Gynt, « Dans l'antre du roi de la montagne » (1875)",
+   "skill": "work:roi",
+   "explain": "C'était Antre du roi de la montagne (Grieg) — Grieg · Peer Gynt, « Dans l'antre du roi de la montagne » (1875)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5",
+    "G5",
+    "E5",
+    "D5",
+    "C5",
+    "D5",
+    "E5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 90,
+   "choices": [
+    "Marche nuptiale (Wagner)",
+    "Korobeïniki (Tetris)",
+    "Au matin (Grieg)",
+    "Lettre à Élise (Beethoven)"
+   ],
+   "answer": 2,
+   "work": "Grieg · Peer Gynt, « Au matin » (1875)",
+   "skill": "work:aumatin",
+   "explain": "C'était Au matin (Grieg) — Grieg · Peer Gynt, « Au matin » (1875)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4",
+    "E4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 76,
+   "choices": [
+    "Toccata (Bach)",
+    "Frère Jacques",
+    "Symphonie n° 7, Allegretto (Beethoven)",
+    "Nouveau Monde (Dvořák)"
+   ],
+   "answer": 2,
+   "work": "Beethoven · Symphonie n° 7, Allegretto (1812)",
+   "skill": "work:septieme",
+   "explain": "C'était Symphonie n° 7, Allegretto (Beethoven) — Beethoven · Symphonie n° 7, Allegretto (1812)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "C4",
+    "C4",
+    "E4",
+    "E4",
+    "G4",
+    "G4",
+    "E4",
+    "F4",
+    "F4",
+    "D4",
+    "D4",
+    "B3",
+    "B3",
+    "G3"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100,
+   "choices": [
+    "La Surprise (Haydn)",
+    "Ode à la joie (Beethoven)",
+    "Lettre à Élise (Beethoven)",
+    "French cancan (Offenbach)"
+   ],
+   "answer": 0,
+   "work": "Haydn · Symphonie n° 94 « La Surprise », Andante (1791)",
+   "skill": "work:haydn",
+   "explain": "C'était La Surprise (Haydn) — Haydn · Symphonie n° 94 « La Surprise », Andante (1791)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "bpm": 80,
+   "choices": [
+    "Berceuse (Brahms)",
+    "5e Symphonie (Beethoven)",
+    "Le Lac des cygnes (Tchaïkovski)",
+    "Amazing Grace"
+   ],
+   "answer": 2,
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "C'était Le Lac des cygnes (Tchaïkovski) — Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "r",
+    "G4",
+    "G4",
+    "G4",
+    "Eb4",
+    "r",
+    "F4",
+    "F4",
+    "F4",
+    "D4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 108,
+   "choices": [
+    "5e Symphonie (Beethoven)",
+    "Menuet en sol (Petzold)",
+    "Lettre à Élise (Beethoven)",
+    "Ode à la joie (Beethoven)"
+   ],
+   "answer": 0,
+   "work": "Beethoven · Symphonie n° 5 (1808)",
+   "skill": "work:cinquieme",
+   "explain": "C'était 5e Symphonie (Beethoven) — Beethoven · Symphonie n° 5 (1808)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "D4",
+    "D4",
+    "D4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "D5",
+    "B4",
+    "G4",
+    "G4",
+    "B4",
+    "G4",
+    "E5",
+    "C5"
+   ],
+   "bpm": 100,
+   "choices": [
+    "Antre du roi de la montagne (Grieg)",
+    "Petite musique de nuit (Mozart)",
+    "La Surprise (Haydn)",
+    "La Marseillaise"
+   ],
+   "answer": 3,
+   "work": "Rouget de Lisle · La Marseillaise (1792)",
+   "skill": "work:marseillaise",
+   "explain": "C'était La Marseillaise — Rouget de Lisle · La Marseillaise (1792)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quel air entends-tu ?",
+   "play": [
+    "B4",
+    "A4",
+    "G#4",
+    "A4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1
+   ],
+   "bpm": 88,
+   "choices": [
+    "Marche turque (Mozart)",
+    "Symphonie n° 7, Allegretto (Beethoven)",
+    "Menuet en sol (Petzold)",
+    "Ah ! vous dirai-je, maman (Mozart)"
+   ],
+   "answer": 0,
+   "work": "Mozart · Marche turque, sonate K. 331 (1783)",
+   "skill": "work:turque",
+   "explain": "C'était Marche turque (Mozart) — Mozart · Marche turque, sonate K. 331 (1783)."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "length": 4,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "3M",
+    "4J",
+    "5J",
+    "8J"
+   ]
+  }
+ ]
+}

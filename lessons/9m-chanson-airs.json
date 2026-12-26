@@ -1,0 +1,794 @@
+{
+ "id": "chanson-airs",
+ "title": "Airs de France",
+ "emoji": "🌙",
+ "unit": "Styles ★ · Chanson française",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Au clair de la lune",
+   "text": "Un air populaire du XVIIIe siècle, que tout le monde connaît : ce début tient en 3 notes (Do, Ré, Mi), avec des noires, des blanches et une ronde.",
+   "staff": {
+    "notes": [
+     "C4",
+     "C4",
+     "C4",
+     "D4",
+     "E4",
+     "D4",
+     "C4",
+     "E4",
+     "D4",
+     "D4",
+     "C4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "D4",
+    "C4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "bpm": 100,
+   "work": "Air populaire · Au clair de la lune (XVIIIe siècle)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Au clair de la lune » commence par…",
+   "choices": [
+    "Do Do Do Ré Mi",
+    "Do Ré Mi Fa Sol",
+    "Mi Ré Do Ré Mi"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "C4",
+     "C4",
+     "C4",
+     "D4",
+     "E4",
+     "D4",
+     "C4",
+     "E4",
+     "D4",
+     "D4",
+     "C4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "D4",
+    "C4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "bpm": 100,
+   "work": "Air populaire · Au clair de la lune (XVIIIe siècle)",
+   "skill": "work:lune",
+   "explain": "Trois Do (sous la portée, sur la ligne supplémentaire), puis Ré (juste sous la portée) et Mi (1re ligne)."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai air avec 🔊, puis touche la fausse note",
+   "notes": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "F4",
+    "D4"
+   ],
+   "answer": 4,
+   "play": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "D4",
+    "C4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "bpm": 100,
+   "work": "Air populaire · Au clair de la lune (XVIIIe siècle)",
+   "skill": "work:lune",
+   "explain": "« Au clair de la lu-ne » : Do Do Do Ré Mi Ré. Le Fa (1er interligne) était un cran trop haut."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme d’« Au clair de la lune »",
+   "bpm": 100,
+   "pattern": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "beats": 4,
+   "notes": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "D4",
+    "C4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "work": "Air populaire · Au clair de la lune (XVIIIe siècle)",
+   "skill": "work:lune",
+   "explain": "4 noires ; 2 blanches ; 4 noires ; une ronde : chaque mesure fait 4 temps."
+  },
+  {
+   "type": "place",
+   "prompt": "Complète l’air : place la dernière note",
+   "given": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "D4",
+    "C4",
+    "E4",
+    "D4",
+    "D4"
+   ],
+   "answer": "C4",
+   "exact": true,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "play": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "D4",
+    "C4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "work": "Air populaire · Au clair de la lune (XVIIIe siècle)",
+   "skill": "work:lune",
+   "explain": "« …ma plu-me pour é-crire un mot » : l'air se termine sur Do, la tonique, comme un point final."
+  },
+  {
+   "type": "info",
+   "title": "Frère Jacques, en canon",
+   "text": "Un canon : tout le monde chante la même mélodie, mais chaque groupe part 2 mesures après le précédent. Les voix se superposent et font des accords !",
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "C4",
+     "C4",
+     "D4",
+     "E4",
+     "C4",
+     "E4",
+     "F4",
+     "G4",
+     "E4",
+     "F4",
+     "G4"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "E4",
+    "F4",
+    "G4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "bpm": 104,
+   "work": "Air populaire · Frère Jacques (XVIIIe siècle)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans un canon, les voix chantent…",
+   "choices": [
+    "la même mélodie, décalée dans le temps",
+    "des mélodies différentes en même temps",
+    "la mélodie à l’envers"
+   ],
+   "answer": 0,
+   "explain": "Canon : une seule mélodie, chaque voix entre plus tard. Comme les notes s'emboîtent, ça sonne en harmonie."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Dormez-vous ? » se chante sur…",
+   "choices": [
+    "Mi Fa Sol",
+    "Do Ré Mi",
+    "Sol La Sol"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "E4",
+     "F4",
+     "G4"
+    ],
+    "durations": [
+     1,
+     1,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    1,
+    2
+   ],
+   "bpm": 104,
+   "work": "Air populaire · Frère Jacques (XVIIIe siècle)",
+   "skill": "work:jacques",
+   "explain": "Mi (1re ligne), Fa (1er interligne), Sol (2e ligne) : trois notes qui montent pas à pas."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "« Sonnez les matines » : tape le rythme",
+   "bpm": 96,
+   "pattern": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "beats": 4,
+   "notes": [
+    "G4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "C4",
+    "G4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "C4"
+   ],
+   "work": "Air populaire · Frère Jacques (XVIIIe siècle)",
+   "skill": "work:jacques",
+   "explain": "Quatre croches (Sol La Sol Fa) puis deux noires (Mi Do), deux fois."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai air avec 🔊, puis touche la fausse note",
+   "notes": [
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "C4",
+    "D4",
+    "F4",
+    "C4"
+   ],
+   "answer": 6,
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "E4",
+    "F4",
+    "G4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "bpm": 104,
+   "work": "Air populaire · Frère Jacques (XVIIIe siècle)",
+   "skill": "work:jacques",
+   "explain": "« Frère Jacques, frère Jacques » : Do Ré Mi Do, deux fois. Le Fa remplaçait le Mi."
+  },
+  {
+   "type": "info",
+   "title": "La Marseillaise",
+   "text": "Écrite par Rouget de Lisle en 1792, devenue hymne national. Ici en Sol majeur (un Fa♯ à l'armure), rythme simplifié : trois Ré d'appel, puis un saut vers Sol.",
+   "staff": {
+    "notes": [
+     "D4",
+     "D4",
+     "D4",
+     "G4",
+     "G4",
+     "A4",
+     "A4",
+     "D5",
+     "B4",
+     "G4",
+     "G4",
+     "B4",
+     "G4",
+     "E5",
+     "C5"
+    ],
+    "key": 1
+   },
+   "play": [
+    "D4",
+    "D4",
+    "D4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "D5",
+    "B4",
+    "G4",
+    "G4",
+    "B4",
+    "G4",
+    "E5",
+    "C5"
+   ],
+   "bpm": 100,
+   "work": "Rouget de Lisle · La Marseillaise (1792)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Allons enfants » : de Ré, la mélodie saute sur Sol. Quel intervalle ?",
+   "choices": [
+    "une quarte juste",
+    "une quinte juste",
+    "une tierce majeure"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "D4",
+     "G4"
+    ],
+    "key": 1
+   },
+   "play": [
+    "D4",
+    "G4"
+   ],
+   "skill": "interval:4",
+   "work": "Rouget de Lisle · La Marseillaise (1792)",
+   "explain": "Ré-Mi-Fa♯-Sol : 4 notes, 5 demi-tons : une quarte juste, l'intervalle des appels de trompette."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un Fa♯ à l’armure, la mélodie finit souvent sur Sol : on est en…",
+   "choices": [
+    "Sol majeur",
+    "Ré majeur",
+    "Fa majeur"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "D4",
+     "D4",
+     "D4",
+     "G4",
+     "G4",
+     "A4",
+     "A4",
+     "D5",
+     "B4",
+     "G4",
+     "G4",
+     "B4",
+     "G4",
+     "E5",
+     "C5"
+    ],
+    "key": 1
+   },
+   "play": [
+    "D4",
+    "D4",
+    "D4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "D5",
+    "B4",
+    "G4",
+    "G4",
+    "B4",
+    "G4",
+    "E5",
+    "C5"
+   ],
+   "bpm": 100,
+   "work": "Rouget de Lisle · La Marseillaise (1792)",
+   "skill": "work:marseillaise",
+   "explain": "1 dièse (Fa♯) = Sol majeur (ou mi mineur) ; la tonique Sol revient aux moments forts."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai air avec 🔊, puis touche la fausse note",
+   "notes": [
+    "D4",
+    "D4",
+    "D4",
+    "G4",
+    "G4",
+    "A4",
+    "B4",
+    "D5"
+   ],
+   "answer": 6,
+   "play": [
+    "D4",
+    "D4",
+    "D4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "D5",
+    "B4",
+    "G4",
+    "G4",
+    "B4",
+    "G4",
+    "E5",
+    "C5"
+   ],
+   "bpm": 100,
+   "work": "Rouget de Lisle · La Marseillaise (1792)",
+   "skill": "work:marseillaise",
+   "explain": "« Al-lons en-fants de la Pa-tri-e » : Ré Ré Ré Sol Sol La La Ré. Le Si remplaçait le 2e La.",
+   "key": 1
+  },
+  {
+   "type": "ear",
+   "prompt": "Quel air entends-tu ?",
+   "play": [
+    "C4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "D4",
+    "C4",
+    "E4",
+    "D4",
+    "D4",
+    "C4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "bpm": 100,
+   "choices": [
+    "Au clair de la lune",
+    "Frère Jacques",
+    "La Marseillaise",
+    "Ah ! vous dirai-je, maman"
+   ],
+   "answer": 0,
+   "work": "Air populaire · Au clair de la lune (XVIIIe siècle)",
+   "skill": "work:lune",
+   "explain": "Do Do Do Ré Mi Ré : Au clair de la lune."
+  },
+  {
+   "type": "ear",
+   "prompt": "Quel air entends-tu ?",
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "C4",
+    "E4",
+    "F4",
+    "G4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "bpm": 104,
+   "choices": [
+    "Au clair de la lune",
+    "Frère Jacques",
+    "La Marseillaise",
+    "Ah ! vous dirai-je, maman"
+   ],
+   "answer": 1,
+   "work": "Air populaire · Frère Jacques (XVIIIe siècle)",
+   "skill": "work:jacques",
+   "explain": "Do Ré Mi Do deux fois, puis Mi Fa Sol : Frère Jacques."
+  },
+  {
+   "type": "ear",
+   "prompt": "Quel air entends-tu ?",
+   "play": [
+    "D4",
+    "D4",
+    "D4",
+    "G4",
+    "G4",
+    "A4",
+    "A4",
+    "D5",
+    "B4",
+    "G4",
+    "G4",
+    "B4",
+    "G4",
+    "E5",
+    "C5"
+   ],
+   "bpm": 100,
+   "choices": [
+    "Au clair de la lune",
+    "Frère Jacques",
+    "La Marseillaise",
+    "Ah ! vous dirai-je, maman"
+   ],
+   "answer": 2,
+   "work": "Rouget de Lisle · La Marseillaise (1792)",
+   "skill": "work:marseillaise",
+   "explain": "Trois Ré d'appel, puis le saut de quarte vers Sol : La Marseillaise."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "length": 4,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "cells": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "range": [
+    "C4",
+    "G4"
+   ]
+  }
+ ]
+}

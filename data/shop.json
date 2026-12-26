@@ -25,6 +25,7 @@
   {"id": "casque-dj", "kind": "hat", "emoji": "🎛️", "title": "Platine de DJ", "desc": "Pour les fans d'électro", "price": 55},
   {"id": "clap", "kind": "hat", "emoji": "🎬", "title": "Clap de cinéma", "desc": "Pour les fans de musique de film", "price": 50},
   {"id": "djembe", "kind": "hat", "emoji": "🪘", "title": "Djembé", "desc": "Pour les rythmes du monde", "price": 45},
+  {"id": "accordeon", "kind": "hat", "emoji": "🪗", "title": "Accordéon", "desc": "Pour la valse musette et la chanson française", "price": 45},
   {"id": "loupe", "kind": "hat", "emoji": "🔍", "title": "Loupe de détective", "desc": "Pour traquer les points faibles (Révision ★★)", "price": 40},
   {"id": "bleu", "kind": "color", "emoji": "🔵", "title": "Croche bleue", "color": "#3ab0ff", "price": 25},
   {"id": "verte", "kind": "color", "emoji": "🟢", "title": "Croche verte", "color": "#3ddc84", "price": 25},

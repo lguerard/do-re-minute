@@ -1,0 +1,292 @@
+{
+ "id": "bal-folk",
+ "title": "Bal folk",
+ "emoji": "🪕",
+ "unit": "Styles ★ · Danses (baroque et bal folk)",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Au bal !",
+   "text": "Au bal folk, chaque danse a son rythme : valse et mazurka à 3 temps (la mazurka appuie le 2e ou le 3e temps), polka à 2 temps qui sautille, scottish à 4 temps, bourrée à 2 temps dans le Berry et à 3 temps en Auvergne, gigue en 6/8.",
+   "play": [
+    "C3",
+    "E4+G4",
+    "G2",
+    "E4+G4",
+    "C3",
+    "E4+G4",
+    "G2",
+    "E4+G4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 104
+  },
+  {
+   "type": "qcm",
+   "prompt": "La polka sautille à…",
+   "choices": [
+    "3 temps",
+    "2 temps",
+    "5 temps"
+   ],
+   "answer": 1,
+   "explain": "Polka : 2 temps vifs, boum-tchac boum-tchac."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La mazurka est à 3 temps, mais l’appui tombe souvent sur…",
+   "choices": [
+    "le 2e ou le 3e temps",
+    "le 1er temps uniquement",
+    "entre deux mesures"
+   ],
+   "answer": 0,
+   "explain": "Venue de Pologne, la mazurka déplace l'accent sur le 2e ou le 3e temps : c'est ce qui la distingue de la valse."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La bourrée d’Auvergne est à 3 temps ; celle du Berry est à…",
+   "choices": [
+    "6 temps",
+    "7 temps",
+    "2 temps"
+   ],
+   "answer": 2,
+   "explain": "Il existe deux familles de bourrées : à 3 temps (Auvergne, Limousin) et à 2 temps (Berry, Bourbonnais)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La scottish se danse à…",
+   "choices": [
+    "3 temps",
+    "5 temps",
+    "4 temps (ou 2), avec des rythmes pointés"
+   ],
+   "answer": 2,
+   "explain": "La scottish est à 4 temps (souvent écrite en 2/4), avec un rythme pointé qui balance."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C3",
+    "E4+G4",
+    "G2",
+    "E4+G4",
+    "C3",
+    "E4+G4",
+    "G2",
+    "E4+G4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 104,
+   "choices": [
+    "2 temps (2/4)",
+    "3 temps (3/4)",
+    "6/8 (2 temps ternaires)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:polka",
+   "explain": "Basse, accord, basse, accord, en croches vives : 2 temps, c'est une polka."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C3+C4",
+    "E4+G4",
+    "E4+G4",
+    "G2+G3",
+    "D4+F4",
+    "D4+F4"
+   ],
+   "playDur": [
+    0.75,
+    0.25,
+    2,
+    0.75,
+    0.25,
+    2
+   ],
+   "bpm": 120,
+   "choices": [
+    "3 temps (3/4)",
+    "2 temps (2/4)",
+    "6/8 (2 temps ternaires)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:mazurka",
+   "explain": "Croche pointée-double, puis une blanche : 3 temps, avec la note longue qui pousse le 2e temps (mazurka)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "G5",
+    "E5",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    1,
+    0.5,
+    1,
+    0.5,
+    1.5
+   ],
+   "bpm": 100,
+   "choices": [
+    "6/8 (2 temps ternaires)",
+    "3 temps (3/4)",
+    "2 temps (2/4)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:gigue",
+   "explain": "Longue-brève en groupes de 3 croches : 6/8."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape une polka : croche, croche, noire (deux fois)",
+   "bpm": 96,
+   "pattern": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1
+   ],
+   "beats": 2,
+   "meter": [
+    2,
+    4
+   ],
+   "skill": "era:danse:polka",
+   "explain": "En 2/4 : deux croches (½ + ½) puis une noire (1) = 2 temps par mesure."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 2,
+   "meter": [
+    2,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ]
+   ],
+   "bpm": 92
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "beats": 2,
+   "meter": [
+    2,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ]
+   ],
+   "bpm": 92
+  }
+ ]
+}

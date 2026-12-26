@@ -33,11 +33,11 @@
    "type": "qcm",
    "prompt": "La dominante, c'est le degré…",
    "choices": [
-    "V",
     "IV",
+    "V",
     "VII"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "Dominante = Ve degré (Sol en Do majeur) ; la sous-dominante est juste en dessous (IV)."
   },
   {

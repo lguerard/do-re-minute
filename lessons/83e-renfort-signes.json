@@ -43,11 +43,11 @@
    "type": "qcm",
    "prompt": "Le soufflet qui s'ouvre (<) demande…",
    "choices": [
-    "de jouer de plus en plus fort",
     "de ralentir",
-    "de jouer piqué"
+    "de jouer piqué",
+    "de jouer de plus en plus fort"
    ],
-   "answer": 0,
+   "answer": 2,
    "staff": {
     "notes": [
      "E4",
@@ -78,11 +78,11 @@
    "type": "qcm",
    "prompt": "Une courbe qui relie des notes différentes, c'est…",
    "choices": [
-    "une liaison : jouer legato, lié",
     "un point d'orgue",
-    "une reprise"
+    "une reprise",
+    "une liaison : jouer legato, lié"
    ],
-   "answer": 0,
+   "answer": 2,
    "staff": {
     "notes": [
      "G4",

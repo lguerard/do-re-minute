@@ -31,11 +31,11 @@
    "type": "qcm",
    "prompt": "En clé d'ut 3e ligne, la ligne du milieu est…",
    "choices": [
-    "le Do central",
     "le Sol",
-    "le Fa"
+    "le Fa",
+    "le Do central"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "Le centre de la clé d'ut désigne le Do central (Do4) : ici la 3e ligne."
   },
   {

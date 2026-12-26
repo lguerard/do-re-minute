@@ -137,11 +137,11 @@
    "type": "qcm",
    "prompt": "Ce thème sonne triste et mystérieux : il est en…",
    "choices": [
-    "mineur (la mineur)",
     "majeur (do majeur)",
-    "gamme par tons"
+    "gamme par tons",
+    "mineur (la mineur)"
    ],
-   "answer": 0,
+   "answer": 2,
    "staff": {
     "notes": [
      "E4",
@@ -267,11 +267,11 @@
    "type": "qcm",
    "prompt": "Le chœur chante « Al-le-lu-ia » sur…",
    "choices": [
-    "Ré La Si La",
     "Ré Mi Fa♯ Sol",
-    "La Si Do♯ Ré"
+    "La Si Do♯ Ré",
+    "Ré La Si La"
    ],
-   "answer": 0,
+   "answer": 2,
    "staff": {
     "notes": [
      "D5",
@@ -405,11 +405,11 @@
    "type": "qcm",
    "prompt": "Ré → La en descendant (« Al-le… ») : quel intervalle ?",
    "choices": [
-    "une quarte",
     "une quinte",
-    "une tierce"
+    "une tierce",
+    "une quarte"
    ],
-   "answer": 0,
+   "answer": 2,
    "staff": {
     "notes": [
      "D5",
@@ -478,11 +478,11 @@
    "type": "qcm",
    "prompt": "Mesure 1 : Do, Mi, Sol forment…",
    "choices": [
-    "l'accord de Do majeur (arpégé)",
     "la gamme de Do",
-    "l'accord de Sol majeur"
+    "l'accord de Sol majeur",
+    "l'accord de Do majeur (arpégé)"
    ],
-   "answer": 0,
+   "answer": 2,
    "staff": {
     "notes": [
      "C5",
@@ -807,11 +807,11 @@
    ],
    "bpm": 80,
    "choices": [
-    "Le Lac des cygnes (Tchaïkovski)",
     "Le Messie, « Alléluia » (Haendel)",
-    "Lettre à Élise (Beethoven)"
+    "Lettre à Élise (Beethoven)",
+    "Le Lac des cygnes (Tchaïkovski)"
    ],
-   "answer": 0,
+   "answer": 2,
    "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
    "skill": "work:cygnes",
    "explain": "Une longue note, quatre croches qui montent, puis Mi-Do-Mi-Do : le thème du cygne de Tchaïkovski."
@@ -845,11 +845,11 @@
    ],
    "bpm": 72,
    "choices": [
-    "Sonate « facile » (Mozart)",
     "Le Messie, « Alléluia » (Haendel)",
+    "Sonate « facile » (Mozart)",
     "Le Lac des cygnes (Tchaïkovski)"
    ],
-   "answer": 1,
+   "answer": 0,
    "work": "Haendel · Le Messie, chœur « Alléluia » (1742)",
    "skill": "work:alleluia",
    "explain": "« Al-le-lu-ia » avec son rebond long-court, en Ré majeur : le chœur du Messie de Haendel."
@@ -877,11 +877,11 @@
    ],
    "bpm": 72,
    "choices": [
+    "Sonate « facile » (Mozart)",
     "Gymnopédie n° 1 (Satie)",
-    "Symphonie n° 7, Allegretto (Beethoven)",
-    "Sonate « facile » (Mozart)"
+    "Symphonie n° 7, Allegretto (Beethoven)"
    ],
-   "answer": 2,
+   "answer": 0,
    "work": "Mozart · Sonate « facile » en do, K. 545 (1788)",
    "skill": "work:facile",
    "explain": "Do-Mi-Sol puis Si-Do-Ré-Do : la sonate « facile » de Mozart."

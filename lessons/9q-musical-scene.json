@@ -34,55 +34,55 @@
    "type": "qcm",
    "prompt": "L'ouverture d'une comédie musicale, c'est…",
    "choices": [
-    "un morceau d’orchestre qui enchaîne les airs du spectacle",
     "la dernière chanson",
-    "un solo de batterie"
+    "un solo de batterie",
+    "un morceau d’orchestre qui enchaîne les airs du spectacle"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "Avant le lever de rideau, l'orchestre joue l'ouverture : un pot-pourri des airs qu'on entendra ensuite."
   },
   {
    "type": "qcm",
    "prompt": "Dernier refrain monté d’un demi-ton : Do majeur devient…",
    "choices": [
-    "Ré♭ majeur",
     "Ré majeur",
+    "Ré♭ majeur",
     "Si majeur"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "Do + un demi-ton = Do♯ / Ré♭. Ré♭ majeur (5 bémols) : toute la chanson sonne un cran plus haut."
   },
   {
    "type": "qcm",
    "prompt": "Dernier refrain monté d’un ton : Sol majeur devient…",
    "choices": [
-    "La majeur",
     "La♭ majeur",
+    "La majeur",
     "Fa majeur"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "Sol + un ton (2 demi-tons) = La. La majeur a 3 dièses (Fa♯, Do♯, Sol♯)."
   },
   {
    "type": "qcm",
    "prompt": "« Les Parapluies de Cherbourg » (Michel Legrand et Jacques Demy, 1964) a une particularité…",
    "choices": [
-    "tous les dialogues sont chantés",
     "il n’y a aucune musique",
+    "tous les dialogues sont chantés",
     "tout est en 5/4"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "Dans ce film musical, même les phrases de tous les jours sont chantées : Demy parlait de « film en-chanté »."
   },
   {
    "type": "qcm",
    "prompt": "Une marche se compte le plus souvent à…",
    "choices": [
-    "2 temps",
     "3 temps",
-    "5 temps"
+    "5 temps",
+    "2 temps"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "Gauche, droite : la marche est à 2 temps (2/4) ou à 4 temps, avec un temps fort bien marqué."
   },
   {

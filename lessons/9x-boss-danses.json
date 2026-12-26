@@ -1,0 +1,254 @@
+{
+ "id": "boss-danses",
+ "title": "Boss : le grand bal",
+ "emoji": "👾",
+ "unit": "Styles ★ · Danses (baroque et bal folk)",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C3",
+    "E4+G4",
+    "E4+G4",
+    "G2",
+    "D4+F4",
+    "D4+F4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 150,
+   "choices": [
+    "3 temps (3/4)",
+    "2 temps (2/4)",
+    "6/8 (2 temps ternaires)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:trois",
+   "explain": "Boum-tchic-tchic : 3 temps."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C3",
+    "E4+G4",
+    "G2",
+    "E4+G4",
+    "C3",
+    "E4+G4",
+    "G2",
+    "E4+G4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 104,
+   "choices": [
+    "2 temps (2/4)",
+    "3 temps (3/4)",
+    "6/8 (2 temps ternaires)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:polka",
+   "explain": "Boum-tchac en croches vives : 2 temps, polka."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "G5",
+    "E5",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    1,
+    0.5,
+    1,
+    0.5,
+    1.5
+   ],
+   "bpm": 100,
+   "choices": [
+    "6/8 (2 temps ternaires)",
+    "3 temps (3/4)",
+    "2 temps (2/4)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:gigue",
+   "explain": "Longue-brève par groupes de 3 croches : 6/8, gigue."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C3+C4",
+    "E4+G4",
+    "E4+G4",
+    "G2+G3",
+    "D4+F4",
+    "D4+F4"
+   ],
+   "playDur": [
+    0.75,
+    0.25,
+    2,
+    0.75,
+    0.25,
+    2
+   ],
+   "bpm": 120,
+   "choices": [
+    "3 temps (3/4)",
+    "2 temps (2/4)",
+    "6/8 (2 temps ternaires)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:mazurka",
+   "explain": "3 temps avec une note longue qui appuie le 2e temps : mazurka."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 2,
+   "meter": [
+    2,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 96
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "range": [
+    "D4",
+    "D5"
+   ],
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 90
+  }
+ ]
+}

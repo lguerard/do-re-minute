@@ -133,7 +133,8 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Classique par époques : baroque, classique, romantique à l'oreille, impressionnisme et gamme par tons (v0.11.0)
 - [x] Rap (flow, beat, sample) et musiques du monde (clave 3-2, flamenco, bossa nova, polyrythmies) (v0.12.0)
 - [x] Chanson française (airs traditionnels, valse musette, Piaf, Brel, Dassin), comédie musicale (intervalles de Broadway, modulations), synthèse sonore (ondes, attaque, filtre à l'oreille) (v0.15.0)
-- [ ] Suite : musiques traditionnelles (bourrée, gigue, danses de bal folk), musique baroque approfondie, chanson des années 60-80
+- [x] Danses : suite baroque (menuet, sarabande, gigue, gavotte) et bal folk (polka, mazurka, scottish, bourrées) (v0.15.0)
+- [ ] Suite : chanson des années 60-80, musiques de jeux vidéo (chiptune), musique indienne (râga, tâla)
 
 ## Prochaine séance
 

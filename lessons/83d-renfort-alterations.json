@@ -38,11 +38,11 @@
    "type": "qcm",
    "prompt": "Une altération écrite devant une note dure…",
    "choices": [
-    "jusqu'à la fin de la mesure",
     "tout le morceau",
-    "une seule note"
+    "une seule note",
+    "jusqu'à la fin de la mesure"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "Altération accidentelle : valable jusqu'à la barre de mesure. Seule l'armure vaut pour tout le morceau."
   },
   {

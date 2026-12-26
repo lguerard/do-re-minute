@@ -58,11 +58,11 @@
    "type": "qcm",
    "prompt": "Son refrain enchaîne I – iii – vi – ii – V. En Sol majeur, cela donne…",
    "choices": [
-    "Sol – Si m – Mi m – La m – Ré",
     "Sol – Do – Ré – Sol",
+    "Sol – Si m – Mi m – La m – Ré",
     "Sol – Mi m – Do – Ré"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "En Sol majeur : I Sol, ii La m, iii Si m, IV Do, V Ré, vi Mi m. Donc I – iii – vi – ii – V = Sol – Si m – Mi m – La m – Ré, une suite d'accords qui « tombe » vers Ré (V), puis revient."
   },
   {
@@ -80,22 +80,22 @@
    "type": "qcm",
    "prompt": "Dans ce refrain, la basse joue Mi – Ré♯ – Do♯ – Si – La – Sol♯. Elle…",
    "choices": [
-    "descend pas à pas (une gamme qui descend)",
     "monte par sauts de quinte",
-    "reste sur la même note"
+    "reste sur la même note",
+    "descend pas à pas (une gamme qui descend)"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "Mi, Ré♯, Do♯, Si, La, Sol♯ : la gamme de Mi majeur qui descend. Les accords changent au-dessus d'une basse qui glisse : un procédé très courant."
   },
   {
    "type": "qcm",
    "prompt": "« La Foule » (Édith Piaf, 1957) reprend une valse péruvienne d’Ángel Cabral. Elle tourne à…",
    "choices": [
-    "3 temps",
     "4 temps",
-    "5 temps"
+    "5 temps",
+    "3 temps"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "Une valse, c'est 3 temps par mesure : la foule tourbillonne avec la musique."
   },
   {

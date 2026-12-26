@@ -1,0 +1,261 @@
+{
+ "id": "danses-baroques",
+ "title": "Danses baroques",
+ "emoji": "👑",
+ "unit": "Styles ★ · Danses (baroque et bal folk)",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "La suite de danses",
+   "text": "À l'époque de Bach, on enchaîne des danses dans une « suite » : allemande, courante, sarabande, gigue, avec parfois menuet, gavotte ou bourrée. Chaque danse a sa mesure et son temps fort : c'est du rythme pur !",
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "G5",
+    "E5",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    1,
+    0.5,
+    1,
+    0.5,
+    1.5
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le menuet (comme le Menuet en sol du carnet d’Anna Magdalena) est à…",
+   "choices": [
+    "2 temps",
+    "6/8",
+    "3 temps"
+   ],
+   "answer": 2,
+   "explain": "Le menuet est une danse à 3 temps, élégante et modérée, à petits pas."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La sarabande est une danse lente à 3 temps, avec un appui sur…",
+   "choices": [
+    "le 1er temps seulement",
+    "le 2e temps",
+    "aucun temps"
+   ],
+   "answer": 1,
+   "explain": "Particularité de la sarabande : on appuie souvent le 2e temps (souvent une note longue, noire + blanche)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La gigue, danse rapide qui termine la suite, est souvent en…",
+   "choices": [
+    "6/8 (ou 12/8)",
+    "3/4",
+    "4/4 très lent"
+   ],
+   "answer": 0,
+   "explain": "La gigue sautille en mesure ternaire : 6/8 ou 12/8, des groupes de 3 croches."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La gavotte commence…",
+   "choices": [
+    "sur une levée d’une demi-mesure",
+    "toujours sur le 1er temps",
+    "par un silence de 4 mesures"
+   ],
+   "answer": 0,
+   "explain": "La gavotte (à 2 temps, 2/2) commence au milieu de la mesure : une levée, avant le premier temps fort."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape un rythme de sarabande : noire, blanche (appui sur le 2e temps)",
+   "bpm": 66,
+   "pattern": [
+    1,
+    2,
+    1,
+    2
+   ],
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "skill": "era:danse:sarabande",
+   "explain": "Noire (1 temps) + blanche (2 temps) = 3 temps : la blanche tombe sur le 2e temps et le prolonge."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C3",
+    "E4+G4",
+    "E4+G4",
+    "G2",
+    "D4+F4",
+    "D4+F4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 150,
+   "choices": [
+    "3 temps (3/4)",
+    "2 temps (2/4)",
+    "6/8 (2 temps ternaires)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:trois",
+   "explain": "Une basse puis deux accords : boum-tchic-tchic, à 3 temps (menuet, valse)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute cet accompagnement : quelle mesure ?",
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "G5",
+    "E5",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    1,
+    0.5,
+    1,
+    0.5,
+    1.5
+   ],
+   "bpm": 100,
+   "choices": [
+    "6/8 (2 temps ternaires)",
+    "3 temps (3/4)",
+    "2 temps (2/4)"
+   ],
+   "answer": 0,
+   "skill": "era:danse:gigue",
+   "explain": "Longue-brève, longue-brève : des groupes de 3 croches, c'est le 6/8 de la gigue."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 4,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ],
+   "bpm": 96
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 4,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "range": [
+    "D4",
+    "D5"
+   ],
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 90
+  }
+ ]
+}

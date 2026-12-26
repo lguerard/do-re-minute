@@ -45,11 +45,11 @@
    "type": "qcm",
    "prompt": "« Maria » (West Side Story, 1957) : « Ma-RI… » monte d'une quarte augmentée (le triton). Combien de demi-tons ?",
    "choices": [
-    "6 demi-tons",
     "5 demi-tons",
-    "7 demi-tons"
+    "7 demi-tons",
+    "6 demi-tons"
    ],
-   "answer": 0,
+   "answer": 2,
    "staff": {
     "notes": [
      "C4",
@@ -67,11 +67,11 @@
    "type": "qcm",
    "prompt": "« Somewhere » (West Side Story) s'ouvre sur un grand saut de septième mineure. Lequel de ces écarts ?",
    "choices": [
-    "septième mineure",
     "sixte majeure",
-    "octave"
+    "octave",
+    "septième mineure"
    ],
-   "answer": 0,
+   "answer": 2,
    "staff": {
     "notes": [
      "D4",
@@ -89,11 +89,11 @@
    "type": "qcm",
    "prompt": "« Do-Ré-Mi » (La Mélodie du bonheur, 1959) apprend aux enfants…",
    "choices": [
-    "les notes de la gamme majeure",
     "les accords de 7e",
+    "les notes de la gamme majeure",
     "le rythme du tango"
    ],
-   "answer": 0,
+   "answer": 1,
    "explain": "La chanson fait chanter la gamme : Do Ré Mi Fa Sol La Si Do, la gamme majeure, puis des petites mélodies faites avec ces notes."
   },
   {

@@ -31,22 +31,22 @@
    "type": "qcm",
    "prompt": "Dans ADSR, le « A » veut dire…",
    "choices": [
-    "Attaque",
     "Accord",
-    "Aigu"
+    "Aigu",
+    "Attaque"
    ],
-   "answer": 0,
+   "answer": 2,
    "explain": "A comme Attaque : le temps que met le son à atteindre son volume maximal. Puis Déclin, Maintien (Sustain), Relâchement (Release)."
   },
   {
    "type": "qcm",
    "prompt": "Écoute : ce son démarre…",
    "choices": [
-    "doucement, il gonfle (attaque lente)",
     "tout de suite (attaque rapide)",
-    "il n’a pas de son"
+    "il n’a pas de son",
+    "doucement, il gonfle (attaque lente)"
    ],
-   "answer": 0,
+   "answer": 2,
    "play": [
     "C4",
     "E4",
@@ -72,11 +72,11 @@
    "type": "qcm",
    "prompt": "Filtre passe-bas presque fermé : le son devient…",
    "choices": [
-    "sombre, étouffé",
     "plus aigu",
-    "plus rapide"
+    "plus rapide",
+    "sombre, étouffé"
    ],
-   "answer": 0,
+   "answer": 2,
    "play": [
     "C4",
     "E4",

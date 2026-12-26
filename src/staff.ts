@@ -52,7 +52,7 @@ export interface StaffOpts {
   time?: [number, number];
   /** armure : nombre de dièses (> 0) ou de bémols (< 0) */
   key?: number;
-  /** signes par note : nuances (pp, p, mp, mf, f, ff) sous la portée, stacc, accent, tenuto, fermata */
+  /** signes par note : nuances (pp, p, mp, mf, f, ff) sous la portée, stacc, accent, tenuto, fermata ; cresc, decresc, slur : de cette note à la dernière */
   marks?: (string | null)[];
   /** barres de reprise au début et à la fin */
   repeat?: boolean;
@@ -94,10 +94,15 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     head += glyph('repeatLeft', x, BOTTOM_Y, 'clef');
     x += GLYPHS.repeatLeft.w * K + 6;
   }
+  // chiffrage : chiffres Bravura côte à côte (12/8 = « 1 » + « 2 »), centrés l'un sur l'autre
   if (opts.time) {
-    const [num, den] = opts.time;
-    head += glyph(`timeSig${num}` as GlyphName, x - 1, BOTTOM_Y - 3 * SP, 'acc') + glyph(`timeSig${den}` as GlyphName, x - 1, BOTTOM_Y - SP, 'acc');
-    x += 22;
+    const digits = (n: number) => String(n).split('').map(c => `timeSig${c}` as GlyphName);
+    const wOf = (g: GlyphName[]) => g.reduce((a, d) => a + GLYPHS[d].w * K, 0);
+    const [top, bot] = opts.time.map(digits);
+    const wd = Math.max(wOf(top), wOf(bot));
+    const row = (g: GlyphName[], y: number) => { let cx = x - 1 + (wd - wOf(g)) / 2; return g.map(d => { const out = glyph(d, cx, y, 'acc'); cx += GLYPHS[d].w * K; return out; }).join(''); };
+    head += row(top, BOTTOM_Y - 3 * SP) + row(bot, BOTTOM_Y - SP);
+    x += Math.max(22, wd + 4);
   }
   const left = Math.max(x + 14, 62);
   // espacement : un peu plus large pour les notes longues
@@ -240,9 +245,32 @@ export function staffSvg(notes: string[], clef: Clef = 'treble', o: boolean | St
     else if (m && /^[mpf]+$/.test(m)) mk = up || d >= 4 ? dynamic(m, x, Math.max(BOTTOM_Y + 21, y + 16)) : dynamic(m, x - 2, BOTTOM_Y + 21, true);
     return `<g class="n" data-n="${i}">${ledgers}${acc}${stem}${glyph(hname, x - hw / 2, y, 'head')}${dot}${tri}${mk}${hit(y)}</g>`;
   }).join('');
+  // signes étendus, de la note marquée à la dernière note : soufflets (cresc., decresc.) sous la portée, liaison (legato)
+  let spans = '';
+  let low = Y0 + H;
+  opts.marks?.forEach((m, i) => {
+    if (!m || !['cresc', 'decresc', 'slur'].includes(m) || xs[i] === undefined) return;
+    const j = notes.length - 1;
+    const x1 = xs[i] - 6, x2 = xs[j] + 6;
+    if (m === 'slur') {
+      const ys = notes.slice(i).map(n => (n === 'r' ? middle : noteY(n.split('+')[0], clef)));
+      // toutes les hampes en haut (notes graves) : liaison sous les têtes ; sinon au-dessus, en passant au-dessus des hampes montantes
+      const below = ys.every(y => y > middle);
+      const ends = ys.map(y => (below ? y + 9 : y > middle ? y - 40 : y - 9));
+      const e1 = ends[0], e2 = ends[ends.length - 1];
+      const c = below ? Math.max(...ends) + 16 : Math.min(...ends) - 16;
+      spans += `<path d="M${xs[i].toFixed(1)} ${e1.toFixed(1)} Q${((xs[i] + xs[j]) / 2).toFixed(1)} ${c.toFixed(1)} ${xs[j].toFixed(1)} ${e2.toFixed(1)}" class="slur"/>`;
+      return;
+    }
+    // sous la portée, sous les têtes et sous les hampes descendantes
+    const hy = Math.max(BOTTOM_Y + 24, ...notes.slice(i).map(n => { if (n === 'r') return 0; const y = noteY(n.split('+')[0], clef); return y > middle ? y + 18 : y + Math.max(35, middle - y) + 10; }));
+    const [open, shut] = m === 'cresc' ? [x2, x1] : [x1, x2];
+    low = Math.max(low, hy + 9);
+    spans += `<path d="M${open.toFixed(1)} ${(hy - 6).toFixed(1)} L${shut.toFixed(1)} ${hy.toFixed(1)} L${open.toFixed(1)} ${(hy + 6).toFixed(1)}" class="hairpin"/>`;
+  });
   // noms sous les notes (mémo) : une ligne de texte de plus sous la portée
   const labels = opts.labels ? opts.labels.map((t, i) => (t && xs[i] !== undefined ? `<text x="${xs[i].toFixed(1)}" y="${BOTTOM_Y + 42}" class="lab">${t}</text>` : '')).join('') : '';
-  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${H + (opts.labels ? 18 : 0)}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}${beamSvg}${labels}</svg>`;
+  return `<svg class="staff" viewBox="0 ${Y0} ${width} ${low - Y0 + (opts.labels ? 18 : 0)}" role="img" aria-label="Portée">${lines}${head}${barSvg}${body}${beamSvg}${spans}${labels}</svg>`;
 }
 
 /** Petite icône d'altération (♭ ♮ ♯) en glyphe Bravura, couleur du texte : pour les boutons. */

@@ -1,0 +1,139 @@
+{
+ "id": "boss-renfort",
+ "title": "Boss : le grand mélange",
+ "emoji": "👾",
+ "unit": "Révision ★★ · Clés, signes et cadences",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "clef": "alto",
+   "range": [
+    "D3",
+    "B4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "octave",
+   "count": 2,
+   "range": [
+    "C4",
+    "C6"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "key": -1,
+   "notes": [
+    "B4",
+    "Bb4",
+    "A4",
+    "F4",
+    "C5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "sign",
+   "count": 4,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "signs": {
+    "pp": "pianissimo : très doux",
+    "p": "piano : doux",
+    "mp": "mezzo piano : moyennement doux",
+    "mf": "mezzo forte : moyennement fort",
+    "f": "forte : fort",
+    "ff": "fortissimo : très fort",
+    "stacc": "staccato : notes piquées, détachées",
+    "accent": "accent : appuyer la note",
+    "tenuto": "tenuto : tenir la note toute sa valeur",
+    "fermata": "point d'orgue : tenir la note plus longtemps",
+    "slur": "legato : notes liées, sans couper le son",
+    "cresc": "crescendo : de plus en plus fort",
+    "decresc": "decrescendo : de moins en moins fort",
+    "repeat": "reprise : rejouer le passage"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 2,
+   "roots": [
+    "C4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 2,
+   "roots": [
+    "C4",
+    "F4"
+   ],
+   "see": true
+  },
+  {
+   "type": "drill",
+   "kind": "degree",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4",
+    "D4",
+    "F4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V",
+    "VII"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "enharmonic",
+   "count": 2,
+   "notes": [
+    "C#4",
+    "Db4",
+    "F#4",
+    "Gb4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 2,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 2,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "8J"
+   ]
+  }
+ ]
+}

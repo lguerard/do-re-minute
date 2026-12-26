@@ -806,3 +806,57 @@ test('données et CSS : identifiants uniques, liens valides et variables CSS sai
     assert.ok(!m[2].includes(`var(${m[1]})`), `variable CSS auto-référentielle : ${m[0]}`);
   }
 });
+
+test('drill : cadences (oreille et portée) et noms des degrés', async () => {
+  const dr = await import('../src/drill.ts');
+  const ex = await import('../src/explain.ts');
+  const rnd = dr.seeded(7);
+  const seen = new Set();
+  for (let i = 0; i < 40; i++) {
+    const e = dr.drillOne({ type: 'drill', kind: 'cadence', count: 1, roots: ['C4', 'G4', 'F4', 'D4'], see: i % 2 === 0 }, rnd);
+    const k = e.skill.split(':')[1];
+    seen.add(k);
+    assert.ok(e.choices[e.answer].startsWith(k === 'demi' ? 'demi-cadence' : k));
+    assert.equal(e.play.length, 4);
+    if (e.type === 'qcm') assert.equal(e.staff.notes.length, 4);
+    assert.ok(ex.explainExercise(e).includes('Cadence'));
+  }
+  assert.equal(seen.size, 4);
+  // parfaite en Do : la dernière paire est Sol majeur → Do majeur, basse sur la fondamentale
+  const p = dr.drillOne({ type: 'drill', kind: 'cadence', count: 1, cadences: ['parfaite'] }, rnd);
+  assert.deepEqual(p.play.slice(2), ['G3+G4+B4+D5', 'C3+C4+E4+G4']);
+  const g = dr.drillOne({ type: 'drill', kind: 'degree', count: 1, roots: ['G4'], degrees: ['V'] }, rnd);
+  assert.equal(g.choices[g.answer], 'Ré');
+  assert.equal(g.staff.key, 1);
+  assert.ok(ex.explainExercise(g).includes('Ré'));
+  const s = dr.drillOne({ type: 'drill', kind: 'degree', count: 1, roots: ['D4'], degrees: ['VII'], ask: 'root' }, rnd);
+  assert.equal(s.choices[s.answer], 'sensible (VII)');
+  assert.equal(s.staff.notes[0], 'C#5');
+});
+
+test('drill : synthèse (forme d\'onde, attaque, filtre)', async () => {
+  const dr = await import('../src/drill.ts');
+  const ex = await import('../src/explain.ts');
+  const rnd = dr.seeded(3);
+  const tim = { sine: 'sinus', square: 'carré', sawtooth: 'dent de scie' };
+  for (const e of dr.drillSeries({ type: 'drill', kind: 'ear-synth', count: 12, range: ['C4', 'C5'], timbres: tim }, rnd)) {
+    const k = e.skill.split(':')[2];
+    assert.equal(e.synth.wave, k);
+    assert.equal(e.choices[e.answer], tim[k]);
+    assert.equal(e.play.length, 4);
+    assert.ok(ex.explainExercise(e).includes(tim[k]));
+  }
+  const a = dr.drillOne({ type: 'drill', kind: 'ear-synth', count: 1, synthParam: 'attack', timbres: { '0.45': 'lente' } }, rnd);
+  assert.equal(a.synth.attack, 0.45);
+  const c = dr.drillOne({ type: 'drill', kind: 'ear-synth', count: 1, synthParam: 'cutoff', timbres: { '350': 'fermé' } }, rnd);
+  assert.equal(c.synth.cutoff, 350);
+});
+
+test('portée : chiffrages à plusieurs chiffres (5/4, 7/4, 9/8, 12/8)', async () => {
+  const { staffSvg } = await import('../src/staff.ts');
+  for (const time of [[5, 4], [7, 4], [9, 8], [12, 8], [4, 4]]) {
+    const svg = staffSvg(['C5', 'D5'], 'treble', { durations: [1, 1], time });
+    const digits = String(time[0]).length + String(time[1]).length;
+    assert.equal((svg.match(/class="acc"/g) ?? []).length, digits, `${time}`);
+  }
+});

@@ -45,6 +45,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Variété : jamais plus de 3 exercices de la même forme d'affilée (séries mélangées et intercalées entre les exercices écrits), 15 à 25 exercices par leçon de solfège (v0.10.0)
 - [x] Révisions mêlées ★ : toutes les notes, la théorie, l'oreille (v0.10.0)
 - [x] Unité Lecture ★ : tonalité d'une mélodie, accompagnement, lecture rythmique, boss (v0.10.0)
+- [x] Unité Révision ★★ : renfort des notions les moins pratiquées (clé d'ut, clé de fa, octaves, altérations, signes, degrés et cadences) (v0.15.0)
 - [x] Moteur : séries générées en JSON (`drill`), placer une note (▲▼), fiches d'explication, accords sur la portée, Entraînement par notion avec stats par note, mini-boss (v0.9.0)
 - **Notes**
   - [x] Clé de sol (lignes, interlignes, bas/haut de portée, toute la portée), clé de fa, Do central, lignes supplémentaires, boss
@@ -65,6 +66,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Placer les notes d'une gamme une à une (avec ♭ ♮ ♯) (v0.10.0)
 - **Accords**
   - [x] Triades M/m/dim/aug, renversements, accords de 7e, degrés I-IV-V, cadences (parfaite, plagale, demi), boss
+  - [x] Cadences générées (parfaite, plagale, demi, rompue) à l'oreille et sur la portée, noms des degrés (v0.15.0)
   - [x] Accompagner une mélodie : quel accord (I, IV, V, VI) va avec la mesure (v0.10.0)
   - [x] Chiffrages d'accords (C, Am, G7…) et notes en lettres (v0.10.0)
   - [x] Grilles d'accords de 4 mesures à l'oreille (I-IV-V-I, I-V-VI-IV, I-VI-IV-V) (v0.10.0)
@@ -74,10 +76,12 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Lecture rythmique : la mesure écrite sur la portée, notes colorées juste/faux (v0.10.0)
   - [x] Croches et doubles croches ligaturées (v0.10.0)
   - [x] Portée à une ligne (clé de percussion) pour la lecture rythmique (v0.10.0)
+  - [x] Chiffrages 5/4, 7/4, 9/8, 12/8 (v0.15.0)
 - **Lecture complète**
   - [x] Nuances, tempo, signes (reprises, point d'orgue, staccato, legato, rit., accel.)
   - [x] Lire notes + rythme ensemble : taper le rythme d'une mélodie écrite (v0.10.0)
   - [x] Signes dessinés sur la portée : nuances, reprises, point d'orgue, staccato, accent, tenuto (v0.10.0)
+  - [x] Soufflets (crescendo, decrescendo) et liaisons dessinés (v0.15.0)
 - **Oreille**
   - [x] Intervalles, accords M/m/dim/aug, gammes, cadences
   - [x] Dictées de rythmes et de mélodies (choisir la portée entendue)
@@ -86,36 +90,38 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - **Classiques ★ (domaine public)**
   - [x] 15 thèmes transcrits (Beethoven, Mozart, Bach, Petzold, Brahms, Dvořák, Grieg, Pachelbel, Vivaldi, Bizet, Rossini) : lire, deviner l'œuvre, fausse note, taper le rythme, compléter la mesure, accords (Prélude de Bach, Clair de lune), boss
   - [x] Unité Concert ★★ : Haydn (La Surprise), Mozart (Symphonie n° 40), Offenbach (Galop infernal), Satie (Gymnopédie n° 1), Wagner (chœur nuptial) (v0.10.0)
-  - [ ] Plus d'œuvres (Haendel, Tchaïkovski, Schubert, Saint-Saëns, Debussy) après vérification des transcriptions
+  - [x] Tchaïkovski (Lac des cygnes), Haendel (Alléluia), Mozart (Sonate K. 545), Beethoven (7e, Allegretto) (v0.15.0)
+  - [ ] Plus d'œuvres (Schubert, Saint-Saëns, Debussy, Smetana) après vérification des transcriptions
 - **Entraînement**
   - [x] Notions : clé de sol, clé de fa, lignes supplémentaires, altérations, intervalles, accords, armures, rythmes
   - [x] Notions : octaves et clé d'ut, armure/bécarres/enharmonies, construire intervalles et gammes, 6/8 et triolets (v0.10.0)
+  - [x] Notions : signes de la partition, degrés et cadences, synthèse (v0.15.0)
   - [x] Mode « série parfaite » ⚡ par notion (la 1re erreur arrête, paliers, record, badges) (v0.10.0)
   - [x] Chrono qui accélère ⏱️ par notion (9 s → 3 s par question), carte de chaleur des notes sur la portée (v0.10.0)
 
-### Répétitions par notion (v0.11.0, `node scripts/repetitions.mjs`)
+### Répétitions par notion (v0.15.0, `node scripts/repetitions.mjs`)
 
 | Notion | Leçons | Exercices |
 |---|---|---|
-| Notes clé de sol | 24 | 196 |
-| Notes clé de fa | 7 | 75 |
-| Notes clé d'ut | 3 | 31 |
-| Altérations, armures en contexte | 9 | 48 |
-| Octaves | 6 | 28 |
-| Tons, demi-tons, intervalles | 20 | 169 |
-| Construire des intervalles | 7 | 54 |
-| Armures et tonalités | 10 | 80 |
-| Gammes et modes | 20 | 149 |
-| Accords, renversements, power chords | 26 | 195 |
-| Degrés, cadences, accompagnement | 9 | 41 |
-| Rythmes à taper | 33 | 162 |
-| Dictées (rythme, mélodie, notes) | 31 | 140 |
-| Œuvres classiques et époques | 8 | 99 |
-| Signes (nuances, articulations, reprises) | 2 | 24 |
-| Chiffrages et notes en lettres | 12 | 61 |
-| Grilles d'accords (pop, blues, jazz…) | 15 | 75 |
-| Autres (théorie écrite, guitare, signes…) | – | 429 |
-+ Entraînement illimité (18 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
+| Notes clé de sol | 38 | 237 |
+| Notes clé de fa | 8 | 93 |
+| Notes clé d'ut | 5 | 50 |
+| Altérations, armures en contexte | 13 | 66 |
+| Octaves | 11 | 52 |
+| Tons, demi-tons, intervalles | 31 | 208 |
+| Construire des intervalles | 9 | 59 |
+| Armures et tonalités | 12 | 87 |
+| Gammes et modes | 34 | 211 |
+| Accords, renversements, power chords | 33 | 221 |
+| Degrés, cadences, accompagnement | 19 | 100 |
+| Rythmes à taper | 61 | 304 |
+| Dictées (rythme, mélodie, notes) | 51 | 202 |
+| Œuvres classiques et époques | 21 | 166 |
+| Signes (nuances, articulations, reprises) | 8 | 55 |
+| Chiffrages et notes en lettres | 15 | 67 |
+| Grilles d'accords (pop, blues, jazz…) | 26 | 111 |
+| Autres (théorie écrite, guitare, signes…) | – | 567 |
++ Entraînement illimité (21 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
 
 ## Styles de musique (priorité 5)
 
@@ -127,13 +133,20 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Reggae (skank, one drop, No Woman No Cry, Three Little Birds), funk (on the one, syncopes, Superstition), électro (four on the floor, tempos par style, One More Time), musique de film (intervalles et leitmotivs : Les Dents de la mer, Star Wars, Psychose), boss du festival (v0.11.0)
 - [x] Classique par époques : baroque, classique, romantique à l'oreille, impressionnisme et gamme par tons (v0.11.0)
 - [x] Rap (flow, beat, sample) et musiques du monde (clave 3-2, flamenco, bossa nova, polyrythmies) (v0.12.0)
-- [ ] Suite : chanson française, comédie musicale, musique électronique avancée (synthèse), musique traditionnelle française
+- [x] Chanson française (airs traditionnels, valse musette, Piaf, Brel, Dassin), comédie musicale (intervalles de Broadway, modulations), synthèse sonore (ondes, attaque, filtre à l'oreille) (v0.15.0)
+- [x] Danses : suite baroque (menuet, sarabande, gigue, gavotte) et bal folk (polka, mazurka, scottish, bourrées) (v0.15.0)
+- [x] Musique de jeu vidéo : chiptune, Korobeïniki (Tetris), jingles (v0.15.0)
+- [x] Musique indienne : sargam, râgas, tâlas (v0.15.0)
+- [x] Gospel et soul : Amazing Grace, cadence amen, question-réponse (v0.15.0)
+- [x] Musiques celtiques et folk : Greensleeves, reels, jigs, modes (v0.15.0)
+- [x] Révision ★★★ des styles (oreille et grooves) (v0.15.0)
+- [ ] Suite : chanson des années 60-80, country et folk américain, musiques latines approfondies (salsa, tango)
 
 ## Prochaine séance
 
-- Vérifier sur téléphone le rythme (latence Bluetooth), les nouveaux écrans (placer avec ♭ ♮ ♯, chrono, carte de chaleur) et la durée des leçons de styles
-- Raccourcir le test e2e (plus de 30 min) : jouer une leçon sur deux en CI ou paralléliser hors rythme
-- Plus d'œuvres classiques vérifiées, chanson française, comédie musicale
+- Vérifier sur téléphone : rythme (latence Bluetooth), sons de synthé (ondes, attaque, filtre) et soufflets/liaisons sur la portée
+- Raccourcir le test e2e (plus de 40 min avec 145 leçons) : jouer les leçons sans rythme en parallèle, ou une leçon de style sur deux en CI
+- Plus d'œuvres classiques vérifiées (Schubert, Saint-Saëns, Debussy, Smetana), country et folk américain, tango et salsa
 
 ## Idées fun
 

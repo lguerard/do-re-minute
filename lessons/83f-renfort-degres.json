@@ -1,0 +1,133 @@
+{
+ "id": "renfort-degres",
+ "title": "Degrés et cadences",
+ "emoji": "🎯",
+ "unit": "Révision ★★ · Clés, signes et cadences",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Chaque degré a un nom",
+   "text": "On numérote la gamme depuis la tonique : I tonique, II sus-tonique, III médiante, IV sous-dominante, V dominante, VI sus-dominante, VII sensible. Une cadence, c'est la fin d'une phrase : V → I parfaite (point final), IV → I plagale, … → V demi-cadence (virgule), V → VI rompue (surprise).",
+   "staff": {
+    "notes": [
+     "C4+E4+G4",
+     "F4+A4+C5",
+     "G4+B4+D5",
+     "C4+E4+G4"
+    ]
+   },
+   "play": [
+    "C3+C4+E4+G4",
+    "F3+F4+A4+C5",
+    "G3+G4+B4+D5",
+    "C3+C4+E4+G4"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    4
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "La dominante, c'est le degré…",
+   "choices": [
+    "IV",
+    "V",
+    "VII"
+   ],
+   "answer": 1,
+   "explain": "Dominante = Ve degré (Sol en Do majeur) ; la sous-dominante est juste en dessous (IV)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La sensible est…",
+   "choices": [
+    "un demi-ton sous la tonique",
+    "un ton au-dessus de la tonique",
+    "la 3e note de la gamme"
+   ],
+   "answer": 0,
+   "explain": "La sensible (VII) « tire » vers la tonique, un demi-ton plus haut : Si → Do en Do majeur, Fa♯ → Sol en Sol majeur."
+  },
+  {
+   "type": "drill",
+   "kind": "degree",
+   "count": 5,
+   "roots": [
+    "C4",
+    "G4",
+    "F4",
+    "D4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V",
+    "VII"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "degree",
+   "count": 4,
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ],
+   "degrees": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V",
+    "VI",
+    "VII"
+   ],
+   "ask": "root"
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 5,
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 4,
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ],
+   "see": true,
+   "cadences": [
+    "parfaite",
+    "plagale",
+    "demi",
+    "rompue"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V"
+   ]
+  }
+ ]
+}

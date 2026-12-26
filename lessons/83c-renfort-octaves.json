@@ -1,0 +1,103 @@
+{
+ "id": "renfort-octaves",
+ "title": "Octaves en folie",
+ "emoji": "🪜",
+ "unit": "Révision ★★ · Clés, signes et cadences",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "8 notes, 12 demi-tons",
+   "text": "Une octave relie deux notes de même nom : Do → Do, en comptant 8 notes et 12 demi-tons. Sur la portée, la note du haut est 3 lignes et demie plus haut.",
+   "staff": {
+    "notes": [
+     "A4",
+     "A5"
+    ]
+   },
+   "play": [
+    "A4",
+    "A5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de demi-tons dans une octave ?",
+   "choices": [
+    "12",
+    "8",
+    "7"
+   ],
+   "answer": 0,
+   "explain": "Do-Do♯-Ré-Ré♯-Mi-Fa-Fa♯-Sol-Sol♯-La-La♯-Si-Do : 12 demi-tons (et 8 notes en comptant les deux Do)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La4 vibre 440 fois par seconde. Le La une octave au-dessus vibre…",
+   "choices": [
+    "880 fois",
+    "450 fois",
+    "220 fois"
+   ],
+   "answer": 0,
+   "explain": "Monter d'une octave double la fréquence : 440 × 2 = 880 Hz. Descendre d'une octave la divise par deux (220 Hz)."
+  },
+  {
+   "type": "drill",
+   "kind": "octave",
+   "count": 5,
+   "range": [
+    "C4",
+    "C6"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "octave",
+   "count": 4,
+   "clef": "bass",
+   "range": [
+    "E2",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "build-interval",
+   "count": 3,
+   "range": [
+    "C5",
+    "G5"
+   ],
+   "intervals": [
+    "8J"
+   ],
+   "down": true
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "5J",
+    "8J",
+    "4J"
+   ]
+  }
+ ]
+}

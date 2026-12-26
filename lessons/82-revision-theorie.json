@@ -138,6 +138,31 @@
     "fermata": "point d'orgue : tenir la note plus longtemps",
     "repeat": "reprise : rejouer le passage"
    }
+  },
+  {
+   "type": "drill",
+   "kind": "degree",
+   "count": 2,
+   "roots": [
+    "C4",
+    "G4",
+    "F4"
+   ],
+   "degrees": [
+    "I",
+    "IV",
+    "V",
+    "VII"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 2,
+   "roots": [
+    "C4",
+    "G4"
+   ]
   }
  ]
 }

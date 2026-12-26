@@ -39,7 +39,10 @@ export function frName(n: string): string {
   return FR_NAMES[p.letter] + (p.alter === 1 ? '♯' : p.alter === -1 ? '♭' : '');
 }
 
-export function tone(f: number, start: number, dur: number, vol = 0.25, type: OscillatorType = 'triangle'): void {
+/** Timbre de synthé : forme d'onde, attaque et filtre (unité électro : synthèse). */
+export interface Timbre { wave?: OscillatorType; attack?: number; cutoff?: number }
+
+export function tone(f: number, start: number, dur: number, vol = 0.25, type: OscillatorType = 'triangle', attack = 0.015, cutoff = 0): void {
   const c = ac();
   if (!c) return;
   const o = c.createOscillator();
@@ -48,17 +51,23 @@ export function tone(f: number, start: number, dur: number, vol = 0.25, type: Os
   o.frequency.value = f;
   const t = c.currentTime + start;
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+  // attaque lente : le son « gonfle » ; on tient le niveau jusqu'à la fin de la note
+  const a = Math.min(attack, dur * 0.8);
+  g.gain.exponentialRampToValueAtTime(vol, t + a);
+  if (a > 0.05) g.gain.setValueAtTime(vol, t + Math.max(a, dur * 0.85));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g).connect(c.destination);
+  // filtre passe-bas : son plus sombre (cutoff en Hz)
+  if (cutoff > 0) { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = cutoff; o.connect(fl).connect(g).connect(c.destination); }
+  else o.connect(g).connect(c.destination);
   o.start(t);
   o.stop(t + dur + 0.05);
 }
 
 /** Joue des notes l'une après l'autre. */
-export function playNotes(notes: string[], step = 0.6): void {
+export function playNotes(notes: string[], step = 0.6, tb?: Timbre): void {
   // « C4+E4+G4 » : notes jouées ensemble (accord)
-  notes.forEach((n, i) => n.split('+').forEach(q => tone(freq(q), i * step, n.includes('+') ? Math.max(step, 1.2) * 0.9 : step * 0.9, n.includes('+') ? 0.14 : 0.25)));
+  const k = tb?.wave === 'square' || tb?.wave === 'sawtooth' ? 0.5 : 1;
+  notes.forEach((n, i) => n.split('+').forEach(q => tone(freq(q), i * step, n.includes('+') ? Math.max(step, 1.2) * 0.9 : step * 0.9, (n.includes('+') ? 0.14 : 0.25) * k, tb?.wave, tb?.attack, tb?.cutoff)));
 }
 
 /** Clic de métronome, éventuellement programmé `at` secondes plus tard (horloge audio précise). */
@@ -86,12 +95,13 @@ export function playRhythm(pattern: number[], bpm: number, note = 'C5', at = 0):
 }
 
 /** Mélodie avec durées (en temps) ; « r » = silence. */
-export function playMelody(notes: string[], durations: number[], bpm = 100, at = 0): number {
+export function playMelody(notes: string[], durations: number[], bpm = 100, at = 0, tb?: Timbre): number {
   const beat = 60 / bpm;
   let t = at;
+  const k = tb?.wave === 'square' || tb?.wave === 'sawtooth' ? 0.5 : 1;
   notes.forEach((n, i) => {
     const d = Math.abs(durations[i] ?? 1);
-    if (n !== 'r') n.split('+').forEach(q => tone(freq(q), t, Math.max(0.1, d * beat * 0.9), n.includes('+') ? 0.14 : 0.25));
+    if (n !== 'r') n.split('+').forEach(q => tone(freq(q), t, Math.max(0.1, d * beat * 0.9), (n.includes('+') ? 0.14 : 0.25) * k, tb?.wave, tb?.attack, tb?.cutoff));
     t += d * beat;
   });
   return t;

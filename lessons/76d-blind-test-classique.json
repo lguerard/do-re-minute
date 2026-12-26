@@ -1,0 +1,662 @@
+{
+ "id": "blind-test-classique",
+ "title": "Blind test classique",
+ "emoji": "🎧",
+ "unit": "Concert ★★ · Haydn, Mozart, Satie…",
+ "exercises": [
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "A4",
+    "G4",
+    "A4",
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C#4",
+    "D4"
+   ],
+   "playDur": [
+    0.25,
+    0.25,
+    2,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1,
+    2
+   ],
+   "bpm": 60,
+   "choices": [
+    "Toccata (Bach)",
+    "Marche nuptiale (Wagner)",
+    "Ah ! vous dirai-je, maman (Mozart)",
+    "Petite musique de nuit (Mozart)"
+   ],
+   "answer": 0,
+   "work": "Bach (attribuée) · Toccata et fugue en ré mineur, BWV 565",
+   "skill": "work:toccata",
+   "explain": "C'était Toccata (Bach) — Bach (attribuée) · Toccata et fugue en ré mineur, BWV 565."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "B4",
+    "A4",
+    "G#4",
+    "A4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1
+   ],
+   "bpm": 88,
+   "choices": [
+    "Marche turque (Mozart)",
+    "Le Printemps (Vivaldi)",
+    "Le Messie, « Alléluia » (Haendel)",
+    "French cancan (Offenbach)"
+   ],
+   "answer": 0,
+   "work": "Mozart · Marche turque, sonate K. 331 (1783)",
+   "skill": "work:turque",
+   "explain": "C'était Marche turque (Mozart) — Mozart · Marche turque, sonate K. 331 (1783)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "E4",
+    "E4",
+    "G4",
+    "E4",
+    "E4",
+    "G4",
+    "E4",
+    "G4",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "G4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    1,
+    1.5,
+    0.5,
+    1,
+    2
+   ],
+   "bpm": 100,
+   "choices": [
+    "French cancan (Offenbach)",
+    "Berceuse (Brahms)",
+    "Menuet en sol (Petzold)",
+    "Petite musique de nuit (Mozart)"
+   ],
+   "answer": 1,
+   "work": "Brahms · Berceuse, op. 49 n° 4 (1868)",
+   "skill": "work:berceuse",
+   "explain": "C'était Berceuse (Brahms) — Brahms · Berceuse, op. 49 n° 4 (1868)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "E4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "C5",
+    "E5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1.5,
+    0.5,
+    4
+   ],
+   "bpm": 80,
+   "choices": [
+    "Petite musique de nuit (Mozart)",
+    "Gymnopédie (Satie)",
+    "Le Lac des cygnes (Tchaïkovski)",
+    "Marche turque (Mozart)"
+   ],
+   "answer": 2,
+   "work": "Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)",
+   "skill": "work:cygnes",
+   "explain": "C'était Le Lac des cygnes (Tchaïkovski) — Tchaïkovski · Le Lac des cygnes, thème du cygne (1876)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "G4",
+    "r",
+    "D4",
+    "G4",
+    "r",
+    "D4",
+    "G4",
+    "D4",
+    "G4",
+    "B4",
+    "D5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 120,
+   "choices": [
+    "Petite musique de nuit (Mozart)",
+    "Ah ! vous dirai-je, maman (Mozart)",
+    "Au matin (Grieg)",
+    "Marche nuptiale (Wagner)"
+   ],
+   "answer": 0,
+   "work": "Mozart · Une petite musique de nuit, K. 525 (1787)",
+   "skill": "work:nachtmusik",
+   "explain": "C'était Petite musique de nuit (Mozart) — Mozart · Une petite musique de nuit, K. 525 (1787)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "E5",
+    "D#5",
+    "E5",
+    "D#5",
+    "E5",
+    "B4",
+    "D5",
+    "C5",
+    "A4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.5
+   ],
+   "bpm": 100,
+   "choices": [
+    "French cancan (Offenbach)",
+    "Lettre à Élise (Beethoven)",
+    "Toccata (Bach)",
+    "Marche nuptiale (Wagner)"
+   ],
+   "answer": 1,
+   "work": "Beethoven · Lettre à Élise, WoO 59 (1810)",
+   "skill": "work:elise",
+   "explain": "C'était Lettre à Élise (Beethoven) — Beethoven · Lettre à Élise, WoO 59 (1810)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "r",
+    "F#5",
+    "A5",
+    "G5",
+    "F#5",
+    "C#5",
+    "B4",
+    "C#5",
+    "D5",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "bpm": 72,
+   "choices": [
+    "5e Symphonie (Beethoven)",
+    "Gymnopédie (Satie)",
+    "French cancan (Offenbach)",
+    "Le Messie, « Alléluia » (Haendel)"
+   ],
+   "answer": 1,
+   "work": "Satie · Gymnopédie n° 1 (1888)",
+   "skill": "work:satie",
+   "explain": "C'était Gymnopédie (Satie) — Satie · Gymnopédie n° 1 (1888)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "r",
+    "G4",
+    "G4",
+    "G4",
+    "Eb4",
+    "r",
+    "F4",
+    "F4",
+    "F4",
+    "D4"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 108,
+   "choices": [
+    "5e Symphonie (Beethoven)",
+    "Berceuse (Brahms)",
+    "Marche turque (Mozart)",
+    "Marche nuptiale (Wagner)"
+   ],
+   "answer": 0,
+   "work": "Beethoven · Symphonie n° 5 (1808)",
+   "skill": "work:cinquieme",
+   "explain": "C'était 5e Symphonie (Beethoven) — Beethoven · Symphonie n° 5 (1808)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "D3",
+    "A2",
+    "B2",
+    "F#2",
+    "G2",
+    "D2",
+    "G2",
+    "A2"
+   ],
+   "playDur": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "bpm": 100,
+   "choices": [
+    "French cancan (Offenbach)",
+    "Canon (Pachelbel)",
+    "Petite musique de nuit (Mozart)",
+    "Le Lac des cygnes (Tchaïkovski)"
+   ],
+   "answer": 1,
+   "work": "Pachelbel · Canon en ré, la basse (vers 1680)",
+   "skill": "work:canon",
+   "explain": "C'était Canon (Pachelbel) — Pachelbel · Canon en ré, la basse (vers 1680)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "D5",
+    "C#5",
+    "C5",
+    "B4",
+    "Bb4",
+    "A4"
+   ],
+   "playDur": [
+    1.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 72,
+   "choices": [
+    "Symphonie n° 40 (Mozart)",
+    "Sonate « facile » (Mozart)",
+    "Marche nuptiale (Wagner)",
+    "Habanera de Carmen (Bizet)"
+   ],
+   "answer": 3,
+   "work": "Bizet · Carmen, Habanera (1875)",
+   "skill": "work:habanera",
+   "explain": "C'était Habanera de Carmen (Bizet) — Bizet · Carmen, Habanera (1875)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "E4",
+    "E4",
+    "F4",
+    "G4",
+    "G4",
+    "F4",
+    "E4",
+    "D4",
+    "C4",
+    "C4",
+    "D4",
+    "E4",
+    "E4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    0.5,
+    2
+   ],
+   "bpm": 110,
+   "choices": [
+    "Canon (Pachelbel)",
+    "La Surprise (Haydn)",
+    "French cancan (Offenbach)",
+    "Ode à la joie (Beethoven)"
+   ],
+   "answer": 3,
+   "work": "Beethoven · Symphonie n° 9, « Ode à la joie » (1824)",
+   "skill": "work:joie",
+   "explain": "C'était Ode à la joie (Beethoven) — Beethoven · Symphonie n° 9, « Ode à la joie » (1824)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "E5",
+    "G#5",
+    "G#5",
+    "G#5",
+    "F#5",
+    "E5",
+    "B5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    3
+   ],
+   "bpm": 110,
+   "choices": [
+    "Berceuse (Brahms)",
+    "Le Printemps (Vivaldi)",
+    "Toccata (Bach)",
+    "Nouveau Monde (Dvořák)"
+   ],
+   "answer": 1,
+   "work": "Vivaldi · Les Quatre Saisons, « Le Printemps » (1725)",
+   "skill": "work:printemps",
+   "explain": "C'était Le Printemps (Vivaldi) — Vivaldi · Les Quatre Saisons, « Le Printemps » (1725)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Eb5",
+    "D5",
+    "D5",
+    "Bb5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "choices": [
+    "Symphonie n° 7, Allegretto (Beethoven)",
+    "Nouveau Monde (Dvořák)",
+    "Symphonie n° 40 (Mozart)",
+    "Lettre à Élise (Beethoven)"
+   ],
+   "answer": 2,
+   "work": "Mozart · Symphonie n° 40, K. 550 (1788)",
+   "skill": "work:moz40",
+   "explain": "C'était Symphonie n° 40 (Mozart) — Mozart · Symphonie n° 40, K. 550 (1788)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "D5",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "G4",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    1
+   ],
+   "bpm": 120,
+   "choices": [
+    "Gymnopédie (Satie)",
+    "Symphonie n° 40 (Mozart)",
+    "Toccata (Bach)",
+    "Menuet en sol (Petzold)"
+   ],
+   "answer": 3,
+   "work": "Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)",
+   "skill": "work:menuet",
+   "explain": "C'était Menuet en sol (Petzold) — Petzold · Menuet en sol (longtemps attribué à Bach, carnet d'Anna Magdalena, vers 1725)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "C4",
+    "D4",
+    "F4",
+    "E4",
+    "D4",
+    "G4",
+    "G4",
+    "G4",
+    "A4",
+    "E4",
+    "F4",
+    "D4",
+    "D4"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    1
+   ],
+   "bpm": 132,
+   "choices": [
+    "French cancan (Offenbach)",
+    "Habanera de Carmen (Bizet)",
+    "Le Lac des cygnes (Tchaïkovski)",
+    "Lettre à Élise (Beethoven)"
+   ],
+   "answer": 0,
+   "work": "Offenbach · Orphée aux Enfers, Galop infernal (1858)",
+   "skill": "work:cancan",
+   "explain": "C'était French cancan (Offenbach) — Offenbach · Orphée aux Enfers, Galop infernal (1858)."
+  },
+  {
+   "type": "ear",
+   "prompt": "Blind test : quelle œuvre entends-tu ?",
+   "play": [
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "E5",
+    "D#5",
+    "B4",
+    "D#5",
+    "D5",
+    "Bb4",
+    "D5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1
+   ],
+   "bpm": 100,
+   "choices": [
+    "Gymnopédie (Satie)",
+    "Ah ! vous dirai-je, maman (Mozart)",
+    "Antre du roi de la montagne (Grieg)",
+    "Au matin (Grieg)"
+   ],
+   "answer": 2,
+   "work": "Grieg · Peer Gynt, « Dans l'antre du roi de la montagne » (1875)",
+   "skill": "work:roi",
+   "explain": "C'était Antre du roi de la montagne (Grieg) — Grieg · Peer Gynt, « Dans l'antre du roi de la montagne » (1875)."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 3,
+   "range": [
+    "C4",
+    "A4"
+   ],
+   "length": 4,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "3M",
+    "4J",
+    "5J",
+    "8J"
+   ]
+  }
+ ]
+}

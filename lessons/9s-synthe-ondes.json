@@ -1,0 +1,177 @@
+{
+ "id": "synthe-ondes",
+ "title": "Formes d'onde",
+ "emoji": "🎛️",
+ "unit": "Styles ★ · Synthèse sonore",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Un son fabriqué",
+   "text": "Un synthétiseur fabrique le son avec un oscillateur, qui vibre selon une forme d'onde : sinus (pur, doux), triangle (doux), carré (creux, « 8 bits »), dent de scie (brillant, mordant). Plus l'onde a d'angles, plus elle contient d'harmoniques, et plus le son est brillant. Écoute la dent de scie.",
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 100,
+   "synth": {
+    "wave": "sawtooth"
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : ce son très pur et doux, c’est…",
+   "choices": [
+    "une onde sinusoïdale",
+    "une onde en dent de scie",
+    "une onde carrée"
+   ],
+   "answer": 0,
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 100,
+   "synth": {
+    "wave": "sine"
+   },
+   "skill": "synth:wave:sine",
+   "explain": "Le sinus n'a qu'une seule fréquence, sans harmoniques : c'est le son le plus pur, proche d'une flûte ou d'un sifflement."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le son des vieilles consoles « 8 bits » vient surtout de l’onde…",
+   "choices": [
+    "carrée",
+    "sinusoïdale",
+    "triangle"
+   ],
+   "answer": 0,
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 100,
+   "synth": {
+    "wave": "square"
+   },
+   "skill": "synth:wave:square",
+   "explain": "Les puces sonores des premières consoles produisaient surtout des ondes carrées (et des impulsions) : un son creux et nasillard."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Plus une onde contient d’harmoniques, plus le son est…",
+   "choices": [
+    "brillant",
+    "grave",
+    "lent"
+   ],
+   "answer": 0,
+   "explain": "Les harmoniques sont des fréquences aiguës qui s'ajoutent à la note : beaucoup d'harmoniques (dent de scie) = son brillant ; aucune (sinus) = son pur."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 6,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "timbres": {
+    "sine": "sinus : pur et doux, comme une flûte",
+    "square": "carré : creux, façon jeu vidéo 8 bits",
+    "sawtooth": "dent de scie : brillant et mordant"
+   },
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 4,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "timbres": {
+    "sine": "sinus : pur et doux, comme une flûte",
+    "square": "carré : creux, façon jeu vidéo 8 bits",
+    "sawtooth": "dent de scie : brillant et mordant",
+    "triangle": "triangle : doux, un peu plus rond que le sinus"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "F4",
+    "A3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 2,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "5J",
+    "8J",
+    "4J"
+   ]
+  }
+ ]
+}

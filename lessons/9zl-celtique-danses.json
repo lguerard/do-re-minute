@@ -1,0 +1,276 @@
+{
+ "id": "celtique-danses",
+ "title": "Reels, jigs et cornemuses",
+ "emoji": "🪈",
+ "unit": "Styles ★ · Musiques celtiques et folk",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Musique irlandaise et écossaise",
+   "text": "Violon (fiddle), flûte irlandaise (tin whistle), cornemuse, harpe et bodhrán (un tambour sur cadre) jouent des danses rapides : le reel à 4 temps en croches qui tournent, la jig en 6/8, le hornpipe aux rythmes pointés. La cornemuse tient un bourdon et beaucoup d'airs sont en mode mixolydien ou dorien.",
+   "play": [
+    "D5",
+    "E5",
+    "F#5",
+    "D5",
+    "A4",
+    "D5",
+    "F#5",
+    "A5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 112
+  },
+  {
+   "type": "qcm",
+   "prompt": "La jig se danse en…",
+   "choices": [
+    "4/4 très lent",
+    "6/8 (deux groupes de trois croches)",
+    "5/4"
+   ],
+   "answer": 1,
+   "explain": "La jig est ternaire : 6/8, « ta-ta-ta ta-ta-ta », comme la gigue baroque dont elle partage le nom."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le reel, c’est une danse…",
+   "choices": [
+    "lente à 3 temps",
+    "sans aucun rythme",
+    "rapide à 4 temps, en croches qui tournent"
+   ],
+   "answer": 2,
+   "explain": "Le reel file en croches régulières sur 4 temps (ou 2/2), très vite."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La cornemuse joue en continu une note grave tenue. C’est…",
+   "choices": [
+    "un accord de 7e",
+    "un silence",
+    "un bourdon"
+   ],
+   "answer": 2,
+   "explain": "Le bourdon (drone) : une ou plusieurs notes tenues sous la mélodie, la tonique et souvent sa quinte."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le mode mixolydien, c’est une gamme majeure avec…",
+   "choices": [
+    "la 3e abaissée",
+    "deux notes en moins",
+    "la 7e abaissée (Si♭ en Do)"
+   ],
+   "answer": 2,
+   "explain": "Mixolydien = majeur avec une septième mineure : Do Ré Mi Fa Sol La Si♭. Il sonne joyeux mais un peu « ancien », typique des airs de cornemuse."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le bodhrán est…",
+   "choices": [
+    "un tambour sur cadre joué avec une baguette",
+    "une petite flûte",
+    "une harpe"
+   ],
+   "answer": 0,
+   "explain": "Le bodhrán, tambour irlandais sur cadre, se tient d'une main et se frappe avec une petite baguette à deux bouts."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La slip jig, danse irlandaise, est en 9/8 : combien de groupes de trois croches par mesure ?",
+   "choices": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "explain": "9/8 = 9 croches = 3 groupes de 3 : trois temps ternaires, « ta-ta-ta ta-ta-ta ta-ta-ta ».",
+   "staff": {
+    "notes": [
+     "D5",
+     "E5",
+     "F#5",
+     "A5",
+     "F#5",
+     "D5",
+     "E5",
+     "F#5",
+     "E5"
+    ],
+    "durations": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "time": [
+     9,
+     8
+    ]
+   },
+   "play": [
+    "D5",
+    "E5",
+    "F#5",
+    "A5",
+    "F#5",
+    "D5",
+    "E5",
+    "F#5",
+    "E5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "bpm": 112
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 4,
+   "bpm": 132,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1
+    ],
+    [
+     0.75,
+     0.25
+    ]
+   ],
+   "bpm": 96
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "mixolydian",
+    "dorian",
+    "major"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "mixolydian",
+    "dorian",
+    "major",
+    "minor"
+   ],
+   "roots": [
+    "D4",
+    "G4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 2,
+   "bpm": 132,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "prompt": "Tape ce rythme de slip jig (9/8)",
+   "bpm": 132,
+   "beats": 9,
+   "pulse": 0.5,
+   "meter": [
+    9,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import { pitchName } from './theory';
 import { naturalRange } from './theory';
 import { accidentalIcon, staffSvg } from './staff';
 import { noteBarIndex, XYLO_SCALE } from './xylo';
-import { audioLatencyMs, click, comboSfx, freq, frName, playMelody, playNotes, playRhythm, pluck, sfx, tone, unlockAudio } from './audio';
+import { type Timbre, audioLatencyMs, click, comboSfx, freq, frName, playMelody, playNotes, playRhythm, pluck, sfx, tone, unlockAudio } from './audio';
 import { expectedOnsets, scoreTaps } from './rhythm';
 import { explainExercise } from './explain';
 import { CHORDS, chordMidis, fretboardSvg, markFret, posMidi, STRING_NAMES, tabSvg } from './guitar';
@@ -30,9 +30,9 @@ export interface SessionEnv {
 export const staffOf = (st: StaffSpec, clickable = false) => staffSvg(st.notes, st.clef, { durations: st.durations, time: st.time, key: st.key, marks: st.marks, repeat: st.repeat, clickable, labels: st.labels === 'auto' ? st.notes.map(n => (n === 'r' ? '' : n.split('+').map(pitchName).join('-'))) : st.labels });
 
 /** Joue les notes d'un exercice : mélodie avec durées si elles sont données. */
-function playEx(play: string[], dur?: number[], bpm?: number, step = 0.6): void {
-  if (dur) playMelody(play, dur, bpm ?? 100);
-  else playNotes(play, step);
+function playEx(play: string[], dur?: number[], bpm?: number, step = 0.6, tb?: Timbre): void {
+  if (dur) playMelody(play, dur, bpm ?? 100, 0, tb);
+  else playNotes(play, step, tb);
 }
 
 /** Lance une séance : file d'exercices, les erreurs sont rejouées en fin de séance. */
@@ -162,7 +162,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
             }).join('')}</div>`
           : `<div class="choices${ex.choices[0]?.includes('<svg') ? ' visual' : ''}">${ex.choices.map((c, i) => `<button class="choice" data-idx="${i}">${c}</button>`).join('')}</div>`;
         shell(`<h2>${ex.prompt}</h2>${speaker}${visual}${choicesHtml}`);
-        const playIt = () => { if (play) playEx(play, ex.playDur, ex.bpm, ex.type === 'ear' ? 0.7 : 0.5); else if (tab) pluck(tab.map(posMidi)); else if (strum) pluck(chordMidis(strum), 0.05); };
+        const playIt = () => { if (play) playEx(play, ex.playDur, ex.bpm, ex.type === 'ear' ? 0.7 : 0.5, ex.synth); else if (tab) pluck(tab.map(posMidi)); else if (strum) pluck(chordMidis(strum), 0.05); };
         env.root.querySelector('[data-act=play]')?.addEventListener('click', playIt);
         if (ex.type === 'ear') playIt();
         env.root.querySelectorAll<HTMLButtonElement>('.choice').forEach(b => b.addEventListener('click', () => {
@@ -178,7 +178,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
       }
       case 'tapnote': {
         shell(`<h2>${ex.prompt}</h2>${ex.play ? '<button class="speaker" data-act="play" aria-label="Écouter">🔊</button>' : ''}<div class="sheet-clip">${staffSvg(ex.notes, ex.clef, { clickable: true, key: ex.key })}</div>`);
-        env.root.querySelector('[data-act=play]')?.addEventListener('click', () => { unlockAudio(); playEx(ex.play!, ex.playDur, ex.bpm); });
+        env.root.querySelector('[data-act=play]')?.addEventListener('click', () => { unlockAudio(); playEx(ex.play!, ex.playDur, ex.bpm, 0.6, ex.synth); });
         env.root.querySelectorAll<SVGElement>('.hit').forEach(h => {
           const go = () => {
             const idx = Number(h.dataset.idx);
@@ -198,7 +198,7 @@ export function startSession(lesson: Lesson, env: SessionEnv): void {
         break;
       case 'info': {
         shell(`<div class="info card"><h2>${ex.title}</h2><p>${ex.text}</p>${ex.staff ? staffOf(ex.staff) : ''}${ex.play ? '<button class="btn ghost small" data-act="play">🔊 Écouter</button>' : ''}</div>`);
-        env.root.querySelector('[data-act=play]')?.addEventListener('click', () => { unlockAudio(); playEx(ex.play!, ex.playDur, ex.bpm); });
+        env.root.querySelector('[data-act=play]')?.addEventListener('click', () => { unlockAudio(); playEx(ex.play!, ex.playDur, ex.bpm, 0.6, ex.synth); });
         const f = env.root.querySelector<HTMLElement>('.feedback')!;
         f.hidden = false;
         f.className = 'feedback info';

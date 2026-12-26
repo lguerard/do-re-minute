@@ -1,0 +1,162 @@
+{
+ "id": "revision-styles-rythme",
+ "title": "Révision : les grooves",
+ "emoji": "🥁",
+ "unit": "Révision ★★★ · Styles mêlés",
+ "exercises": [
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 120,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ]
+   ],
+   "bpm": 96
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.75,
+     0.25
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 2,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "drill",
+   "kind": "sign",
+   "count": 3,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "signs": {
+    "p": "piano : doux",
+    "f": "forte : fort",
+    "cresc": "crescendo : de plus en plus fort",
+    "stacc": "staccato : notes piquées, détachées",
+    "slur": "legato : notes liées, sans couper le son"
+   }
+  }
+ ]
+}

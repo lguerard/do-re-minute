@@ -1,0 +1,131 @@
+{
+ "id": "renfort-cle-fa",
+ "title": "Clé de fa : à fond",
+ "emoji": "🐻",
+ "unit": "Révision ★★ · Clés, signes et cadences",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Repères en clé de fa",
+   "text": "Les deux points de la clé de fa encadrent la 4e ligne : Fa. Repères utiles : Sol sur la 1re ligne, Do central sur la ligne supplémentaire au-dessus, Do grave dans le 2e interligne.",
+   "staff": {
+    "clef": "bass",
+    "notes": [
+     "G2",
+     "C3",
+     "F3",
+     "C4"
+    ],
+    "labels": "auto"
+   },
+   "play": [
+    "G2",
+    "C3",
+    "F3",
+    "C4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "En clé de fa, la note sur la 1re ligne (en bas) est…",
+   "choices": [
+    "Si",
+    "Sol",
+    "Mi"
+   ],
+   "answer": 1,
+   "staff": {
+    "clef": "bass",
+    "notes": [
+     "G2"
+    ]
+   },
+   "play": [
+    "G2"
+   ],
+   "explain": "Lignes de bas en haut en clé de fa : Sol, Si, Ré, Fa, La. La 1re ligne est donc Sol."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le Do central, en clé de fa, s’écrit…",
+   "choices": [
+    "dans le 1er interligne",
+    "sur la 3e ligne",
+    "sur une ligne supplémentaire au-dessus de la portée"
+   ],
+   "answer": 2,
+   "staff": {
+    "clef": "bass",
+    "notes": [
+     "C4"
+    ]
+   },
+   "play": [
+    "C4"
+   ],
+   "explain": "Le Do central est juste au-dessus de la portée de fa, sur la 1re ligne supplémentaire, comme il est juste en dessous de la portée de sol."
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 6,
+   "clef": "bass",
+   "range": [
+    "G2",
+    "A3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 4,
+   "clef": "bass",
+   "range": [
+    "F2",
+    "B3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 4,
+   "clef": "bass",
+   "range": [
+    "G2",
+    "A3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 4,
+   "clef": "bass",
+   "range": [
+    "C2",
+    "E4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-place",
+   "count": 2,
+   "clef": "bass",
+   "ref": "C3",
+   "range": [
+    "C3",
+    "G3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "clef": "bass",
+   "range": [
+    "G2",
+    "G3"
+   ],
+   "letters": true
+  }
+ ]
+}

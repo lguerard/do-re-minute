@@ -1,0 +1,224 @@
+{
+ "id": "chanson-analyse",
+ "title": "Piaf, Brel, Dassin…",
+ "emoji": "🪗",
+ "unit": "Styles ★ · Chanson française",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "La chanson française",
+   "text": "Ici, le texte compte autant que la musique : couplets qui racontent, refrain qu'on reprend. Côté solfège : des grilles d'accords simples, souvent à 4 temps, et la valse musette à 3 temps, avec l'accordéon (une basse sur le 1, deux accords sur 2 et 3).",
+   "play": [
+    "C3+C4",
+    "E4+G4",
+    "E4+G4",
+    "G2+G3",
+    "D4+F4+B4",
+    "D4+F4+B4",
+    "C3+C4",
+    "E4+G4",
+    "E4+G4"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 150
+  },
+  {
+   "type": "qcm",
+   "prompt": "Valse musette : « boum-tchic-tchic », la mesure est à…",
+   "choices": [
+    "3 temps",
+    "4 temps",
+    "2 temps"
+   ],
+   "answer": 0,
+   "explain": "Une basse sur le 1er temps, deux accords sur les temps 2 et 3 : la valse est à 3 temps (3/4)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« La Vie en rose » (Édith Piaf, enregistrée en 1947) : mesure et tempo ?",
+   "choices": [
+    "4 temps, lent (environ 78 BPM)",
+    "3 temps, très rapide",
+    "6/8, 160 BPM"
+   ],
+   "answer": 0,
+   "explain": "Une ballade à 4 temps, autour de 78 battements par minute : on prend le temps de dire le texte."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Son refrain enchaîne I – iii – vi – ii – V. En Sol majeur, cela donne…",
+   "choices": [
+    "Sol – Do – Ré – Sol",
+    "Sol – Si m – Mi m – La m – Ré",
+    "Sol – Mi m – Do – Ré"
+   ],
+   "answer": 1,
+   "explain": "En Sol majeur : I Sol, ii La m, iii Si m, IV Do, V Ré, vi Mi m. Donc I – iii – vi – ii – V = Sol – Si m – Mi m – La m – Ré, une suite d'accords qui « tombe » vers Ré (V), puis revient."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Les Champs-Élysées » (Joe Dassin, 1969) : son refrain est en…",
+   "choices": [
+    "Mi majeur, environ 113 BPM",
+    "Ré mineur, 60 BPM",
+    "Do majeur en 3/4"
+   ],
+   "answer": 0,
+   "explain": "Mi majeur (4 dièses à l'armure), à 4 temps, autour de 113 battements par minute : un tempo de marche joyeuse."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans ce refrain, la basse joue Mi – Ré♯ – Do♯ – Si – La – Sol♯. Elle…",
+   "choices": [
+    "monte par sauts de quinte",
+    "reste sur la même note",
+    "descend pas à pas (une gamme qui descend)"
+   ],
+   "answer": 2,
+   "explain": "Mi, Ré♯, Do♯, Si, La, Sol♯ : la gamme de Mi majeur qui descend. Les accords changent au-dessus d'une basse qui glisse : un procédé très courant."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« La Foule » (Édith Piaf, 1957) reprend une valse péruvienne d’Ángel Cabral. Elle tourne à…",
+   "choices": [
+    "4 temps",
+    "5 temps",
+    "3 temps"
+   ],
+   "answer": 2,
+   "explain": "Une valse, c'est 3 temps par mesure : la foule tourbillonne avec la musique."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« La Valse à mille temps » (Jacques Brel, 1959) : sa particularité ?",
+   "choices": [
+    "la valse accélère sans cesse",
+    "elle est à 4 temps",
+    "il n’y a pas de mélodie"
+   ],
+   "answer": 0,
+   "explain": "Une valse (3 temps) dont le tempo ne cesse d'accélérer : 3 temps, puis « mille temps », comme un manège qui s'emballe."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     3
+    ]
+   ],
+   "bpm": 120
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 2,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 120
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "VI",
+     "II",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ],
+    [
+     "I",
+     "V",
+     "VI",
+     "IV"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "harmonize",
+   "count": 3,
+   "roots": [
+    "G4",
+    "C4"
+   ],
+   "degrees": [
+    "I",
+    "II",
+    "IV",
+    "V",
+    "VI"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 2,
+   "ask": "symbol",
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "G4",
+    "B3",
+    "E4",
+    "A3",
+    "D4"
+   ]
+  }
+ ]
+}

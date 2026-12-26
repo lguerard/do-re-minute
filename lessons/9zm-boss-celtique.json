@@ -1,0 +1,167 @@
+{
+ "id": "boss-celtique",
+ "title": "Boss : la session au pub",
+ "emoji": "👾",
+ "unit": "Styles ★ · Musiques celtiques et folk",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "qcm",
+   "prompt": "Quel air entends-tu ?",
+   "choices": [
+    "Greensleeves",
+    "Amazing Grace",
+    "Korobeïniki (Tetris)"
+   ],
+   "answer": 0,
+   "play": [
+    "C5",
+    "D5",
+    "E5",
+    "F5",
+    "E5",
+    "D5",
+    "B4",
+    "G4",
+    "A4",
+    "B4",
+    "C5",
+    "A4",
+    "A4",
+    "G#4",
+    "A4"
+   ],
+   "playDur": [
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1,
+    2,
+    1,
+    1.5,
+    0.5,
+    1
+   ],
+   "bpm": 96,
+   "work": "Air anglais · Greensleeves (fin du XVIe siècle)",
+   "skill": "work:greensleeves",
+   "explain": "Do Ré Mi Fa Mi, à 3 temps et en la mineur : Greensleeves."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 132,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ],
+   "bpm": 88
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 4,
+   "scales": [
+    "mixolydian",
+    "dorian",
+    "major",
+    "harmonic"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "mixolydian",
+    "dorian",
+    "harmonic"
+   ],
+   "roots": [
+    "D4",
+    "A4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "bpm": 132,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "range": [
+    "E4",
+    "G5"
+   ]
+  }
+ ]
+}

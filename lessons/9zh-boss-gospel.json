@@ -1,0 +1,171 @@
+{
+ "id": "boss-gospel",
+ "title": "Boss : le grand chœur",
+ "emoji": "👾",
+ "unit": "Styles ★ · Gospel et soul",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "qcm",
+   "prompt": "Quel air entends-tu ?",
+   "choices": [
+    "Frère Jacques",
+    "Amazing Grace",
+    "Au clair de la lune"
+   ],
+   "answer": 1,
+   "play": [
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "G4",
+    "E4",
+    "D4",
+    "D4",
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "D5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    3
+   ],
+   "bpm": 84,
+   "work": "Hymne · Amazing Grace (texte de John Newton, 1779 ; air « New Britain », 1831)",
+   "skill": "work:amazing",
+   "explain": "Sol Si Sol Si La, à 3 temps, en pentatonique : Amazing Grace."
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 3,
+   "roots": [
+    "G4",
+    "C4"
+   ],
+   "cadences": [
+    "plagale",
+    "parfaite",
+    "demi",
+    "rompue"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "7",
+    "m"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "pentatonic",
+    "blues",
+    "major"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 2,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "I",
+     "V"
+    ],
+    [
+     "I",
+     "VI",
+     "IV",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "bpm": 84
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 2,
+   "scales": [
+    "pentatonic",
+    "major"
+   ],
+   "roots": [
+    "G4",
+    "C4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "key": 1,
+   "notes": [
+    "G4",
+    "A4",
+    "B4",
+    "D5",
+    "E5",
+    "F#4"
+   ]
+  }
+ ]
+}

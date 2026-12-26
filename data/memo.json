@@ -852,7 +852,7 @@
     ]
    },
    {
-    "text": "Crescendo (<) : de plus en plus fort. Decrescendo (>) : de moins en moins fort.",
+    "text": "Crescendo (soufflet qui s'ouvre <) : de plus en plus fort. Decrescendo (soufflet qui se ferme >) : de moins en moins fort.",
     "staff": {
      "notes": [
       "E4",
@@ -871,10 +871,10 @@
       4
      ],
      "marks": [
-      "p",
-      "stacc",
-      "accent",
-      "fermata"
+      "cresc",
+      null,
+      null,
+      null
      ]
     }
    },
@@ -904,6 +904,33 @@
       null
      ],
      "repeat": true
+    }
+   },
+   {
+    "text": "Liaison (courbe sur des notes différentes) : jouer legato, lié, sans couper le son.",
+    "staff": {
+     "notes": [
+      "G4",
+      "A4",
+      "B4",
+      "C5"
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "time": [
+      4,
+      4
+     ],
+     "marks": [
+      "slur",
+      null,
+      null,
+      null
+     ]
     }
    },
    {
@@ -948,6 +975,188 @@
    },
    {
     "text": "Rit. (ritardando) : en ralentissant. Accel. (accelerando) : en accélérant. Legato : lié, sans couper le son."
+   }
+  ]
+ },
+ {
+  "id": "cadences",
+  "emoji": "🎯",
+  "title": "Degrés et cadences",
+  "items": [
+   {
+    "text": "Chaque note de la gamme a un nom (ici en Do majeur) :",
+    "table": [
+     [
+      "Degré",
+      "Nom",
+      "En Do"
+     ],
+     [
+      "I",
+      "tonique",
+      "Do"
+     ],
+     [
+      "II",
+      "sus-tonique",
+      "Ré"
+     ],
+     [
+      "III",
+      "médiante",
+      "Mi"
+     ],
+     [
+      "IV",
+      "sous-dominante",
+      "Fa"
+     ],
+     [
+      "V",
+      "dominante",
+      "Sol"
+     ],
+     [
+      "VI",
+      "sus-dominante",
+      "La"
+     ],
+     [
+      "VII",
+      "sensible",
+      "Si"
+     ]
+    ]
+   },
+   {
+    "text": "Une cadence, c'est la fin d'une phrase :",
+    "table": [
+     [
+      "Cadence",
+      "Accords",
+      "Effet"
+     ],
+     [
+      "parfaite",
+      "V → I",
+      "point final"
+     ],
+     [
+      "plagale",
+      "IV → I",
+      "« Amen », fin douce"
+     ],
+     [
+      "demi-cadence",
+      "… → V",
+      "virgule, suspendu"
+     ],
+     [
+      "rompue",
+      "V → VI",
+      "surprise"
+     ]
+    ]
+   },
+   {
+    "text": "Cadence parfaite en Do : Sol majeur → Do majeur.",
+    "staff": {
+     "notes": [
+      "G4+B4+D5",
+      "C4+E4+G4"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "danses",
+  "emoji": "💃",
+  "title": "Danses et mesures",
+  "items": [
+   {
+    "table": [
+     [
+      "Danse",
+      "Mesure",
+      "Signe distinctif"
+     ],
+     [
+      "Valse, menuet",
+      "3 temps",
+      "boum-tchic-tchic"
+     ],
+     [
+      "Sarabande",
+      "3 temps, lente",
+      "appui sur le 2e temps"
+     ],
+     [
+      "Mazurka",
+      "3 temps",
+      "appui sur le 2e ou le 3e temps"
+     ],
+     [
+      "Polka",
+      "2 temps",
+      "sautillante"
+     ],
+     [
+      "Gavotte",
+      "2 temps (2/2)",
+      "commence par une levée"
+     ],
+     [
+      "Gigue",
+      "6/8 ou 12/8",
+      "longue-brève, longue-brève"
+     ],
+     [
+      "Bourrée",
+      "2 temps (Berry) ou 3 temps (Auvergne)",
+      "danse de bal folk"
+     ],
+     [
+      "Tîntâl (Inde)",
+      "cycle de 16 temps",
+      "4+4+4+4, le « sam » sur le 1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "synthese",
+  "emoji": "🎛️",
+  "title": "Synthèse sonore",
+  "items": [
+   {
+    "text": "La forme d'onde de l'oscillateur donne la couleur du son :",
+    "table": [
+     [
+      "Onde",
+      "Son"
+     ],
+     [
+      "sinus",
+      "pur et doux (flûte, sifflement)"
+     ],
+     [
+      "triangle",
+      "doux, la basse des consoles 8 bits"
+     ],
+     [
+      "carré",
+      "creux, nasillard, « 8 bits »"
+     ],
+     [
+      "dent de scie",
+      "brillant, mordant (cordes et cuivres de synthé)"
+     ]
+    ]
+   },
+   {
+    "text": "Enveloppe ADSR : Attaque (montée), Déclin, Maintien, Relâchement. Attaque lente = le son gonfle. Filtre passe-bas : fermé = sombre, ouvert = brillant."
    }
   ]
  }

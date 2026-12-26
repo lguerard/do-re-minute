@@ -3,7 +3,7 @@
 import type { Clef, DrillSpec, Exercise, Lesson } from './types';
 import { midi, parseNote } from './audio.ts';
 import { staffSvg } from './staff.ts';
-import { above, chordSymbol, letterName, CHORD_TYPES, degreeChord, degreeSeventh, enharmonic, keyOfTonic, keyTonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
+import { above, CADENCES, DEGREE_NAMES, DEGREES, chordSymbol, letterName, CHORD_TYPES, degreeChord, degreeSeventh, enharmonic, keyOfTonic, keyTonic, INTERVALS, chordNotes, intervalNotes, keyName, natStep, naturalRange, noteStr, NUMBER_NAMES, pitchName, SCALES, scaleNotes } from './theory.ts';
 
 export type Rng = () => number;
 
@@ -165,7 +165,8 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       let i = Math.floor(rnd() * pool.length);
       const notes = [0, 1, 2, 3].map(() => { const n = pool[i]; i = Math.max(0, Math.min(pool.length - 1, i + pick([-1, 1, 2, -2], rnd))); return n; });
       const dyn = /^[mpf]+$/.test(k);
-      const marks = notes.map((_, j) => (k === 'repeat' ? null : dyn ? (j === 0 ? k : null) : k === 'fermata' ? (j === 3 ? k : null) : j === 1 || j === 2 ? k : null));
+      const span = ['cresc', 'decresc', 'slur'].includes(k);
+      const marks = notes.map((_, j) => (k === 'repeat' ? null : dyn || span ? (j === 0 ? k : null) : k === 'fermata' ? (j === 3 ? k : null) : j === 1 || j === 2 ? k : null));
       const c = choicesOf(signs[k], Object.values(signs), nc, rnd);
       return { type: 'qcm', prompt: d.prompt ?? 'Que demande ce signe ?', staff: { clef, notes, durations: [1, 1, 1, 1], time: [4, 4], marks, repeat: k === 'repeat' }, ...c, skill: `sign:${k}`, gen: true };
     }
@@ -313,6 +314,53 @@ export function drillOne(d: DrillSpec, rnd: Rng = Math.random, weight?: Weigher,
       const name = (x: { k: number; m: boolean }) => keyName(x.k, x.m);
       const c = choicesOf(name(o), opts.map(name), Math.min(nc, opts.length), rnd);
       return { type: 'qcm', prompt: d.prompt ?? 'Dans quelle tonalité est cette mélodie ?', staff: { clef, notes: mel }, play: mel, ...c, skill: sk(o), gen: true };
+    }
+    case 'cadence': {
+      // fin de phrase à reconnaître : 4 accords, les deux derniers forment la cadence
+      const tonic = pick(d.roots ?? ['C4'], rnd);
+      const names = (d.cadences ?? Object.keys(CADENCES)).filter(k => CADENCES[k]);
+      const k = avoid(names, x => `cadence:${x}`);
+      const prog = CADENCES[k].prog;
+      // accords serrés en position proche : on garde la note la plus haute sous le Sol5
+      const voiced = (deg: string) => {
+        let ch = degreeChord(tonic, deg).notes;
+        while (midi(ch[2]) > midi('G5')) ch = ch.map(n => { const p = parseNote(n); return noteStr(p.letter, p.alter, p.octave - 1); });
+        return ch;
+      };
+      const label = (x: string) => `${CADENCES[x].name} (${CADENCES[x].prog.slice(2).join(' → ')})`;
+      const c = choicesOf(label(k), names.map(label), Math.min(nc, names.length), rnd);
+      const play = prog.map(deg => { const ch = voiced(deg); const b = parseNote(degreeChord(tonic, deg).notes[0]); return [noteStr(b.letter, b.alter, 3), ...ch].join('+'); });
+      const base = { play, playDur: [2, 2, 2, 4], bpm: d.bpm ?? 100, ...c, skill: `cadence:${k}`, gen: true as const };
+      if (d.see) return { type: 'qcm', prompt: d.prompt ?? `En ${pitchName(tonic)} majeur : quelle cadence termine cette phrase ?`, staff: { clef, notes: prog.map(deg => voiced(deg).join('+')), key: keyOfTonic(tonic) }, ...base };
+      return { type: 'ear', prompt: d.prompt ?? `En ${pitchName(tonic)} majeur : quelle cadence entends-tu à la fin ?`, ...base };
+    }
+    case 'ear-synth': {
+      // synthèse : forme d'onde, attaque ou filtre, sur une petite mélodie
+      const param = d.synthParam ?? 'wave';
+      const tim = d.timbres ?? {};
+      const k = avoid(Object.keys(tim), x => `synth:${param}:${x}`);
+      const notes = drillNotes(d);
+      let i = Math.floor(rnd() * notes.length);
+      const mel = [0, 1, 2, 3].map(() => { const n = notes[i]; i = Math.max(0, Math.min(notes.length - 1, i + pick([-2, -1, 1, 2], rnd))); return n; });
+      const synth = param === 'wave' ? { wave: k as 'sine' } : param === 'attack' ? { wave: 'sawtooth' as const, attack: Number(k), cutoff: 2500 } : { wave: 'sawtooth' as const, cutoff: Number(k) };
+      const c = choicesOf(tim[k], Object.values(tim), Math.min(nc, Object.keys(tim).length), rnd);
+      const ask = param === 'wave' ? 'Quelle forme d\'onde entends-tu ?' : param === 'attack' ? 'Comment le son démarre-t-il ?' : 'Le filtre est…';
+      return { type: 'ear', prompt: d.prompt ?? ask, play: mel, playDur: [1, 1, 1, 1], bpm: d.bpm ?? 96, synth, ...c, skill: `synth:${param}:${k}`, gen: true };
+    }
+    case 'degree': {
+      // nom des degrés : en Sol majeur, la dominante est Ré ; Fa♯ est la sensible
+      const tonic = pick(d.roots ?? ['C4'], rnd);
+      const degs = d.degrees ?? DEGREES;
+      const deg = avoid(degs, x => `degre:${x}`);
+      const sc = scaleNotes(tonic, 'major');
+      const note = sc[DEGREES.indexOf(deg)];
+      const key = keyOfTonic(tonic);
+      if (d.ask === 'root') {
+        const c = choicesOf(`${DEGREE_NAMES[deg]} (${deg})`, degs.map(x => `${DEGREE_NAMES[x]} (${x})`), nc, rnd);
+        return { type: 'qcm', prompt: d.prompt ?? `En ${pitchName(tonic)} majeur, ${pitchName(note)} est…`, staff: { clef, notes: [note], key }, play: [tonic, note], ...c, skill: `degre:${deg}`, gen: true };
+      }
+      const c = choicesOf(pitchName(note), sc.slice(0, 7).map(pitchName), nc, rnd);
+      return { type: 'qcm', prompt: d.prompt ?? `En ${pitchName(tonic)} majeur, quelle note est la ${DEGREE_NAMES[deg]} (${deg}) ?`, staff: { clef, notes: [], key }, ...c, skill: `degre:${deg}`, gen: true };
     }
     case 'harmonize': {
       // une mesure de mélodie faite des notes d'un accord : lequel l'accompagne ?

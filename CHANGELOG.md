@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.15.0
+- ✨ Unité « Révision ★★ · Clés, signes et cadences » 🧩 : 7 leçons (149 exercices) pour renforcer les notions les moins pratiquées — clé d'ut, clé de fa, octaves, dièses/bémols/bécarres, signes de la partition, degrés et cadences — et un boss mêlé ; badge « Sans point faible », loupe de détective en boutique
+- ✨ Nouvelles séries générées : cadences à reconnaître (parfaite, plagale, demi-cadence, rompue) à l'oreille ou écrites sur la portée, noms des degrés (tonique… sensible) dans toutes les tonalités, avec explications
+- ✨ Portée : soufflets de crescendo/decrescendo et liaisons (legato) dessinés, ajoutés aux séries de signes
+- ✨ Entraînement : notions « Signes de la partition », « Degrés et cadences » et « Synthèse »
+- ✨ Classiques : Tchaïkovski (Le Lac des cygnes), Haendel (« Alléluia » du Messie), Mozart (Sonate « facile » K. 545), Beethoven (Allegretto de la 7e symphonie) — lire, deviner, fausse note, compléter, taper le rythme (2 leçons, 47 exercices)
+- ✨ Styles : unité « Chanson française » 🪗 (Au clair de la lune, Frère Jacques en canon, La Marseillaise ; valse musette ; analyses : La Vie en rose, Les Champs-Élysées et sa basse qui descend, La Foule, La Valse à mille temps ; boss), badge et accordéon en boutique
+- ✨ Styles : unité « Comédie musicale » 🎭 (octave, triton et septième des débuts célèbres de Broadway, valses et marches, modulation du dernier refrain, Les Parapluies de Cherbourg ; boss), badge et masques de théâtre
+- ✨ Styles : unité « Synthèse sonore » 🎛️ (formes d'onde sinus, triangle, carré, dent de scie, attaque lente ou rapide, filtre ouvert ou fermé, à reconnaître à l'oreille avec un vrai synthé Web Audio ; boss), badge et clavier de synthé
+- ✨ Styles : unité « Danses (baroque et bal folk) » 💃 (suite de danses : menuet, sarabande et son 2e temps, gigue en 6/8, gavotte et sa levée ; bal folk : polka, mazurka, scottish, bourrées à 2 et 3 temps ; reconnaître la mesure à l'oreille, taper les rythmes ; boss), badge
+- ✨ Styles : unité « Musique de jeu vidéo » 🕹️ (voix des consoles 8 bits, Korobeïniki — la chanson russe de Tetris — à lire, compléter et taper en son carré, jingles de victoire et de game over à l'oreille, boucles ; boss), badge et manette rétro
+- ✨ Styles : unité « Musique indienne » 🪷 (sargam Sa Re Ga Ma Pa Dha Ni, bourdon et quinte, râga Bhupali pentatonique ; tâlas tîntâl 16, jhaptâl 10, rûpak 7 temps, sam, tabla ; rythmes à 7 temps ; boss), badge
+- ✨ Styles : unité « Gospel et soul » 🙌 (Amazing Grace en pentatonique à lire, compléter et taper ; cadence « amen » ; question-réponse, mains sur 2 et 4, blue notes, 7e de dominante ; Oh Happy Day ; boss), badge
+- ✨ Styles : unité « Musiques celtiques et folk » 🍀 (Greensleeves et sa sensible Sol♯, reels, jigs en 6/8, cornemuse et bourdon, modes mixolydien et dorien, bodhrán ; boss), badge et trèfle en boutique
+- ✨ Blind tests 🎧 : « Blind test classique » (24 œuvres) et « tous les airs » (classiques, airs traditionnels, Tetris, Amazing Grace, Greensleeves), entrecoupés de dictées
+- ✨ Mémo : 3 nouvelles fiches (degrés et cadences, danses et mesures, synthèse sonore) ; soufflet et liaison dessinés dans la fiche des signes
+- 🐛 Entraînement : noms lisibles pour les degrés, cadences, signes et réglages de synthé
+- ✨ Portée : chiffrages 5/4, 7/4, 9/8 et 12/8 dessinés (nouveaux chiffres Bravura, chiffrages à deux chiffres) ; Take Five en 5/4, tâlas à 7 temps, slip jig en 9/8, gospel en 12/8
+- ✨ Les nouvelles notions reviennent dans les révisions mêlées (degrés, cadences, signes, clé d'ut) ; nouvelle « Révision ★★★ · Styles mêlés » (grilles, gammes, timbres, cadences, grooves à 3 temps, 6/8, syncopes)
+- 🐛 Le badge « Rien n'est oublié » ne dépend plus de la nouvelle unité Révision ★★
+
 ## v0.14.0
 - ✨ Refonte visuelle et interactive « Le Xylophone » (bouleau clair & noyer fumé sombre, laiton brossé et thème Émeraude, parcours en racks de lames émaillées avec son glockenspiel Web Audio, lames verticales jouables en séances et duels, pince laiton sur les portées, Boîte à musique interactive dans le Mémo, barre de navigation à icônes SVG)
 - 💄 Nouvelle icône 3D (la croche sans les traits bleus), favicon et écrans de démarrage Android assortis, mascotte SVG modernisée (`src/mascot.ts`, `scripts/android-icons.py`)

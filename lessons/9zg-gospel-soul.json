@@ -1,0 +1,221 @@
+{
+ "id": "gospel-soul",
+ "title": "Chœurs et soul",
+ "emoji": "🎶",
+ "unit": "Styles ★ · Gospel et soul",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Question, réponse !",
+   "text": "Le gospel est né dans les églises afro-américaines : un soliste lance une phrase, le chœur répond (question-réponse, « call and response »). On frappe dans les mains sur les temps 2 et 4, le balancement est souvent ternaire, et l'orgue Hammond tient les accords. La soul des années 60 (Aretha Franklin, Sam Cooke, Otis Redding) en est l'héritière.",
+   "play": [
+    "G4",
+    "A4",
+    "B4",
+    "r",
+    "D4+G4+B4",
+    "D4+G4+B4",
+    "r",
+    "r"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 96
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le soliste chante une phrase, le chœur lui répond : c’est…",
+   "choices": [
+    "un canon",
+    "une reprise",
+    "la question-réponse (call and response)"
+   ],
+   "answer": 2,
+   "explain": "Question-réponse : deux groupes se renvoient la phrase. Dans un canon, au contraire, tout le monde chante la même mélodie décalée."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Dans le gospel, on frappe dans les mains surtout sur…",
+   "choices": [
+    "le 1er temps seulement",
+    "les temps 2 et 4",
+    "aucun temps"
+   ],
+   "answer": 1,
+   "explain": "Les temps 2 et 4 (le « backbeat ») : le même appui que la caisse claire du rock, qui vient en partie du gospel."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Oh Happy Day » (Edwin Hawkins Singers, 1969) est…",
+   "choices": [
+    "une chanson de rock metal",
+    "un air d’opéra italien",
+    "l’arrangement gospel d’un cantique du XVIIIe siècle"
+   ],
+   "answer": 2,
+   "explain": "Edwin Hawkins a transformé un vieux cantique en gospel moderne : chœur, piano, rythme qui balance. Le disque fut un tube mondial."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une « blue note », c’est…",
+   "choices": [
+    "une note jouée très fort",
+    "une note abaissée (tierce ou septième ♭) qui colore la gamme",
+    "une note de l’octave au-dessus"
+   ],
+   "answer": 1,
+   "explain": "Dans le gospel, le blues et la soul, on abaisse la 3e ou la 7e note (Mi♭, Si♭ en Do) : la blue note donne cette couleur expressive."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un accord de 7e de dominante (Sol-Si-Ré-Fa) appelle…",
+   "choices": [
+    "un silence",
+    "un autre accord de Sol",
+    "l’accord de Do (il se résout)"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "G3+B3+D4+F4",
+     "C4+E4+G4"
+    ]
+   },
+   "play": [
+    "G3+B3+D4+F4",
+    "C4+E4+G4"
+   ],
+   "playDur": [
+    2,
+    2
+   ],
+   "bpm": 80,
+   "skill": "chord:7",
+   "explain": "Sol7 = V7 de Do : sa septième (Fa) descend vers Mi et sa sensible (Si) monte vers Do. On l'entend partout dans la soul."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "7",
+    "m"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-progression",
+   "count": 3,
+   "roots": [
+    "C4",
+    "G4"
+   ],
+   "progressions": [
+    [
+     "I",
+     "IV",
+     "I",
+     "V"
+    ],
+    [
+     "I",
+     "VI",
+     "IV",
+     "V"
+    ],
+    [
+     "I",
+     "IV",
+     "V",
+     "I"
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "pentatonic",
+    "blues",
+    "major"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "bpm": 110,
+   "beats": 6,
+   "pulse": 0.5,
+   "meter": [
+    6,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 2,
+   "roots": [
+    "C4",
+    "F4"
+   ],
+   "see": true,
+   "cadences": [
+    "plagale",
+    "parfaite"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "prompt": "Balancement gospel en 12/8 : tape ce rythme",
+   "bpm": 150,
+   "beats": 12,
+   "pulse": 0.5,
+   "meter": [
+    12,
+    8
+   ],
+   "cells": [
+    [
+     1.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

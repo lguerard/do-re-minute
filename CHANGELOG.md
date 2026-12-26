@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.15.0
+- ✨ Unité « Révision ★★ · Clés, signes et cadences » 🧩 : 6 leçons (125 exercices) pour renforcer les notions les moins pratiquées — clé d'ut, octaves, dièses/bémols/bécarres, signes de la partition, degrés et cadences — et un boss mêlé ; badge « Sans point faible », loupe de détective en boutique
+- ✨ Nouvelles séries générées : cadences à reconnaître (parfaite, plagale, demi-cadence, rompue) à l'oreille ou écrites sur la portée, noms des degrés (tonique… sensible) dans toutes les tonalités, avec explications
+- ✨ Portée : soufflets de crescendo/decrescendo et liaisons (legato) dessinés, ajoutés aux séries de signes
+- ✨ Entraînement : notions « Signes de la partition », « Degrés et cadences » et « Synthèse »
+- ✨ Classiques : Tchaïkovski (Le Lac des cygnes), Haendel (« Alléluia » du Messie), Mozart (Sonate « facile » K. 545), Beethoven (Allegretto de la 7e symphonie) — lire, deviner, fausse note, compléter, taper le rythme (2 leçons, 47 exercices)
+- ✨ Styles : unité « Chanson française » 🪗 (Au clair de la lune, Frère Jacques en canon, La Marseillaise ; valse musette ; analyses : La Vie en rose, Les Champs-Élysées et sa basse qui descend, La Foule, La Valse à mille temps ; boss), badge et accordéon en boutique
+- ✨ Styles : unité « Comédie musicale » 🎭 (octave, triton et septième des débuts célèbres de Broadway, valses et marches, modulation du dernier refrain, Les Parapluies de Cherbourg ; boss), badge et masques de théâtre
+- ✨ Styles : unité « Synthèse sonore » 🎛️ (formes d'onde sinus, triangle, carré, dent de scie, attaque lente ou rapide, filtre ouvert ou fermé, à reconnaître à l'oreille avec un vrai synthé Web Audio ; boss), badge et clavier de synthé
+- ✨ Les nouvelles notions reviennent dans les révisions mêlées (degrés, cadences, signes, clé d'ut)
+- 🐛 Le badge « Rien n'est oublié » ne dépend plus de la nouvelle unité Révision ★★
+
 ## v0.14.0
 - ✨ Refonte visuelle et interactive « Le Xylophone » (bouleau clair & noyer fumé sombre, laiton brossé et thème Émeraude, parcours en racks de lames émaillées avec son glockenspiel Web Audio, lames verticales jouables en séances et duels, pince laiton sur les portées, Boîte à musique interactive dans le Mémo, barre de navigation à icônes SVG)
 - 💄 Nouvelle icône 3D (la croche sans les traits bleus), favicon et écrans de démarrage Android assortis, mascotte SVG modernisée (`src/mascot.ts`, `scripts/android-icons.py`)

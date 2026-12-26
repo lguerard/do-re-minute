@@ -141,9 +141,10 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 
 ## Prochaine séance
 
-- Vérifier sur téléphone le rythme (latence Bluetooth), les nouveaux écrans (placer avec ♭ ♮ ♯, chrono, carte de chaleur) et la durée des leçons de styles
-- Raccourcir le test e2e (plus de 30 min) : jouer une leçon sur deux en CI ou paralléliser hors rythme
-- Plus d'œuvres classiques vérifiées, chanson française, comédie musicale
+- Vérifier sur téléphone : rythme (latence Bluetooth), sons de synthé (ondes, attaque, filtre) et soufflets/liaisons sur la portée
+- Raccourcir le test e2e (plus de 40 min avec 145 leçons) : jouer les leçons sans rythme en parallèle, ou une leçon de style sur deux en CI
+- Plus d'œuvres classiques vérifiées (Schubert, Saint-Saëns, Debussy, Smetana), musiques celtiques, country et folk américain
+- Chiffrages 5/4, 7/4 et 9/8 dessinés (glyphes Bravura manquants)
 
 ## Idées fun
 

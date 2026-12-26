@@ -136,7 +136,8 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Danses : suite baroque (menuet, sarabande, gigue, gavotte) et bal folk (polka, mazurka, scottish, bourrées) (v0.15.0)
 - [x] Musique de jeu vidéo : chiptune, Korobeïniki (Tetris), jingles (v0.15.0)
 - [x] Musique indienne : sargam, râgas, tâlas (v0.15.0)
-- [ ] Suite : chanson des années 60-80, musiques celtiques, gospel et soul
+- [x] Gospel et soul : Amazing Grace, cadence amen, question-réponse (v0.15.0)
+- [ ] Suite : chanson des années 60-80, musiques celtiques, country et folk américain
 
 ## Prochaine séance
 

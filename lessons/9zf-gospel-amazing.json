@@ -1,0 +1,503 @@
+{
+ "id": "gospel-amazing",
+ "title": "Amazing Grace",
+ "emoji": "🙌",
+ "unit": "Styles ★ · Gospel et soul",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Un hymne devenu gospel",
+   "text": "« Amazing Grace » : un texte de John Newton (1779) chanté sur l'air « New Britain » (publié en 1831). Une valse lente à 3 temps, en Sol majeur, qui n'utilise que 5 notes : Sol La Si Ré Mi, la pentatonique majeure, chère au gospel et au blues.",
+   "staff": {
+    "notes": [
+     "G4",
+     "B4",
+     "G4",
+     "B4",
+     "A4",
+     "G4",
+     "E4",
+     "D4",
+     "D4",
+     "G4",
+     "B4",
+     "G4",
+     "B4",
+     "A4",
+     "D5"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     0.5,
+     0.5,
+     2,
+     1,
+     3
+    ],
+    "time": [
+     3,
+     4
+    ],
+    "key": 1
+   },
+   "play": [
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "G4",
+    "E4",
+    "D4",
+    "D4",
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "D5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    3
+   ],
+   "bpm": 84,
+   "work": "Hymne · Amazing Grace (texte de John Newton, 1779 ; air « New Britain », 1831)"
+  },
+  {
+   "type": "qcm",
+   "prompt": "L’air commence (après la levée) par…",
+   "choices": [
+    "Sol La Si Do Ré",
+    "Sol Si Sol Si La",
+    "Si Sol Mi Ré Do"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "G4",
+     "B4",
+     "G4",
+     "B4",
+     "A4"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     2,
+     1
+    ],
+    "time": [
+     3,
+     4
+    ],
+    "key": 1
+   },
+   "play": [
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "G4",
+    "E4",
+    "D4",
+    "D4",
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "D5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    3
+   ],
+   "bpm": 84,
+   "work": "Hymne · Amazing Grace (texte de John Newton, 1779 ; air « New Britain », 1831)",
+   "skill": "work:amazing",
+   "explain": "Sol (2e ligne), Si (3e ligne), Sol, Si, puis La (2e interligne)."
+  },
+  {
+   "type": "qcm",
+   "prompt": "« Amazing Grace » se compte à…",
+   "choices": [
+    "3 temps",
+    "4 temps",
+    "2 temps"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4",
+     "B4",
+     "G4",
+     "B4",
+     "A4",
+     "G4",
+     "E4",
+     "D4",
+     "D4",
+     "G4",
+     "B4",
+     "G4",
+     "B4",
+     "A4",
+     "D5"
+    ],
+    "durations": [
+     2,
+     0.5,
+     0.5,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     0.5,
+     0.5,
+     2,
+     1,
+     3
+    ],
+    "time": [
+     3,
+     4
+    ],
+    "key": 1
+   },
+   "play": [
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "G4",
+    "E4",
+    "D4",
+    "D4",
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "D5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    3
+   ],
+   "bpm": 84,
+   "work": "Hymne · Amazing Grace (texte de John Newton, 1779 ; air « New Britain », 1831)",
+   "skill": "work:amazing",
+   "explain": "Chaque mesure fait 3 temps : blanche + deux croches, ou blanche + noire : une valse lente."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Sol, La, Si, Ré, Mi : ni Do ni Fa♯. C’est la gamme…",
+   "choices": [
+    "majeure de Sol (7 notes)",
+    "blues de Mi",
+    "pentatonique majeure de Sol"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "G4",
+     "A4",
+     "B4",
+     "D5",
+     "E5",
+     "G5"
+    ],
+    "key": 1
+   },
+   "play": [
+    "G4",
+    "A4",
+    "B4",
+    "D5",
+    "E5",
+    "G5"
+   ],
+   "skill": "scale:pentatonic",
+   "explain": "5 notes : les degrés 1, 2, 3, 5 et 6 de Sol majeur. Sans demi-ton, la pentatonique sonne toujours juste, d'où son succès dans le gospel."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai air avec 🔊, puis touche la fausse note",
+   "notes": [
+    "G4",
+    "B4",
+    "G4",
+    "C5",
+    "A4",
+    "G4",
+    "E4",
+    "D4"
+   ],
+   "answer": 3,
+   "key": 1,
+   "play": [
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "G4",
+    "E4",
+    "D4",
+    "D4",
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "D5"
+   ],
+   "playDur": [
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    3
+   ],
+   "bpm": 84,
+   "work": "Hymne · Amazing Grace (texte de John Newton, 1779 ; air « New Britain », 1831)",
+   "skill": "work:amazing",
+   "explain": "« A-ma-zing grace » : Sol Si Sol Si. Le Do (3e interligne) était faux… et il n'est même pas dans la pentatonique !"
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme d’« Amazing Grace » (à 3 temps)",
+   "bpm": 84,
+   "pattern": [
+    2,
+    0.5,
+    0.5,
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "notes": [
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "G4",
+    "E4",
+    "D4"
+   ],
+   "work": "Hymne · Amazing Grace (texte de John Newton, 1779 ; air « New Britain », 1831)",
+   "skill": "work:amazing",
+   "explain": "Blanche + 2 croches ; blanche + noire ; blanche + noire ; blanche + noire : 3 temps par mesure."
+  },
+  {
+   "type": "place",
+   "prompt": "Complète l’air : place la dernière note",
+   "given": [
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "G4",
+    "E4",
+    "D4",
+    "D4",
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4"
+   ],
+   "answer": "D5",
+   "exact": true,
+   "range": [
+    "C4",
+    "A5"
+   ],
+   "play": [
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "G4",
+    "E4",
+    "D4",
+    "D4",
+    "G4",
+    "B4",
+    "G4",
+    "B4",
+    "A4",
+    "D5"
+   ],
+   "work": "Hymne · Amazing Grace (texte de John Newton, 1779 ; air « New Britain », 1831)",
+   "skill": "work:amazing",
+   "explain": "« …saved a wretch like me » : la phrase monte jusqu'au Ré aigu (4e ligne), la dominante de Sol, et reste suspendue."
+  },
+  {
+   "type": "qcm",
+   "prompt": "À la fin des chants, l’« Amen » se chante souvent sur la cadence…",
+   "choices": [
+    "parfaite (V → I)",
+    "plagale (IV → I)",
+    "rompue (V → VI)"
+   ],
+   "answer": 1,
+   "play": [
+    "C3+C4+F4+A4",
+    "C3+C4+E4+G4"
+   ],
+   "playDur": [
+    2,
+    3
+   ],
+   "bpm": 70,
+   "skill": "cadence:plagale",
+   "explain": "IV → I, la cadence plagale, est surnommée « cadence amen » : une fin douce et lumineuse."
+  },
+  {
+   "type": "drill",
+   "kind": "cadence",
+   "count": 3,
+   "roots": [
+    "G4",
+    "C4",
+    "F4"
+   ],
+   "cadences": [
+    "plagale",
+    "parfaite",
+    "demi"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "pentatonic",
+    "major",
+    "minorpent"
+   ],
+   "roots": [
+    "G4",
+    "C4",
+    "F4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 3,
+   "meter": [
+    3,
+    4
+   ],
+   "cells": [
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     3
+    ]
+   ],
+   "bpm": 84
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "key": 1,
+   "notes": [
+    "G4",
+    "A4",
+    "B4",
+    "D5",
+    "E5",
+    "F#4"
+   ]
+  }
+ ]
+}

@@ -528,6 +528,25 @@
     "C5"
    ],
    "length": 4
+  },
+  {
+   "type": "drill",
+   "kind": "sign",
+   "count": 4,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "signs": {
+    "pp": "pianissimo : très doux",
+    "ff": "fortissimo : très fort",
+    "cresc": "crescendo : de plus en plus fort",
+    "decresc": "decrescendo : de moins en moins fort",
+    "accent": "accent : appuyer la note",
+    "slur": "legato : notes liées, sans couper le son",
+    "fermata": "point d'orgue : tenir la note plus longtemps",
+    "repeat": "reprise : rejouer le passage"
+   }
   }
  ]
 }

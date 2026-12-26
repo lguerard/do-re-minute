@@ -75,6 +75,16 @@
     "Bb4",
     "C#5"
    ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "clef": "alto",
+   "range": [
+    "E3",
+    "A4"
+   ]
   }
  ]
 }

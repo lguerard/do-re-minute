@@ -45,7 +45,7 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 - [x] Variété : jamais plus de 3 exercices de la même forme d'affilée (séries mélangées et intercalées entre les exercices écrits), 15 à 25 exercices par leçon de solfège (v0.10.0)
 - [x] Révisions mêlées ★ : toutes les notes, la théorie, l'oreille (v0.10.0)
 - [x] Unité Lecture ★ : tonalité d'une mélodie, accompagnement, lecture rythmique, boss (v0.10.0)
-- [x] Unité Révision ★★ : renfort des notions les moins pratiquées (clé d'ut, octaves, altérations, signes, degrés et cadences) (v0.15.0)
+- [x] Unité Révision ★★ : renfort des notions les moins pratiquées (clé d'ut, clé de fa, octaves, altérations, signes, degrés et cadences) (v0.15.0)
 - [x] Moteur : séries générées en JSON (`drill`), placer une note (▲▼), fiches d'explication, accords sur la portée, Entraînement par notion avec stats par note, mini-boss (v0.9.0)
 - **Notes**
   - [x] Clé de sol (lignes, interlignes, bas/haut de portée, toute la portée), clé de fa, Do central, lignes supplémentaires, boss
@@ -103,24 +103,24 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
 
 | Notion | Leçons | Exercices |
 |---|---|---|
-| Notes clé de sol | 30 | 218 |
-| Notes clé de fa | 7 | 75 |
+| Notes clé de sol | 38 | 237 |
+| Notes clé de fa | 8 | 93 |
 | Notes clé d'ut | 5 | 50 |
-| Altérations, armures en contexte | 12 | 65 |
+| Altérations, armures en contexte | 13 | 66 |
 | Octaves | 11 | 52 |
-| Tons, demi-tons, intervalles | 28 | 198 |
+| Tons, demi-tons, intervalles | 31 | 208 |
 | Construire des intervalles | 9 | 59 |
 | Armures et tonalités | 12 | 87 |
-| Gammes et modes | 23 | 158 |
-| Accords, renversements, power chords | 28 | 201 |
-| Degrés, cadences, accompagnement | 15 | 88 |
-| Rythmes à taper | 46 | 212 |
-| Dictées (rythme, mélodie, notes) | 40 | 169 |
-| Œuvres classiques et époques | 12 | 137 |
-| Signes (nuances, articulations, reprises) | 7 | 52 |
-| Chiffrages et notes en lettres | 14 | 65 |
-| Grilles d'accords (pop, blues, jazz…) | 23 | 99 |
-| Autres (théorie écrite, guitare, signes…) | – | 508 |
+| Gammes et modes | 34 | 211 |
+| Accords, renversements, power chords | 33 | 221 |
+| Degrés, cadences, accompagnement | 19 | 100 |
+| Rythmes à taper | 61 | 304 |
+| Dictées (rythme, mélodie, notes) | 51 | 202 |
+| Œuvres classiques et époques | 21 | 166 |
+| Signes (nuances, articulations, reprises) | 8 | 55 |
+| Chiffrages et notes en lettres | 15 | 67 |
+| Grilles d'accords (pop, blues, jazz…) | 26 | 111 |
+| Autres (théorie écrite, guitare, signes…) | – | 567 |
 + Entraînement illimité (21 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
 
 ## Styles de musique (priorité 5)

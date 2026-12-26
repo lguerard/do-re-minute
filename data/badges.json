@@ -63,7 +63,7 @@
   { "id": "festival", "emoji": "🎬", "title": "Tête d'affiche", "desc": "Termine l'unité Électro et film, boss du festival compris", "stat": "unit:Styles ★ · Électro", "min": 1 },
   { "id": "epoques", "emoji": "🏛️", "title": "Voyageur·se du temps", "desc": "Termine l'unité Le classique par époques (baroque, classique, romantique, impressionnisme)", "stat": "unit:Styles ★ · Le classique", "min": 1 },
   { "id": "monde", "emoji": "🌍", "title": "Globe-trotteur·se", "desc": "Termine l'unité Rap et musiques du monde (flow, clave, flamenco, bossa nova)", "stat": "unit:Styles ★ · Rap", "min": 1 },
-  { "id": "sans-point-faible", "emoji": "🧩", "title": "Sans point faible", "desc": "Termine l'unité Révision ★★ (clé d'ut, octaves, altérations, signes, degrés et cadences)", "stat": "unit:Révision ★★", "min": 1 },
+  { "id": "sans-point-faible", "emoji": "🧩", "title": "Sans point faible", "desc": "Termine l'unité Révision ★★ (clés d'ut et de fa, octaves, altérations, signes, degrés et cadences)", "stat": "unit:Révision ★★", "min": 1 },
   { "id": "cabaret", "emoji": "🪗", "title": "Vedette du cabaret", "desc": "Termine l'unité Chanson française (airs de France, valse musette, Piaf, Brel, Dassin)", "stat": "unit:Styles ★ · Chanson", "min": 1 },
   { "id": "broadway", "emoji": "🎭", "title": "Étoile de Broadway", "desc": "Termine l'unité Comédie musicale (octave, triton, septième, modulations)", "stat": "unit:Styles ★ · Comédie", "min": 1 },
   { "id": "synthese", "emoji": "🎛️", "title": "Sorcier·ère du son", "desc": "Termine l'unité Synthèse sonore (formes d'onde, enveloppe, filtre)", "stat": "unit:Styles ★ · Synthèse", "min": 1 },

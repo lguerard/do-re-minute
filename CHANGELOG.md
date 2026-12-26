@@ -1,7 +1,7 @@
 # Changelog
 
 ## v0.15.0
-- ✨ Unité « Révision ★★ · Clés, signes et cadences » 🧩 : 6 leçons (125 exercices) pour renforcer les notions les moins pratiquées — clé d'ut, octaves, dièses/bémols/bécarres, signes de la partition, degrés et cadences — et un boss mêlé ; badge « Sans point faible », loupe de détective en boutique
+- ✨ Unité « Révision ★★ · Clés, signes et cadences » 🧩 : 7 leçons (149 exercices) pour renforcer les notions les moins pratiquées — clé d'ut, clé de fa, octaves, dièses/bémols/bécarres, signes de la partition, degrés et cadences — et un boss mêlé ; badge « Sans point faible », loupe de détective en boutique
 - ✨ Nouvelles séries générées : cadences à reconnaître (parfaite, plagale, demi-cadence, rompue) à l'oreille ou écrites sur la portée, noms des degrés (tonique… sensible) dans toutes les tonalités, avec explications
 - ✨ Portée : soufflets de crescendo/decrescendo et liaisons (legato) dessinés, ajoutés aux séries de signes
 - ✨ Entraînement : notions « Signes de la partition », « Degrés et cadences » et « Synthèse »

@@ -1,0 +1,192 @@
+{
+ "id": "rythme-bases",
+ "title": "Noires, blanches, rondes",
+ "emoji": "🥁",
+ "unit": "Rythme 1",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Compter les temps",
+   "text": "La noire dure 1 temps, la blanche 2 temps (tête vide avec une hampe), la ronde 4 temps (tête vide sans hampe). Une mesure à 4 temps se remplit avec 4 noires, 2 blanches, ou une ronde.",
+   "staff": {
+    "notes": [
+     "C5",
+     "C5",
+     "C5",
+     "C5",
+     "C5",
+     "C5",
+     "C5"
+    ],
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    4
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "qcm",
+   "prompt": "La ronde (tête vide, sans hampe) dure…",
+   "choices": [
+    "2 temps",
+    "1 temps",
+    "4 temps"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "B4"
+    ],
+    "durations": [
+     4
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "explain": "La ronde vaut 2 blanches, ou 4 noires : 4 temps."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Combien de noires dans une blanche ?",
+   "choices": [
+    "4",
+    "1",
+    "2"
+   ],
+   "answer": 2,
+   "explain": "Blanche = 2 temps, noire = 1 temps : une blanche vaut 2 noires."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Une mesure à 4 temps contient une blanche et…",
+   "choices": [
+    "une ronde",
+    "trois noires",
+    "deux noires"
+   ],
+   "answer": 2,
+   "explain": "2 (blanche) + 1 + 1 (deux noires) = 4 temps."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Une ronde : tape une fois et laisse durer 4 temps",
+   "bpm": 80,
+   "pattern": [
+    4
+   ],
+   "explain": "La ronde : un seul tap au début de la mesure, puis on compte 2, 3, 4."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Blanche, blanche, puis 4 noires",
+   "bpm": 80,
+   "pattern": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "beats": 4,
+   "explain": "Mesure 1 : 2 + 2 ; mesure 2 : 1 + 1 + 1 + 1."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 5,
+   "cells": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     4
+    ]
+   ],
+   "bpm": 80
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     4
+    ]
+   ],
+   "bpm": 80
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 80
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 80,
+   "bars": 2
+  }
+ ]
+}

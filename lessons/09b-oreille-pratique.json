@@ -1,0 +1,113 @@
+{
+ "id": "oreille-pratique",
+ "title": "Oreille : on s’entraîne",
+ "emoji": "👂",
+ "unit": "Oreille 1",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Écouter avant de lire",
+   "text": "Pour bien entendre, compare toujours à une note de départ : on joue Do, puis une autre note. Plus haut = plus aigu, plus bas = plus grave. Chante-la dans ta tête avant de répondre !",
+   "play": [
+    "C4",
+    "E4",
+    "C4",
+    "G4"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : la 2e note est…",
+   "choices": [
+    "plus grave",
+    "pareille",
+    "plus aiguë"
+   ],
+   "answer": 2,
+   "play": [
+    "C4",
+    "G4"
+   ],
+   "explain": "Do puis Sol : on monte, la 2e note est plus aiguë."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : la 2e note est…",
+   "choices": [
+    "plus grave",
+    "plus aiguë",
+    "pareille"
+   ],
+   "answer": 0,
+   "play": [
+    "A4",
+    "E4"
+   ],
+   "explain": "La puis Mi : on descend, la 2e note est plus grave."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Écoute : les deux notes sont…",
+   "choices": [
+    "pareilles",
+    "différentes"
+   ],
+   "answer": 0,
+   "play": [
+    "D4",
+    "D4"
+   ],
+   "explain": "Deux fois Ré : même hauteur, même note."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-note",
+   "count": 5,
+   "notes": [
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4"
+   ],
+   "ref": "C4",
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 4,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "length": 3,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "2M",
+    "3M",
+    "5J",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-place",
+   "count": 3,
+   "ref": "C4",
+   "range": [
+    "C4",
+    "G4"
+   ]
+  }
+ ]
+}

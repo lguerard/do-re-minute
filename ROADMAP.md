@@ -21,6 +21,7 @@
 - [x] 15b. Portée avec vraies figures (durées, silences, chiffrage, armure) — utilisée par les thèmes classiques (v0.9.0)
 - [x] 16. Guitare 4 : accords A, E, Dm, barrés faciles (F, Bm), arpèges
 - [ ] 14. Synchro en ligne optionnelle des amis (nécessite un serveur : à décider)
+- [x] Tag automatique après un CI vert sur main (workflow « Tag automatique ») (v0.16.0)
 - [x] Chaîne APK : workflow réparé (setup-android, versionCode), CI build + e2e sur `dev` et `main`
 - [x] Bouton retour Android
 - [x] Release signée : clé et secrets `ANDROID_KEYSTORE_*` en place, APK release v0.12.3 construit par le workflow « APK Android » (miroir Maven Central de Google contre les erreurs 429)
@@ -42,6 +43,7 @@
 
 Principe : explication très courte (fiche « info »), un exemple, puis **beaucoup** de pratique (séries « drill » générées, 15 à 25 exercices par leçon), un mini-boss 👾 en fin d'unité, et l'Entraînement illimité 🏋️ qui ressort les points faibles (précision et temps de réponse par note).
 
+- [x] Bases renforcées dès le début : ordre des notes, lignes, interlignes, toute la portée, Do central, noires/blanches/rondes, croches, oreille, boss (v0.16.0)
 - [x] Variété : jamais plus de 3 exercices de la même forme d'affilée (séries mélangées et intercalées entre les exercices écrits), 15 à 25 exercices par leçon de solfège (v0.10.0)
 - [x] Révisions mêlées ★ : toutes les notes, la théorie, l'oreille (v0.10.0)
 - [x] Unité Lecture ★ : tonalité d'une mélodie, accompagnement, lecture rythmique, boss (v0.10.0)
@@ -99,28 +101,28 @@ Principe : explication très courte (fiche « info »), un exemple, puis **beauc
   - [x] Mode « série parfaite » ⚡ par notion (la 1re erreur arrête, paliers, record, badges) (v0.10.0)
   - [x] Chrono qui accélère ⏱️ par notion (9 s → 3 s par question), carte de chaleur des notes sur la portée (v0.10.0)
 
-### Répétitions par notion (v0.15.0, `node scripts/repetitions.mjs`)
+### Répétitions par notion (v0.16.0, `node scripts/repetitions.mjs`)
 
 | Notion | Leçons | Exercices |
 |---|---|---|
-| Notes clé de sol | 38 | 237 |
+| Notes clé de sol | 45 | 322 |
 | Notes clé de fa | 8 | 93 |
 | Notes clé d'ut | 5 | 50 |
 | Altérations, armures en contexte | 13 | 66 |
 | Octaves | 11 | 52 |
-| Tons, demi-tons, intervalles | 31 | 208 |
+| Tons, demi-tons, intervalles | 34 | 217 |
 | Construire des intervalles | 9 | 59 |
 | Armures et tonalités | 12 | 87 |
 | Gammes et modes | 34 | 211 |
 | Accords, renversements, power chords | 33 | 221 |
 | Degrés, cadences, accompagnement | 19 | 100 |
-| Rythmes à taper | 61 | 304 |
-| Dictées (rythme, mélodie, notes) | 51 | 202 |
-| Œuvres classiques et époques | 21 | 166 |
+| Rythmes à taper | 64 | 330 |
+| Dictées (rythme, mélodie, notes) | 58 | 227 |
+| Œuvres classiques et époques | 23 | 198 |
 | Signes (nuances, articulations, reprises) | 8 | 55 |
-| Chiffrages et notes en lettres | 15 | 67 |
+| Chiffrages et notes en lettres | 19 | 78 |
 | Grilles d'accords (pop, blues, jazz…) | 26 | 111 |
-| Autres (théorie écrite, guitare, signes…) | – | 567 |
+| Autres (théorie écrite, guitare, signes…) | – | 602 |
 + Entraînement illimité (21 notions), série parfaite ⚡, chrono ⏱️, duels, révision du jour.
 
 ## Styles de musique (priorité 5)

@@ -1,0 +1,159 @@
+{
+ "id": "croches-pratique",
+ "title": "Croches à volonté",
+ "emoji": "🏃",
+ "unit": "Rythme 1",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Deux croches = une noire",
+   "text": "Deux croches se partagent un temps : « ti-ti ». Seules, elles ont un crochet ; par deux, elles sont reliées par une barre. Dis « ta » pour la noire, « ti-ti » pour deux croches.",
+   "staff": {
+    "notes": [
+     "C5",
+     "C5",
+     "C5",
+     "C5",
+     "C5",
+     "C5"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5
+   ],
+   "bpm": 80
+  },
+  {
+   "type": "qcm",
+   "prompt": "« ta, ti-ti, ta, ti-ti » : combien de temps en tout ?",
+   "choices": [
+    "6 temps",
+    "4 temps",
+    "3 temps"
+   ],
+   "answer": 1,
+   "explain": "ta = 1, ti-ti = 1 (deux croches) : 1 + 1 + 1 + 1 = 4 temps."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quatre croches durent…",
+   "choices": [
+    "4 temps",
+    "2 temps",
+    "1 temps"
+   ],
+   "answer": 1,
+   "explain": "Une croche = ½ temps : 4 × ½ = 2 temps, autant qu'une blanche."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Les croches reliées par une barre…",
+   "choices": [
+    "se jouent ensemble, en accord",
+    "sont des silences",
+    "se jouent deux fois plus vite que des noires"
+   ],
+   "answer": 2,
+   "explain": "La barre (ligature) regroupe les croches d'un même temps : deux sons rapides par temps."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 5,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 76
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 76
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 4,
+   "range": [
+    "E4",
+    "D5"
+   ],
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 76
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1
+    ]
+   ],
+   "bpm": 80,
+   "bars": 2
+  }
+ ]
+}

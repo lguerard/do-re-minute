@@ -1,0 +1,136 @@
+{
+ "id": "sol-lignes-pratique",
+ "title": "Les lignes, encore !",
+ "emoji": "📏",
+ "unit": "Solfège 1 · Clé de sol",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Mi Sol Si Ré Fa",
+   "text": "Les 5 lignes de la clé de sol, de bas en haut : Mi, Sol, Si, Ré, Fa. Une phrase pour s'en souvenir : « Mi Sol, Si Ré Fa ». La clé de sol s'enroule autour de la 2e ligne : Sol.",
+   "staff": {
+    "notes": [
+     "E4",
+     "G4",
+     "B4",
+     "D5",
+     "F5"
+    ],
+    "labels": "auto"
+   },
+   "play": [
+    "E4",
+    "G4",
+    "B4",
+    "D5",
+    "F5"
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "La 2e ligne, celle où s’enroule la clé de sol, c’est…",
+   "choices": [
+    "Sol",
+    "Mi",
+    "Si"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "G4"
+    ]
+   },
+   "play": [
+    "G4"
+   ],
+   "explain": "La clé de sol donne son nom à la 2e ligne : Sol."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La ligne du milieu (3e ligne) est…",
+   "choices": [
+    "Sol",
+    "Si",
+    "Ré"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "B4"
+    ]
+   },
+   "play": [
+    "B4"
+   ],
+   "explain": "Mi (1), Sol (2), Si (3), Ré (4), Fa (5) : la 3e ligne est Si."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La ligne tout en haut (5e ligne) est…",
+   "choices": [
+    "Mi",
+    "Fa",
+    "Ré"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "F5"
+    ]
+   },
+   "play": [
+    "F5"
+   ],
+   "explain": "Mi, Sol, Si, Ré, Fa : la 5e ligne, tout en haut, est Fa."
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 6,
+   "notes": [
+    "E4",
+    "G4",
+    "B4",
+    "D5",
+    "F5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "tap",
+   "count": 4,
+   "notes": [
+    "E4",
+    "G4",
+    "B4",
+    "D5",
+    "F5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "place",
+   "count": 4,
+   "notes": [
+    "E4",
+    "G4",
+    "B4",
+    "D5",
+    "F5"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "notes": [
+    "E4",
+    "G4",
+    "B4",
+    "D5",
+    "F5"
+   ],
+   "letters": true
+  }
+ ]
+}

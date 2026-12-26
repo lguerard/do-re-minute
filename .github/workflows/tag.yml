@@ -1,0 +1,59 @@
+name: Tag automatique
+
+# Crée le tag de la version de package.json (vX.Y.Z) quand le CI de main est vert,
+# en lançant le workflow « APK Android » (tag, release, notes git-cliff et APK).
+# Les séances automatiques ne peuvent pas pousser de tag : elles poussent main, ce workflow fait le reste.
+# Rien n'est fait si le tag existe déjà (version inchangée).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # lancer « APK Android » (workflow_dispatch)
+  actions: write
+
+concurrency:
+  group: tag-auto
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+      - name: Version à tagger
+        id: v
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Seulement sur main (ici : $GITHUB_REF)"; exit 1
+          fi
+          V=$(node -p "require('./package.json').version")
+          TAG="v$V"
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::Version invalide dans package.json : $V"; exit 1; fi
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
+            echo "::notice::Le tag $TAG existe déjà : rien à faire"; exit 0
+          fi
+          # seulement la tête de main : si main a avancé, le CI du dernier commit s'en chargera
+          git fetch -q origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "::notice::main a avancé depuis ce CI : on attend celui du dernier commit"; exit 0
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Lancer « APK Android » (tag, release, APK)
+        if: steps.v.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+          SHA: ${{ steps.v.outputs.sha }}
+        run: |
+          gh workflow run android.yml --repo "$GITHUB_REPOSITORY" --ref main -f tag="$TAG" -f commit="$SHA"
+          echo "::notice::Release $TAG demandée sur $SHA"

@@ -19,7 +19,7 @@ Commits au nom de `Laurent Guerard <lguerard@users.noreply.github.com>` (régler
 
 Développement sur `dev`, merge (sans réécriture d'historique) dans `main`, puis tag semver : `v0.N.0` pour des nouveautés, `v0.N.M` pour des correctifs.
 
-Si le push de tag est refusé, le tag peut être créé par le workflow « APK Android » (*Run workflow*, champ `tag`) **uniquement quand l'utilisateur le demande explicitement, et uniquement sur `main`** (le workflow refuse toute autre branche). Une séance automatique ne le lance jamais d'elle-même : elle laisse le tag en local et le signale dans son résumé. Les notes de release sont générées par git-cliff avec le `cliff.toml` de `main`.
+Le tag n'est plus poussé à la main : le workflow « Tag automatique » (`.github/workflows/tag.yml`) le crée dès que le CI de `main` est vert, à partir de la version de `package.json` (`vX.Y.Z`), en lançant « APK Android » (tag, release, APK). Il ne fait rien si ce tag existe déjà. Pour publier une version : monter la version (`package.json`, `package-lock.json`, `android/app/build.gradle`) et le `CHANGELOG.md` sur `dev`, merger dans `main`, pousser `main`. Une séance automatique ne lance jamais elle-même un workflow de release : elle pousse `main` et indique dans son résumé la version attendue. Les notes de release sont générées par git-cliff avec le `cliff.toml` de `main`.
 
 Mettre à jour `CHANGELOG.md` et `ROADMAP.md` à chaque séance.
 

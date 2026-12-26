@@ -1,0 +1,555 @@
+{
+ "id": "jeu-chiptune",
+ "title": "Chiptune 8 bits",
+ "emoji": "🕹️",
+ "unit": "Styles ★ · Musique de jeu vidéo",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le son des consoles",
+   "text": "Les consoles des années 80 n'avaient que quelques voix. La NES de Nintendo (Famicom, sortie en 1983 au Japon) en avait 5 : deux ondes carrées (mélodie, accompagnement), une onde triangle (la basse), un bruit (la batterie) et une voix pour de courts échantillons. Avec si peu de voix, chaque note compte !",
+   "play": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5
+   ],
+   "bpm": 120,
+   "synth": {
+    "wave": "square"
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "Sur la NES, la basse est souvent jouée par l’onde…",
+   "choices": [
+    "en dent de scie",
+    "sinusoïdale",
+    "triangle"
+   ],
+   "answer": 2,
+   "explain": "La NES n'a ni sinus ni dent de scie : deux carrés pour mélodie et accompagnement, un triangle pour la basse, un bruit pour la batterie."
+  },
+  {
+   "type": "qcm",
+   "prompt": "La batterie des consoles 8 bits est fabriquée avec…",
+   "choices": [
+    "une vraie batterie enregistrée",
+    "un générateur de bruit",
+    "une onde sinusoïdale grave"
+   ],
+   "answer": 1,
+   "explain": "Un « bruit » (un son sans note précise, comme un souffle) coupé très court donne la caisse claire et les cymbales."
+  },
+  {
+   "type": "info",
+   "title": "Korobeïniki, la musique de Tetris",
+   "text": "Une chanson populaire russe du XIXe siècle (« Les colporteurs »), devenue mondialement célèbre comme musique de Tetris. Elle est en la mineur : pas d'altération, et elle se termine sur La.",
+   "staff": {
+    "notes": [
+     "E5",
+     "B4",
+     "C5",
+     "D5",
+     "C5",
+     "B4",
+     "A4",
+     "A4",
+     "C5",
+     "E5",
+     "D5",
+     "C5",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "C5",
+     "A4",
+     "A4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1.5,
+     0.5,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "A4",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 120,
+   "synth": {
+    "wave": "square"
+   },
+   "work": "Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris"
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le thème commence par…",
+   "choices": [
+    "Mi Ré Do Si",
+    "Mi Si Do Ré",
+    "La Si Do Ré"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "E5",
+     "B4",
+     "C5",
+     "D5",
+     "C5",
+     "B4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "A4",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 120,
+   "synth": {
+    "wave": "square"
+   },
+   "work": "Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris",
+   "skill": "work:korobeiniki",
+   "explain": "Mi (4e interligne), on descend sur Si (3e ligne), puis on remonte Do-Ré."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Pas d’altération, la mélodie finit sur La : on est en…",
+   "choices": [
+    "do majeur",
+    "mi mineur",
+    "la mineur"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "E5",
+     "B4",
+     "C5",
+     "D5",
+     "C5",
+     "B4",
+     "A4",
+     "A4",
+     "C5",
+     "E5",
+     "D5",
+     "C5",
+     "B4",
+     "C5",
+     "D5",
+     "E5",
+     "C5",
+     "A4",
+     "A4"
+    ],
+    "durations": [
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1,
+     0.5,
+     0.5,
+     1.5,
+     0.5,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "time": [
+     4,
+     4
+    ]
+   },
+   "play": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "A4",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 120,
+   "synth": {
+    "wave": "square"
+   },
+   "work": "Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris",
+   "skill": "work:korobeiniki",
+   "explain": "Do majeur et la mineur ont la même armure (rien) ; la note finale La et l'accord La-Do-Mi désignent la mineur, la relative de Do majeur."
+  },
+  {
+   "type": "tapnote",
+   "prompt": "Écoute le vrai thème avec 🔊, puis touche la fausse note",
+   "notes": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "G4",
+    "A4"
+   ],
+   "answer": 6,
+   "play": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "A4",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 120,
+   "synth": {
+    "wave": "square"
+   },
+   "work": "Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris",
+   "skill": "work:korobeiniki",
+   "explain": "« Mi Si Do Ré Do Si La… » : après Do Si, la mélodie descend sur La (2e interligne), pas sur Sol."
+  },
+  {
+   "type": "rhythm",
+   "prompt": "Tape le rythme du thème de Tetris (Korobeïniki)",
+   "bpm": 112,
+   "pattern": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5
+   ],
+   "beats": 4,
+   "notes": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5"
+   ],
+   "work": "Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris",
+   "skill": "work:korobeiniki",
+   "explain": "Noire, deux croches, noire, deux croches : le même motif qui galope sur les deux premières mesures."
+  },
+  {
+   "type": "place",
+   "prompt": "Complète le thème : place la dernière note",
+   "given": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "A4"
+   ],
+   "answer": "A4",
+   "exact": true,
+   "range": [
+    "E4",
+    "G5"
+   ],
+   "play": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "A4",
+    "A4"
+   ],
+   "work": "Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris",
+   "skill": "work:korobeiniki",
+   "explain": "Le thème se pose sur La, la tonique de la mineur, en blanche."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 4,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "timbres": {
+    "sine": "sinus : pur et doux, comme une flûte",
+    "square": "carré : creux, façon jeu vidéo 8 bits",
+    "sawtooth": "dent de scie : brillant et mordant",
+    "triangle": "triangle : doux, la basse des consoles 8 bits"
+   }
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 3,
+   "range": [
+    "A4",
+    "E5"
+   ],
+   "length": 4,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "range": [
+    "E4",
+    "G5"
+   ]
+  }
+ ]
+}

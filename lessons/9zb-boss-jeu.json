@@ -1,0 +1,199 @@
+{
+ "id": "boss-jeu",
+ "title": "Boss : le dernier niveau",
+ "emoji": "👾",
+ "unit": "Styles ★ · Musique de jeu vidéo",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "ear",
+   "prompt": "Ce jingle annonce…",
+   "play": [
+    "G4",
+    "B4",
+    "D5",
+    "G5"
+   ],
+   "bpm": 140,
+   "synth": {
+    "wave": "square"
+   },
+   "choices": [
+    "Game over… (ça descend, en mineur)",
+    "Victoire ! (ça monte, en majeur)"
+   ],
+   "answer": 1,
+   "skill": "jeu:jingle",
+   "explain": "Arpège majeur qui monte : victoire !",
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    2
+   ]
+  },
+  {
+   "type": "ear",
+   "prompt": "Et ce jingle ?",
+   "play": [
+    "C5",
+    "G4",
+    "Eb4",
+    "C4"
+   ],
+   "bpm": 140,
+   "synth": {
+    "wave": "square"
+   },
+   "choices": [
+    "Game over… (ça descend, en mineur)",
+    "Victoire ! (ça monte, en majeur)"
+   ],
+   "answer": 0,
+   "skill": "jeu:jingle",
+   "explain": "Ligne mineure qui descend : game over.",
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    2
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Quel thème entends-tu ?",
+   "choices": [
+    "Frère Jacques",
+    "Korobeïniki (Tetris)",
+    "La Marseillaise"
+   ],
+   "answer": 1,
+   "play": [
+    "E5",
+    "B4",
+    "C5",
+    "D5",
+    "C5",
+    "B4",
+    "A4",
+    "A4",
+    "C5",
+    "E5",
+    "D5",
+    "C5",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "C5",
+    "A4",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5,
+    1.5,
+    0.5,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 120,
+   "synth": {
+    "wave": "square"
+   },
+   "work": "Chanson populaire russe · Korobeïniki (XIXe siècle), rendue célèbre par Tetris",
+   "skill": "work:korobeiniki",
+   "explain": "Mi Si Do Ré Do Si La… : Korobeïniki, la chanson russe de Tetris."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-synth",
+   "count": 4,
+   "range": [
+    "C4",
+    "C5"
+   ],
+   "timbres": {
+    "sine": "sinus : pur et doux, comme une flûte",
+    "square": "carré : creux, façon jeu vidéo 8 bits",
+    "sawtooth": "dent de scie : brillant et mordant"
+   },
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "A3"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "major",
+    "minor"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.5,
+     0.5
+    ]
+   ],
+   "bpm": 110
+  },
+  {
+   "type": "drill",
+   "kind": "ear-melody",
+   "count": 2,
+   "range": [
+    "A4",
+    "E5"
+   ],
+   "length": 4,
+   "choices": 3
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "range": [
+    "E4",
+    "G5"
+   ]
+  }
+ ]
+}

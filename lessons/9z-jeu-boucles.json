@@ -1,0 +1,223 @@
+{
+ "id": "jeu-boucles",
+ "title": "Boucles et jingles",
+ "emoji": "🏆",
+ "unit": "Styles ★ · Musique de jeu vidéo",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Une musique qui suit le joueur",
+   "text": "Dans un jeu, la musique d'un niveau tourne en boucle sans qu'on sente la jointure. De petits « jingles » racontent l'action : un arpège majeur qui monte pour la victoire, une ligne mineure qui descend pour le game over. Quand le danger approche, le tempo s'accélère souvent.",
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    2
+   ],
+   "bpm": 140,
+   "synth": {
+    "wave": "square"
+   }
+  },
+  {
+   "type": "qcm",
+   "prompt": "La musique d’un niveau est souvent écrite…",
+   "choices": [
+    "pour ne jouer qu’une fois",
+    "sans aucun rythme",
+    "en boucle : la fin s’enchaîne sur le début"
+   ],
+   "answer": 2,
+   "explain": "Une boucle bien faite repart au début sans coupure : on peut jouer des heures sans que la musique s'arrête."
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute ce jingle : il annonce…",
+   "play": [
+    "C4",
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "bpm": 140,
+   "synth": {
+    "wave": "square"
+   },
+   "choices": [
+    "Victoire ! (ça monte, en majeur)",
+    "Game over… (ça descend, en mineur)"
+   ],
+   "answer": 0,
+   "skill": "jeu:jingle",
+   "explain": "Do-Mi-Sol-Do qui montent : un arpège majeur, joyeux et triomphant.",
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    2
+   ]
+  },
+  {
+   "type": "ear",
+   "prompt": "Écoute ce jingle : il annonce…",
+   "play": [
+    "C5",
+    "G4",
+    "Eb4",
+    "C4"
+   ],
+   "bpm": 140,
+   "synth": {
+    "wave": "square"
+   },
+   "choices": [
+    "Game over… (ça descend, en mineur)",
+    "Victoire ! (ça monte, en majeur)"
+   ],
+   "answer": 0,
+   "skill": "jeu:jingle",
+   "explain": "Do-Sol-Mi♭-Do qui descendent : les notes de do mineur, une couleur triste.",
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    2
+   ]
+  },
+  {
+   "type": "ear",
+   "prompt": "Et celui-ci ?",
+   "play": [
+    "G4",
+    "B4",
+    "D5",
+    "G5"
+   ],
+   "bpm": 140,
+   "synth": {
+    "wave": "square"
+   },
+   "choices": [
+    "Victoire ! (ça monte, en majeur)",
+    "Game over… (ça descend, en mineur)"
+   ],
+   "answer": 0,
+   "skill": "jeu:jingle",
+   "explain": "Sol-Si-Ré-Sol : l'accord de Sol majeur en montant, c'est gagné !",
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    2
+   ]
+  },
+  {
+   "type": "ear",
+   "prompt": "Et celui-là ?",
+   "play": [
+    "A4",
+    "E4",
+    "C4",
+    "A3"
+   ],
+   "bpm": 140,
+   "synth": {
+    "wave": "square"
+   },
+   "choices": [
+    "Victoire ! (ça monte, en majeur)",
+    "Game over… (ça descend, en mineur)"
+   ],
+   "answer": 1,
+   "skill": "jeu:jingle",
+   "explain": "La-Mi-Do-La en descendant : l'accord de la mineur qui tombe, perdu…",
+   "playDur": [
+    0.5,
+    0.5,
+    0.5,
+    2
+   ]
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le chrono presse, le danger monte : la musique…",
+   "choices": [
+    "devient plus lente",
+    "s’arrête toujours",
+    "accélère souvent (tempo plus rapide)"
+   ],
+   "answer": 2,
+   "explain": "Un tempo plus rapide fait monter la tension : le joueur sent qu'il faut se dépêcher."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Un arpège, c’est…",
+   "choices": [
+    "les notes d’un accord jouées l’une après l’autre",
+    "deux notes jouées ensemble",
+    "un silence"
+   ],
+   "answer": 0,
+   "explain": "Arpège (de « harpe ») : on égrène les notes de l'accord, Do-Mi-Sol, au lieu de les plaquer ensemble."
+  },
+  {
+   "type": "drill",
+   "kind": "ear-chord",
+   "count": 4,
+   "qualities": [
+    "M",
+    "m"
+   ],
+   "roots": [
+    "C4",
+    "G4",
+    "A3",
+    "D4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "major",
+    "minor"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "chord",
+   "count": 3,
+   "qualities": [
+    "M",
+    "m"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 2,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "bpm": 100
+  }
+ ]
+}

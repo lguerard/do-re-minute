@@ -10,6 +10,7 @@
 - ✨ Styles : unité « Comédie musicale » 🎭 (octave, triton et septième des débuts célèbres de Broadway, valses et marches, modulation du dernier refrain, Les Parapluies de Cherbourg ; boss), badge et masques de théâtre
 - ✨ Styles : unité « Synthèse sonore » 🎛️ (formes d'onde sinus, triangle, carré, dent de scie, attaque lente ou rapide, filtre ouvert ou fermé, à reconnaître à l'oreille avec un vrai synthé Web Audio ; boss), badge et clavier de synthé
 - ✨ Styles : unité « Danses (baroque et bal folk) » 💃 (suite de danses : menuet, sarabande et son 2e temps, gigue en 6/8, gavotte et sa levée ; bal folk : polka, mazurka, scottish, bourrées à 2 et 3 temps ; reconnaître la mesure à l'oreille, taper les rythmes ; boss), badge
+- ✨ Styles : unité « Musique de jeu vidéo » 🕹️ (voix des consoles 8 bits, Korobeïniki — la chanson russe de Tetris — à lire, compléter et taper en son carré, jingles de victoire et de game over à l'oreille, boucles ; boss), badge et manette rétro
 - ✨ Les nouvelles notions reviennent dans les révisions mêlées (degrés, cadences, signes, clé d'ut)
 - 🐛 Le badge « Rien n'est oublié » ne dépend plus de la nouvelle unité Révision ★★
 

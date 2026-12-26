@@ -1,0 +1,318 @@
+{
+ "id": "inde-raga",
+ "title": "Râgas et sargam",
+ "emoji": "🪷",
+ "unit": "Styles ★ · Musique indienne",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Sa Re Ga Ma Pa Dha Ni",
+   "text": "En Inde, on chante les notes Sa Re Ga Ma Pa Dha Ni (le sargam), comme notre Do Ré Mi. Un râga choisit certaines notes, une façon de monter et de descendre, des ornements… et se joue sur un bourdon (le tanpura) qui tient Sa et Pa sans arrêt.",
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "F4",
+     "G4",
+     "A4",
+     "B4",
+     "C5"
+    ],
+    "labels": [
+     "Sa",
+     "Re",
+     "Ga",
+     "Ma",
+     "Pa",
+     "Dha",
+     "Ni",
+     "Sa"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "C4",
+    "D4",
+    "E4",
+    "F4",
+    "G4",
+    "A4",
+    "B4",
+    "C5"
+   ],
+   "playDur": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "qcm",
+   "prompt": "Sa Re Ga Ma Pa Dha Ni, c’est…",
+   "choices": [
+    "le nom des notes en Inde (sargam)",
+    "sept râgas différents",
+    "les sept cordes du sitar"
+   ],
+   "answer": 0,
+   "explain": "Le sargam est le « solfège » indien : Sa est la tonique, quelle que soit sa hauteur."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si Sa = Do, la note Pa est…",
+   "choices": [
+    "Fa",
+    "La",
+    "Sol"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "G4"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    1.5
+   ],
+   "bpm": 80,
+   "skill": "inde:sargam:Pa",
+   "explain": "Sa Re Ga Ma Pa Dha Ni suit Do Ré Mi Fa Sol La Si : Pa est le 5e degré, donc Sol."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si Sa = Do, la note Ga est…",
+   "choices": [
+    "Ré",
+    "Fa",
+    "Mi"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "E4"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "E4"
+   ],
+   "playDur": [
+    1,
+    1.5
+   ],
+   "bpm": 80,
+   "skill": "inde:sargam:Ga",
+   "explain": "Sa Re Ga Ma Pa Dha Ni suit Do Ré Mi Fa Sol La Si : Ga est le 3e degré, donc Mi."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si Sa = Do, la note Dha est…",
+   "choices": [
+    "La",
+    "Sol",
+    "Si"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "A4"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    1.5
+   ],
+   "bpm": 80,
+   "skill": "inde:sargam:Dha",
+   "explain": "Sa Re Ga Ma Pa Dha Ni suit Do Ré Mi Fa Sol La Si : Dha est le 6e degré, donc La."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si Sa = Do, la note Ma est…",
+   "choices": [
+    "Fa",
+    "Mi",
+    "Sol"
+   ],
+   "answer": 0,
+   "staff": {
+    "notes": [
+     "F4"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "F4"
+   ],
+   "playDur": [
+    1,
+    1.5
+   ],
+   "bpm": 80,
+   "skill": "inde:sargam:Ma",
+   "explain": "Sa Re Ga Ma Pa Dha Ni suit Do Ré Mi Fa Sol La Si : Ma est le 4e degré, donc Fa."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si Sa = Do, la note Ni est…",
+   "choices": [
+    "La",
+    "Do",
+    "Si"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "B4"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "B4"
+   ],
+   "playDur": [
+    1,
+    1.5
+   ],
+   "bpm": 80,
+   "skill": "inde:sargam:Ni",
+   "explain": "Sa Re Ga Ma Pa Dha Ni suit Do Ré Mi Fa Sol La Si : Ni est le 7e degré, donc Si."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le bourdon (tanpura) fait sonner sans arrêt…",
+   "choices": [
+    "toutes les notes du râga",
+    "Sa et Pa (tonique et quinte)",
+    "un rythme de tabla"
+   ],
+   "answer": 1,
+   "explain": "Le tanpura répète la tonique Sa et sa quinte Pa : un fond immobile sur lequel la mélodie se déploie."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Sa → Pa, la note du bourdon : quel intervalle ?",
+   "choices": [
+    "une quarte juste",
+    "une tierce majeure",
+    "une quinte juste"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "C4",
+     "G4"
+    ]
+   },
+   "play": [
+    "C4",
+    "G4"
+   ],
+   "skill": "interval:5",
+   "explain": "Do → Sol : 5 notes, 7 demi-tons, une quinte juste, l'intervalle le plus stable après l'octave."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le râga Bhupali n’utilise que Sa Re Ga Pa Dha. C’est une gamme…",
+   "choices": [
+    "majeure à 7 notes",
+    "chromatique",
+    "pentatonique majeure (5 notes)"
+   ],
+   "answer": 2,
+   "staff": {
+    "notes": [
+     "C4",
+     "D4",
+     "E4",
+     "G4",
+     "A4",
+     "C5"
+    ],
+    "labels": [
+     "Sa",
+     "Re",
+     "Ga",
+     "Pa",
+     "Dha",
+     "Sa"
+    ]
+   },
+   "play": [
+    "C4",
+    "D4",
+    "E4",
+    "G4",
+    "A4",
+    "C5"
+   ],
+   "explain": "Sa Re Ga Pa Dha = Do Ré Mi Sol La : la pentatonique majeure, sans Ma (Fa) ni Ni (Si)."
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 3,
+   "scales": [
+    "pentatonic",
+    "major",
+    "minorpent"
+   ],
+   "roots": [
+    "C4",
+    "D4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "pentatonic",
+    "major",
+    "minor"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "5J",
+    "4J",
+    "8J",
+    "3M"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 3,
+   "range": [
+    "C4",
+    "C5"
+   ]
+  }
+ ]
+}

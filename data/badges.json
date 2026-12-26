@@ -68,5 +68,6 @@
   { "id": "broadway", "emoji": "🎭", "title": "Étoile de Broadway", "desc": "Termine l'unité Comédie musicale (octave, triton, septième, modulations)", "stat": "unit:Styles ★ · Comédie", "min": 1 },
   { "id": "synthese", "emoji": "🎛️", "title": "Sorcier·ère du son", "desc": "Termine l'unité Synthèse sonore (formes d'onde, enveloppe, filtre)", "stat": "unit:Styles ★ · Synthèse", "min": 1 },
   { "id": "bal", "emoji": "💃", "title": "Reine·roi du bal", "desc": "Termine l'unité Danses (menuet, sarabande, gigue, polka, mazurka, bourrée)", "stat": "unit:Styles ★ · Danses", "min": 1 },
-  { "id": "high-score", "emoji": "🕹️", "title": "High score", "desc": "Termine l'unité Musique de jeu vidéo (chiptune, Korobeïniki, jingles)", "stat": "unit:Styles ★ · Musique de jeu", "min": 1 }
+  { "id": "high-score", "emoji": "🕹️", "title": "High score", "desc": "Termine l'unité Musique de jeu vidéo (chiptune, Korobeïniki, jingles)", "stat": "unit:Styles ★ · Musique de jeu", "min": 1 },
+  { "id": "raga", "emoji": "🪷", "title": "Maître du râga", "desc": "Termine l'unité Musique indienne (sargam, râgas, tâlas)", "stat": "unit:Styles ★ · Musique indienne", "min": 1 }
 ]

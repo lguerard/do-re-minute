@@ -1,0 +1,188 @@
+{
+ "id": "inde-tala",
+ "title": "Tâlas : les cycles",
+ "emoji": "🥁",
+ "unit": "Styles ★ · Musique indienne",
+ "exercises": [
+  {
+   "type": "info",
+   "title": "Le temps en cycles",
+   "text": "Le rythme indien tourne en cycles, les tâlas, joués au tabla : tîntâl compte 16 temps (4+4+4+4), jhaptâl 10 temps (2+3+2+3), rûpak 7 temps (3+2+2). Le premier temps du cycle, le « sam », est le point d'arrivée : tout le monde y retombe ensemble.",
+   "play": [
+    "C3",
+    "C5",
+    "C5",
+    "C3",
+    "C5",
+    "C3",
+    "C5"
+   ],
+   "playDur": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le tîntâl, le tâla le plus joué, compte…",
+   "choices": [
+    "16 temps (4+4+4+4)",
+    "7 temps",
+    "3 temps"
+   ],
+   "answer": 0,
+   "explain": "Tîntâl : 16 temps en 4 groupes de 4, comme 4 mesures à 4 temps qui tournent en boucle."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le rûpak tâl compte 7 temps, groupés…",
+   "choices": [
+    "3 + 2 + 2",
+    "4 + 4",
+    "2 + 2 + 2 + 2"
+   ],
+   "answer": 0,
+   "explain": "Rûpak : 7 temps = 3 + 2 + 2, un cycle boiteux qu'on retrouve aussi dans les Balkans."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le jhaptâl compte…",
+   "choices": [
+    "10 temps (2+3+2+3)",
+    "12 temps",
+    "5 temps"
+   ],
+   "answer": 0,
+   "explain": "Jhaptâl : 10 temps, groupés 2 + 3 + 2 + 3."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Le « sam », c’est…",
+   "choices": [
+    "le 1er temps du cycle, où tout le monde se retrouve",
+    "un instrument à cordes",
+    "le dernier silence du morceau"
+   ],
+   "answer": 0,
+   "explain": "Sam : le temps 1 du tâla. Après des improvisations compliquées, musiciens et public y retombent ensemble."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Les deux petits tambours joués à la main en Inde du Nord, ce sont…",
+   "choices": [
+    "les timbales",
+    "les congas",
+    "les tablas"
+   ],
+   "answer": 2,
+   "explain": "Le tabla : un petit tambour aigu (dayan) et un grand tambour grave (bayan), joués avec les doigts."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "prompt": "Tape ce rythme sur un cycle de 7 temps (3 + 2 + 2)",
+   "beats": 7,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "beats": 4,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "bpm": 92
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 3,
+   "beats": 7,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "drill",
+   "kind": "read-rhythm",
+   "count": 3,
+   "oneLine": true,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "bpm": 90
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 2,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.25,
+     0.25,
+     0.5
+    ]
+   ],
+   "bpm": 90
+  }
+ ]
+}

@@ -11,6 +11,8 @@
 - ✨ Styles : unité « Synthèse sonore » 🎛️ (formes d'onde sinus, triangle, carré, dent de scie, attaque lente ou rapide, filtre ouvert ou fermé, à reconnaître à l'oreille avec un vrai synthé Web Audio ; boss), badge et clavier de synthé
 - ✨ Styles : unité « Danses (baroque et bal folk) » 💃 (suite de danses : menuet, sarabande et son 2e temps, gigue en 6/8, gavotte et sa levée ; bal folk : polka, mazurka, scottish, bourrées à 2 et 3 temps ; reconnaître la mesure à l'oreille, taper les rythmes ; boss), badge
 - ✨ Styles : unité « Musique de jeu vidéo » 🕹️ (voix des consoles 8 bits, Korobeïniki — la chanson russe de Tetris — à lire, compléter et taper en son carré, jingles de victoire et de game over à l'oreille, boucles ; boss), badge et manette rétro
+- ✨ Styles : unité « Musique indienne » 🪷 (sargam Sa Re Ga Ma Pa Dha Ni, bourdon et quinte, râga Bhupali pentatonique ; tâlas tîntâl 16, jhaptâl 10, rûpak 7 temps, sam, tabla ; rythmes à 7 temps ; boss), badge
+- 🐛 Portée : plus de plantage pour un chiffrage sans glyphe (7/4 des dictées de rythme à 7 temps)
 - ✨ Les nouvelles notions reviennent dans les révisions mêlées (degrés, cadences, signes, clé d'ut)
 - 🐛 Le badge « Rien n'est oublié » ne dépend plus de la nouvelle unité Révision ★★
 

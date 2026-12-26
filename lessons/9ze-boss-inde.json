@@ -1,0 +1,183 @@
+{
+ "id": "boss-inde",
+ "title": "Boss : le concert du soir",
+ "emoji": "👾",
+ "unit": "Styles ★ · Musique indienne",
+ "boss": true,
+ "exercises": [
+  {
+   "type": "qcm",
+   "prompt": "Si Sa = Do, la note Pa est…",
+   "choices": [
+    "Si",
+    "Sol",
+    "Mi"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "G4"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "G4"
+   ],
+   "playDur": [
+    1,
+    1.5
+   ],
+   "bpm": 80,
+   "skill": "inde:sargam:Pa",
+   "explain": "Sa Re Ga Ma Pa Dha Ni suit Do Ré Mi Fa Sol La Si : Pa est le 5e degré, donc Sol."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si Sa = Do, la note Re est…",
+   "choices": [
+    "Do",
+    "Ré",
+    "Mi"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "D4"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "D4"
+   ],
+   "playDur": [
+    1,
+    1.5
+   ],
+   "bpm": 80,
+   "skill": "inde:sargam:Re",
+   "explain": "Sa Re Ga Ma Pa Dha Ni suit Do Ré Mi Fa Sol La Si : Re est le 2e degré, donc Ré."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Si Sa = Do, la note Dha est…",
+   "choices": [
+    "Fa",
+    "La",
+    "Si"
+   ],
+   "answer": 1,
+   "staff": {
+    "notes": [
+     "A4"
+    ]
+   },
+   "play": [
+    "C3+G3",
+    "A4"
+   ],
+   "playDur": [
+    1,
+    1.5
+   ],
+   "bpm": 80,
+   "skill": "inde:sargam:Dha",
+   "explain": "Sa Re Ga Ma Pa Dha Ni suit Do Ré Mi Fa Sol La Si : Dha est le 6e degré, donc La."
+  },
+  {
+   "type": "qcm",
+   "prompt": "Tîntâl, rûpak, jhaptâl : combien de temps chacun ?",
+   "choices": [
+    "16, 7 et 10",
+    "4, 3 et 2",
+    "12, 8 et 6"
+   ],
+   "answer": 0,
+   "explain": "Tîntâl 16 (4+4+4+4), rûpak 7 (3+2+2), jhaptâl 10 (2+3+2+3)."
+  },
+  {
+   "type": "drill",
+   "kind": "rhythm",
+   "count": 3,
+   "prompt": "Tape ce rythme sur un cycle de 7 temps (3 + 2 + 2)",
+   "beats": 7,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "drill",
+   "kind": "ear-scale",
+   "count": 3,
+   "scales": [
+    "pentatonic",
+    "major",
+    "minor"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-interval",
+   "count": 3,
+   "range": [
+    "C4",
+    "G4"
+   ],
+   "intervals": [
+    "5J",
+    "4J",
+    "8J"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "scale",
+   "count": 2,
+   "scales": [
+    "pentatonic",
+    "major"
+   ],
+   "roots": [
+    "C4",
+    "G4"
+   ]
+  },
+  {
+   "type": "drill",
+   "kind": "ear-rhythm",
+   "count": 2,
+   "beats": 7,
+   "cells": [
+    [
+     1
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2
+    ]
+   ],
+   "bpm": 100
+  },
+  {
+   "type": "drill",
+   "kind": "name",
+   "count": 2,
+   "range": [
+    "C4",
+    "C5"
+   ]
+  }
+ ]
+}
